@@ -145,6 +145,25 @@ describe('PlannerService', () => {
         });
     });
 
+    describe('CNS limits', () => {
+        // EAN32 at 30 m is ppO2 1.28 bar, where the revised limits are longer than NOAA limits
+        beforeEach(() => {
+            tanksService.tanks[0].o2 = 32;
+        });
+
+        it('Revised 2025 limits lower the CNS and daily CNS', () => {
+            planner.calculate(1);
+            const noaaCns = dive.cns;
+            const noaaDailyCns = dive.dailyCns;
+
+            optionsService.useCnsRevised2025();
+            planner.calculate(1);
+
+            expect(dive.cns).toBeLessThan(noaaCns);
+            expect(dive.dailyCns).toBeLessThan(noaaDailyCns);
+        });
+    });
+
     describe('CNS of repetitive dives', () => {
         const surfaceInterval = Time.oneMinute * 30;
         let schedules: DiveSchedules;

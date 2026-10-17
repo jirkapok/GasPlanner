@@ -1189,7 +1189,7 @@ git commit -m "feat(scuba-physics): #67 report closest certification violations"
 
 ### Task 4: DiveFactsFactory (scuba-physics)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §5.1/§5.2: facts from the calculated (merged) profile.
 

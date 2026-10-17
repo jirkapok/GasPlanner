@@ -68,7 +68,7 @@ export class Preferences {
         diveSchedule.optionsService.loadFrom(setup.options, setup.diver);
         diveSchedule.tanksService.loadFrom(setup.tanks);
         Preferences.loadWorkingPressure(loadedDive.tanks, diveSchedule.tanksService.tanks);
-        diveSchedule.depths.loadFrom(setup.segments);
+        diveSchedule.depths.loadFrom(setup.segments, loadedDive.rockBottomTime ?? 0);
 
         if(loadedDive.surfaceInterval) {
             diveSchedule.surfaceInterval = loadedDive.surfaceInterval;
@@ -88,7 +88,8 @@ export class Preferences {
             diver: DtoSerialization.fromDiver(dive.optionsService.getDiver()),
             tanks: DtoSerialization.fromTanks(dive.tanksService.tanks),
             plan: DtoSerialization.fromSegments(dive.depths.segments),
-            surfaceInterval: surfaceInterval
+            surfaceInterval: surfaceInterval,
+            rockBottomTime: dive.depths.rockBottomTime
         };
     }
 

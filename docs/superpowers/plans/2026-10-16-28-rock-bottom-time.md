@@ -22,7 +22,7 @@ Each task: failing test first, implement, `npm run lint`, commit `feat: #28 ...`
 - `ConsumptionRequestDto.rockBottomTime`, `PlanningTasks.calculateConsumption` passes it, `PlannerService` sends it (0 in simple view) and uses `rockBottomStart` for `emergencyAscentStart` and emergency waypoints.
 
 ## Task 5: Planner – persistence and URL
-- [ ] Status
+- [x] Status
 - `DiveDto.rockBottomTime?` load/save in `PreferencesStore`/`Preferences`; URL serialization optional parameter; backwards compatible tests.
 
 ## Task 6: Planner – UI dropdown in depths card + i18n

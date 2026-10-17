@@ -199,8 +199,14 @@ export class DepthsService extends Streamed {
         this.apply();
     }
 
-    public loadFrom(other: Segment[]): void {
+    /**
+     * @param other segments to load
+     * @param rockBottomTime custom rock bottom time in seconds, 0 = deepest point
+     */
+    public loadFrom(other: Segment[], rockBottomTime = 0): void {
         this.plan.loadFrom(other);
+        // prevent invalid values from url or storage
+        this.plan.rockBottomTime = Number.isFinite(rockBottomTime) && rockBottomTime > 0 ? rockBottomTime : 0;
         this.depthsReloaded();
     }
 

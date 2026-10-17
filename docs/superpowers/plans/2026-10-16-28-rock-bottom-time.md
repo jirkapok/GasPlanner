@@ -8,7 +8,7 @@ Each task: failing test first, implement, `npm run lint`, commit `feat: #28 ...`
 - Unit tests in `Segments.spec.ts`: empty, runtime <= 0, runtime at boundary, inside segment (split + interpolated depth, tank kept), beyond duration.
 
 ## Task 2: Library – rock bottom start in `PlanFactory`
-- [ ] Status
+- [x] Status
 - `isValidRockBottomTime`, `rockBottomStart`, `emergencyAscent(..., rockBottomTime?)`.
 - Tests: default equals deepest point; custom later time on 30 m -> 29 m dive gives deeper reserve need/longer ascent start; invalid time falls back.
 

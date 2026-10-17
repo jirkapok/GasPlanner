@@ -43,14 +43,36 @@ export class PlanFactory {
     }
 
     /**
-     * Calculates ascent from the deepest part of the dive, in case of problem.
-     * @param breathing Breathing model of the dive, used till the end of the deepest point.
+     * Custom rock bottom time is valid only if it is within the dive.
+     * @param plan Segments of the dive.
+     * @param rockBottomTime Seconds since start of the dive.
+     */
+    public static isValidRockBottomTime(plan: Segment[], rockBottomTime: number): boolean {
+        return rockBottomTime > 0 && rockBottomTime <= Segments.duration(plan);
+    }
+
+    /**
+     * Gets moment, when the emergency ascent starts in seconds since start of the dive.
+     * @param plan Segments of the dive.
+     * @param rockBottomTime Optional custom rock bottom time in seconds since start of the dive.
+     * If not valid, end of the deepest part of the dive is used.
+     */
+    public static rockBottomStart(plan: Segment[], rockBottomTime?: number): number {
+        const issuePart = PlanFactory.issuePart(plan, rockBottomTime);
+        return Segments.duration(issuePart);
+    }
+
+    /**
+     * Calculates ascent from the deepest part of the dive (or custom rock bottom time), in case of problem.
+     * @param breathing Breathing model of the dive, used till the end of the deepest point (or the custom rock bottom time).
      * Everything after it (problem solving, user defined and calculated ascent) is breathed as open circuit from the tanks (bailout).
+     * @param surfaceInterval Optional surface interval, resting from previous dive.
+     * @param rockBottomTime Optional custom moment in seconds since start of the dive, when the problem happens.
+     * If not valid, end of the deepest part of the dive is used.
      */
     public static emergencyAscent(originalPlan: Segment[], options: Options, tanks: Tank[],
-        breathing: BreathingModel, surfaceInterval?: RestingParameters): Segment[] {
-        const profile = Segments.fromCollection(originalPlan);
-        const emergencySegments = profile.deepestPart();
+        breathing: BreathingModel, surfaceInterval?: RestingParameters, rockBottomTime?: number): Segment[] {
+        const emergencySegments = PlanFactory.issuePart(originalPlan, rockBottomTime);
         const issueSegmentIndex = emergencySegments.length;
 
         // 1. add after the deepest part the solving segment - because it may affect the calculated decompression
@@ -71,6 +93,16 @@ export class PlanFactory {
         const emergencyProfile = calculatedProfile.segments;
         const ascent = emergencyProfile.slice(issueSegmentIndex, emergencyProfile.length);
         return ascent;
+    }
+
+    private static issuePart(plan: Segment[], rockBottomTime?: number): Segment[] {
+        const profile = Segments.fromCollection(plan);
+
+        if (rockBottomTime !== undefined && PlanFactory.isValidRockBottomTime(plan, rockBottomTime)) {
+            return profile.partUntil(rockBottomTime);
+        }
+
+        return profile.deepestPart();
     }
 
     private static bailoutBreathing(options: Options, breathing: BreathingModel): BreathingModel {

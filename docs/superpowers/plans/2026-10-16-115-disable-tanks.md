@@ -44,6 +44,6 @@ Spec: `docs/superpowers/specs/2026-10-16-115-disable-tanks-design.md`
 
 ## Task 6: Depths dropdown + consumption tab show enabled tanks only
 
-- [ ] Status (partial: depths dropdown offers only enabled tanks done; remaining: hide disabled tanks in consumption tab tank-chart)
+- [x] Status (depths dropdown + consumption tab tanks list in diveinfo show only enabled tanks)
 - Files: `plan/depths-complex/*`, `plan/tank-chart/*`
 - Test (component): disabled tank not offered in depths and not rendered in tank chart.

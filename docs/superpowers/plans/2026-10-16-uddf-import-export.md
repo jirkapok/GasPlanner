@@ -102,7 +102,7 @@
 
 ### Task 7: UDDF XML reader
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `projects/planner/src/app/shared/uddf/uddf-xml.reader.ts` + spec, `fixtures/*.ts` (fixtures as exported string constants).
 

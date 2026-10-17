@@ -50,7 +50,7 @@
 
 ### Task 2: Profile classifier
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `lib/io/uddf/profile.classifier.ts` + spec.
 

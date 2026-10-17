@@ -60,3 +60,4 @@ export { GasNames } from './lib/gases/GasNames';
 export * from './lib/io/uddf/uddf.model';
 export * from './lib/io/uddf/uddf.units';
 export * from './lib/io/uddf/profile.classifier';
+export * from './lib/io/uddf/waypoints.converter';

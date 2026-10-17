@@ -60,7 +60,7 @@
 
 ### Task 3: Waypoints → segment records
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `lib/io/uddf/waypoints.converter.ts` + spec.
 

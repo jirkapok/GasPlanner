@@ -103,7 +103,7 @@ planner (`projects/planner/src/app/`):
 
 ### Task 0: Rebase onto upstream/master
 
-- [ ] Status
+- [x] Status
 
 **Files:** none edited (history only). The branch currently has one commit `fbe8f400 docs: #67 draft certification
 limits design and catalog research` plus the uncommitted spec/plan edits.
@@ -153,7 +153,7 @@ Expected: each prints a match. No commit (rebase only; spec+plan commit is Step 
 
 ### Task 1: Certification model and catalog (scuba-physics)
 
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Create: `projects/scuba-physics/src/lib/certifications/Certification.ts`

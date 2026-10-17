@@ -606,7 +606,7 @@ git commit -m "feat(scuba-physics): #67 certification catalog"
 
 ### Task 2: Gas rules and covering-cert check (scuba-physics)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §4 steps 1–3 for the **OK** path: `coveredBy` is set when one selected dive cert covers the dive.
 Violation reporting details (closest cert, decoGas, noDiveCert) come in Task 3; here a non-covered dive only needs

@@ -52,3 +52,26 @@ export interface Certification {
     /** maintainers only, not shown in UI */
     sources: CertificationSources;
 }
+
+export enum ViolationKind {
+    maxDepth,
+    decoNotAllowed,
+    maxDecoTime,
+    maxO2,
+    minO2,
+    helium,
+    maxHe,
+    /** deco gas allowed by no selected cert */
+    decoGas,
+    /** only gas-only certs selected (D5) */
+    noDiveCert
+}
+
+export interface CertificationViolation {
+    kind: ViolationKind;
+    /** undefined for decoNotAllowed, helium, decoGas, noDiveCert */
+    limit?: number;
+    actual?: number;
+    /** for gas kinds */
+    gas?: GasFraction;
+}

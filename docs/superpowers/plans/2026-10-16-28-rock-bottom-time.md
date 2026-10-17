@@ -4,7 +4,7 @@ Spec: `docs/superpowers/specs/2026-10-16-28-rock-bottom-time-design.md`.
 Each task: failing test first, implement, `npm run lint`, commit `feat: #28 ...`.
 
 ## Task 1: Library – `Segments.partUntil`
-- [ ] Status
+- [x] Status
 - Unit tests in `Segments.spec.ts`: empty, runtime <= 0, runtime at boundary, inside segment (split + interpolated depth, tank kept), beyond duration.
 
 ## Task 2: Library – rock bottom start in `PlanFactory`

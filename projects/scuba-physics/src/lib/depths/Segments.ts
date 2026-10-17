@@ -394,6 +394,34 @@ export class Segments {
     }
 
     /**
+     * Returns copies of all segments up to the given runtime.
+     * Segment containing the runtime is split, its end depth is interpolated.
+     * @param runtime Seconds since start of the dive.
+     */
+    public partUntil(runtime: number): Segment[] {
+        const result: Segment[] = [];
+        let elapsed = 0;
+
+        for (const segment of this.segments) {
+            const remaining = runtime - elapsed;
+            if (remaining <= 0) {
+                break;
+            }
+
+            const copy = Segment.from(segment);
+            if (remaining < segment.duration) {
+                copy.endDepth = segment.depthAt(remaining);
+                copy.duration = remaining;
+            }
+
+            result.push(copy);
+            elapsed += segment.duration;
+        }
+
+        return result;
+    }
+
+    /**
     * Returns all segments up to the last including the deepest point.
     * In case of multiple depths the average on the last occurrence will be smaller.
     * But it is Ok, since the last segment is the one, where decompression ascent is calculated.

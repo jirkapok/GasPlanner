@@ -522,7 +522,8 @@
     "mccr": "mCCR",
     "eccr": "eCCR",
     "diluent": "Diluent",
-    "oxygen": "Oxygen"
+    "oxygen": "Oxygen",
+    "enabled": "Include in calculation"
   },
   "pscrOptions": {
     "injectionRatio": "Injection ratio",

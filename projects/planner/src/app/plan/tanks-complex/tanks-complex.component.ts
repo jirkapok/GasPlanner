@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
 import { MdbDropdownModule } from 'mdb-angular-ui-kit/dropdown';
 import { faBatteryHalf, faPlus, faMinus, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
-import { Precision, TankTemplate, GasToxicity, CircuitType, RebreatherTanks } from 'scuba-physics';
+import { Precision, TankTemplate, GasToxicity, CircuitType, RebreatherTanks, Tank } from 'scuba-physics';
 import { PscrOptionsComponent } from '../pscr-options/pscr-options.component';
 import { MccrOptionsComponent } from '../mccr-options/mccr-options.component';
 import { EccrOptionsComponent } from '../eccr-options/eccr-options.component';
@@ -201,6 +201,20 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     public canRemove(index: number): boolean {
         const circuit = this.schedules.selectedOptions.circuit;
         return index !== 0 && this.tanksService.canRemove(this.tanks[index], circuit);
+    }
+
+    public isEnabled(index: number): boolean {
+        return this.tanks[index].tank.enabled;
+    }
+
+    public canDisable(index: number): boolean {
+        const circuit = this.schedules.selectedOptions.circuit;
+        const usedTanks = this.schedules.selectedDepths.segments.map(s => s.tank).filter(t => !!t) as Tank[];
+        return this.tanksService.canDisable(this.tanks[index], circuit, usedTanks);
+    }
+
+    public toggleEnabled(index: number): void {
+        this.tanksService.setEnabled(this.tanks[index], !this.isEnabled(index));
     }
 
     public showTanksTab(): void {

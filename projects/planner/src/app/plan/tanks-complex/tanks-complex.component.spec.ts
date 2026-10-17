@@ -151,6 +151,23 @@ describe('Tanks Complex component', () => {
         expect(complexPage.removeButtons()).toBe(2);
     });
 
+    it('Checkbox disables unused tank', () => {
+        fixture.detectChanges();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+        checkbox.click();
+
+        expect(component.tanks[1].tank.enabled).toBeFalse();
+    });
+
+    it('First tank checkbox is disabled', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-0')).nativeElement as HTMLInputElement;
+        expect(checkbox.disabled).toBeTrue();
+    });
+
     it('Invalid change in complex mode prevents calculate', () => {
         fixture.detectChanges();
         complexPage.sizeInput(0).value = 'aaa';

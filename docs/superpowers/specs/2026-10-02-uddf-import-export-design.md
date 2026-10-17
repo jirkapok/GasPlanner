@@ -1,6 +1,6 @@
 # UDDF import/export (plans and logs) — design
 
-> **DRAFT — not approved.** Research + proposal for review. No product code exists yet.
+> **DRAFT — not approved.** Research + proposal for review. Open points resolved as explicit assumptions in §13 for review.
 
 - Issue: jirkapok/GasPlanner#34 "Import/Export dive to compare from well known file format" (body only links the `xml-js` npm package).
 - Related, out of scope: #78 (logbook / thesis).
@@ -649,3 +649,20 @@ These questions do not block an implementation plan. The draft answer is taken s
 ## 12. Open questions
 
 None currently block writing the implementation plans for phase 1 or phase 2. Phase 3 planning waits for the real fixtures (D5), not for a decision. The defaults D6–D17 are revisited in the spec review.
+
+## 13. Assumptions resolved for planning (2026-10-16, for Marshall's review)
+
+The remaining open points were resolved with these decisions so the phase 1 plan could be written. Each one is a default; overrule any in review.
+
+- **AS1 — A1–A6 confirmed as written.** The phase 1 plan treats A1 (export selected + all), A2 (import adds new dives), A5 (lossless Dugong round trip) and A6 (three phases, only phase 1 planned now) as decided.
+- **AS2 — Plan-stage check (§4.4) result: `DiveResults` does NOT keep the calculated `Segment[]`.** It keeps only `WayPoint[]`, which hold the gas *name*, not fractions. Decision: `PlannerService` stores `calculatedProfile.segments` on `DiveResults` as a new read-only `calculatedSegments` (set next to `updateProfile`). No worker DTO change.
+- **AS3 — Where the gas name → mix mapping comes from.** Export takes the fractions from `Segment.gas` (AS2), never from `WayPoint.gasName`.
+- **AS4 — D7 XSD check is deferred to the end of phase 1** (its own task, last in the plan). Until then the unnamespaced `<dugong version="1">` payload is used. The reader accepts both the plain and the namespaced form, so switching later does not break files already exported.
+- **AS5 — Lib scope in phase 1.** `lib/io/uddf/` contains only DOM-free records and pure functions: `UddfUnits`, `ProfileClassifier`, `WaypointsConverter` (both directions) and `GasToTankMapper` (§6a.5). Lib records use metres/seconds/fractions and plain `{ startDepth, endDepth, duration, mixId }` segment records; they do not depend on `Tank`/`Gas` classes, so the lib stays easy to test.
+- **AS6 — Mix id format on export** is `mix-<O2%>-<He%>` with O2/He rounded to whole percent (§4.2). Two tanks whose gases round to the same percentages share one mix.
+- **AS7 — Collinear merge tolerance** for segments → waypoints is 0.01 m of depth error and equal gas; anything else is a separate waypoint.
+- **AS8 — Classifier constants** (§6) are exported constants (`maxPlanWaypoints = 100`, `maxSampleInterval = 60`, fixed-rate share > 0.5) so phase 3 can tune them without API change.
+- **AS9 — Import report** is a plain record `{ imported: number, skipped: { diveIndex, reasonKey, params }[], warnings: { diveIndex, reasonKey, params }[] }`, carrying `ngx-translate` keys (D18), never English text, so services stay text-free.
+- **AS10 — File names on export**: `dugong-<yyyy-mm-dd>-dive<n>.uddf` for one dive, `dugong-<yyyy-mm-dd>-all.uddf` for all dives.
+- **AS11 — iOS `accept`**: the mixed `accept` list of §8 ships; on-device verification is a manual check in the PR description, not a plan task.
+- **AS12 — Phase 2 and phase 3 plans are not written now.** Phase 2 waits for phase 1 review; phase 3 waits for fixtures (D5).

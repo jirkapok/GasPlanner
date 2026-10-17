@@ -235,8 +235,8 @@ describe('Segments', () => {
             return segments;
         };
 
-        it('No elements = empty result', () => {
-            expect(new Segments().partUntil(100).length).toBe(0);
+        it('No elements = empty part', () => {
+            expect(new Segments().partUntil(100).length).toBe(0); // no segments
         });
 
         it('Zero runtime = empty result', () => {

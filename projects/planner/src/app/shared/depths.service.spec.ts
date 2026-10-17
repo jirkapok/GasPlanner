@@ -107,7 +107,7 @@ describe('Depths service', () => {
             depthService.addSegment();
             depthService.rockBottomTime = 1320;
             expect(depthService.rockBottomStart).toBe(1320);
-            expect(spy).toHaveBeenCalled();
+            expect(spy).toHaveBeenCalledWith();
         });
 
         it('Time out of dive is invalid and falls back to deepest point', () => {

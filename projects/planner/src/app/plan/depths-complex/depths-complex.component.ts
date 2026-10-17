@@ -104,12 +104,12 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         return !this.depths.rockBottomTimeValid;
     }
 
-    public selectRockBottomTime(newValue: number): void {
-        this.depths.rockBottomTime = newValue;
-    }
-
     private get surfaceInterval(): string | null {
         return this.schedules.selected.surfaceIntervalText;
+    }
+
+    public selectRockBottomTime(newValue: number): void {
+        this.depths.rockBottomTime = newValue;
     }
 
     public depthItemInvalid(index: number): boolean {

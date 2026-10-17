@@ -112,7 +112,7 @@
 
 ### Task 8: UDDF XML writer
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `shared/uddf/uddf-xml.writer.ts` + spec.
 

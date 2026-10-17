@@ -209,7 +209,7 @@ export class TanksComplexComponent extends Streamed implements OnInit {
 
     public canDisable(index: number): boolean {
         const circuit = this.schedules.selectedOptions.circuit;
-        const usedTanks = this.schedules.selectedDepths.segments.map(s => s.tank).filter(t => !!t) as Tank[];
+        const usedTanks = this.schedules.selectedDepths.segments.map(s => s.tank).filter((t): t is Tank => !!t);
         return this.tanksService.canDisable(this.tanks[index], circuit, usedTanks);
     }
 

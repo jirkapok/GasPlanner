@@ -54,6 +54,11 @@ export class TanksService {
             .value();
     }
 
+    /** Tanks included in the calculation */
+    public get enabledTanks(): TankBound[] {
+        return this._tanks.filter(t => t.tank.enabled);
+    }
+
     public addTank(): void {
         const defaultTanks = this.units.defaults.tanks;
         this.addTankBy(defaultTanks.stage.size, defaultTanks.stage.workingPressure);
@@ -73,11 +78,6 @@ export class TanksService {
         }
 
         return this._tanks().indexOf(tank) > RebreatherTanks.oxygenIndex;
-    }
-
-    /** Tanks included in the calculation */
-    public get enabledTanks(): TankBound[] {
-        return this._tanks.filter(t => t.tank.enabled);
     }
 
     /**

@@ -70,7 +70,7 @@
 
 ### Task 4: Calculated segments → waypoints
 
-- [ ] Status
+- [x] Status
 
 **Files:** Modify `waypoints.converter.ts` + spec.
 

@@ -55,4 +55,64 @@ describe('WaypointsConverter', () => {
             expect(segments[1].mixId).toBe('mix-32-0');
         });
     });
+
+    describe('fromSegments', () => {
+        const air = 'mix-21-0';
+        const ean50 = 'mix-50-0';
+
+        it('starts at surface with first mix', () => {
+            const waypoints = WaypointsConverter.fromSegments([
+                { startDepth: 0, endDepth: 30, duration: 120, mixId: air },
+                { startDepth: 30, endDepth: 0, duration: 300, mixId: air }
+            ]);
+            expect(waypoints).toEqual([
+                { depth: 0, divetime: 0, switchMix: air },
+                { depth: 30, divetime: 120 },
+                { depth: 0, divetime: 420 }
+            ]);
+        });
+
+        it('merges collinear segments with the same mix', () => {
+            const waypoints = WaypointsConverter.fromSegments([
+                { startDepth: 0, endDepth: 15, duration: 60, mixId: air },
+                { startDepth: 15, endDepth: 30, duration: 60, mixId: air },
+                { startDepth: 30, endDepth: 0, duration: 300, mixId: air }
+            ]);
+            expect(waypoints.length).toBe(3);
+            expect(waypoints[1]).toEqual({ depth: 30, divetime: 120 });
+        });
+
+        it('does not merge collinear segments with different mix', () => {
+            const waypoints = WaypointsConverter.fromSegments([
+                { startDepth: 0, endDepth: 15, duration: 60, mixId: air },
+                { startDepth: 15, endDepth: 30, duration: 60, mixId: ean50 },
+                { startDepth: 30, endDepth: 0, duration: 300, mixId: ean50 }
+            ]);
+            expect(waypoints.length).toBe(4);
+            expect(waypoints[1]).toEqual({ depth: 15, divetime: 60, switchMix: ean50 });
+        });
+
+        it('writes switch mix only on change', () => {
+            const waypoints = WaypointsConverter.fromSegments([
+                { startDepth: 0, endDepth: 30, duration: 120, mixId: air },
+                { startDepth: 30, endDepth: 30, duration: 600, mixId: air },
+                { startDepth: 30, endDepth: 21, duration: 60, mixId: air },
+                { startDepth: 21, endDepth: 21, duration: 60, mixId: ean50 },
+                { startDepth: 21, endDepth: 0, duration: 300, mixId: ean50 }
+            ]);
+            const switches = waypoints.filter(w => w.switchMix);
+            expect(switches.length).toBe(2);
+            expect(waypoints[3]).toEqual({ depth: 21, divetime: 780, switchMix: ean50 });
+            expect(waypoints[waypoints.length - 1].depth).toBe(0);
+        });
+
+        it('rounds depth to two decimals', () => {
+            const waypoints = WaypointsConverter.fromSegments([
+                { startDepth: 0, endDepth: 12.3456, duration: 60.4, mixId: air },
+                { startDepth: 12.3456, endDepth: 0, duration: 120, mixId: air }
+            ]);
+            expect(waypoints[1].depth).toBe(12.35);
+            expect(waypoints[1].divetime).toBe(60.4);
+        });
+    });
 });

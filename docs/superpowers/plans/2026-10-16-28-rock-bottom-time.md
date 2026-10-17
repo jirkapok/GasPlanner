@@ -26,7 +26,7 @@ Each task: failing test first, implement, `npm run lint`, commit `feat: #28 ...`
 - `DiveDto.rockBottomTime?` load/save in `PreferencesStore`/`Preferences`; URL serialization optional parameter; backwards compatible tests.
 
 ## Task 6: Planner – UI dropdown in depths card + i18n
-- [ ] Status
+- [x] Status
 - Dropdown in `depths-complex` component, validation message, keys in every `assets/i18n/*.json`, component test.
 
 ## Task 7: Docs

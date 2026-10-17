@@ -140,7 +140,11 @@
     "missingAirbreak": "建议不要连续呼吸纯氧超过20分钟。请使用纯氧间歇选项生成适当的气体切换，或手动添加切换回水底气体的操作。",
     "noDecoPrefix": "当前深度下的免减压时间已超出（如需进行免减压潜水，请将潜水时间最大设置为", "noDecoSuffix": "分钟）！",
     "otuExceededPrefix": "已超过单次暴露氧气毒性单位最大值的80%", "otuExceededSuffix": "存在肺部损伤的高风险。请减少气体中的氧气含量、缩短潜水时间或减小目标深度。",
-    "cnsExceededPrefix": "已超过单次暴露氧气毒性最大值的80%", "cnsExceededSuffix": "存在中枢神经系统（CNS）损伤的高风险。请减少气体中的氧气含量、缩短潜水时间或减小目标深度。"
+    "cnsExceededPrefix": "已超过单次暴露氧气毒性最大值的80%", "cnsExceededSuffix": "存在中枢神经系统（CNS）损伤的高风险。请减少气体中的氧气含量、缩短潜水时间或减小目标深度。",
+    "rockBottomTime": "Rock bottom time",
+    "rockBottomDeepest": "Deepest point",
+    "rockBottomLevelEnd": "End of level {{index}}",
+    "rockBottomInvalid": "Rock bottom time has to be within the dive."
   },
   "diveInfo": {
     "cardTitle": "潜水信息", "resultsTab": "结果", "shareTitle": "分享潜水地址", "share": "分享",

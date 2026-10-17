@@ -19,6 +19,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MdbDropdownModule } from 'mdb-angular-ui-kit/dropdown';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
+import { DurationPipe } from '../../pipes/duration.pipe';
 
 interface LevelRow {
     duration: FormControl<number>;
@@ -42,7 +43,8 @@ interface DepthsForm {
         FaIconComponent,
         MdbDropdownModule,
         LocaleNumberPipe,
-        TranslatePipe
+        TranslatePipe,
+        DurationPipe
     ]
 })
 export class DepthsComplexComponent extends Streamed implements OnInit {
@@ -86,6 +88,24 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
 
     public get depths(): DepthsService {
         return this.schedules.selectedDepths;
+    }
+
+    /** in seconds, 0 = deepest point */
+    public get rockBottomTime(): number {
+        return this.depths.rockBottomTime;
+    }
+
+    /** in seconds */
+    public get rockBottomTimes(): number[] {
+        return this.depths.rockBottomTimes;
+    }
+
+    public get rockBottomInvalid(): boolean {
+        return !this.depths.rockBottomTimeValid;
+    }
+
+    public selectRockBottomTime(newValue: number): void {
+        this.depths.rockBottomTime = newValue;
     }
 
     private get surfaceInterval(): string | null {

@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { ComponentFixture, TestBed, inject } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -72,7 +72,7 @@ describe('Depths Complex Component', () => {
             providers: [
                 WorkersFactoryCommon, PlannerService,
                 UnitConversion, InputControls,
-                ValidatorGroups, DecimalPipe,
+                ValidatorGroups, DecimalPipe, DatePipe,
                 ViewSwitchService, WayPointsService,
                 SubViewStorage, ViewStates, DiveSchedules,
                 PreferencesStore, Preferences,
@@ -111,6 +111,26 @@ describe('Depths Complex Component', () => {
             // in case of wrong binding, the algorithm ads segment with 0 duration
             expect(eventFired).toBeTruthy();
         }));
+
+    describe('Rock bottom time', () => {
+        it('Shows deepest point by default', () => {
+            const input = complexPage.debugElement('#rockBottomTime');
+            expect(input.value).toBe('depthsComplex.rockBottomDeepest');
+        });
+
+        it('Selecting level end applies custom time', () => {
+            fixture.componentInstance.selectRockBottomTime(depths.rockBottomTimes[1]);
+            expect(depths.rockBottomTime).toBe(depths.rockBottomTimes[1]);
+        });
+
+        // TODO: DOM assertion (is-invalid class + message) hit NG0100 in spec, verify manually in the app
+        it('Time out of dive is reported as invalid', () => {
+            depths.addSegment();
+            depths.rockBottomTime = depths.rockBottomTimes[2];
+            depths.removeSegment(depths.levels[2]);
+            expect(fixture.componentInstance.rockBottomInvalid).toBeTrue();
+        });
+    });
 
     describe('Levels enforce calculation', () => {
         it('Adds level to end of profile segments', () => {

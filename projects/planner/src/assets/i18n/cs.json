@@ -140,7 +140,11 @@
     "missingAirbreak": "Doporučuje se nedýchat čistý kyslík déle než 20 minut. Použijte volbu vzduchových přestávek pro vygenerování správných přepnutí plynu, nebo ručně přidejte přepnutí na dnovou směs.",
     "noDecoPrefix": "Byl překročen bezdekompresní čas pro aktuální hloubku (pro bezdekompresní ponor nastavte dobu ponoru maximálně na", "noDecoSuffix": "min)!",
     "otuExceededPrefix": "Bylo překročeno 80 % maximálních jednotek toxicity kyslíku pro jednorázovou expozici", "otuExceededSuffix": "Hrozí vysoké riziko poškození plic. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky.",
-    "cnsExceededPrefix": "Bylo překročeno 80 % maximální toxicity kyslíku pro jednorázovou expozici", "cnsExceededSuffix": "Hrozí vysoké riziko poškození CNS. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky."
+    "cnsExceededPrefix": "Bylo překročeno 80 % maximální toxicity kyslíku pro jednorázovou expozici", "cnsExceededSuffix": "Hrozí vysoké riziko poškození CNS. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky.",
+    "rockBottomTime": "Rock bottom time",
+    "rockBottomDeepest": "Deepest point",
+    "rockBottomLevelEnd": "End of level {{index}}",
+    "rockBottomInvalid": "Rock bottom time has to be within the dive."
   },
   "diveInfo": {
     "cardTitle": "Informace o ponoru", "resultsTab": "Výsledky", "shareTitle": "Sdílet adresu ponoru", "share": "Sdílet",

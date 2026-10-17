@@ -140,7 +140,11 @@
     "missingAirbreak": "Es wird empfohlen, nicht länger als 20 Minuten reinen Sauerstoff zu atmen. Verwende die Luftpausen-Option, um passende Gaswechsel zu erzeugen, oder füge manuell einen Wechsel zum Grundgas hinzu.",
     "noDecoPrefix": "Die Nullzeit für die aktuelle Tiefe wurde überschritten (für einen Nullzeit-Tauchgang setze die Tauchzeit maximal auf", "noDecoSuffix": "min)!",
     "otuExceededPrefix": "80 % der maximalen Sauerstofftoxizitätseinheiten (OTU) für eine Einzelexposition wurden überschritten", "otuExceededSuffix": "Es besteht ein hohes Risiko einer Lungenschädigung. Verringere den Sauerstoffanteil in deinen Gasen, die Tauchzeit oder die Zieltiefen.",
-    "cnsExceededPrefix": "80 % der maximalen Sauerstofftoxizität (CNS) für eine Einzelexposition wurden überschritten", "cnsExceededSuffix": "Es besteht ein hohes Risiko einer CNS-Schädigung (Zentralnervensystem). Verringere den Sauerstoffanteil in deinen Gasen, die Tauchzeit oder die Zieltiefen."
+    "cnsExceededPrefix": "80 % der maximalen Sauerstofftoxizität (CNS) für eine Einzelexposition wurden überschritten", "cnsExceededSuffix": "Es besteht ein hohes Risiko einer CNS-Schädigung (Zentralnervensystem). Verringere den Sauerstoffanteil in deinen Gasen, die Tauchzeit oder die Zieltiefen.",
+    "rockBottomTime": "Rock bottom time",
+    "rockBottomDeepest": "Deepest point",
+    "rockBottomLevelEnd": "End of level {{index}}",
+    "rockBottomInvalid": "Rock bottom time has to be within the dive."
   },
   "diveInfo": {
     "cardTitle": "Tauchinfo", "resultsTab": "Ergebnisse", "shareTitle": "Tauchgang-Adresse teilen", "share": "Teilen",

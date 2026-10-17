@@ -367,7 +367,11 @@
     "to": "To",
     "duration": "Duration",
     "tank": "Tank",
-    "endDepthLabel": "End depth"
+    "endDepthLabel": "End depth",
+    "rockBottomTime": "Rock bottom time",
+    "rockBottomDeepest": "Deepest point",
+    "rockBottomLevelEnd": "End of level {{index}}",
+    "rockBottomInvalid": "Rock bottom time has to be within the dive."
   },
   "depthsSimple": {
     "cardTitle": "Depth",

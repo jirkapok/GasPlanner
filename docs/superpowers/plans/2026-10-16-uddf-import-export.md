@@ -36,7 +36,7 @@
 
 ### Task 1: UDDF model and unit conversions
 
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Create: `projects/scuba-physics/src/lib/io/uddf/uddf.model.ts`, `uddf.units.ts`, `uddf.units.spec.ts`

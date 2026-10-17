@@ -75,6 +75,30 @@ export class TanksService {
         return this._tanks().indexOf(tank) > RebreatherTanks.oxygenIndex;
     }
 
+    /** Tanks included in the calculation */
+    public get enabledTanks(): TankBound[] {
+        return this._tanks.filter(t => t.tank.enabled);
+    }
+
+    /**
+     * Only optional tanks not used in the plan can be disabled. First tank and rebreather tanks are always used.
+     * Already disabled tank can always be enabled again.
+     * @param usedTanks tanks referenced by the planned depths segments
+     */
+    public canDisable(tank: TankBound, circuit: CircuitType, usedTanks: Tank[]): boolean {
+        if (!tank.tank.enabled) {
+            return true;
+        }
+
+        const isFirst = this._tanks.indexOf(tank) === 0;
+        return !isFirst && this.canRemove(tank, circuit) && !usedTanks.includes(tank.tank);
+    }
+
+    public setEnabled(tank: TankBound, enabled: boolean): void {
+        tank.tank.enabled = enabled;
+        this.dispatcher.sendTankChanged();
+    }
+
     /**
      * Ensures the second tank is oxygen without overwriting any existing tank.
      * Existing oxygen tank is moved to the second position, otherwise new oxygen tank is inserted.

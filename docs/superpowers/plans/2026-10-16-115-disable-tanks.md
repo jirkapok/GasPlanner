@@ -31,7 +31,7 @@ Spec: `docs/superpowers/specs/2026-10-16-115-disable-tanks-design.md`
 
 ## Task 4: TanksService rules
 
-- [ ] Status
+- [x] Status
 - Files: `shared/tanks.service.ts`, spec
 - Test: `canDisable` false for first tank, mCCR protected tanks, tanks used in segments; true otherwise;
   `setEnabled` toggles and dispatches change; `enabledTanks`; `enoughGas` ignores disabled.

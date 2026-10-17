@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Tank } from 'scuba-physics';
+import { CircuitType, Tank } from 'scuba-physics';
 import { TankBound } from './models';
 import { TanksService } from './tanks.service';
 import { UnitConversion } from './UnitConversion';
@@ -33,6 +33,52 @@ describe('TanksService', () => {
         const added = service.tanks[count - 1];
 
         expect(added.id).toEqual(2);
+    });
+
+    describe('Disable', () => {
+        beforeEach(() => {
+            service.addTank();
+            service.addTank();
+        });
+
+        it('First tank can`t be disabled', () => {
+            expect(service.canDisable(service.tanks[0], CircuitType.oc, [])).toBeFalse();
+        });
+
+        it('Unused tank can be disabled', () => {
+            expect(service.canDisable(service.tanks[2], CircuitType.oc, [])).toBeTrue();
+        });
+
+        it('Tank used in depths can`t be disabled', () => {
+            const used = service.tanks[2];
+            expect(service.canDisable(used, CircuitType.oc, [used.tank])).toBeFalse();
+        });
+
+        it('mCCR oxygen tank can`t be disabled', () => {
+            expect(service.canDisable(service.tanks[1], CircuitType.mccr, [])).toBeFalse();
+        });
+
+        it('Disabled tank can be enabled again', () => {
+            const tank = service.tanks[2];
+            service.setEnabled(tank, false);
+            expect(service.canDisable(tank, CircuitType.oc, [tank.tank])).toBeTrue();
+        });
+
+        it('Sets enabled and fires change', () => {
+            const dispatcher = TestBed.inject(ReloadDispatcher);
+            let fired = false;
+            dispatcher.tankChanged$.subscribe(() => fired = true);
+            service.setEnabled(service.tanks[2], false);
+            expect(service.tanks[2].tank.enabled).toBeFalse();
+            expect(fired).toBeTrue();
+        });
+
+        it('Enabled tanks exclude disabled', () => {
+            const disabled = service.tanks[2];
+            service.setEnabled(disabled, false);
+            expect(service.enabledTanks).not.toContain(disabled);
+            expect(service.enabledTanks.length).toEqual(2);
+        });
     });
 
     describe('Remove', () => {

@@ -1,9 +1,12 @@
 # Certification catalog — research notes
 
-> Supports [`2026-10-02-certification-limits-design.md`](2026-10-02-certification-limits-design.md) (DRAFT). Issue #67.
+> Supports [`2026-10-02-certification-limits-design.md`](2026-10-02-certification-limits-design.md) (approved 2026-10-13). Issue #67.
 > Collected 2026-10-02 from published agency standards, course pages and secondary sources.
 > **Rule: no invented values.** Anything not found in a citable source is marked **UNVERIFIED**, and the value next
 > to it is only "commonly cited". Adult open-circuit limits only.
+>
+> **2026-10-13:** per design spec §13 D3/D4, only **V** values go into the catalog (UNVERIFIED/conflicting = omitted,
+> no limit), and certified/recommended depths win over training depths. Resulting enforced values: spec §3.1.
 
 ## Legend and global caveats
 

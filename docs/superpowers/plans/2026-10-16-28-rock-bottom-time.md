@@ -30,5 +30,5 @@ Each task: failing test first, implement, `npm run lint`, commit `feat: #28 ...`
 - Dropdown in `depths-complex` component, validation message, keys in every `assets/i18n/*.json`, component test.
 
 ## Task 7: Docs
-- [ ] Status
+- [x] Status
 - Mention in help doc (`doc/`), describing the option.

@@ -80,7 +80,7 @@
 
 ### Task 5: Gas → tank mapping
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `lib/io/uddf/gas-tank.mapper.ts` + spec.
 

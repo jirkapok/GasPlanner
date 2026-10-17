@@ -1017,7 +1017,7 @@ git commit -m "feat(scuba-physics): #67 check dive against covering certificatio
 
 ### Task 3: Violation reporting — closest cert, deco gases, gas-only only (scuba-physics)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §4 "Reporting when nothing covers" and worked examples E2–E4, E6, E8, E10, E11.
 

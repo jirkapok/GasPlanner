@@ -5,12 +5,41 @@ import { Time } from '../physics/Time';
 import { BreathingModel, OpenCircuitBreathing } from '../ccr/BreathingModel';
 import { DepthConverter } from '../physics/depth-converter';
 
+/** Defines which part of the gas above rock bottom is usable for the dive */
+export enum ReserveStrategy {
+    /** All gas above rock bottom is usable */
+    all = 1,
+    /** Half out, half back. The profile already contains the way back, so reserve is the rock bottom */
+    half = 2,
+    /** Third out, third back, last third of gas above rock bottom is additional reserve */
+    third = 3
+}
+
+export class ReserveRules {
+    /**
+     * Applies the reserve strategy on top of the rock bottom reserve.
+     * @param strategy Reserve strategy, undefined means all usable
+     * @param totalVolume Available gas in liters
+     * @param rockBottomVolume Rock bottom reserve in liters (emergency ascent, at least minimal tank reserve)
+     * @returns Reserve in liters, never lower than the rock bottom
+     */
+    public static apply(strategy: ReserveStrategy | undefined, totalVolume: number, rockBottomVolume: number): number {
+        if (strategy === ReserveStrategy.third && totalVolume > rockBottomVolume) {
+            return rockBottomVolume + (totalVolume - rockBottomVolume) / 3;
+        }
+
+        return rockBottomVolume;
+    }
+}
+
 export interface ConsumptionOptions {
     diver: Diver;
     /** Minimum tank reserve for bottom gas tank in bars */
     primaryTankReserve: number;
     /** Minimum tank reserve for all other stage/deco tanks in bars */
     stageTankReserve: number;
+    /** Which part of gas above rock bottom is usable, default all */
+    reserveStrategy?: ReserveStrategy;
 }
 
 /** Liters of gas grouped by gas content code */
@@ -74,11 +103,8 @@ export class RmvContext {
         const minimalReserve = isBottomTank ? this.options.primaryTankReserve : this.options.stageTankReserve;
         const minimalReserveVolume = Tank.realVolume2(tank.size, minimalReserve, tank.gas);
 
-        if(reserveVolume < minimalReserveVolume) {
-            return minimalReserveVolume;
-        }
-
-        return reserveVolume;
+        const rockBottom = reserveVolume < minimalReserveVolume ? minimalReserveVolume : reserveVolume;
+        return ReserveRules.apply(this.options.reserveStrategy, tank.volume, rockBottom);
     }
 }
 

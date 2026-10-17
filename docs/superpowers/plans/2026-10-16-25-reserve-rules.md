@@ -3,7 +3,7 @@
 Spec: `docs/superpowers/specs/2026-10-16-25-reserve-rules-design.md`
 
 ## Task 1: scuba-physics reserve strategy
-- [ ] Status
+- [x] Status
 - `ReserveStrategy` enum + `ReserveRules.apply(strategy, totalVolume, rockBottomVolume)` in `consumptionCommon.ts`, exported.
 - `ConsumptionOptions.reserveStrategy?`; applied in `RmvContext.ensureMinimalReserve` (per tank) and `ConsumptionByGas.consume` (per gas).
 - Unit tests: helper, `Consumption` per tank thirds, `ConsumptionByGas` thirds, default unchanged.

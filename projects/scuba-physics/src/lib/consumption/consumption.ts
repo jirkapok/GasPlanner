@@ -13,6 +13,7 @@ import { ConsumptionOptions, GasVolumes, RmvContext, SegmentsConsumption } from 
 import { BreathingModel } from '../ccr/BreathingModel';
 
 export type { ConsumptionOptions } from './consumptionCommon';
+export { ReserveStrategy, ReserveRules } from './consumptionCommon';
 
 /**
  * Calculates tank consumptions during the dive and related variables

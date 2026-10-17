@@ -9,7 +9,7 @@ Spec: `docs/superpowers/specs/2026-10-16-115-disable-tanks-design.md`
 
 ## Task 1: Tank.enabled in scuba-physics
 
-- [ ] Status
+- [x] Status
 - Files: `projects/scuba-physics/src/lib/consumption/Tanks.ts`, `Tanks.spec.ts`
 - Test: new tank enabled by default; `Tanks.enabled` filters disabled tanks; `copy`/`loadFrom` keep the flag.
 - Implement `enabled = true` field, `Tanks.enabled()`.

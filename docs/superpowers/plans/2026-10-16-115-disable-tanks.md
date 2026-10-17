@@ -25,7 +25,7 @@ Spec: `docs/superpowers/specs/2026-10-16-115-disable-tanks-design.md`
 
 ## Task 3: URL serialization
 
-- [ ] Status
+- [x] Status
 - Files: `shared/PlanUrlSerialization.ts`, spec
 - Test: disabled tank survives url round trip; old url without flag loads enabled.
 

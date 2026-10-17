@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
 import { AppSettings } from './models';
-import { Consumption, GasDensity } from 'scuba-physics';
+import { Consumption, GasDensity, ReserveStrategy } from 'scuba-physics';
 import { AppOptionsDto } from './serialization.model';
 
 @Injectable()
@@ -27,6 +27,15 @@ export class ApplicationSettingsService {
 
     public get stageTankReserve(): number {
         return this.units.fromBar(this.appSettings.stageTankReserve);
+    }
+
+    public get reserveStrategy(): ReserveStrategy {
+        return this.appSettings.reserveStrategy;
+    }
+
+    /** Turn pressure and time are relevant only, if the diver needs to return */
+    public get needsReturn(): boolean {
+        return this.appSettings.reserveStrategy !== ReserveStrategy.all;
     }
 
     /** in current units **/
@@ -70,6 +79,10 @@ export class ApplicationSettingsService {
         this.appSettings.stageTankReserve = this.units.toBar(newValue);
     }
 
+    public set reserveStrategy(newValue: ReserveStrategy) {
+        this.appSettings.reserveStrategy = newValue;
+    }
+
     public set icdIgnored(newValue: boolean) {
         this.appSettings.icdIgnored = newValue;
     }
@@ -90,6 +103,7 @@ export class ApplicationSettingsService {
         this.settings.maxGasDensity = source.maxDensity || GasDensity.recommendedMaximum;
         this.settings.primaryTankReserve = source.primaryTankReserve || Consumption.defaultPrimaryReserve;
         this.settings.stageTankReserve = source.stageTankReserve || Consumption.defaultStageReserve;
+        this.settings.reserveStrategy = source.reserveStrategy || ReserveStrategy.all;
         this.settings.icdIgnored = source.icdIgnored || false;
         this.settings.densityIgnored = source.densityIgnored || false;
         this.settings.noDecoIgnored = source.noDecoIgnored || false;

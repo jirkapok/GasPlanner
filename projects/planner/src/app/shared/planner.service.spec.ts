@@ -1,7 +1,8 @@
 import { MockInstance } from 'vitest';
 import {
     CalculatedProfile, CalculatedProfileStatistics,
-    Event, EventType, StandardGases, Time
+    Event, EventType, StandardGases, Time,
+    ReserveStrategy
 } from 'scuba-physics';
 import _ from 'lodash';
 import { PlannerService } from './planner.service';
@@ -240,6 +241,33 @@ describe('PlannerService', () => {
             expect(air.total).toBeCloseTo(tank.volume, 6);
             expect(air.reserve).toBeGreaterThan(0);
             expect(dive.notEnoughGasByGas).toBe(false);
+        });
+    });
+
+    describe('Reserve strategy', () => {
+        const calculateWith = (strategy: ReserveStrategy): void => {
+            TestBed.inject(ApplicationSettingsService).reserveStrategy = strategy;
+            planner.calculate(1);
+        };
+
+        it('All usable hides turn pressure', () => {
+            calculateWith(ReserveStrategy.all);
+            expect(dive.needsReturn).toBeFalse();
+            expect(tanksService.firstTank.tank.reserve).toEqual(77);
+        });
+
+        it('Half usable shows turn pressure with rock bottom reserve', () => {
+            calculateWith(ReserveStrategy.half);
+            expect(dive.needsReturn).toBeTrue();
+            expect(tanksService.firstTank.tank.reserve).toEqual(77);
+        });
+
+        it('Thirds usable adds third of gas above rock bottom to reserve', () => {
+            calculateWith(ReserveStrategy.third);
+            expect(dive.needsReturn).toBeTrue();
+            // 77 + (200 - 77) / 3 = 118 bar in ideal gas, the rule is applied to real gas volumes
+            expect(tanksService.firstTank.tank.reserve).toEqual(116);
+            expect(dive.consumedGases[0].reserve).toBeGreaterThan(0);
         });
     });
 

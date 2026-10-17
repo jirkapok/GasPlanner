@@ -441,6 +441,7 @@ export class PlanUrlSerialization {
             maxDensity: this.appSettings.settings.maxGasDensity,
             primaryTankReserve: this.appSettings.settings.primaryTankReserve,
             stageTankReserve: this.appSettings.settings.stageTankReserve,
+            reserveStrategy: this.appSettings.settings.reserveStrategy,
             icdIgnored: this.appSettings.settings.icdIgnored,
             densityIgnored: this.appSettings.settings.densityIgnored,
             noDecoIgnored: this.appSettings.settings.noDecoIgnored,

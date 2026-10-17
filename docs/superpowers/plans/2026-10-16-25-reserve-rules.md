@@ -10,7 +10,7 @@ Spec: `docs/superpowers/specs/2026-10-16-25-reserve-rules-design.md`
 - Verify: `npm run test-lib-ci`, `npm run lint`.
 
 ## Task 2: planner settings, persistence and worker wiring
-- [ ] Status
+- [x] Status
 - `AppSettings.reserveStrategy`, `ApplicationSettingsService` accessor + load, normalization (invalid -> all).
 - `AppOptionsDto.reserveStrategy?`, preferences save/load, url parse keeps local value.
 - `ConsumptionOptionsDto.reserveStrategy?`, `planner.service.ts` request, `planning.tasks.ts` mapping.

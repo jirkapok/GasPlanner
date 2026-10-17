@@ -103,6 +103,18 @@ describe('PlannerService', () => {
         });
     });
 
+    describe('Calculated segments', () => {
+        it('are kept on dive results ending at surface', () => {
+            const segments = dive.profile;
+            expect(segments.length).toBeGreaterThan(0);
+            expect(segments[segments.length - 1].endDepth).toBe(0);
+        });
+
+        it('keep gas fractions', () => {
+            expect(dive.profile[0].gas.fO2).toBeCloseTo(0.209, 3);
+        });
+    });
+
     describe('Dive info calculated', () => {
         it('No deco limit is calculated', () => {
             const noDecoLimit = dive.noDecoTime;

@@ -92,13 +92,13 @@
 
 ### Task 6: Keep calculated segments on DiveResults (AS2)
 
-- [ ] Status
+- [x] Status
 
 **Files:** Modify `projects/planner/src/app/shared/diveresults.ts`, `planner.service.ts` (+ specs).
 
-**Interfaces — Produces:** `DiveResults.calculatedSegments: Segment[]` (read-only getter, `[]` until calculated), set in `PlannerService` next to `diveResult.updateProfile(...)` from `calculatedProfile.segments`.
+**Interfaces — Produces:** `DiveResults.profile: Segment[]` (read-only getter, `[]` until calculated or on errors). Upstream #106 (0.14.0) already added this as `profile`, set via `diveResult.updateProfile(wayPoints, finalTissues, profile)` from `calculatedProfile.segments`; this task only adds the specs.
 
-- [ ] Steps: failing spec in `planner.service.spec.ts`: after `calculate()`, `selected.diveResult.calculatedSegments.length > 0` and last `endDepth === 0`. Implement, `npm run build-lib`, test, lint, commit.
+- [ ] Steps: failing spec in `planner.service.spec.ts`: after `calculate()`, `selected.diveResult.profile.length > 0` and last `endDepth === 0`. Implement, `npm run build-lib`, test, lint, commit.
 
 ### Task 7: UDDF XML reader
 
@@ -126,7 +126,7 @@
 
 **Files:** Create `shared/uddf/uddf-export.service.ts` + spec; register in `app.config.ts` `SERVICES`.
 
-**Interfaces — Produces:** `UddfExportService.exportSelected(): string`, `exportAll(): string`, `canExport: boolean` (all exported dives `profileCalculated` and no errors, D11). Uses `Preferences.toDiveFrom`, `DiveResults.calculatedSegments`, `WaypointsConverter.fromSegments`, `UddfXmlWriter`.
+**Interfaces — Produces:** `UddfExportService.exportSelected(): string`, `exportAll(): string`, `canExport: boolean` (all exported dives `profileCalculated` and no errors, D11). Uses `Preferences.toDiveFrom`, `DiveResults.profile`, `WaypointsConverter.fromSegments`, `UddfXmlWriter`.
 
 - [ ] Steps: specs on parsed output (one dive / all dives, mixes distinct, tank Pa/m³, GF link, surface interval `infinity` for first dive). Implement, test, lint, commit.
 

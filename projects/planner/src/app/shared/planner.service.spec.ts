@@ -283,6 +283,28 @@ describe('PlannerService', () => {
             expect(dive.wayPoints[3].endDepth).toEqual(21);
         });
 
+        describe('Disabled tank', () => {
+            beforeEach(() => {
+                tanksService.addTank();
+                tanksService.tanks[1].o2 = 50;
+                tanksService.tanks[1].tank.enabled = false;
+                planner.calculate(1);
+            });
+
+            it('Is not used as deco gas', () => {
+                const usesEan50 = _(dive.wayPoints).some(w => w.gasName === 'EAN50');
+                expect(usesEan50).toBeFalse();
+            });
+
+            it('Has no consumption', () => {
+                expect(tanksService.tanks[1].tank.consumed).toEqual(0);
+            });
+
+            it('Keeps consumption of enabled tank', () => {
+                expect(tanksService.tanks[0].tank.consumed).toBeGreaterThan(0);
+            });
+        });
+
         it('Max bottom time uses previous dive surface interval',  inject([DiveSchedules],
             (schedules: DiveSchedules) => {
                 const firstDive = schedules.dives[0];

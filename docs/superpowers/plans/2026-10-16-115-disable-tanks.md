@@ -17,7 +17,7 @@ Spec: `docs/superpowers/specs/2026-10-16-115-disable-tanks-design.md`
 
 ## Task 2: DTO + worker calculation uses enabled tanks only
 
-- [ ] Status
+- [x] Status
 - Files: `shared/serialization.model.ts`, `shared/dtoSerialization.ts`, `workers/*`, `shared/planner.service.spec.ts`
 - Test: dto round trip keeps disabled flag, missing flag => enabled; planner with disabled deco tank produces no gas switch to it
   and its consumption is zero.

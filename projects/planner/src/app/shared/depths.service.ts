@@ -85,6 +85,25 @@ export class DepthsService extends Streamed {
         return this.trackedPlan.startAscentIndex;
     }
 
+    /** Custom rock bottom time in seconds since start of the dive, 0 = deepest point */
+    public get rockBottomTime(): number {
+        return this.trackedPlan.rockBottomTime;
+    }
+
+    /** Available custom rock bottom times (end of each level) in seconds */
+    public get rockBottomTimes(): number[] {
+        return this.trackedPlan.segmentEndTimes;
+    }
+
+    public get rockBottomTimeValid(): boolean {
+        return this.trackedPlan.rockBottomTimeValid;
+    }
+
+    /** Start of the emergency ascent in seconds since start of the dive */
+    public get rockBottomStart(): number {
+        return this.trackedPlan.rockBottomStart;
+    }
+
     public get minimumSegments(): boolean {
         return this.trackedPlan.minimumSegments;
     }
@@ -118,6 +137,11 @@ export class DepthsService extends Streamed {
     public set planDuration(newValue: number) {
         this.plan.assignDuration(newValue, this.firstTank, this.optionsService.getOptions());
         this.updateLevels();
+        this.apply();
+    }
+
+    public set rockBottomTime(newValue: number) {
+        this.plan.rockBottomTime = newValue;
         this.apply();
     }
 

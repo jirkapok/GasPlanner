@@ -13,7 +13,7 @@ Each task: failing test first, implement, `npm run lint`, commit `feat: #28 ...`
 - Tests: default equals deepest point; custom later time on 30 m -> 29 m dive gives deeper reserve need/longer ascent start; invalid time falls back.
 
 ## Task 3: Planner – state in `Plan` / `DepthsService`
-- [ ] Status
+- [x] Status
 - `rockBottomTime` (seconds), `rockBottomOptions` (levels end times), `rockBottomTimeValid`, `rockBottomStart` delegating to `PlanFactory`.
 - Setting fires `levelChanged` (recalculation).
 

@@ -124,7 +124,8 @@ export class PlannerService extends Streamed {
             },
             tanks: infoRequest.tanks,
             previousTissues: previousTissues,
-            surfaceInterval: dive.surfaceInterval
+            surfaceInterval: dive.surfaceInterval,
+            rockBottomTime: this.useCustomRockBottom(dive) ? dive.depths.rockBottomTime : 0
         };
 
         this.consumptionTask.calculate(consumptionRequest);
@@ -203,7 +204,7 @@ export class PlannerService extends Streamed {
         const needsReturn = dive.depths.needsReturn && tanks.singleTank;
         const turnTime = Precision.floor(dive.depths.planDuration / 2);
         const emergencyAscentSegments = DtoSerialization.toSegments(result.emergencyAscent, tanks.tankData);
-        const ascentStart = dive.depths.startAscentTime;
+        const ascentStart = this.useCustomRockBottom(dive) ? dive.depths.rockBottomStart : dive.depths.startAscentTime;
         const emergencyAscent = this.waypoints.calculateWayPoints(emergencyAscentSegments, ascentStart);
         const consumedGases = DtoSerialization.toConsumedGases(result.gases);
 
@@ -220,6 +221,11 @@ export class PlannerService extends Streamed {
         );
 
         this.fireFinishedEvents(dive);
+    }
+
+    /** Custom rock bottom time is available only in extended view */
+    private useCustomRockBottom(dive: DiveSchedule): boolean {
+        return this.viewSwitch.isComplex && dive.depths.rockBottomTimeValid;
     }
 
     private createEventOptions(): EventOptionsDto {

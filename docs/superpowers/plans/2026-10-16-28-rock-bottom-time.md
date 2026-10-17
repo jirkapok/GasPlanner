@@ -18,7 +18,7 @@ Each task: failing test first, implement, `npm run lint`, commit `feat: #28 ...`
 - Setting fires `levelChanged` (recalculation).
 
 ## Task 4: Planner – worker DTO + planner service
-- [ ] Status
+- [x] Status
 - `ConsumptionRequestDto.rockBottomTime`, `PlanningTasks.calculateConsumption` passes it, `PlannerService` sends it (0 in simple view) and uses `rockBottomStart` for `emergencyAscentStart` and emergency waypoints.
 
 ## Task 5: Planner – persistence and URL

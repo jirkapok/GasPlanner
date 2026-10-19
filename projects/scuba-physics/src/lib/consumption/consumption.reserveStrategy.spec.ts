@@ -87,7 +87,7 @@ describe('Consumption - Reserve strategy', () => {
             return sut.consume(profile, emergencyAscent, [tank], createOptions(strategy))[0].reserve;
         };
 
-        it('Thirds usable reserves third of gas above rock bottom', () => {
+        it('Thirds usable reserves third of gas above rock bottom per gas', () => {
             const rockBottom = reserveOf(ReserveStrategy.all);
             const tank = new Tank(15, 200, 21);
             const expected = rockBottom + (tank.volume - rockBottom) / 3;

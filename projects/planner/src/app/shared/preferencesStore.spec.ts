@@ -275,13 +275,13 @@ describe('PreferencesStore', () => {
                 appSettings.maxGasDensity = 5.3;
                 appSettings.primaryTankReserve = 32;
                 appSettings.stageTankReserve = 22;
-                appSettings.reserveStrategy = ReserveStrategy.half as ReserveStrategy;
+                appSettings.reserveStrategy = ReserveStrategy.half;
                 sut.load();
 
                 expect(appSettings.maxGasDensity).toBeCloseTo(6, 1);
                 expect(appSettings.primaryTankReserve).toBeCloseTo(31, 1);
                 expect(appSettings.stageTankReserve).toBeCloseTo(21, 1);
-                expect(appSettings.reserveStrategy).toEqual(ReserveStrategy.third);
+                expect(appSettings.reserveStrategy as ReserveStrategy).toEqual(ReserveStrategy.third);
             }));
 
         it('Air breaks loads saved values', () => {

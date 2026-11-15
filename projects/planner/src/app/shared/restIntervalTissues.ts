@@ -1,7 +1,6 @@
 import { Signal, signal } from '@angular/core';
-import { TissueOverPressures } from 'scuba-physics';
+import { TissueOverPressures, RestIntervalRequestDto, RestIntervalResultDto } from 'scuba-physics';
 import { IRestartableTask } from '../workers/background-task';
-import { RestIntervalRequestDto, RestIntervalResultDto } from './serialization.model';
 import { DiveResults } from './diveresults';
 import { DtoSerialization } from './dtoSerialization';
 

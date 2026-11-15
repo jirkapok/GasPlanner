@@ -1,10 +1,8 @@
-import {
-    AppPreferencesDto, DiverDto, GasDto,
-    OptionsDto, RebreatherDto, SegmentDto, TankDto, DiveDto
-} from './serialization.model';
+import { AppPreferencesDto, DiveDto } from './serialization.model';
 import _ from 'lodash';
 import {
-    CircuitType, CnsLimits, Precision, ReserveRules, RebreatherDefaults, RebreatherTanks, SafetyStop, Salinity, Time, Units
+    CircuitType, CnsLimits, Precision, ReserveRules, RebreatherDefaults, RebreatherTanks, SafetyStop, Salinity,
+    Time, Units, DiverDto, GasDto, OptionsDto, RebreatherDto, SegmentDto, TankDto
 } from 'scuba-physics';
 import { RangeConstants, UnitConversion } from './UnitConversion';
 

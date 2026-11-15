@@ -1,3 +1,4 @@
+import { ConsumptionRequestDto, ConsumptionResultDto } from 'scuba-physics';
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 import { PlannerService } from './planner.service';
@@ -6,7 +7,6 @@ import { SettingsNormalizationService } from './settings-normalization.service';
 import { ViewStates } from './viewStates';
 import { DiveSchedule, DiveSchedules } from './dive.schedules';
 import { ViewSwitchService } from './viewSwitchService';
-import { ConsumptionRequestDto, ConsumptionResultDto } from './serialization.model';
 import { IBackgroundTask } from '../workers/background-task';
 import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
 import { plannerTestProviders } from '../../testing/plan.testing';

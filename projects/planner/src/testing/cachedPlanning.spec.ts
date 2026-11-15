@@ -1,11 +1,10 @@
-import { BuhlmannAlgorithm } from 'scuba-physics';
+import { BuhlmannAlgorithm, ProfileRequestDto, ProfileResultDto } from 'scuba-physics';
 import { PlanningTasks } from '../app/workers/planning.tasks';
 import { UnitConversion } from '../app/shared/UnitConversion';
 import { ReloadDispatcher } from '../app/shared/reloadDispatcher';
 import { DiveSchedules } from '../app/shared/dive.schedules';
 import { PlanRequestFactory } from '../app/shared/planRequestFactory';
 import { englishCircuitNames } from '../app/shared/circuit-names.testing';
-import { ProfileRequestDto, ProfileResultDto } from '../app/shared/serialization.model';
 import { withCachedPlanning } from './cachedPlanning.testing';
 
 describe('Cached planning', () => {

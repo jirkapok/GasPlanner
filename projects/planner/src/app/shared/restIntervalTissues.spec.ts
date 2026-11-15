@@ -1,9 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
-import { HighestDensity, ProfileTissues, Segment, StandardGases, TissueOverPressures } from 'scuba-physics';
+import {
+    HighestDensity, ProfileTissues, Segment, StandardGases, TissueOverPressures, RestIntervalRequestDto,
+    RestIntervalResultDto
+} from 'scuba-physics';
 import { RestIntervalTissues } from './restIntervalTissues';
 import { IRestartableTask } from '../workers/background-task';
-import { RestIntervalRequestDto, RestIntervalResultDto } from './serialization.model';
 import { DiveResults } from './diveresults';
 import { WayPoint } from './wayPoint';
 import { UnitConversion } from './UnitConversion';

@@ -1,17 +1,11 @@
 import {
-    AverageDepth, Segments, Tanks, ProfileEvents, DepthConverterFactory,
-    Consumption, Time, Diver, OtuCalculator, CnsCalculator,
-    DensityAtDepth, EventOptions, AlgorithmParams, BuhlmannAlgorithm,
-    RestingParameters, Segment, PlanFactory, ConsumptionOptions,
-    Tank, ProfileTissues, CnsDailyCalculator, ConsumptionByGas,
-    BreathingModel, BreathingModelFactory, DepthConverter, Options,
-    SurfaceIntervalParameters
+    AverageDepth, Segments, Tanks, ProfileEvents, DepthConverterFactory, Consumption, Time, Diver, OtuCalculator,
+    CnsCalculator, DensityAtDepth, EventOptions, AlgorithmParams, BuhlmannAlgorithm, RestingParameters, Segment,
+    PlanFactory, ConsumptionOptions, Tank, ProfileTissues, CnsDailyCalculator, ConsumptionByGas, BreathingModel,
+    BreathingModelFactory, DepthConverter, Options, SurfaceIntervalParameters, ProfileRequestDto, ProfileResultDto,
+    ConsumptionRequestDto, ConsumptionResultDto, DiveInfoResultDto, DiveInfoRequestDto, PlanRequestDto, SegmentDto,
+    RestIntervalRequestDto, RestIntervalResultDto
 } from 'scuba-physics';
-import {
-    ProfileRequestDto, ProfileResultDto, ConsumptionRequestDto,
-    ConsumptionResultDto, DiveInfoResultDto, DiveInfoRequestDto,
-    PlanRequestDto, SegmentDto, RestIntervalRequestDto, RestIntervalResultDto
-} from '../shared/serialization.model';
 import { DtoSerialization } from '../shared/dtoSerialization';
 
 export class PlanningTasks {

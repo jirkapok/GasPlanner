@@ -1,15 +1,8 @@
 import {
-    ComputerRequestDto,
-    ComputerResultDto,
-    ConsumptionRequestDto,
-    ConsumptionResultDto,
-    DiveInfoRequestDto,
-    DiveInfoResultDto,
-    ProfileRequestDto,
-    ProfileResultDto,
-    RestIntervalRequestDto,
-    RestIntervalResultDto
-} from './serialization.model';
+    ConsumptionRequestDto, ConsumptionResultDto, DiveInfoRequestDto, DiveInfoResultDto, ProfileRequestDto,
+    ProfileResultDto, RestIntervalRequestDto, RestIntervalResultDto
+} from 'scuba-physics';
+import { ComputerRequestDto, ComputerResultDto } from './serialization.model';
 import {
     BackgroundTask, IBackgroundTask,
     IRestartableTask, RestartableBackgroundTask

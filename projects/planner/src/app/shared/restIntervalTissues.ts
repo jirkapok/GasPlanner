@@ -1,8 +1,7 @@
 import { Signal, signal } from '@angular/core';
-import { TissueOverPressures, RestIntervalRequestDto, RestIntervalResultDto } from 'scuba-physics';
+import { TissueOverPressures, RestIntervalRequestDto, RestIntervalResultDto, DtoSerialization } from 'scuba-physics';
 import { IRestartableTask } from '../workers/background-task';
 import { DiveResults } from './diveresults';
-import { DtoSerialization } from './dtoSerialization';
 
 /**
  * Heatmap tissues of one dive including the rest interval after the dive.

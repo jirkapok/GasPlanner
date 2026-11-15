@@ -1,10 +1,20 @@
-import _ from 'lodash';
+import { CalculatedProfile, CalculatedProfileStatistics, Event, Events } from '../algorithm/CalculatedProfile';
+import { Compartments } from '../algorithm/Compartments';
+import { AirBreakOptions, Options } from '../algorithm/Options';
+import { LoadedTissue, LoadedTissues } from '../algorithm/Tissues.api';
+import { CnsLimits } from '../calculators/cnsCalculator';
+import { RebreatherOptions } from '../ccr/RebreatherOptions';
+import { ConsumedGas } from '../consumption/consumptionByGas';
+import { Diver } from '../consumption/Diver';
+import { ReserveRules } from '../consumption/reserveStrategy';
+import { Tank } from '../consumption/Tanks';
+import { Segment } from '../depths/Segments';
+import { HighestDensity } from '../gases/GasDensity';
+import { Gas } from '../gases/Gases';
 import {
-    CalculatedProfile, Diver, Events, Event, Gas, HighestDensity, Options, Segment, Tank, AirBreakOptions,
-    LoadedTissues, CalculatedProfileStatistics, ConsumedGas, RebreatherOptions, Compartments, LoadedTissue,
-    CnsLimits, ReserveRules, AirBreaksDto, CalculatedProfileDto, ConsumedDto, ConsumedGasDto, DensityDto, DiverDto,
-    EventDto, GasDto, ITankBound, LoadedTissueDto, OptionsDto, RebreatherDto, SegmentDto, TankDto
-} from 'scuba-physics';
+    AirBreaksDto, CalculatedProfileDto, ConsumedDto, ConsumedGasDto, DensityDto, DiverDto, EventDto, GasDto,
+    ITankBound, LoadedTissueDto, OptionsDto, RebreatherDto, SegmentDto, TankDto
+} from './serialization.model';
 
 /** Serialization used to store preferences and for communication with background workers */
 export class DtoSerialization {
@@ -131,10 +141,10 @@ export class DtoSerialization {
     }
 
     public static toTissues(tissues: LoadedTissueDto[]): LoadedTissues {
-        return _(tissues).map(t => ({
+        return tissues.map(t => ({
             pN2: t.pN2,
             pHe: t.pHe
-        })).value() as LoadedTissues;
+        })) as LoadedTissues;
     }
 
     /**
@@ -181,10 +191,10 @@ export class DtoSerialization {
     }
 
     public static fromTissues(tissues: LoadedTissues): LoadedTissueDto[] {
-        return _(tissues).map(t => ({
+        return tissues.map(t => ({
             pN2: t.pN2,
             pHe: t.pHe
-        })).value();
+        }));
     }
 
     public static toEvents(dto: EventDto[]): Events {

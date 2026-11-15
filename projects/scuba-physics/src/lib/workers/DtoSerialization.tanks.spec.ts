@@ -1,5 +1,7 @@
-import { Segment, StandardGases, Tank } from 'scuba-physics';
-import { DtoSerialization } from './dtoSerialization';
+import { Segment } from '../depths/Segments';
+import { StandardGases } from '../gases/StandardGases';
+import { Tank } from '../consumption/Tanks';
+import { DtoSerialization } from './DtoSerialization';
 
 describe('DtoSerialization - Tanks', () => {
     const createTank = (id: number): Tank => {

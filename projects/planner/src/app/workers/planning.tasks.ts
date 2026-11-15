@@ -4,9 +4,8 @@ import {
     PlanFactory, ConsumptionOptions, Tank, ProfileTissues, CnsDailyCalculator, ConsumptionByGas, BreathingModel,
     BreathingModelFactory, DepthConverter, Options, SurfaceIntervalParameters, ProfileRequestDto, ProfileResultDto,
     ConsumptionRequestDto, ConsumptionResultDto, DiveInfoResultDto, DiveInfoRequestDto, PlanRequestDto, SegmentDto,
-    RestIntervalRequestDto, RestIntervalResultDto
+    RestIntervalRequestDto, RestIntervalResultDto, DtoSerialization
 } from 'scuba-physics';
-import { DtoSerialization } from '../shared/dtoSerialization';
 
 export class PlanningTasks {
     /** 1. Calculate profile */

@@ -5,9 +5,8 @@ import { WorkersFactoryCommon } from './serial.workers.factory';
 import {
     CalculatedProfile, DiveFactsFactory, Precision, ConsumptionResultDto, ConsumptionRequestDto, EventOptionsDto,
     ProfileRequestDto, ProfileResultDto, DiveInfoResultDto, DiveInfoRequestDto, CalculatedProfileDto,
-    PlanRequestDto
+    PlanRequestDto, DtoSerialization
 } from 'scuba-physics';
-import { DtoSerialization } from './dtoSerialization';
 import { PlanRequestFactory } from './planRequestFactory';
 import { IBackgroundTask } from '../workers/background-task';
 import { Streamed } from './streamed';

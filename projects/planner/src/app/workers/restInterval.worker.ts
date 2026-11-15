@@ -1,6 +1,5 @@
-import { RestIntervalRequestDto } from 'scuba-physics';
 /// <reference lib="webworker" />
-import { PlanningTasks } from './planning.tasks';
+import { RestIntervalRequestDto, PlanningTasks } from 'scuba-physics';
 
 addEventListener('message', ({ data }: MessageEvent<RestIntervalRequestDto>) => {
     const response = PlanningTasks.restIntervalTissues(data);

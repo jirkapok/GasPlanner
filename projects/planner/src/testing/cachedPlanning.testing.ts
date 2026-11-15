@@ -1,4 +1,4 @@
-import { PlanningTasks } from '../app/workers/planning.tasks';
+import { PlanningTasks } from 'scuba-physics';
 
 type TaskName = 'calculateDecompression' | 'diveInfo' | 'calculateConsumption';
 type Task = (request: unknown) => unknown;

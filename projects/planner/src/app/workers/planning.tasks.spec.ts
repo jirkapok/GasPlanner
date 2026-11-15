@@ -1,5 +1,4 @@
-import { ProfileTissues, RestIntervalRequestDto, RestIntervalResultDto, DtoSerialization } from 'scuba-physics';
-import { PlanningTasks } from './planning.tasks';
+import { ProfileTissues, RestIntervalRequestDto, RestIntervalResultDto, DtoSerialization, PlanningTasks } from 'scuba-physics';
 import { WorkersFactoryCommon } from '../shared/serial.workers.factory';
 
 describe('PlanningTasks rest interval tissues', () => {

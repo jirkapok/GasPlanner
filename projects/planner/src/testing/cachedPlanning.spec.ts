@@ -1,5 +1,4 @@
-import { BuhlmannAlgorithm, ProfileRequestDto, ProfileResultDto } from 'scuba-physics';
-import { PlanningTasks } from '../app/workers/planning.tasks';
+import { BuhlmannAlgorithm, ProfileRequestDto, ProfileResultDto, PlanningTasks } from 'scuba-physics';
 import { UnitConversion } from '../app/shared/UnitConversion';
 import { ReloadDispatcher } from '../app/shared/reloadDispatcher';
 import { DiveSchedules } from '../app/shared/dive.schedules';

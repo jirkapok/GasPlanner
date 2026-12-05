@@ -248,6 +248,6 @@
     "unsupportedDiveMode": "Only open circuit dives are supported.", "brokenReference": "The dive refers to a gas mix, which is not defined in the file.", "invalidMix": "A gas mix contains more than 100 % of oxygen and helium.",
     "invalidDive": "The dive is out of the planner limits.", "corruptApplicationData": "Dugong data of the dive are damaged, the dive was imported from standard UDDF values.", "percentFraction": "Gas content was written in percent and was converted.",
     "tankWithoutMix": "A tank without gas was assigned to a gas used by the profile.", "tankDropped": "A tank without gas was ignored.", "mixWithoutTank": "A tank with default size and pressure was added for a gas without tank.",
-    "tankPressureMissing": "A tank without start pressure got the default pressure."
+    "tankPressureMissing": "A tank without start pressure got the default pressure.", "gradientFactorsIgnored": "Gradient factors of the dive are out of range, the default values are used."
   }
 }

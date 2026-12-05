@@ -41,11 +41,45 @@ export class UddfDiveConverter {
         });
     }
 
+    /** Untrusted content, PlanValidation expects at least the right structure and types */
     private static isDiveDto(value: unknown): value is DiveDto {
         const dto = value as DiveDto;
-        return !!dto && typeof dto === 'object' &&
-            typeof dto.options === 'object' && typeof dto.diver === 'object' &&
-            Array.isArray(dto.tanks) && Array.isArray(dto.plan);
+        return UddfDiveConverter.isObject(dto) &&
+            UddfDiveConverter.hasNumbers(dto.options, ['gfLow', 'gfHigh', 'maxPpO2', 'maxDecoPpO2', 'salinity', 'altitude',
+                'gasSwitchDuration', 'safetyStop', 'lastStopDepth', 'decoStopDistance', 'minimumAutoStopDepth', 'maxEND',
+                'ascentSpeed6m', 'ascentSpeed50percTo6m', 'ascentSpeed50perc', 'descentSpeed', 'problemSolvingDuration']) &&
+            UddfDiveConverter.hasNumbers(dto.diver, ['rmv', 'stressRmv']) &&
+            Array.isArray(dto.tanks) && dto.tanks.every(t => UddfDiveConverter.isTank(t)) &&
+            Array.isArray(dto.plan) && dto.plan.every(s => UddfDiveConverter.isSegment(s)) &&
+            (dto.surfaceInterval === undefined || dto.surfaceInterval === null || UddfDiveConverter.isNumber(dto.surfaceInterval));
+    }
+
+    private static isTank(tank: TankDto): boolean {
+        return UddfDiveConverter.hasNumbers(tank, ['size', 'workPressure', 'startPressure']) &&
+            Number.isInteger(tank.id) && UddfDiveConverter.hasNumbers(tank.gas, ['fO2', 'fHe']);
+    }
+
+    private static isSegment(segment: SegmentDto): boolean {
+        return UddfDiveConverter.hasNumbers(segment, ['startDepth', 'endDepth', 'duration']) &&
+            Number.isInteger(segment.tankId) && UddfDiveConverter.hasNumbers(segment.gas, ['fO2', 'fHe']);
+    }
+
+    private static hasNumbers<T>(value: T, keys: (keyof T)[]): boolean {
+        return UddfDiveConverter.isObject(value) && keys.every(k => UddfDiveConverter.isNumber(value[k]));
+    }
+
+    private static isObject(value: unknown): boolean {
+        return typeof value === 'object' && value !== null;
+    }
+
+    private static isNumber(value: unknown): boolean {
+        return typeof value === 'number' && Number.isFinite(value);
+    }
+
+    /** Some exporters write gradient factors in percent, missing values are read as 0 */
+    private static gradientFactor(value: number): number | undefined {
+        const fraction = UddfUnits.normalizeFraction(value).fraction;
+        return fraction > 0 && fraction <= 1 ? fraction : undefined;
     }
 
     private static parseApplicationData(json: string): DiveDto | undefined {
@@ -143,7 +177,7 @@ export class UddfDiveConverter {
         }));
 
         const result: DiveDto = {
-            options: this.options(dive),
+            options: this.options(dive, warnings),
             diver: this.diver(dive),
             tanks,
             plan
@@ -156,14 +190,21 @@ export class UddfDiveConverter {
         return result;
     }
 
-    private options(dive: UddfDive): OptionsDto {
+    private options(dive: UddfDive, warnings: string[]): OptionsDto {
         // foreign dives are always open circuit
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { rebreather, ...options } = this.defaults.options;
         const decoModel = this.doc.decoModels.find(m => m.id === dive.decoModelRef);
         if (decoModel) {
-            options.gfLow = decoModel.gfLow;
-            options.gfHigh = decoModel.gfHigh;
+            const gfLow = UddfDiveConverter.gradientFactor(decoModel.gfLow);
+            const gfHigh = UddfDiveConverter.gradientFactor(decoModel.gfHigh);
+
+            if (gfLow !== undefined && gfHigh !== undefined) {
+                options.gfLow = gfLow;
+                options.gfHigh = gfHigh;
+            } else {
+                warnings.push('uddf.gradientFactorsIgnored');
+            }
         }
 
         if (dive.altitude !== undefined) {

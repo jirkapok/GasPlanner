@@ -652,6 +652,7 @@
     "tankWithoutMix": "A tank without gas was assigned to a gas used by the profile.",
     "tankDropped": "A tank without gas was ignored.",
     "mixWithoutTank": "A tank with default size and pressure was added for a gas without tank.",
-    "tankPressureMissing": "A tank without start pressure got the default pressure."
+    "tankPressureMissing": "A tank without start pressure got the default pressure.",
+    "gradientFactorsIgnored": "Gradient factors of the dive are out of range, the default values are used."
   }
 }

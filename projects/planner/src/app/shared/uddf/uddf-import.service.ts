@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { UddfDocument } from 'scuba-physics';
-import { DiveSchedules } from '../dive.schedules';
+import { DiveSchedule, DiveSchedules } from '../dive.schedules';
 import { Preferences } from '../preferences';
 import { PreferencesStore } from '../preferencesStore';
 import { ViewSwitchService } from '../viewSwitchService';
@@ -83,7 +83,14 @@ export class UddfImportService {
 
         const report: UddfImportReport = { imported: 0, skipped: [], warnings: [] };
         const accepted = this.convert(doc, report);
-        this.load(accepted.dives, accepted.needsComplex);
+
+        try {
+            this.load(accepted.dives, accepted.needsComplex);
+        } catch (error) {
+            Logger.warn(`UDDF import failed: ${String(error)}`);
+            return this.publish(UddfImportService.failed('uddf.invalidDive'));
+        }
+
         report.imported = accepted.dives.length;
         return this.publish(report);
     }
@@ -96,24 +103,30 @@ export class UddfImportService {
 
         doc.dives.forEach((uddfDive, index) => {
             const diveIndex = index + 1;
-            const converted = converter.convert(uddfDive);
-            converted.warnings.forEach(key => report.warnings.push({ diveIndex, key }));
+            try {
+                const converted = converter.convert(uddfDive);
+                converted.warnings.forEach(key => report.warnings.push({ diveIndex, key }));
 
-            if (!converted.dive) {
-                report.skipped.push({ diveIndex, key: converted.skipped ?? 'uddf.noProfile' });
-                return;
-            }
+                if (!converted.dive) {
+                    report.skipped.push({ diveIndex, key: converted.skipped ?? 'uddf.noProfile' });
+                    return;
+                }
 
-            const dive = converted.dive;
-            this.fixWorkingPressure(dive);
+                const dive = converted.dive;
+                this.fixWorkingPressure(dive);
 
-            if (!this.isValid(dive, appOptions, true)) {
+                if (!this.isValid(dive, appOptions, true)) {
+                    report.skipped.push({ diveIndex, key: 'uddf.invalidDive' });
+                    return;
+                }
+
+                needsComplex ||= !this.isValid(dive, appOptions, false);
+                dives.push(dive);
+            } catch (error) {
+                // broken file content never aborts import of the other dives
+                Logger.warn(`UDDF dive ${diveIndex} skipped: ${String(error)}`);
                 report.skipped.push({ diveIndex, key: 'uddf.invalidDive' });
-                return;
             }
-
-            needsComplex ||= !this.isValid(dive, appOptions, false);
-            dives.push(dive);
         });
 
         return { dives, needsComplex };
@@ -131,7 +144,17 @@ export class UddfImportService {
 
         const previous = this.schedules.selected.index;
         const firstImported = this.schedules.length;
-        dives.forEach(dive => this.preferences.addLoaded(dive));
+        const added: DiveSchedule[] = [];
+
+        try {
+            dives.forEach(dive => added.push(this.preferences.addLoaded(dive)));
+        } catch (error) {
+            // don't leave partially imported dives
+            added.forEach(dive => this.schedules.remove(dive));
+            this.schedules.setSelectedIndex(previous);
+            throw error;
+        }
+
         // order matters, since first update main view and second enforces save preferences
         this.viewStore.setSelectedDive(firstImported);
         this.schedules.setSelectedIndex(firstImported);

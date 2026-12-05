@@ -139,6 +139,57 @@ describe('UddfImportService', () => {
         });
     });
 
+    describe('Untrusted content', () => {
+        const withApplicationData = (json: string): string => onePlan.replace(
+            '<tankdata', `<applicationdata><dugong version="1"><![CDATA[${json}]]></dugong></applicationdata><tankdata`);
+
+        it('skips only the broken dive', () => {
+            const broken = withApplicationData('{"options":null,"diver":{},"tanks":[null],"plan":[]}');
+            const xml = broken.replace('</repetitiongroup>', mixedPlanAndLog.substring(
+                mixedPlanAndLog.indexOf('<dive id="p1">'), mixedPlanAndLog.indexOf('<dive id="s1">')) + '</repetitiongroup>');
+            const report = sut.import(xml);
+
+            expect(report.imported).toBe(2);
+            expect(report.warnings).toContainEqual({ diveIndex: 1, key: 'uddf.corruptApplicationData' });
+        });
+
+        it('falls back to standard elements for fractional tank id', () => {
+            UddfTesting.simpleDive(schedules.selected);
+            const xml = exporter.exportSelected().replace('"tankId":1', '"tankId":1.5');
+            const report = sut.import(xml);
+
+            expect(report.warnings).toContainEqual({ diveIndex: 1, key: 'uddf.corruptApplicationData' });
+            expect(toDto(schedules.dives[1]).plan.every(s => s.tankId === 1)).toBe(true);
+        });
+
+        it('falls back to standard elements for text values', () => {
+            UddfTesting.simpleDive(schedules.selected);
+            const xml = exporter.exportSelected().replace(/"salinity":\d+/, '"salinity":"toString"');
+            const report = sut.import(xml);
+
+            expect(report.warnings).toContainEqual({ diveIndex: 1, key: 'uddf.corruptApplicationData' });
+        });
+
+        const gradientFactors = '<gradientfactorlow>0.3</gradientfactorlow><gradientfactorhigh>0.85</gradientfactorhigh>';
+
+        it('normalizes gradient factors in percent', () => {
+            const percent = '<gradientfactorlow>30</gradientfactorlow><gradientfactorhigh>85</gradientfactorhigh>';
+            const xml = subsurfaceLike32.replace(gradientFactors, percent);
+            sut.import(xml);
+
+            expect(toDto(schedules.dives[1]).options.gfLow).toBe(0.3);
+            expect(toDto(schedules.dives[1]).options.gfHigh).toBe(0.85);
+        });
+
+        it('ignores missing gradient factors', () => {
+            const xml = subsurfaceLike32.replace(gradientFactors, '');
+            const report = sut.import(xml);
+
+            expect(report.imported).toBe(1);
+            expect(report.warnings).toContainEqual({ diveIndex: 1, key: 'uddf.gradientFactorsIgnored' });
+        });
+    });
+
     describe('Report', () => {
         it('skips dive log as not supported', () => {
             const report = sut.import(shearwaterLike);

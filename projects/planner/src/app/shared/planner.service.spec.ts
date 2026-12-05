@@ -594,9 +594,9 @@ describe('PlannerService', () => {
 
         it('Extended view sends custom time to consumption', () => {
             TestBed.inject(ViewSwitchService).isComplex = true;
-            const spy = spyOn(PlanningTasks, 'calculateConsumption').and.callThrough();
+            const spy = vi.spyOn(PlanningTasks, 'calculateConsumption');
             planner.calculate(1);
-            expect(spy).toHaveBeenCalledWith(jasmine.objectContaining({ rockBottomTime: customTime }));
+            expect(spy).toHaveBeenCalledWith(expect.objectContaining({ rockBottomTime: customTime }));
         });
 
         it('Simple view ignores custom time', () => {

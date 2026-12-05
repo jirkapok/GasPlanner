@@ -123,12 +123,11 @@ describe('Depths Complex Component', () => {
             expect(depths.rockBottomTime).toBe(depths.rockBottomTimes[1]);
         });
 
-        // TODO: DOM assertion (is-invalid class + message) hit NG0100 in spec, verify manually in the app
         it('Time out of dive is reported as invalid', () => {
             depths.addSegment();
             depths.rockBottomTime = depths.rockBottomTimes[2];
             depths.removeSegment(depths.levels[2]);
-            expect(fixture.componentInstance.rockBottomInvalid).toBeTrue();
+            expect(fixture.componentInstance.rockBottomInvalid).toBe(true);
         });
     });
 
@@ -224,6 +223,22 @@ describe('Depths Complex Component OnPush', () => {
             providers: planTestProviders
         });
         fixture = await renderOnPush(DepthsComplexComponent);
+    });
+
+    it('renders rock bottom time out of dive as invalid', async () => {
+        const depths = TestBed.inject(DiveSchedules).selectedDepths;
+        const input = (): HTMLInputElement => (fixture.nativeElement as HTMLElement).querySelector('#rockBottomTime') as HTMLInputElement;
+        const message = (): Element | null => (fixture.nativeElement as HTMLElement).querySelector('#rockBottomInvalid');
+        expect(input().classList).not.toContain('is-invalid');
+        expect(message()).toBeNull();
+
+        depths.addSegment();
+        depths.rockBottomTime = depths.rockBottomTimes[2];
+        depths.removeSegment(depths.levels[2]);
+        await fixture.whenStable();
+
+        expect(input().classList).toContain('is-invalid');
+        expect(message()).not.toBeNull();
     });
 
     it('renders gas of a tank changed in tanks', async () => {

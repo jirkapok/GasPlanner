@@ -1,7 +1,7 @@
 import { PlanFactory } from './PlanFactory';
 import { Segment } from './Segments';
 import { Tank } from '../consumption/Tanks';
-import { OptionExtensions } from '../algorithm/Options.spec';
+import { OptionExtensions } from '../algorithm/Options.testing';
 import { OpenCircuitBreathing } from '../ccr/BreathingModel';
 import { DepthConverterFactory } from '../physics/depth-converter';
 import { Salinity } from '../physics/pressure-converter';
@@ -24,15 +24,15 @@ describe('Plan factory - Rock bottom time', () => {
 
     describe('Validation', () => {
         it('Zero is not valid custom time (deepest point)', () => {
-            expect(PlanFactory.isValidRockBottomTime(plan, 0)).toBeFalse();
+            expect(PlanFactory.isValidRockBottomTime(plan, 0)).toBe(false);
         });
 
         it('Time within the dive is valid', () => {
-            expect(PlanFactory.isValidRockBottomTime(plan, levelEnd)).toBeTrue();
+            expect(PlanFactory.isValidRockBottomTime(plan, levelEnd)).toBe(true);
         });
 
         it('Time after the dive is not valid', () => {
-            expect(PlanFactory.isValidRockBottomTime(plan, levelEnd + 1)).toBeFalse();
+            expect(PlanFactory.isValidRockBottomTime(plan, levelEnd + 1)).toBe(false);
         });
     });
 

@@ -118,6 +118,9 @@ export class TanksService {
             tanks.splice(oxygenIndex, 0, oxygen);
         }
 
+        // the loop is always breathed, so its tanks can't stay excluded from the calculation
+        tanks.slice(0, oxygenIndex + 1).forEach(t => t.enabled = true);
+
         this._tanks.set(tanks);
         this.renumberIds();
         this.dispatcher.sendTanksReloaded(this);

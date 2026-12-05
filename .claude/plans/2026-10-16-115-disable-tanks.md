@@ -38,7 +38,7 @@ Spec: `.claude/plans/2026-10-16-115-disable-tanks-design.md`
 
 ## Task 5: Tanks complex UI checkbox
 
-- [ ] Status (partial: checkbox desktop+mobile, opacity on desktop row, i18n done; remaining: disable form controls of disabled tank, mobile visual mark, move used-tanks derivation from component to service)
+- [x] Status (checkbox desktop+mobile, excluded tank form controls and size/gas menus disabled, row faded, mobile header marked "(excluded)", used-tanks rule moved to `DiveSchedule.canDisableTank`; bailout group skips excluded tanks; switching to closed circuit re-enables loop tanks)
 - Files: `plan/tanks-complex/*`, `assets/i18n/*.json`
 - Test (component): checkbox toggles tank enabled; checkbox disabled for tank used in depths; disabled tank inputs disabled.
 

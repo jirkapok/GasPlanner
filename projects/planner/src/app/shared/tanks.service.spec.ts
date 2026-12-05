@@ -79,6 +79,15 @@ describe('TanksService', () => {
             expect(service.enabledTanks).not.toContain(disabled);
             expect(service.enabledTanks.length).toEqual(2);
         });
+
+        it('Closed circuit enables moved disabled oxygen tank', () => {
+            const oxygen = service.tanks[2];
+            oxygen.o2 = 100;
+            service.setEnabled(oxygen, false);
+            service.prepareForClosedCircuit();
+            expect(service.tanks[1]).toBe(oxygen);
+            expect(oxygen.enabled).toBe(true);
+        });
     });
 
     describe('Remove', () => {

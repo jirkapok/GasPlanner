@@ -142,13 +142,13 @@
 
 ### Task 11: File transfer service
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `shared/uddf/file-transfer.service.ts` + spec; register.
 
 **Interfaces — Produces:** `FileTransferService.download(content: string, fileName: string, mime: string): Promise<void>` (share path when `navigator.canShare({files})` and standalone, else anchor), `readText(file: File): Promise<string>` (rejects over 20 MB with `uddf.fileTooLarge`).
 
-- [ ] Steps: specs with stubbed `navigator`/`matchMedia`. Implement, test, lint, commit.
+- [x] Steps: specs with stubbed `navigator`/`matchMedia`. Implement, test, lint, commit.
 
 ### Task 12: Menu items, report toast, i18n
 

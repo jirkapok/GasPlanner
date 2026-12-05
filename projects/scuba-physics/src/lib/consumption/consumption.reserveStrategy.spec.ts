@@ -30,6 +30,18 @@ describe('Consumption - Reserve strategy', () => {
             expect(ReserveRules.apply(ReserveStrategy.third, 600, 900)).toBe(900);
         });
 
+        it('Fit keeps known strategy', () => {
+            expect(ReserveRules.fit(ReserveStrategy.third)).toBe(ReserveStrategy.third);
+        });
+
+        it('Fit uses all usable for unknown strategy', () => {
+            expect(ReserveRules.fit(7)).toBe(ReserveStrategy.all);
+        });
+
+        it('Fit uses all usable for missing strategy', () => {
+            expect(ReserveRules.fit(undefined)).toBe(ReserveStrategy.all);
+        });
+
         it('Undefined strategy keeps rock bottom', () => {
             expect(ReserveRules.apply(undefined, 3000, 900)).toBe(900);
         });

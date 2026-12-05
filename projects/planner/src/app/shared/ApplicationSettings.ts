@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
 import { AppSettings } from './models';
-import { Consumption, GasDensity, ReserveStrategy } from 'scuba-physics';
+import { Consumption, GasDensity, ReserveRules, ReserveStrategy } from 'scuba-physics';
 import { AppOptionsDto } from './serialization.model';
 
 @Injectable()
@@ -103,7 +103,7 @@ export class ApplicationSettingsService {
         this.settings.maxGasDensity = source.maxDensity || GasDensity.recommendedMaximum;
         this.settings.primaryTankReserve = source.primaryTankReserve || Consumption.defaultPrimaryReserve;
         this.settings.stageTankReserve = source.stageTankReserve || Consumption.defaultStageReserve;
-        this.settings.reserveStrategy = source.reserveStrategy || ReserveStrategy.all;
+        this.settings.reserveStrategy = ReserveRules.fit(source.reserveStrategy);
         this.settings.icdIgnored = source.icdIgnored || false;
         this.settings.densityIgnored = source.densityIgnored || false;
         this.settings.noDecoIgnored = source.noDecoIgnored || false;

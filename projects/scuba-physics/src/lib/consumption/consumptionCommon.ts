@@ -16,6 +16,13 @@ export enum ReserveStrategy {
 }
 
 export class ReserveRules {
+    private static readonly known: number[] = [ReserveStrategy.all, ReserveStrategy.half, ReserveStrategy.third];
+
+    /** Returns the strategy if it is known, otherwise all usable (e.g. missing or invalid stored value) */
+    public static fit(strategy: number | undefined): ReserveStrategy {
+        return strategy !== undefined && ReserveRules.known.includes(strategy) ? strategy : ReserveStrategy.all;
+    }
+
     /**
      * Applies the reserve strategy on top of the rock bottom reserve.
      * @param strategy Reserve strategy, undefined means all usable

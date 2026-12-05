@@ -65,7 +65,7 @@
   "common": { "back": "Retour", "use": "Utiliser" },
   "settings": {
     "limitsCardTitle": "Limites", "maxGasDensityLabel": "Densité de gaz maximale", "primaryTankReserveLabel": "Réserve minimale bloc principal",
-    "stageTankReserveLabel": "Réserve minimale bloc relais", "reserveStrategyLabel": "StratÃ©gie de rÃ©serve",
+    "stageTankReserveLabel": "Réserve minimale bloc relais", "reserveStrategyLabel": "Stratégie de réserve",
     "allUsable": "Tout utilisable", "halfUsable": "Moitié utilisable", "thirdUsable": "Tiers utilisables", "ignoredIssuesCardTitle": "Problèmes ignorés (avertissements/erreurs)",
     "icdLabel": "Contre-diffusion isobare (ICD)", "densityExceededLabel": "Densité de gaz maximale dépassée",
     "noDecoReachedLabel": "Limite de non-décompression atteinte", "missingAirBreakLabel": "Pause O2 manquante", "resetToDefault": "Réinitialiser par défaut"

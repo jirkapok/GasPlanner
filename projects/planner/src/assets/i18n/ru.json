@@ -65,7 +65,7 @@
   "common": { "back": "Назад", "use": "Использовать" },
   "settings": {
     "limitsCardTitle": "Ограничения", "maxGasDensityLabel": "Максимальная плотность газа", "primaryTankReserveLabel": "Минимальный резерв основного баллона",
-    "stageTankReserveLabel": "Минимальный резерв стейдж-баллона", "reserveStrategyLabel": "Ð¡ÑÑÐ°ÑÐµÐ³Ð¸Ñ ÑÐµÐ·ÐµÑÐ²Ð°",
+    "stageTankReserveLabel": "Минимальный резерв стейдж-баллона", "reserveStrategyLabel": "Стратегия резерва",
     "allUsable": "Полностью используемый", "halfUsable": "Наполовину используемый", "thirdUsable": "На треть используемый", "ignoredIssuesCardTitle": "Игнорируемые проблемы (предупреждения/ошибки)",
     "icdLabel": "Изобарическая противодиффузия (ICD)", "densityExceededLabel": "Превышена максимальная плотность газа",
     "noDecoReachedLabel": "Достигнут бездекомпрессионный предел", "missingAirBreakLabel": "Отсутствует воздушная пауза", "resetToDefault": "Сбросить по умолчанию"

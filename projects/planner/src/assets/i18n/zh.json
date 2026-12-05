@@ -65,7 +65,7 @@
   "common": { "back": "返回", "use": "使用" },
   "settings": {
     "limitsCardTitle": "限制", "maxGasDensityLabel": "最大气体密度", "primaryTankReserveLabel": "主气瓶最低储备",
-    "stageTankReserveLabel": "副气瓶最低储备", "reserveStrategyLabel": "å¨å¤ç­ç¥",
+    "stageTankReserveLabel": "副气瓶最低储备", "reserveStrategyLabel": "储备策略",
     "allUsable": "全部可用", "halfUsable": "一半可用", "thirdUsable": "三分之一可用", "ignoredIssuesCardTitle": "忽略的问题（警告/错误）",
     "icdLabel": "等压逆向扩散 (ICD)", "densityExceededLabel": "超过最大气体密度",
     "noDecoReachedLabel": "已达到免减压极限", "missingAirBreakLabel": "缺少纯氧间歇", "resetToDefault": "恢复默认设置"

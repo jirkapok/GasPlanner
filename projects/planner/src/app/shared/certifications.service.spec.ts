@@ -87,6 +87,13 @@ describe('CertificationsService', () => {
             expect(sut.standardGases(false)).toEqual([GasNames.airName]);
         });
 
+        it('gas-only certification keeps the default air', () => {
+            appSettings.certifications = ['tdi.ean'];
+            const names = sut.standardGases(false);
+            expect(names).toContain(GasNames.airName);
+            expect(names).toContain('EAN32');
+        });
+
         it('max O2 40 % drops EAN50 and oxygen', () => {
             appSettings.certifications = ['ssi.aow', 'ssi.ean40'];
             const names = sut.standardGases(false);

@@ -1,6 +1,6 @@
 import { computed, Injectable } from '@angular/core';
 import {
-    Capabilities, CertificationCatalog, EffectiveCapabilities, StandardGases
+    Capabilities, CertificationCatalog, EffectiveCapabilities, GasNames, StandardGases
 } from 'scuba-physics';
 import { ApplicationSettingsService } from './ApplicationSettings';
 
@@ -54,7 +54,12 @@ export class CertificationsService {
         }
 
         const capabilities = this.capabilities;
+        // air is the default gas of every diver, gas-only certs like TDI Nitrox start at 22 % O2
         return names.filter(name => {
+            if (name === GasNames.airName) {
+                return true;
+            }
+
             const gas = StandardGases.byName(name);
             return gas !== null && EffectiveCapabilities.allowsGas(capabilities, gas);
         });

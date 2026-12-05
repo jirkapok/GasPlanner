@@ -1,6 +1,6 @@
 # #25 Reserve rules — implementation plan
 
-Spec: `docs/superpowers/specs/2026-10-16-25-reserve-rules-design.md`
+Spec: `.claude/plans/2026-10-16-25-reserve-rules-design.md`
 
 ## Task 1: scuba-physics reserve strategy
 - [x] Status

@@ -19,7 +19,7 @@ Spec: `.claude/plans/2026-10-16-25-reserve-rules-design.md`
 - Verify: lib build, planner specs, lint.
 
 ## Task 3: Settings UI + i18n + docs
-- [ ] Status
+- [x] Status
 - Dropdown (`form-select`) in Settings "Limits" card, saved with other settings.
 - i18n keys moved to `settings.*` in all locales; remove dead diveoptions code/keys.
 - Component test; `doc/settings.md` section.

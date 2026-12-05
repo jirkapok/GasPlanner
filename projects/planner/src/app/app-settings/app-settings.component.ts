@@ -11,7 +11,7 @@ import { SubViewStorage } from '../shared/subViewStorage';
 import { ApplicationSettingsService } from '../shared/ApplicationSettings';
 import { InputControls } from '../shared/inputcontrols';
 import { ValidatorGroups } from '../shared/ValidatorGroups';
-import { Precision } from 'scuba-physics';
+import { Precision, ReserveStrategy } from 'scuba-physics';
 import { ReloadDispatcher } from '../shared/reloadDispatcher';
 import { ViewState } from '../shared/views.model';
 import { KnownViews } from '../shared/viewStates';
@@ -37,12 +37,14 @@ import { LanguageDropdownComponent } from '../language-dropdown/language-dropdow
 export class AppSettingsComponent implements OnInit {
     public readonly flagIcon = faFlag;
     public readonly diverIcon = faUserCog;
+    public readonly strategies = ReserveStrategy;
 
     public settingsForm!: FormGroup<{
         imperialUnits: FormControl<boolean>;
         maxDensity: FormControl<number>;
         primaryTankReserve: FormControl<number>;
         stageTankReserve: FormControl<number>;
+        reserveStrategy: FormControl<ReserveStrategy>;
         icdIgnored: FormControl<boolean>;
         densityIgnored: FormControl<boolean>;
         noDecoIgnored: FormControl<boolean>;
@@ -108,6 +110,7 @@ export class AppSettingsComponent implements OnInit {
             maxDensity: [this.maxDensity, this.validators.maxDensity],
             primaryTankReserve: [this.primaryTankReserve, this.validators.tankPressure],
             stageTankReserve: [this.stageTankReserve, this.validators.tankPressure],
+            reserveStrategy: [this.appSettings.reserveStrategy, this.validators.required],
             densityIgnored: [this.appSettings.densityIgnored, this.validators.required],
             icdIgnored: [this.appSettings.icdIgnored, this.validators.required],
             noDecoIgnored: [this.appSettings.noDecoIgnored, this.validators.required],
@@ -132,6 +135,7 @@ export class AppSettingsComponent implements OnInit {
         this.appSettings.maxGasDensity = Number(newValues.maxDensity);
         this.appSettings.primaryTankReserve = Number(newValues.primaryTankReserve);
         this.appSettings.stageTankReserve = Number(newValues.stageTankReserve);
+        this.appSettings.reserveStrategy = Number(newValues.reserveStrategy);
         // apply imperial last, to be able to apply in current units
         this.units.imperialUnits = Boolean(newValues.imperialUnits);
 
@@ -152,6 +156,7 @@ export class AppSettingsComponent implements OnInit {
             maxDensity: Precision.round(this.appSettings.defaultMaxGasDensity, this.ranges.densityRounding),
             primaryTankReserve: Precision.round(this.appSettings.defaultPrimaryTankReserve),
             stageTankReserve: Precision.round(this.appSettings.defaultStageTankReserve),
+            reserveStrategy: ReserveStrategy.all,
             icdIgnored: false,
             densityIgnored: false,
             noDecoIgnored: false,

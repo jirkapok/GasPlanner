@@ -37,10 +37,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
     @Input() public formValid = true;
     @Input() public rootForm!: FormGroup;
 
-    public readonly allUsableName = 'diveOptions.allUsable';
-    public readonly halfUsableName = 'diveOptions.halfUsable';
-    public readonly thirdUsableName = 'diveOptions.thirdUsable';
-    public strategy = this.allUsableName;
     public icon = faCog;
     public optionsForm!: FormGroup<{
         altitude: FormControl<number>;
@@ -152,10 +148,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
     }
 
     public set isComplex(newValue: boolean) {
-        if (!newValue) {
-            this.setAllUsable();
-        }
-
         // we don't need to propagate the calculation, because it is triggered by depths
         this.viewSwitch.isComplex = newValue;
         // switch to simple view also resets all dives (e.g. to open circuit), so it needs to be saved too
@@ -196,45 +188,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
 
         this.rootForm.addControl('diveOptions', this.optionsForm);
     }
-
-    // public reset(): void {
-    //     switch (this.plan.strategy) {
-    //         case Strategies.half: {
-    //             this.halfUsable();
-    //             break;
-    //         }
-    //         case Strategies.third: {
-    //             this.thirdUsable();
-    //             break;
-    //         }
-    //         default: {
-    //             this.allUsable();
-    //             break;
-    //         }
-    //     }
-    // }
-
-    // public allUsable(): void {
-    //     this.setAllUsable();
-    //     this.applyOptions();
-    // }
-
-    public setAllUsable(): void {
-        // this.plan.strategy = Strategies.all;
-        this.strategy = this.allUsableName;
-    }
-
-    // public halfUsable(): void {
-    //     this.plan.strategy = Strategies.half;
-    //     this.strategy = this.halfUsableName;
-    //     this.applyOptions();
-    // }
-
-    // public thirdUsable(): void {
-    //     this.plan.strategy = Strategies.third;
-    //     this.strategy = this.thirdUsableName;
-    //     this.applyOptions();
-    // }
 
     public useRecreational(): void {
         if(this.rootForm.invalid) {

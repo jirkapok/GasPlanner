@@ -140,7 +140,12 @@
     "missingAirbreak": "Рекомендуется не дышать чистым кислородом дольше 20 минут. Используйте опцию воздушных пауз для автоматической генерации переключений газа или вручную добавьте переключение на донный газ.",
     "noDecoPrefix": "Превышено бездекомпрессионное время для текущей глубины (для бездекомпрессионного погружения установите максимальное время погружения", "noDecoSuffix": "мин)!",
     "otuExceededPrefix": "Превышено 80 % от максимальных единиц токсичности кислорода при однократном воздействии", "otuExceededSuffix": "Существует высокий риск повреждения лёгких. Уменьшите содержание кислорода в газах, длительность погружения или целевые глубины.",
-    "cnsExceededPrefix": "Превышено 80 % от максимальной токсичности кислорода при однократном воздействии", "cnsExceededSuffix": "Существует высокий риск поражения ЦНС. Уменьшите содержание кислорода в газах, длительность погружения или целевые глубины."
+    "cnsExceededPrefix": "Превышено 80 % от максимальной токсичности кислорода при однократном воздействии", "cnsExceededSuffix": "Существует высокий риск поражения ЦНС. Уменьшите содержание кислорода в газах, длительность погружения или целевые глубины.",
+    "certExceedsClosest": "Plan exceeds your certification. Closest certification:", "certExceeds": "Plan exceeds your certifications:",
+    "certNoDiveCert": "Selected certifications cover only breathing gases. Select your diving certification in settings.",
+    "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time", "certMaxO2": "Max. O2", "certMinO2": "Min. O2", "certHelium": "Helium is not allowed", "certMaxHe": "Max. He",
+    "certDecoGas": "Deco gas not allowed by any selected certification:"
   },
   "diveInfo": {
     "cardTitle": "Информация о погружении", "resultsTab": "Результаты", "shareTitle": "Поделиться ссылкой на погружение", "share": "Поделиться",

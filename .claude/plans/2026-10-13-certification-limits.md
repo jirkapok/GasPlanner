@@ -2027,7 +2027,7 @@ git commit -m "feat: #67 check calculated dives against selected certifications"
 
 ### Task 9: Certification warnings in dive issues (planner)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §10.
 
@@ -2061,7 +2061,7 @@ i18n keys (section `diveIssues`), English text in all 7 files:
 | `certMaxHe` | `Max. He` |
 | `certDecoGas` | `Deco gas not allowed by any selected certification:` |
 
-- [ ] **Step 1: Write the failing test** — extend `dive-issues.component.spec.ts` (keep the existing `should create`):
+- [x] **Step 1: Write the failing test** — extend `dive-issues.component.spec.ts` (keep the existing `should create`):
 
 ```ts
     describe('Certification warnings', () => {
@@ -2125,12 +2125,12 @@ Imports: `CertificationCatalog, CertificationCheckResult, ViolationKind` from `s
 `../../shared/diveresults`. Gas names come from `GasNames.nameFor` (21/35 → `Helitrox 21/35`, 0.5 → `EAN50`).
 Whitespace between interpolations may differ; normalise with `text.replace(/\s+/g, ' ')` before `toContain`.
 
-- [ ] **Step 2: Run to verify failure**
+- [x] **Step 2: Run to verify failure**
 
 Run: `$NPM run build-lib && $NPM exec -- ng test --project planner --browsers=ChromeHeadless --no-watch --include='**/dive-issues/*.spec.ts'`
 Expected: FAIL — `#certificationWarning` not found.
 
-- [ ] **Step 3: Component** — add to `DiveIssuesComponent`:
+- [x] **Step 3: Component** — add to `DiveIssuesComponent`:
 
 ```ts
     public readonly kinds = ViolationKind;
@@ -2159,7 +2159,7 @@ Expected: FAIL — `#certificationWarning` not found.
 
 (imports from `scuba-physics`: `CertificationCatalog, GasFraction, GasNames, Precision, Time, ViolationKind`).
 
-- [ ] **Step 4: Template** — insert after the events `@for` block and before the OTU block, inside `@if (!dive.hasErrors)`:
+- [x] **Step 4: Template** — insert after the events `@for` block and before the OTU block, inside `@if (!dive.hasErrors)`:
 
 ```html
   @if (dive.diveInfoCalculated && dive.hasCertificationViolations) {
@@ -2213,7 +2213,7 @@ Expected: FAIL — `#certificationWarning` not found.
 
 `noDiveCert` deliberately has no `@case` (its message is the header).
 
-- [ ] **Step 5: i18n** — add the keys from the table to `diveIssues` in all 7 files with `jq` (org rule), keeping key
+- [x] **Step 5: i18n** — add the keys from the table to `diveIssues` in all 7 files with `jq` (org rule), keeping key
   order and 2-space indent:
 
 ```bash
@@ -2227,14 +2227,14 @@ git diff --stat projects/planner/src/assets/i18n
 Expected: each file shows ~12 insertions and 0–1 deletions (trailing comma). If jq reformats unrelated lines (e.g.
 escaped unicode or a missing final newline), revert that file and add the keys by hand instead.
 
-- [ ] **Step 6: Help** — append to `doc/diveinfo.md` (issues section) a short paragraph: what the certification warning
+- [x] **Step 6: Help** — append to `doc/diveinfo.md` (issues section) a short paragraph: what the certification warning
   means, that only one selected diving certification must cover depth/deco/deco time/bottom gases while deco gases may
   come from any selected certification, that only verified limits are checked, and that GUE deco limits are
   "unadjusted" DecoPlanner values (spec §5.2).
 
-- [ ] **Step 7: Run tests** — Step 2 command, `$NPM run test-ci`, `$NPM run lint`. Expected: PASS.
+- [x] **Step 7: Run tests** — Step 2 command, `$NPM run test-ci`, `$NPM run lint`. Expected: PASS.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add projects/planner/src/app/plan/dive-issues projects/planner/src/assets/i18n doc/diveinfo.md

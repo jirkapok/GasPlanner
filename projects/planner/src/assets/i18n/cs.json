@@ -140,7 +140,12 @@
     "missingAirbreak": "Doporučuje se nedýchat čistý kyslík déle než 20 minut. Použijte volbu vzduchových přestávek pro vygenerování správných přepnutí plynu, nebo ručně přidejte přepnutí na dnovou směs.",
     "noDecoPrefix": "Byl překročen bezdekompresní čas pro aktuální hloubku (pro bezdekompresní ponor nastavte dobu ponoru maximálně na", "noDecoSuffix": "min)!",
     "otuExceededPrefix": "Bylo překročeno 80 % maximálních jednotek toxicity kyslíku pro jednorázovou expozici", "otuExceededSuffix": "Hrozí vysoké riziko poškození plic. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky.",
-    "cnsExceededPrefix": "Bylo překročeno 80 % maximální toxicity kyslíku pro jednorázovou expozici", "cnsExceededSuffix": "Hrozí vysoké riziko poškození CNS. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky."
+    "cnsExceededPrefix": "Bylo překročeno 80 % maximální toxicity kyslíku pro jednorázovou expozici", "cnsExceededSuffix": "Hrozí vysoké riziko poškození CNS. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky.",
+    "certExceedsClosest": "Plan exceeds your certification. Closest certification:", "certExceeds": "Plan exceeds your certifications:",
+    "certNoDiveCert": "Selected certifications cover only breathing gases. Select your diving certification in settings.",
+    "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time", "certMaxO2": "Max. O2", "certMinO2": "Min. O2", "certHelium": "Helium is not allowed", "certMaxHe": "Max. He",
+    "certDecoGas": "Deco gas not allowed by any selected certification:"
   },
   "diveInfo": {
     "cardTitle": "Informace o ponoru", "resultsTab": "Výsledky", "shareTitle": "Sdílet adresu ponoru", "share": "Sdílet",

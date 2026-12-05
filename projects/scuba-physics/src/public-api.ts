@@ -62,3 +62,4 @@ export * from './lib/certifications/CertificationCatalog';
 export * from './lib/certifications/GasRules';
 export * from './lib/certifications/CertificationLimitsChecker';
 export * from './lib/certifications/DiveFactsFactory';
+export * from './lib/certifications/EffectiveCapabilities';

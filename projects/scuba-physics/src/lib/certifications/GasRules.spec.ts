@@ -37,4 +37,8 @@ describe('GasRules', () => {
         expect(result).toEqual({ maxO2: 0.32, minO2: 0.18, heliumAllowed: false });
         expect(GasRules.mostPermissive([{ maxO2: 0.21 }, {}])).toEqual({});
     });
+
+    it('mostPermissive of no limits is unbounded', () => {
+        expect(GasRules.mostPermissive([])).toEqual({});
+    });
 });

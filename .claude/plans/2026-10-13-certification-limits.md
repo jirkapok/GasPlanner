@@ -1425,7 +1425,7 @@ git commit -m "feat(scuba-physics): #67 extract dive facts for certification che
 
 ### Task 5: EffectiveCapabilities (scuba-physics)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §7 union semantics for UI hiding and the settings summary line.
 
@@ -1443,7 +1443,7 @@ Implements spec §7 union semantics for UI hiding and the settings summary line.
   - `EffectiveCapabilities.allowsGas(capabilities: Capabilities, gas: GasFraction): boolean` (O2 range and helium
     only; `maxHe` is never used for hiding — spec §7).
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { EffectiveCapabilities } from './EffectiveCapabilities';
@@ -1505,11 +1505,11 @@ describe('EffectiveCapabilities', () => {
 });
 ```
 
-- [ ] **Step 2: Run to verify failure** —
+- [x] **Step 2: Run to verify failure** —
 `$NPM exec -- ng test --project scuba-physics --browsers=ChromeHeadless --no-watch --include='**/certifications/EffectiveCapabilities.spec.ts'`
 Expected: FAIL — module not found.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```ts
 import { Certification, GasFraction } from './Certification';
@@ -1557,11 +1557,11 @@ export class EffectiveCapabilities {
 Note `GasRules.mostPermissive([])` returns `{}`, so no certs ⇒ helium allowed. If the `as number[]` assertion
 trips lint, filter with a type guard: `depths.filter((d): d is number => d !== undefined)` and compare lengths.
 
-- [ ] **Step 4: Export** — append `export * from './lib/certifications/EffectiveCapabilities';`.
+- [x] **Step 4: Export** — append `export * from './lib/certifications/EffectiveCapabilities';`.
 
-- [ ] **Step 5: Run tests** — Step 2 command, `$NPM run test-lib-ci`, `$NPM run lint`. Expected: PASS.
+- [x] **Step 5: Run tests** — Step 2 command, `$NPM run test-lib-ci`, `$NPM run lint`. Expected: PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add projects/scuba-physics/src/lib/certifications projects/scuba-physics/src/public-api.ts

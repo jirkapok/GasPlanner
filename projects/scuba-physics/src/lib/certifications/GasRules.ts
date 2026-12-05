@@ -28,6 +28,10 @@ export class GasRules {
     /** Widest gas limits of all; any undefined value makes that field unbounded. */
     public static mostPermissive(all: CertificationLimits[]): CertificationLimits {
         const result: CertificationLimits = {};
+        if (all.length === 0) {
+            return result;
+        }
+
         const maxOf = (values: (number | undefined)[]): number | undefined =>
             values.some(v => v === undefined) ? undefined : Math.max(...(values as number[]));
         const minOf = (values: (number | undefined)[]): number | undefined =>
@@ -44,7 +48,7 @@ export class GasRules {
         if (maxHe !== undefined) {
             result.maxHe = maxHe;
         }
-        if (all.length > 0 && all.every(l => l.heliumAllowed === false)) {
+        if (all.every(l => l.heliumAllowed === false)) {
             result.heliumAllowed = false;
         }
         return result;

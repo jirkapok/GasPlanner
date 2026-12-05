@@ -1,6 +1,6 @@
 # Certification limits — design spec
 
-> **Approved 2026-10-13.** Implementation plan: [`../plans/2026-10-13-certification-limits.md`](../plans/2026-10-13-certification-limits.md).
+> **Approved 2026-10-13.** Implementation plan: [`2026-10-13-certification-limits.md`](2026-10-13-certification-limits.md).
 > Issue: jirkapok/GasPlanner#67 "Certification limits should be configurable".
 > Companion research: [`2026-10-02-certification-catalog-research.md`](2026-10-02-certification-catalog-research.md).
 > Revised 2026-10-13: all decisions D1–D18 final, see §13. Enforced catalog values in §3.1. No open questions.

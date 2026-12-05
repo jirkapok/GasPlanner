@@ -15,9 +15,9 @@ stores the result on `DiveResults`. An injectable `CertificationsService` drives
 
 **Tech Stack:** Angular 21 standalone components, TypeScript, Karma/Jasmine, ngx-translate, mdb-angular-ui-kit.
 
-**Spec:** [`docs/superpowers/specs/2026-10-02-certification-limits-design.md`](../specs/2026-10-02-certification-limits-design.md)
+**Spec:** [`.claude/plans/2026-10-02-certification-limits-design.md`](2026-10-02-certification-limits-design.md)
 (approved 2026-10-13) and its research companion
-[`2026-10-02-certification-catalog-research.md`](../specs/2026-10-02-certification-catalog-research.md).
+[`2026-10-02-certification-catalog-research.md`](2026-10-02-certification-catalog-research.md).
 
 ## Global Constraints
 

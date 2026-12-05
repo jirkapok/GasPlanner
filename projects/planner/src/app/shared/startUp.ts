@@ -6,12 +6,18 @@ import { SubViewStorage } from './subViewStorage';
 import { ViewStates } from './viewStates';
 import { HelpService } from './learn/help.service';
 
+/** Chromium only, not yet part of the standard DOM typings */
+interface BeforeInstallPromptEvent extends Event {
+    readonly userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+    prompt(): Promise<void>;
+}
+
 @Injectable()
 export class DashboardStartUp {
     private _showDisclaimer = true;
     private _showInstallButton = false;
     private allowInstall = false;
-    private deferredPrompt: any;
+    private deferredPrompt: BeforeInstallPromptEvent | null = null;
 
     constructor(
         private location: Location,
@@ -87,7 +93,7 @@ export class DashboardStartUp {
 
     public onbeforeinstallprompt(e: Event): void {
         e.preventDefault();
-        this.deferredPrompt = e;
+        this.deferredPrompt = e as BeforeInstallPromptEvent;
         this.allowInstall = true;
     }
 
@@ -96,9 +102,9 @@ export class DashboardStartUp {
         this.stopShowInstallButton();
 
         if (this.deferredPrompt) {
-            this.deferredPrompt.prompt();
-            this.deferredPrompt.userChoice
-                .then((choiceResult: any) => {
+            void this.deferredPrompt.prompt();
+            void this.deferredPrompt.userChoice
+                .then(() => {
                     this.deferredPrompt = null;
                 });
         }

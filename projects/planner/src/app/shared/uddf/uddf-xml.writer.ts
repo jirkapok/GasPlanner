@@ -25,13 +25,13 @@ export class UddfXmlWriter {
         const generator = add(root, 'generator');
         add(generator, 'name', doc.generator.name);
         add(generator, 'type', doc.generator.type);
-        add(add(generator, 'manufacturer'), 'name', 'Dugong');
+        const manufacturer = add(generator, 'manufacturer');
+        manufacturer.setAttribute('id', 'dugong');
+        add(manufacturer, 'name', 'Dugong');
         add(generator, 'version', doc.generator.version);
         if (doc.generator.datetime) {
             add(generator, 'datetime', doc.generator.datetime);
         }
-
-        add(add(root, 'diver'), 'owner').setAttribute('id', 'owner');
 
         const gases = add(root, 'gasdefinitions');
         doc.mixes.forEach(mix => {
@@ -73,14 +73,14 @@ export class UddfXmlWriter {
         if (dive.decoModelRef) {
             ref(before, 'link', dive.decoModelRef);
         }
-        if (dive.altitude !== undefined) {
-            add(before, 'altitude', dive.altitude);
-        }
         const interval = add(before, 'surfaceintervalbeforedive');
         if (dive.surfaceInterval === undefined) {
             add(interval, 'infinity');
         } else {
             add(interval, 'passedtime', dive.surfaceInterval);
+        }
+        if (dive.altitude !== undefined) {
+            add(before, 'altitude', dive.altitude);
         }
         if (dive.plannedProfile) {
             const planned = add(before, 'plannedprofile');
@@ -100,6 +100,10 @@ export class UddfXmlWriter {
         }
 
         dive.tanks.forEach(tank => UddfXmlWriter.writeTank(element, tank, add, ref));
+        const waypoints = dive.samples ?? dive.plannedProfile ?? [];
+        const after = add(element, 'informationafterdive');
+        add(after, 'greatestdepth', Math.max(0, ...waypoints.map(w => w.depth)));
+        add(after, 'diveduration', waypoints[waypoints.length - 1]?.divetime ?? 0);
     }
 
     private static writeTank(
@@ -108,7 +112,6 @@ export class UddfXmlWriter {
         ref: (parent: Element, name: string, id: string) => void
     ): void {
         const element = add(dive, 'tankdata');
-        element.setAttribute('id', tank.id);
         if (tank.mixRef) {
             ref(element, 'link', tank.mixRef);
         }

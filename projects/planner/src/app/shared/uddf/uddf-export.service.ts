@@ -62,7 +62,6 @@ export class UddfExportService {
     private static tanks(dto: DiveDto): UddfTankData[] {
         const consumption = UddfUnits.litersPerMinuteToCubicMetersPerSecond(dto.diver.rmv);
         return dto.tanks.map(t => ({
-            id: `tank-${t.id}`,
             mixRef: UddfUnits.mixId(t.gas.fO2, t.gas.fHe),
             volume: UddfUnits.litersToCubicMeters(t.size),
             pressureBegin: UddfUnits.barToPascal(t.startPressure),

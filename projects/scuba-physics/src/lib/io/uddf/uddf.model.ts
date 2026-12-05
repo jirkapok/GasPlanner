@@ -21,7 +21,8 @@ export interface UddfMix {
 }
 
 export interface UddfTankData {
-    id: string;
+    /** not written, UDDF doesn't allow it on tankdata */
+    id?: string;
     mixRef?: string;
     /** in m³ */
     volume?: number;

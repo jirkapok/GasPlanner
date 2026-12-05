@@ -666,3 +666,21 @@ The remaining open points were resolved with these decisions so the phase 1 plan
 - **AS10 — File names on export**: `dugong-<yyyy-mm-dd>-dive<n>.uddf` for one dive, `dugong-<yyyy-mm-dd>-all.uddf` for all dives.
 - **AS11 — iOS `accept`**: the mixed `accept` list of §8 ships; on-device verification is a manual check in the PR description, not a plan task.
 - **AS12 — Phase 2 and phase 3 plans are not written now.** Phase 2 waits for phase 1 review; phase 3 waits for fixtures (D5).
+
+## 14. XSD check result (Task 14, D7, AS4)
+
+An exported file was validated with `xmllint --schema uddf_3.2.1.xsd` (UDDF 3.2.1 XSD, last change 06.01.2013; the streit.cc download link is dead, a copy is in `bubbletrail/bubbletrail` `doc/uddf_3.2.1.xsd`). Local check only, the XSD is not part of the repository or CI.
+
+Fixed in the writer, because they cost nothing:
+
+- `tankdata@id` is not allowed: the writer no longer writes it (the reader still accepts it).
+- `generator/manufacturer@id` is required: written as `dugong`.
+- `diver/owner` requires `personal` data: the optional `diver` section is not written at all (personal data is never exported anyway).
+- `informationbeforedive` order: `surfaceintervalbeforedive` before `altitude`.
+- `informationafterdive` with `greatestdepth` and `diveduration` is required on every dive: written from the exported profile.
+
+Still rejected by the XSD, needing a decision:
+
+- **`applicationdata/dugong`**: `applicationdataType` is an `xs:all` of the registered children only (`decotrainer`, `hargikas`, `heinrichsweikamp`, `tausim`, `tautabu`), each holding `##other` content. The namespaced fallback `<dg:dive xmlns:dg="https://dugong.online/uddf/1">` is rejected the same way, so switching to it (D7) does not help. Kept as `<dugong version="1">`. Strict validation needs `dugong` registered with the UDDF maintainer (non-code step), or moving the payload out of `applicationdata`.
+- **`informationbeforedive/datetime` is compulsory**: D10 says a plan has no date, so it is not written. Writing the export time would satisfy the XSD.
+- **`decomodel/buehlmann` requires at least one `tissue` row** before the gradient factors. Writing the 16 ZHL-16C compartments (half-times, a/b) would satisfy it; not done in phase 1.

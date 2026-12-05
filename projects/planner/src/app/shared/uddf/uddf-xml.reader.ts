@@ -91,7 +91,8 @@ export class UddfXmlReader {
     }
 
     private static readTank(element: Element): UddfTankData {
-        const tank: UddfTankData = { id: element.getAttribute('id') ?? '' };
+        const tank: UddfTankData = {};
+        UddfXmlReader.assign(tank, 'id', element.getAttribute('id') ?? undefined);
         UddfXmlReader.assign(tank, 'mixRef', UddfXmlReader.child(element, 'link')?.getAttribute('ref') ?? undefined);
         UddfXmlReader.assign(tank, 'volume', UddfXmlReader.number(element, 'tankvolume'));
         UddfXmlReader.assign(tank, 'pressureBegin', UddfXmlReader.number(element, 'tankpressurebegin'));

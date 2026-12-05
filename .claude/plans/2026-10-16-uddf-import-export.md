@@ -168,6 +168,6 @@
 
 ### Task 14: XSD check of `applicationdata` (D7, AS4)
 
-- [ ] Status
+- [x] Status
 
-- [ ] Steps: validate an exported file against the UDDF 3.2.1 XSD (xmllint, local only). If foreign content is rejected, switch writer to `<dg:dive xmlns:dg="https://dugong.online/uddf/1">` (reader already accepts both). Commit result note in spec.
+- [x] Steps: validate an exported file against the UDDF 3.2.1 XSD (xmllint, local only). If foreign content is rejected, switch writer to `<dg:dive xmlns:dg="https://dugong.online/uddf/1">` (reader already accepts both). Commit result note in spec.

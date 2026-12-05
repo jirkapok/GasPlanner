@@ -73,7 +73,6 @@ describe('UddfExportService', () => {
 
         it('tank is in SI units', () => {
             expect(doc.dives[0].tanks[0]).toEqual({
-                id: 'tank-1',
                 mixRef: 'mix-18-45',
                 volume: 0.015,
                 pressureBegin: 20000000,

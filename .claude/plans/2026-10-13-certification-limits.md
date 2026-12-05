@@ -1683,7 +1683,7 @@ git commit -m "feat: #67 calculate dive facts in dive info worker"
 
 ### Task 7: Persist selected certifications (planner)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §9.
 
@@ -1701,7 +1701,7 @@ Implements spec §9.
   `AppOptionsDto.certifications?: string[]`, `AppOptionsDto.hideBeyondCertifications?: boolean`;
   `ApplicationSettingsService.certifications` (get/set `string[]`) and `.hideBeyondCertifications` (get/set `boolean`).
 
-- [ ] **Step 1: Write the failing tests** — append to `ApplicationSettings.spec.ts`:
+- [x] **Step 1: Write the failing tests** — append to `ApplicationSettings.spec.ts`:
 
 ```ts
     describe('Certifications', () => {
@@ -1751,12 +1751,12 @@ Implements spec §9.
             }));
 ```
 
-- [ ] **Step 2: Run to verify failure**
+- [x] **Step 2: Run to verify failure**
 
 Run: `$NPM run build-lib && $NPM exec -- ng test --project planner --browsers=ChromeHeadless --no-watch --include='**/shared/{ApplicationSettings,preferencesStore}.spec.ts'`
 Expected: compilation FAIL — `Property 'certifications' does not exist`.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 `models.ts` `AppSettings`:
 
@@ -1816,9 +1816,9 @@ Expected: compilation FAIL — `Property 'certifications' does not exist`.
             hideBeyondCertifications: this.appSettings.settings.hideBeyondCertifications,
 ```
 
-- [ ] **Step 4: Run tests** — Step 2 command, then `$NPM run test-ci`, `$NPM run lint`. Expected: PASS.
+- [x] **Step 4: Run tests** — Step 2 command, then `$NPM run test-ci`, `$NPM run lint`. Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add projects/planner/src/app/shared

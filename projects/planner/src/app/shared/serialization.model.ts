@@ -50,6 +50,9 @@ export interface AppOptionsDto {
     densityIgnored: boolean;
     noDecoIgnored: boolean;
     missingAirBreakIgnored: boolean;
+    /** optional, missing in preferences stored before certifications existed */
+    certifications?: string[];
+    hideBeyondCertifications?: boolean;
 }
 
 /**

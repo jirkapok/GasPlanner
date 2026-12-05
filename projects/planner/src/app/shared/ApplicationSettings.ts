@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
 import { AppSettings } from './models';
-import { Consumption, GasDensity } from 'scuba-physics';
+import { CertificationCatalog, Consumption, GasDensity } from 'scuba-physics';
 import { AppOptionsDto } from './serialization.model';
 
 @Injectable()
@@ -58,6 +58,15 @@ export class ApplicationSettingsService {
         return this.appSettings.missingAirBreakIgnored;
     }
 
+    /** selected certification catalog ids */
+    public get certifications(): string[] {
+        return this.appSettings.certifications;
+    }
+
+    public get hideBeyondCertifications(): boolean {
+        return this.appSettings.hideBeyondCertifications;
+    }
+
     public set maxGasDensity(value: number) {
         this.appSettings.maxGasDensity = this.units.toGramPerLiter(value);
     }
@@ -86,6 +95,14 @@ export class ApplicationSettingsService {
         this.appSettings.missingAirBreakIgnored = newValue;
     }
 
+    public set certifications(newValue: string[]) {
+        this.appSettings.certifications = newValue;
+    }
+
+    public set hideBeyondCertifications(newValue: boolean) {
+        this.appSettings.hideBeyondCertifications = newValue;
+    }
+
     public loadFrom(source: AppOptionsDto): void {
         this.settings.maxGasDensity = source.maxDensity || GasDensity.recommendedMaximum;
         this.settings.primaryTankReserve = source.primaryTankReserve || Consumption.defaultPrimaryReserve;
@@ -94,5 +111,9 @@ export class ApplicationSettingsService {
         this.settings.densityIgnored = source.densityIgnored || false;
         this.settings.noDecoIgnored = source.noDecoIgnored || false;
         this.settings.missingAirBreakIgnored = source.missingAirBreakIgnored || false;
+        // ids of renamed or removed catalog entries stored by older versions are dropped silently
+        this.settings.certifications = (source.certifications ?? [])
+            .filter(id => CertificationCatalog.byId(id) !== undefined);
+        this.settings.hideBeyondCertifications = source.hideBeyondCertifications ?? true;
     }
 }

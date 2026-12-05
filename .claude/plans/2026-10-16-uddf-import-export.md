@@ -6,9 +6,9 @@
 
 **Architecture:** Pure, DOM-free conversion logic (units, classifier, waypoints ↔ segments, gas → tank mapping) lives in `scuba-physics/src/lib/io/uddf/`. DOM parsing/serialization, DTO mapping, file I/O and the menu live in `planner/src/app/shared/uddf/`. Lossless Dugong round trip goes through `applicationdata/dugong` carrying the `DiveDto` JSON.
 
-**Tech Stack:** TypeScript, Angular standalone, Karma/Jasmine, native `DOMParser`/`XMLSerializer`, `ngx-translate`, Playwright.
+**Tech Stack:** TypeScript, Angular standalone, Vitest (browser mode), native `DOMParser`/`XMLSerializer`, `ngx-translate`, Playwright.
 
-**Spec:** `docs/superpowers/specs/2026-10-02-uddf-import-export-design.md` (phase 1 = §3; assumptions §13).
+**Spec:** `.claude/plans/2026-10-02-uddf-import-export-design.md` (phase 1 = §3; assumptions §13).
 
 ## Global Constraints
 
@@ -46,7 +46,7 @@
 - `uddf.model.ts`: `UddfWaypoint { depth: number; divetime: number; switchMix?: string; measured?: boolean }`, `UddfMix { id: string; name?: string; o2: number; he: number }`, `UddfTankData { id: string; mixRef?: string; volume?: number /* m³ */; pressureBegin?: number /* Pa */; consumption?: number /* m³/s */ }`, `UddfDive { id: string; tanks: UddfTankData[]; plannedProfile?: UddfWaypoint[]; samples?: UddfWaypoint[]; diveMode?: string; decoModelRef?: string; altitude?: number; surfaceInterval?: number; applicationData?: string }`, `UddfBuehlmann { id: string; gfLow: number; gfHigh: number }`, `UddfGenerator { name: string; type: string; version: string; datetime?: string }`, `UddfDocument { generator: UddfGenerator; mixes: UddfMix[]; decoModels: UddfBuehlmann[]; dives: UddfDive[] }`.
 - `UddfUnits` static: `barToPascal(bar)`, `pascalToBar(pa)`, `litersToCubicMeters(l)`, `cubicMetersToLiters(m3)`, `litersPerMinuteToCubicMetersPerSecond(lpm)`, `cubicMetersPerSecondToLitersPerMinute(m3s)`, `normalizeFraction(value): { fraction: number; wasPercent: boolean }` (value > 1 → /100), `mixId(fO2, fHe): string`.
 
-- [ ] Steps: failing specs (`2 bar → 200000 Pa`, `15 L → 0.015 m³`, `20 L/min → 0.000333… m³/s`, `normalizeFraction(32) → {0.32, true}`, `normalizeFraction(0.32) → {0.32,false}`, `mixId(0.18,0.45) → 'mix-18-45'`, `mixId(0.209,0) → 'mix-21-0'`), implement, export from `public-api.ts`, run `ng test --project scuba-physics --include='**/io/uddf/**'`, lint, commit `feat(scuba-physics): #34 uddf model and unit conversions`.
+- [ ] Steps: failing specs (`2 bar → 200000 Pa`, `15 L → 0.015 m³`, `20 L/min → 0.000333… m³/s`, `normalizeFraction(32) → {0.32, true}`, `normalizeFraction(0.32) → {0.32,false}`, `mixId(0.18,0.45) → 'mix-18-45'`, `mixId(0.209,0) → 'mix-21-0'`), implement, export from `public-api.ts`, run `ng test scuba-physics --no-watch --include='**/io/uddf/**'`, lint, commit `feat(scuba-physics): #34 uddf model and unit conversions`.
 
 ### Task 2: Profile classifier
 

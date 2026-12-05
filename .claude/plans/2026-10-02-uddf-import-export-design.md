@@ -94,7 +94,7 @@ Source of truth: UDDF 3.2.1 spec, https://www.streit.cc/extern/uddf_v321/en/inde
 
 ### Phases
 
-The scope is too big for one plan. Keeping the logged ascent (D2) needs a new kind of dive in the planner core, and log simplification is a self-contained algorithm with its own heuristics, fixtures and tuning. The work is split into three phases. Each phase gets its own plan in `docs/superpowers/plans/` and is releasable on its own.
+The scope is too big for one plan. Keeping the logged ascent (D2) needs a new kind of dive in the planner core, and log simplification is a self-contained algorithm with its own heuristics, fixtures and tuning. The work is split into three phases. Each phase gets its own plan in `.claude/plans/` and is releasable on its own.
 
 - **Phase 1 — export + plan import.** §4, §5 (except the simplifier), §6 classifier, §7, §8, §9 phase 1 tests. Dives classified as **log** are skipped with the message "Importing recorded dive logs is not supported yet." The classifier is built in phase 1, so phase 3 only replaces that branch. No planner core change.
 - **Phase 2 — logged dives in the planner core.** §6b, §9 phase 2 tests. Adds the `logged` flag to the dive model, the DTOs and the share URL; skips plan-only calculations in the workers; makes the profile of a logged dive read-only in the UI; and hides plan-only results on the plan page and in `/diff` (D3). It has no UDDF dependency and is testable through a share URL with the new flag. It ships "dark": nothing creates a logged dive yet, except a hand-made URL. Export (§4.4) learns to write logged dives in this phase.

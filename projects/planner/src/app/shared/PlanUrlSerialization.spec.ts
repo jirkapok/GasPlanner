@@ -170,23 +170,23 @@ describe('Url Serialization', () => {
 
     describe('Disabled tank', () => {
         it('Serializes disabled flag only for disabled tank', () => {
-            complexSut.tanksService.tanks[1].tank.enabled = false;
+            complexSut.tanksService.tanks[1].enabled = false;
             const url = complexSut.urlSerialization.toUrl();
             expect(url).toMatch(/t=1-[^-,&]+-[^-,&]+-[^-,&]+-[^-,&]+-[^-,&]+,2-[^-,&]+-[^-,&]+-[^-,&]+-[^-,&]+-[^-,&]+-0&/);
         });
 
         it('Round trips disabled tank', () => {
-            complexSut.tanksService.tanks[1].tank.enabled = false;
+            complexSut.tanksService.tanks[1].enabled = false;
             const url = complexSut.urlSerialization.toUrl();
             const current = createSimpleSut();
             current.urlSerialization.fromUrl(url);
-            expect(current.tanksService.tanks[1].tank.enabled).toBeFalse();
-            expect(current.tanksService.tanks[0].tank.enabled).toBeTrue();
+            expect(current.tanksService.tanks[1].tank.enabled).toBe(false);
+            expect(current.tanksService.tanks[0].tank.enabled).toBe(true);
         });
 
         it('Url without flag loads enabled tanks', () => {
             complexSut.urlSerialization.fromUrl(complexViewUrl);
-            expect(complexSut.tanksService.tanks[1].tank.enabled).toBeTrue();
+            expect(complexSut.tanksService.tanks[1].tank.enabled).toBe(true);
         });
     });
 

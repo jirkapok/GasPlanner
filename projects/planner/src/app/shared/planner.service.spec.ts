@@ -287,13 +287,13 @@ describe('PlannerService', () => {
             beforeEach(() => {
                 tanksService.addTank();
                 tanksService.tanks[1].o2 = 50;
-                tanksService.tanks[1].tank.enabled = false;
+                tanksService.tanks[1].enabled = false;
                 planner.calculate(1);
             });
 
             it('Is not used as deco gas', () => {
                 const usesEan50 = _(dive.wayPoints).some(w => w.gasName === 'EAN50');
-                expect(usesEan50).toBeFalse();
+                expect(usesEan50).toBe(false);
             });
 
             it('Has no consumption', () => {

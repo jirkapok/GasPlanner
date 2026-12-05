@@ -159,13 +159,13 @@ describe('Tanks Complex component', () => {
         const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
         checkbox.click();
 
-        expect(component.tanks[1].tank.enabled).toBeFalse();
+        expect(component.tanks[1].tank.enabled).toBe(false);
     });
 
     it('First tank checkbox is disabled', () => {
         fixture.detectChanges();
         const checkbox = fixture.debugElement.query(By.css('#tankEnabled-0')).nativeElement as HTMLInputElement;
-        expect(checkbox.disabled).toBeTrue();
+        expect(checkbox.disabled).toBe(true);
     });
 
     it('Invalid change in complex mode prevents calculate', () => {

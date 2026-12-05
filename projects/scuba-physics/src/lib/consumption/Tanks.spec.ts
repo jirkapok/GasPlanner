@@ -10,14 +10,14 @@ describe('Tank', () => {
 
     describe('Enabled', () => {
         it('New tank is enabled', () => {
-            expect(tank.enabled).toBeTrue();
+            expect(tank.enabled).toBe(true);
         });
 
         it('Load from copies enabled', () => {
             const source = Tank.createDefault();
             source.enabled = false;
             tank.loadFrom(source);
-            expect(tank.enabled).toBeFalse();
+            expect(tank.enabled).toBe(false);
         });
 
         it('Filters only enabled tanks keeping ids', () => {

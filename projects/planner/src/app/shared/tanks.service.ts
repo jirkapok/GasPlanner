@@ -56,7 +56,7 @@ export class TanksService {
 
     /** Tanks included in the calculation */
     public get enabledTanks(): TankBound[] {
-        return this._tanks.filter(t => t.tank.enabled);
+        return this._tanks().filter(t => t.enabled);
     }
 
     public addTank(): void {
@@ -86,16 +86,16 @@ export class TanksService {
      * @param usedTanks tanks referenced by the planned depths segments
      */
     public canDisable(tank: TankBound, circuit: CircuitType, usedTanks: Tank[]): boolean {
-        if (!tank.tank.enabled) {
+        if (!tank.enabled) {
             return true;
         }
 
-        const isFirst = this._tanks.indexOf(tank) === 0;
-        return !isFirst && this.canRemove(tank, circuit) && !usedTanks.includes(tank.tank);
+        const isFirst = this._tanks().indexOf(tank) === 0;
+        return !isFirst && this.canRemove(tank, circuit) && !usedTanks.includes(tank.algorithmTank);
     }
 
     public setEnabled(tank: TankBound, enabled: boolean): void {
-        tank.tank.enabled = enabled;
+        tank.enabled = enabled;
         this.dispatcher.sendTankChanged();
     }
 

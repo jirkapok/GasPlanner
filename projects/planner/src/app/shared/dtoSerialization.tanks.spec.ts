@@ -11,7 +11,7 @@ describe('DtoSerialization - Tanks', () => {
 
         const loaded = DtoSerialization.toTanks(dto);
 
-        expect(loaded[0].enabled).toBeFalse();
+        expect(loaded[0].enabled).toBe(false);
     });
 
     it('legacy tank without enabled flag loads as enabled', () => {
@@ -21,6 +21,6 @@ describe('DtoSerialization - Tanks', () => {
 
         const loaded = DtoSerialization.toTanks([dto]);
 
-        expect(loaded[0].enabled).toBeTrue();
+        expect(loaded[0].enabled).toBe(true);
     });
 });

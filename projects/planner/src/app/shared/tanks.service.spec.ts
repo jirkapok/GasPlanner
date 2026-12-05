@@ -42,26 +42,26 @@ describe('TanksService', () => {
         });
 
         it('First tank can`t be disabled', () => {
-            expect(service.canDisable(service.tanks[0], CircuitType.oc, [])).toBeFalse();
+            expect(service.canDisable(service.tanks[0], CircuitType.oc, [])).toBe(false);
         });
 
         it('Unused tank can be disabled', () => {
-            expect(service.canDisable(service.tanks[2], CircuitType.oc, [])).toBeTrue();
+            expect(service.canDisable(service.tanks[2], CircuitType.oc, [])).toBe(true);
         });
 
         it('Tank used in depths can`t be disabled', () => {
             const used = service.tanks[2];
-            expect(service.canDisable(used, CircuitType.oc, [used.tank])).toBeFalse();
+            expect(service.canDisable(used, CircuitType.oc, [used.algorithmTank])).toBe(false);
         });
 
         it('mCCR oxygen tank can`t be disabled', () => {
-            expect(service.canDisable(service.tanks[1], CircuitType.mccr, [])).toBeFalse();
+            expect(service.canDisable(service.tanks[1], CircuitType.mccr, [])).toBe(false);
         });
 
         it('Disabled tank can be enabled again', () => {
             const tank = service.tanks[2];
             service.setEnabled(tank, false);
-            expect(service.canDisable(tank, CircuitType.oc, [tank.tank])).toBeTrue();
+            expect(service.canDisable(tank, CircuitType.oc, [tank.algorithmTank])).toBe(true);
         });
 
         it('Sets enabled and fires change', () => {
@@ -69,8 +69,8 @@ describe('TanksService', () => {
             let fired = false;
             dispatcher.tankChanged$.subscribe(() => fired = true);
             service.setEnabled(service.tanks[2], false);
-            expect(service.tanks[2].tank.enabled).toBeFalse();
-            expect(fired).toBeTrue();
+            expect(service.tanks[2].tank.enabled).toBe(false);
+            expect(fired).toBe(true);
         });
 
         it('Enabled tanks exclude disabled', () => {

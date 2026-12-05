@@ -204,7 +204,7 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     }
 
     public isEnabled(index: number): boolean {
-        return this.tanks[index].tank.enabled;
+        return this.tanks[index].enabled;
     }
 
     public canDisable(index: number): boolean {

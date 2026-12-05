@@ -69,6 +69,23 @@ describe('Plan factory - Rock bottom time', () => {
             expect(ascent[0].startDepth).toBeCloseTo(29.5, 6);
         });
 
+        it('Custom time inside segment follows rest of the segment', () => {
+            const ascent = emergencyAscent(deepestEnd + Time.oneMinute * 10);
+            const rest = ascent[1];
+            expect(rest.startDepth).toBeCloseTo(29.5, 6);
+            expect(rest.endDepth).toBe(29);
+            expect(rest.duration).toBe(Time.oneMinute * 10);
+            expect(rest.tank).toBe(tank);
+        });
+
+        it('Custom time inside segment produces continuous profile', () => {
+            const ascent = emergencyAscent(deepestEnd + Time.oneMinute * 10);
+
+            for (let index = 1; index < ascent.length; index++) {
+                expect(ascent[index].startDepth).toBeCloseTo(ascent[index - 1].endDepth, 6);
+            }
+        });
+
         it('Invalid custom time equals default', () => {
             const invalid = emergencyAscent(levelEnd + 100);
             const expected = emergencyAscent();

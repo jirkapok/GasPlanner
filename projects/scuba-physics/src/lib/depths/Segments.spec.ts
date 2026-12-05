@@ -274,6 +274,54 @@ describe('Segments', () => {
         });
     });
 
+    describe('Part after runtime', () => {
+        const createSegments = (): Segments => {
+            const segments = new Segments();
+            segments.add(30, StandardGases.air, 120);
+            segments.addFlat(StandardGases.air, 600);
+            segments.add(20, StandardGases.air, 60);
+            return segments;
+        };
+
+        it('No elements = empty part', () => {
+            expect(new Segments().partAfter(100).length).toBe(0);
+        });
+
+        it('Zero runtime returns copy of all', () => {
+            const segments = createSegments();
+            const part = segments.partAfter(0);
+            expect(part.length).toBe(3);
+            expect(part[0]).not.toBe(segments.items[0]);
+        });
+
+        it('Runtime at segment end returns following whole segments', () => {
+            const part = createSegments().partAfter(720);
+            expect(part.length).toBe(1);
+            expect(part[0].startDepth).toBe(30);
+            expect(part[0].duration).toBe(60);
+        });
+
+        it('Runtime inside segment returns its rest', () => {
+            const part = createSegments().partAfter(750);
+            expect(part.length).toBe(1);
+            expect(part[0].duration).toBe(30);
+            expect(part[0].startDepth).toBeCloseTo(25, 6);
+            expect(part[0].endDepth).toBe(20);
+        });
+
+        it('Runtime beyond duration = empty result', () => {
+            expect(createSegments().partAfter(10000).length).toBe(0);
+        });
+
+        it('Keeps assigned tank', () => {
+            const segments = new Segments();
+            const tank = new Tank(15, 200, 21);
+            segments.add(30, tank, 120);
+            const part = segments.partAfter(60);
+            expect(part[0].tank).toBe(tank);
+        });
+    });
+
     describe('Deepest part', () => {
         it('No elements = empty result', () => {
             const segments = new Segments();

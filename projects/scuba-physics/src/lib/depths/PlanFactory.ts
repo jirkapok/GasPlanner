@@ -74,13 +74,16 @@ export class PlanFactory {
         breathing: BreathingModel, surfaceInterval?: RestingParameters, rockBottomTime?: number): Segment[] {
         const emergencySegments = PlanFactory.issuePart(originalPlan, rockBottomTime);
         const issueSegmentIndex = emergencySegments.length;
+        const issueTime = Segments.duration(emergencySegments);
 
         // 1. add after the deepest part the solving segment - because it may affect the calculated decompression
         PlanFactory.addSolvingSegment(emergencySegments, options.problemSolvingDuration);
 
         // 2. add any non deepest segments with tank (i.e. user defined segments)
         // - this covers overhead environment, where we need to follow user defined ascent
-        PlanFactory.addUserDefinedAscent(emergencySegments, originalPlan, issueSegmentIndex);
+        // - in case the issue happens inside a segment, its rest is followed from the interpolated depth
+        const afterIssue = Segments.fromCollection(originalPlan).partAfter(issueTime);
+        PlanFactory.addUserDefinedAscent(emergencySegments, afterIssue);
 
         // 3. calculate real ascent and return all segments after the deepest part
         const emergencyPlan = Segments.fromCollection(emergencySegments);
@@ -127,9 +130,8 @@ export class PlanFactory {
     }
 
     // add only segments with tank, i.e. user defined
-    private static addUserDefinedAscent(emergencySegments: Segment[], originalPlan: Segment[], issueSegmentIndex: number): void {
-        for (let index = issueSegmentIndex; index < originalPlan.length; index++) {
-            const userSegment = originalPlan[index];
+    private static addUserDefinedAscent(emergencySegments: Segment[], afterIssue: Segment[]): void {
+        for (const userSegment of afterIssue) {
             if(!userSegment.tank) {
                 return;
             }

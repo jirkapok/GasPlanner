@@ -132,13 +132,13 @@
 
 ### Task 10: Import service
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `shared/uddf/uddf-import.service.ts` + spec; register in `SERVICES`.
 
 **Interfaces — Produces:** `UddfImportReport { imported: number; skipped: ReportLine[]; warnings: ReportLine[] }`, `ReportLine { diveIndex: number; key: string; params?: Record<string, unknown> }`; `UddfImportService.import(xml: string): UddfImportReport`. Order §4.4; classifier → log skipped `uddf.logNotSupported`; validation via `PlanValidation` (§7); metric zeroes `workPressure`; switches to complex when needed; `Preferences.addLoaded`, `PreferencesStore.save`, select first imported dive.
 
-- [ ] Steps: specs — round trip (simple, trimix multi-gas, 2 repetitive dives) deep-equal via `toDiveFrom`; log fixture skipped; mixed file partial import; complex mode on; corrupt applicationdata falls back with warning. Implement, test, lint, commit.
+- [x] Steps: specs — round trip (simple, trimix multi-gas, 2 repetitive dives) deep-equal via `toDiveFrom`; log fixture skipped; mixed file partial import; complex mode on; corrupt applicationdata falls back with warning. Implement, test, lint, commit.
 
 ### Task 11: File transfer service
 

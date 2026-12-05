@@ -118,6 +118,7 @@ import { BlendPricingService } from './shared/blend-pricing.service';
 import { ShareDiveService } from './shared/ShareDiveService';
 import { FileTransferService } from './shared/uddf/file-transfer.service';
 import { UddfExportService } from './shared/uddf/uddf-export.service';
+import { UddfImportService } from './shared/uddf/uddf-import.service';
 import { CardHeaderComponent } from './card-header/card-header.component';
 import { AppFooterComponent } from './footer/footer.component';
 import { AppSettingsComponent } from './app-settings/app-settings.component';
@@ -256,7 +257,8 @@ const SERVICES = [
     BlendPricingService,
     ShareDiveService,
     FileTransferService,
-    UddfExportService
+    UddfExportService,
+    UddfImportService
 ];
 
 export const CONFIG = {

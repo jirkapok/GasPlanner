@@ -28,6 +28,8 @@ import { LanguageService } from '../../shared/language.service';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { planTestProviders } from '../../../testing/plan.testing';
+import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
+import { CertificationsService } from '../../shared/certifications.service';
 
 export class ComplexTanksPage {
     constructor(private fixture: ComponentFixture<TanksComplexComponent>) { }
@@ -96,6 +98,7 @@ describe('Tanks Complex component', () => {
                 Preferences, PreferencesStore, DiveSchedules,
                 ReloadDispatcher, MdbModalService,
                 provideAnimations(), LanguageService, provideTestTranslate(),
+                ApplicationSettingsService, CertificationsService
             ],
             imports: [
                 ReactiveFormsModule, TanksComplexComponent,
@@ -254,6 +257,43 @@ describe('Tanks Complex component', () => {
         }));
     });
 
+    describe('Certifications hide helium', () => {
+        const heInputs = (): number => fixture.debugElement.queryAll(By.css('[id^="heItem-"]')).length;
+        /** desktop layout is rendered as the last one */
+        const o2Cell = (): HTMLElement => {
+            const dropDowns = fixture.debugElement.queryAll(By.css('#o2Item-0'));
+            return (dropDowns[dropDowns.length - 1].nativeElement as HTMLElement).parentElement as HTMLElement;
+        };
+
+        it('He inputs shown without certifications', () => {
+            fixture.detectChanges();
+            expect(heInputs()).toBeGreaterThan(0);
+            expect(o2Cell().classList).toContain('col-4');
+        });
+
+        it('He inputs hidden for nitrox only certifications', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certifications = ['ssi.aow', 'ssi.ean'];
+                fixture.detectChanges();
+                expect(heInputs()).toBe(0);
+            }));
+
+        it('O2 column takes space of hidden He column', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certifications = ['ssi.aow', 'ssi.ean'];
+                fixture.detectChanges();
+                expect(o2Cell().classList).toContain('col-6');
+            }));
+
+        it('He inputs stay visible when a tank already has helium', inject([ApplicationSettingsService, DiveSchedules],
+            (appSettings: ApplicationSettingsService, schedules: DiveSchedules) => {
+                schedules.selectedTanks.firstTank.he = 35;
+                appSettings.certifications = ['ssi.aow'];
+                fixture.detectChanges();
+                expect(heInputs()).toBeGreaterThan(0);
+            }));
+    });
+
     it('Assign tank template rebinds new size and working pressure', () => {
         fixture.detectChanges();
 
@@ -304,6 +344,27 @@ describe('Tanks Complex component OnPush', () => {
         await fixture.whenStable();
 
         expect(label()).not.toEqual(before);
+    });
+
+    it('hides He inputs after certifications changed outside the component', async () => {
+        const heInputs = (): number => element().querySelectorAll('[id^="heItem-"]').length;
+        expect(heInputs()).toBeGreaterThan(0);
+
+        TestBed.inject(ApplicationSettingsService).certifications = ['ssi.aow', 'ssi.ean'];
+        await fixture.whenStable();
+
+        expect(heInputs()).toBe(0);
+    });
+
+    it('shows He inputs after a tank got helium outside the component', async () => {
+        const heInputs = (): number => element().querySelectorAll('[id^="heItem-"]').length;
+        TestBed.inject(ApplicationSettingsService).certifications = ['ssi.aow', 'ssi.ean'];
+        await fixture.whenStable();
+
+        TestBed.inject(DiveSchedules).selectedTanks.firstTank.he = 35;
+        await fixture.whenStable();
+
+        expect(heInputs()).toBeGreaterThan(0);
     });
 
     it('renders MOD after diver options changed outside Angular events', async () => {

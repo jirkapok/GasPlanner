@@ -2549,7 +2549,7 @@ git commit -m "feat: #67 certifications settings card"
 
 ### Task 11: Hide helium inputs beyond certifications (planner)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §7 row `heliumAllowed === false` and §8 (hiding inside the active view, only with the switch on).
 
@@ -2564,7 +2564,7 @@ Implements spec §7 row `heliumAllowed === false` and §8 (hiding inside the act
 - Produces: `CertificationsService.hidingActive: boolean` (certs selected and switch on),
   `CertificationsService.showHelium(tanks: { he: number }[]): boolean`; `TanksComplexComponent.heliumVisible: boolean`.
 
-- [ ] **Step 1: Write the failing service tests** — append:
+- [x] **Step 1: Write the failing service tests** — append:
 
 ```ts
     describe('Helium visibility', () => {
@@ -2602,7 +2602,7 @@ Implements spec §7 row `heliumAllowed === false` and §8 (hiding inside the act
     });
 ```
 
-- [ ] **Step 2: Write the failing component tests** — append to `tanks-complex.component.spec.ts` (add
+- [x] **Step 2: Write the failing component tests** — append to `tanks-complex.component.spec.ts` (add
   `CertificationsService` to its providers; use the spec's existing `fixture`/`component` names):
 
 ```ts
@@ -2632,12 +2632,12 @@ Implements spec §7 row `heliumAllowed === false` and §8 (hiding inside the act
 
 (If `tanksService.firstTank` differs upstream, use `tanks[0].tank.he` via `component.tanks[0].tank.he = 35`.)
 
-- [ ] **Step 3: Run to verify failure**
+- [x] **Step 3: Run to verify failure**
 
 Run: `$NPM run build-lib && $NPM exec -- ng test --project planner --browsers=ChromeHeadless --no-watch --include='**/{certifications.service,tanks-complex.component}.spec.ts'`
 Expected: FAIL — `showHelium` is not a function / He inputs still rendered.
 
-- [ ] **Step 4: Service**
+- [x] **Step 4: Service**
 
 ```ts
     /** Hiding applies only when certs are selected and the hide switch is on */
@@ -2661,7 +2661,7 @@ Expected: FAIL — `showHelium` is not a function / He inputs still rendered.
 
 (keep public members before private ones if member-ordering lint requires it).
 
-- [ ] **Step 5: Component** — inject `private certifications: CertificationsService` and add:
+- [x] **Step 5: Component** — inject `private certifications: CertificationsService` and add:
 
 ```ts
     public get heliumVisible(): boolean {
@@ -2669,7 +2669,7 @@ Expected: FAIL — `showHelium` is not a function / He inputs still rendered.
     }
 ```
 
-- [ ] **Step 6: Template** (`tanks-complex.component.html`):
+- [x] **Step 6: Template** (`tanks-complex.component.html`):
   - Mobile accordion: wrap the whole `heItemB-{{ i }}` column `<div class="col col-12 col-sm-6 …">` in
     `@if (heliumVisible) { … }`.
   - Desktop header: wrap `<div class="col col-2 m-0 px-1">{{ 'tanksComplex.he' | translate }} [%]</div>` in
@@ -2689,12 +2689,12 @@ Expected: FAIL — `showHelium` is not a function / He inputs still rendered.
 
   The form control `tankHe` stays in the form group (value 0), only its input is not rendered.
 
-- [ ] **Step 7: Run tests** — Step 3 command, `$NPM run test-ci` (add `CertificationsService` to providers of any spec
+- [x] **Step 7: Run tests** — Step 3 command, `$NPM run test-ci` (add `CertificationsService` to providers of any spec
   failing with `NullInjectorError`: `grep -rln "TanksComplexComponent" projects/planner/src --include=*.spec.ts`),
   `$NPM run lint`. Expected: PASS. Manually check desktop and mobile widths with `$NPM start` (metric + imperial,
   certs on/off) — row stays 12 columns, no wrap.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add projects/planner/src/app

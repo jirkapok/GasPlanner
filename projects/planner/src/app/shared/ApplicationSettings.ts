@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
 import { AppSettings } from './models';
 import { CertificationCatalog, Consumption, GasDensity } from 'scuba-physics';
@@ -7,6 +7,8 @@ import { AppOptionsDto } from './serialization.model';
 @Injectable()
 export class ApplicationSettingsService {
     public appSettings = new AppSettings();
+    /** Certifications are read by OnPush views (UI hiding), increased by each certification write */
+    private readonly _certificationsVersion = signal(0);
 
     constructor(private units: UnitConversion) {
     }
@@ -60,10 +62,12 @@ export class ApplicationSettingsService {
 
     /** selected certification catalog ids */
     public get certifications(): string[] {
+        this._certificationsVersion();
         return this.appSettings.certifications;
     }
 
     public get hideBeyondCertifications(): boolean {
+        this._certificationsVersion();
         return this.appSettings.hideBeyondCertifications;
     }
 
@@ -97,10 +101,12 @@ export class ApplicationSettingsService {
 
     public set certifications(newValue: string[]) {
         this.appSettings.certifications = newValue;
+        this.certificationsChanged();
     }
 
     public set hideBeyondCertifications(newValue: boolean) {
         this.appSettings.hideBeyondCertifications = newValue;
+        this.certificationsChanged();
     }
 
     public loadFrom(source: AppOptionsDto): void {
@@ -115,5 +121,10 @@ export class ApplicationSettingsService {
         this.settings.certifications = (source.certifications ?? [])
             .filter(id => CertificationCatalog.byId(id) !== undefined);
         this.settings.hideBeyondCertifications = source.hideBeyondCertifications ?? true;
+        this.certificationsChanged();
+    }
+
+    private certificationsChanged(): void {
+        this._certificationsVersion.update(v => v + 1);
     }
 }

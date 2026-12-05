@@ -24,6 +24,8 @@ import { ReloadDispatcher } from '../../shared/reloadDispatcher';
 import { TanksService } from '../../shared/tanks.service';
 import { LanguageService } from '../../shared/language.service';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
+import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
+import { CertificationsService } from '../../shared/certifications.service';
 
 class RebreatherTabPage {
     constructor(private fixture: ComponentFixture<TanksComplexComponent>) { }
@@ -182,6 +184,7 @@ describe('Tanks Complex component - Rebreather', () => {
                 Preferences, PreferencesStore, DiveSchedules,
                 ReloadDispatcher, MdbModalService,
                 provideAnimations(), LanguageService, provideTestTranslate(),
+                ApplicationSettingsService, CertificationsService
             ],
             imports: [ReactiveFormsModule, TanksComplexComponent]
         }).compileComponents();

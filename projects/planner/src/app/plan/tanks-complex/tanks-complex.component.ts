@@ -15,6 +15,7 @@ import { TankBound } from '../../shared/models';
 import { TanksService } from '../../shared/tanks.service';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
 import { DiveSchedules } from '../../shared/dive.schedules';
+import { CertificationsService } from '../../shared/certifications.service';
 import { OptionsService } from '../../shared/options.service';
 import { CardHeaderComponent } from '../../card-header/card-header.component';
 import { MdbAccordionModule } from 'mdb-angular-ui-kit/accordion';
@@ -74,6 +75,7 @@ export class TanksComplexComponent extends Streamed implements OnInit {
         private validators: ValidatorGroups,
         private dispatcher: ReloadDispatcher,
         private schedules: DiveSchedules,
+        private certifications: CertificationsService,
         private cdr: ChangeDetectorRef) {
         super();
         this.rootForm = this.fb.group({});
@@ -114,6 +116,11 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     /** mCCR or eCCR with diluent and oxygen tanks */
     public get isClosedCircuit(): boolean {
         return this.schedules.selectedOptions.isClosedCircuit;
+    }
+
+    /** He inputs are hidden beyond certifications, unless any tank already contains helium */
+    public get heliumVisible(): boolean {
+        return this.certifications.showHelium(this.tanks);
     }
 
     /** Help of the currently shown tab */

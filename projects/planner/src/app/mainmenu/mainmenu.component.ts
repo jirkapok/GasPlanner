@@ -78,6 +78,10 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
         return this._inPlanner();
     }
 
+    public get canDeleteDive(): boolean {
+        return !this.schedules.empty;
+    }
+
     // Register component's height with LayoutService
     ngAfterViewInit(): void {
         const element = this.mainMenuElement.nativeElement;
@@ -92,10 +96,6 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
             resizeObserver.disconnect();
             this.layoutService.mainMenuHeight = 0;
         });
-    }
-
-    public get canDeleteDive(): boolean {
-        return !this.schedules.empty;
     }
 
     public saveDefaults(): void {
@@ -123,7 +123,7 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
     }
 
     public shareDive(): void {
-        this.share.sharePlan();
+        void this.share.sharePlan();
     }
 
     public deleteDive(): void {

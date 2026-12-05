@@ -51,7 +51,7 @@ describe('WaypointsConverter', () => {
             ];
             const segments = WaypointsConverter.toSegments(duplicate, air, false);
             expect(segments.length).toBe(3);
-            expect(segments.every(s => s.duration > 0)).toBeTrue();
+            expect(segments.every(s => s.duration > 0)).toBe(true);
             expect(segments[1].mixId).toBe('mix-32-0');
         });
     });

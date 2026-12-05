@@ -31,14 +31,14 @@ describe('UddfXmlWriter', () => {
     const xml = UddfXmlWriter.write(doc);
 
     it('writes prolog and namespace', () => {
-        expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBeTrue();
+        expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
         expect(xml).toContain('xmlns="http://www.streit.cc/uddf/3.2/"');
         expect(xml).toContain('version="3.2.1"');
     });
 
     it('writes sections in compulsory order', () => {
         const order = ['<generator', '<diver', '<gasdefinitions', '<decomodel', '<profiledata'].map(t => xml.indexOf(t));
-        expect(order.every(i => i >= 0)).toBeTrue();
+        expect(order.every(i => i >= 0)).toBe(true);
         expect([...order].sort((a, b) => a - b)).toEqual(order);
     });
 

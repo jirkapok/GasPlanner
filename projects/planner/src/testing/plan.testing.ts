@@ -20,6 +20,7 @@ import { PreferencesStore } from '../app/shared/preferencesStore';
 import { Preferences } from '../app/shared/preferences';
 import { ReloadDispatcher } from '../app/shared/reloadDispatcher';
 import { ApplicationSettingsService } from '../app/shared/ApplicationSettings';
+import { CertificationsService } from '../app/shared/certifications.service';
 import { OptionsService } from '../app/shared/options.service';
 import { LanguageService } from '../app/shared/language.service';
 import { provideTestTranslate } from './translate-testing.helpers';
@@ -31,7 +32,7 @@ export const planTestProviders: (Provider | EnvironmentProviders)[] = [
     ViewSwitchService, WayPointsService, SubViewStorage, ViewStates,
     DiveSchedules, ManagedDiveSchedules, DelayedScheduleService,
     PreferencesStore, Preferences, ReloadDispatcher,
-    ApplicationSettingsService, OptionsService, MdbModalService,
+    ApplicationSettingsService, CertificationsService, OptionsService, MdbModalService,
     LanguageService, provideTestTranslate(), provideNoopAnimations(),
     provideHttpClient(withXhr()), provideHttpClientTesting()
 ];

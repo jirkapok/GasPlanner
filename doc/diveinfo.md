@@ -20,3 +20,14 @@ There are usually two types of oxygen toxicity considered:
 * Pulmonary oxygen toxicity (OTU): Pulmonary toxicity symptoms result from an inflammation that starts in the airways leading to the lungs and then spreads into the lungs (tracheobronchial tree). The symptoms appear in the upper chest region (substernal and carinal regions). This begins as a mild tickle on inhalation and progresses to frequent coughing. If breathing increased partial pressures of oxygen continues, patients experience a mild burning on inhalation along with uncontrollable coughing and occasional shortness of breath (dyspnea).
 
 See also [Oxygen toxicity at wiki](https://en.wikipedia.org/wiki/Oxygen_toxicity#Underwater). For both units there is a NOAA recommendation which our application follows. If any of these units reaches 80 % of its limit a warning is shown.
+
+## Certification limits
+
+If you select your diving certifications in [Settings](./settings.md), the calculated plan is checked against their limits and a warning is shown in the dive issues, when the plan exceeds them. The limits are only advisory: the plan is always calculated and never changed.
+
+* One selected diving certification has to cover the whole dive: maximum depth, decompression stops, decompression time and all bottom gases. Bottom gases may also be allowed by a selected gas only certification (e.g. Enriched Air Nitrox).
+* Decompression gases may be allowed by any of the selected certifications.
+* If the plan isn't covered, the warning lists the limits of the closest certification the plan exceeds, followed by decompression gases not allowed by any selected certification.
+* Decompression time is the total time of mandatory decompression stops, excluding the safety stop and the ascent between the stops.
+* Only limits verified from the agency standards are checked. Limits without a verified value are not checked.
+* GUE decompression time limits are "unadjusted decompression" values from GUE DecoPlanner, so they don't compare 1:1 with your gradient factors.

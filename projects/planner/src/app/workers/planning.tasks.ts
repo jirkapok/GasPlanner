@@ -5,7 +5,7 @@ import {
     RestingParameters, Segment, PlanFactory, ConsumptionOptions,
     Tank, ProfileTissues, CnsDailyCalculator, ConsumptionByGas,
     BreathingModel, BreathingModelFactory, DepthConverter, Options,
-    SurfaceIntervalParameters
+    SurfaceIntervalParameters, DiveFactsFactory
 } from 'scuba-physics';
 import {
     ProfileRequestDto, ProfileResultDto, ConsumptionRequestDto,
@@ -86,6 +86,9 @@ export class PlanningTasks {
         };
         const events = ProfileEvents.fromProfile(eventOptions);
         const eventsDto = DtoSerialization.fromEvents(events.items);
+        // plan contains only the user defined segments, the calculated profile starts with them
+        const diveFacts = DiveFactsFactory.fromProfile(originalProfile, task.plan.length,
+            statistics.ceilings, parameters.options);
 
         const profileTissues = new ProfileTissues();
         const lastTissues = DtoSerialization.toTissues(task.calculatedTissues);
@@ -108,7 +111,8 @@ export class PlanningTasks {
             offgasingStartDepth: offgasingStartDepth,
             ceilings: statistics.ceilings,
             tissues: DtoSerialization.packTissuesHistory(statistics.tissues),
-            tissueOverPressures: statistics.tissueOverPressures
+            tissueOverPressures: statistics.tissueOverPressures,
+            diveFacts: diveFacts
         };
     }
 

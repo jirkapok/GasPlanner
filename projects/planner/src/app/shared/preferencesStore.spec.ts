@@ -278,6 +278,20 @@ describe('PreferencesStore', () => {
                 expect(appSettings.stageTankReserve).toBeCloseTo(21, 1);
             }));
 
+        it('Certifications are loaded after save', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certifications = ['tdi.deco', 'tdi.advean'];
+                appSettings.hideBeyondCertifications = false;
+
+                sut.save();
+                appSettings.certifications = [];
+                appSettings.hideBeyondCertifications = true;
+                sut.load();
+
+                expect(appSettings.certifications).toEqual(['tdi.deco', 'tdi.advean']);
+                expect(appSettings.hideBeyondCertifications).toBe(false);
+            }));
+
         it('Air breaks loads saved values', () => {
             localStorage.clear();
 

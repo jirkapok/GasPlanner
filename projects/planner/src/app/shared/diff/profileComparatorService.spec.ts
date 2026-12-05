@@ -176,6 +176,21 @@ describe('ProfileComparatorService', () => {
             expect(sut.profileBIndex).toEqual(expectedA);
         });
 
+        it('Compares given profiles', () => {
+            sut.compare(0, 2);
+
+            expect(sut.profileAIndex).toEqual(0);
+            expect(sut.profileBIndex).toEqual(2);
+            expect(eventNoticedTimes).toEqual(3);
+        });
+
+        it('Compare ignores profiles out of range', () => {
+            sut.compare(0, 5);
+
+            expect(sut.profileAIndex).toEqual(expectedA);
+            expect(sut.profileBIndex).toEqual(expectedB);
+        });
+
         it('Remove selected profile A resets selection to first profile', () => {
             const added = schedules.add();
             sut.selectProfile(added.index -1);

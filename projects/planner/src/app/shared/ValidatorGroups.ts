@@ -119,6 +119,10 @@ export class ValidatorGroups {
     }
 
     // dynamic validation
+    public get required(): ValidatorFn[] {
+        return [required];
+    }
+
     public get tankPressure(): ValidatorFn[] {
         return [required, this.validateMinPressure(), this.validateMaxPressure()];
     }

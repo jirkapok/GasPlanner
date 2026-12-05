@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
-    NonNullableFormBuilder, FormGroup, Validators, FormControl, ReactiveFormsModule
+    NonNullableFormBuilder, FormGroup, FormControl, ReactiveFormsModule
 } from '@angular/forms';
 import { Location } from '@angular/common';
 import { faFlag } from '@fortawesome/free-regular-svg-icons';
@@ -104,14 +104,14 @@ export class AppSettingsComponent implements OnInit {
         // see also use method
 
         this.settingsForm = this.formBuilder.group({
-            imperialUnits: [this.units.imperialUnits, [Validators.required]],
+            imperialUnits: [this.units.imperialUnits, this.validators.required],
             maxDensity: [this.maxDensity, this.validators.maxDensity],
             primaryTankReserve: [this.primaryTankReserve, this.validators.tankPressure],
             stageTankReserve: [this.stageTankReserve, this.validators.tankPressure],
-            densityIgnored: [this.appSettings.densityIgnored, [Validators.required]],
-            icdIgnored: [this.appSettings.icdIgnored, [Validators.required]],
-            noDecoIgnored: [this.appSettings.noDecoIgnored, [Validators.required]],
-            missingAirBreak: [this.appSettings.missingAirBreakIgnored, [Validators.required]]
+            densityIgnored: [this.appSettings.densityIgnored, this.validators.required],
+            icdIgnored: [this.appSettings.icdIgnored, this.validators.required],
+            noDecoIgnored: [this.appSettings.noDecoIgnored, this.validators.required],
+            missingAirBreak: [this.appSettings.missingAirBreakIgnored, this.validators.required]
         });
     }
 

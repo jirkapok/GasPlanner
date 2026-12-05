@@ -85,7 +85,7 @@ export class UddfXmlWriter {
         if (dive.plannedProfile) {
             const planned = add(before, 'plannedprofile');
             planned.setAttribute('startmix', dive.plannedProfile[0]?.switchMix ?? '');
-            planned.setAttribute('startdivemode', 'opencircuit');
+            planned.setAttribute('startdivemode', dive.diveMode ?? 'opencircuit');
             UddfXmlWriter.writeWaypoints(planned, dive.plannedProfile, add, ref);
         }
 

@@ -68,6 +68,10 @@ describe('UddfXmlReader', () => {
             expect(dive.samples).toBeUndefined();
         });
 
+        it('reads dive mode', () => {
+            expect(dive.diveMode).toBe('opencircuit');
+        });
+
         it('reads surface interval', () => {
             expect(dive.surfaceInterval).toBe(3600);
         });

@@ -79,6 +79,7 @@ export class UddfXmlReader {
             UddfXmlReader.assign(dive, 'surfaceInterval', interval ? UddfXmlReader.number(interval, 'passedtime') : undefined);
             const planned = UddfXmlReader.child(before, 'plannedprofile');
             UddfXmlReader.assign(dive, 'plannedProfile', planned ? UddfXmlReader.readWaypoints(planned) : undefined);
+            UddfXmlReader.assign(dive, 'diveMode', planned?.getAttribute('startdivemode') ?? undefined);
         }
 
         const samples = UddfXmlReader.child(element, 'samples');

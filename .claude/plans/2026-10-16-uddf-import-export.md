@@ -122,13 +122,13 @@
 
 ### Task 9: Export service
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `shared/uddf/uddf-export.service.ts` + spec; register in `app.config.ts` `SERVICES`.
 
 **Interfaces — Produces:** `UddfExportService.exportSelected(): string`, `exportAll(): string`, `canExport: boolean` (all exported dives `profileCalculated` and no errors, D11). Uses `Preferences.toDiveFrom`, `DiveResults.profile`, `WaypointsConverter.fromSegments`, `UddfXmlWriter`.
 
-- [ ] Steps: specs on parsed output (one dive / all dives, mixes distinct, tank Pa/m³, GF link, surface interval `infinity` for first dive). Implement, test, lint, commit.
+- [x] Steps: specs on parsed output (one dive / all dives, mixes distinct, tank Pa/m³, GF link, surface interval `infinity` for first dive). Implement, test, lint, commit.
 
 ### Task 10: Import service
 

@@ -8,6 +8,7 @@ import { OptionsService } from '../../shared/options.service';
 import { UnitConversion } from '../../shared/UnitConversion';
 import { ValidatorGroups } from '../../shared/ValidatorGroups';
 import { OxygenDropDownComponent } from './oxygen-dropdown.component';
+import { StandardGases } from 'scuba-physics';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
 
@@ -70,6 +71,19 @@ describe('Oxygen DropDown component', () => {
             it('Shows nitrox oxygen range label', () => {
                 expect(component.o2RangeLabel).toEqual('21 - 100 %');
             });
+        });
+    });
+
+    describe('Provided gas names', () => {
+        it('uses provided gas names instead of defaults', () => {
+            component.gasNames = ['Air', 'EAN32'];
+            expect(component.standardGases).toEqual(['Air', 'EAN32']);
+        });
+
+        it('defaults to nitrox names without gas names', () => {
+            component.gasNames = undefined;
+            component.showTrimixGases = false;
+            expect(component.standardGases).toEqual(StandardGases.nitroxNames());
         });
     });
 

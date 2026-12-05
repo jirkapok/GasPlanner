@@ -294,6 +294,19 @@ describe('Tanks Complex component', () => {
             }));
     });
 
+    it('Standard gases follow certifications', inject([ApplicationSettingsService],
+        (appSettings: ApplicationSettingsService) => {
+            appSettings.certifications = ['ssi.aow', 'ssi.ean40'];
+            fixture.detectChanges();
+            (fixture.debugElement.query(By.css('#o2Menu')).nativeElement as HTMLButtonElement).click();
+            fixture.detectChanges();
+            const gasItems = fixture.debugElement.queryAll(By.css('.dropdown-item'))
+                .map(e => (e.nativeElement as HTMLElement).textContent?.trim());
+            expect(gasItems).toContain('EAN32');
+            expect(gasItems).not.toContain('EAN50');
+            expect(gasItems).not.toContain('Trimix 18/45');
+        }));
+
     it('Assign tank template rebinds new size and working pressure', () => {
         fixture.detectChanges();
 

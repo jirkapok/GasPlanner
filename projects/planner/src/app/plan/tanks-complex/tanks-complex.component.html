@@ -114,7 +114,7 @@
                     <app-oxygen-dropdown [tank]="tanks[i]" id="o2Item-{{ i }}" (gasChange)="tankChanged(i)"
                       (standardGasApplied)="standardGasApplied(i)" [nitroxForm]="bound"
                       controlName="tankO2" [showBestMix]="false" [disabled]="isOxygen(i)"
-                    [showTrimixGases]="heliumVisible"></app-oxygen-dropdown>
+                    [showTrimixGases]="heliumVisible" [gasNames]="standardGases"></app-oxygen-dropdown>
                   </div>
                   @if (heliumVisible) {
                     <div class="col col-12 col-sm-6 m-0 pb-0 px-1 mt-2">
@@ -203,7 +203,7 @@
               [class.col-6]="!units.imperialUnits && !heliumVisible">
                       <app-oxygen-dropdown [tank]="tanks[i]" id="o2Item-{{ i }}" (gasChange)="tankChanged(i)"
                         (standardGasApplied)="standardGasApplied(i)" [nitroxForm]="bound" controlName="tankO2"
-                      [showBestMix]="false" [showTitle]="false" [showTrimixGases]="heliumVisible"
+                      [showBestMix]="false" [showTitle]="false" [showTrimixGases]="heliumVisible" [gasNames]="standardGases"
                       [disabled]="isOxygen(i)"></app-oxygen-dropdown>
                     </div>
                     @if (heliumVisible) {

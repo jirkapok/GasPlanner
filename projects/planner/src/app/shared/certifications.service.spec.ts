@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { GasNames, StandardGases } from 'scuba-physics';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { UnitConversion } from './UnitConversion';
 import { CertificationsService } from './certifications.service';
@@ -66,6 +67,52 @@ describe('CertificationsService', () => {
             expect(sut.hidingActive).toBe(true);
             appSettings.hideBeyondCertifications = false;
             expect(sut.hidingActive).toBe(false);
+        });
+    });
+
+    describe('Standard gases', () => {
+        let appSettings: ApplicationSettingsService;
+
+        beforeEach(() => {
+            appSettings = TestBed.inject(ApplicationSettingsService);
+        });
+
+        it('all names without certifications', () => {
+            expect(sut.standardGases(true)).toEqual(StandardGases.allNames());
+            expect(sut.standardGases(false)).toEqual(StandardGases.nitroxNames());
+        });
+
+        it('air only certification keeps only air', () => {
+            appSettings.certifications = ['ssi.ow'];
+            expect(sut.standardGases(false)).toEqual([GasNames.airName]);
+        });
+
+        it('max O2 40 % drops EAN50 and oxygen', () => {
+            appSettings.certifications = ['ssi.aow', 'ssi.ean40'];
+            const names = sut.standardGases(false);
+            expect(names).toContain('EAN32');
+            expect(names).not.toContain('EAN50');
+            expect(names).not.toContain(GasNames.oxygenName);
+        });
+
+        it('normoxic trimix cert drops hypoxic mixes', () => {
+            appSettings.certifications = ['tdi.trimix'];
+            const names = sut.standardGases(true);
+            expect(names).toContain('Trimix 18/45');
+            expect(names).not.toContain('Trimix 15/55');
+        });
+
+        it('hide switch off keeps all names', () => {
+            appSettings.certifications = ['ssi.ow'];
+            appSettings.hideBeyondCertifications = false;
+            expect(sut.standardGases(true)).toEqual(StandardGases.allNames());
+        });
+
+        it('returns the same list until certifications change', () => {
+            const first = sut.standardGases(false);
+            expect(sut.standardGases(false)).toBe(first);
+            appSettings.certifications = ['ssi.ow'];
+            expect(sut.standardGases(false)).not.toBe(first);
         });
     });
 });

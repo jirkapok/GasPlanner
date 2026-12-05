@@ -2705,7 +2705,7 @@ git commit -m "feat: #67 hide helium inputs beyond certifications"
 
 ### Task 12: Filter standard gases beyond certifications (planner)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §7 rows `minO2`, `maxO2`, `maxO2 === 0.21` (D12): the standard-gas dropdown lists only gases some
 selected cert allows; the O2 input stays visible and unclamped.
@@ -2723,7 +2723,7 @@ selected cert allows; the O2 input stays visible and unclamped.
   `OxygenDropDownComponent` / `OxygenComponent` `@Input() gasNames?: string[]` (when set, replaces the default list).
   Calculators don't pass `gasNames`, so they stay unfiltered (spec §7).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Service (append to `certifications.service.spec.ts`):
 
@@ -2793,12 +2793,12 @@ Tanks simple (append to `tanks-simple.component.spec.ts`, add `CertificationsSer
         }));
 ```
 
-- [ ] **Step 2: Run to verify failure**
+- [x] **Step 2: Run to verify failure**
 
 Run: `$NPM run build-lib && $NPM exec -- ng test --project planner --browsers=ChromeHeadless --no-watch --include='**/{certifications.service,oxygen-dropdown.component,tanks-simple.component}.spec.ts'`
 Expected: FAIL — `standardGases` / `gasNames` missing.
 
-- [ ] **Step 3: Service**
+- [x] **Step 3: Service**
 
 ```ts
     public standardGases(showTrimix: boolean): string[] {
@@ -2817,7 +2817,7 @@ Expected: FAIL — `standardGases` / `gasNames` missing.
 
 (`Gas` exposes `fO2`/`fHe`, so it satisfies `GasFraction` structurally.)
 
-- [ ] **Step 4: Dropdown + oxygen** — `OxygenDropDownComponent`:
+- [x] **Step 4: Dropdown + oxygen** — `OxygenDropDownComponent`:
 
 ```ts
     /** When set, replaces the default standard gas list (filtered by certifications) */
@@ -2839,18 +2839,18 @@ Expected: FAIL — `standardGases` / `gasNames` missing.
 `OxygenComponent`: `@Input() public gasNames?: string[];` and in its template add `[gasNames]="gasNames"` to
 `app-oxygen-dropdown`.
 
-- [ ] **Step 5: Plan components**
+- [x] **Step 5: Plan components**
   - `TanksComplexComponent`: `public get standardGases(): string[] { return this.certifications.standardGases(this.heliumVisible); }`
     and `[gasNames]="standardGases"` on both `app-oxygen-dropdown` usages.
   - `TanksSimpleComponent`: inject `private certifications: CertificationsService`,
     `public get standardGases(): string[] { return this.certifications.standardGases(false); }`, and
     `[gasNames]="standardGases"` on `<app-oxygen …>` in `tanks-simple.component.html`.
 
-- [ ] **Step 6: Run tests** — Step 2 command, `$NPM run test-ci` (add `CertificationsService` to providers of
+- [x] **Step 6: Run tests** — Step 2 command, `$NPM run test-ci` (add `CertificationsService` to providers of
   any newly failing spec, e.g. dashboard/plan tabs that render tanks), `$NPM run lint`. Expected: PASS. Manual check via
   `$NPM start`: SSI OW selected → dropdown shows only Air; switch off → full list; NDL calculator unchanged.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add projects/planner/src/app

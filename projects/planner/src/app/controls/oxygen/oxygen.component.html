@@ -1,7 +1,7 @@
 <ng-container [formGroup]="nitroxForm">
     <app-oxygen-dropdown [showBestMix]="showBestMix" [controlName]="controlName" [nitroxForm]="nitroxForm"
         (gasChange)="gasChange.emit($event)" (standardGasApplied)="standardGasApplied.emit($event)"
-        (assignBestMix)="fireAssignBestMix()" [tank]="tank" #oxygenDropdown />
+        (assignBestMix)="fireAssignBestMix()" [tank]="tank" [gasNames]="gasNames" #oxygenDropdown />
     <app-gaslabel [tank]="tank" [toxicity]="toxicity"
         [class.invisible]="oxygenDropdown.gasO2Invalid"></app-gaslabel>
 </ng-container>

@@ -1,10 +1,16 @@
-import { Injectable } from '@angular/core';
-import { Capabilities, CertificationCatalog, EffectiveCapabilities } from 'scuba-physics';
+import { computed, Injectable } from '@angular/core';
+import {
+    Capabilities, CertificationCatalog, EffectiveCapabilities, StandardGases
+} from 'scuba-physics';
 import { ApplicationSettingsService } from './ApplicationSettings';
 
 /** UI side of certifications: selection helpers and capabilities for hiding. */
 @Injectable()
 export class CertificationsService {
+    /** Same list instance until certifications change, because it is bound to the gas dropdown input */
+    private readonly _allGases = computed(() => this.allowedGases(StandardGases.allNames()));
+    private readonly _nitroxGases = computed(() => this.allowedGases(StandardGases.nitroxNames()));
+
     constructor(private appSettings: ApplicationSettingsService) {
     }
 
@@ -35,5 +41,22 @@ export class CertificationsService {
         }
 
         return this.capabilities.heliumAllowed;
+    }
+
+    /** Standard gas names allowed by at least one selected certification */
+    public standardGases(showTrimix: boolean): string[] {
+        return showTrimix ? this._allGases() : this._nitroxGases();
+    }
+
+    private allowedGases(names: string[]): string[] {
+        if (!this.hidingActive) {
+            return names;
+        }
+
+        const capabilities = this.capabilities;
+        return names.filter(name => {
+            const gas = StandardGases.byName(name);
+            return gas !== null && EffectiveCapabilities.allowsGas(capabilities, gas);
+        });
     }
 }

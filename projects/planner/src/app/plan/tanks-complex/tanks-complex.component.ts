@@ -123,6 +123,11 @@ export class TanksComplexComponent extends Streamed implements OnInit {
         return this.certifications.showHelium(this.tanks);
     }
 
+    /** Standard gases allowed by certifications */
+    public get standardGases(): string[] {
+        return this.certifications.standardGases(this.heliumVisible);
+    }
+
     /** Help of the currently shown tab */
     public get helpDocument(): string {
         return this.rebreatherTab ? 'rebreather' : 'tanks';

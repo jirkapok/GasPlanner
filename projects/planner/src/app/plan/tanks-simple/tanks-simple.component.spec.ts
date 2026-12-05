@@ -28,6 +28,9 @@ import { provideTestTranslate } from '../../../testing/translate-testing.helpers
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { planTestProviders } from '../../../testing/plan.testing';
 import { SettingsNormalizationService } from '../../shared/settings-normalization.service';
+import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
+import { CertificationsService } from '../../shared/certifications.service';
+import { GasNames } from 'scuba-physics';
 
 export class SimpleTanksPage {
     constructor(private fixture: ComponentFixture<TanksSimpleComponent>) { }
@@ -69,7 +72,8 @@ describe('Tanks Simple component', () => {
                 ValidatorGroups, PreferencesStore, Preferences,
                 DecimalPipe, ViewSwitchService, WayPointsService,
                 SubViewStorage, ViewStates, ReloadDispatcher,
-                MdbModalService, LanguageService, provideTestTranslate()
+                MdbModalService, LanguageService, provideTestTranslate(),
+                ApplicationSettingsService, CertificationsService
             ],
             imports: [
                 ReactiveFormsModule, TankSizeComponent,
@@ -155,6 +159,12 @@ describe('Tanks Simple component', () => {
         expect(component.firstTank.o2).toBe(35);
     });
 
+    it('standard gas list follows certifications', inject([ApplicationSettingsService],
+        (appSettings: ApplicationSettingsService) => {
+            appSettings.certifications = ['ssi.ow'];
+            expect(component.standardGases).toEqual([GasNames.airName]);
+        }));
+
     describe('Imperial units', () => {
         it('adjusts sac', inject([UnitConversion],
             (units: UnitConversion) => {
@@ -166,6 +176,28 @@ describe('Tanks Simple component', () => {
 });
 
 describe('Tanks Simple component OnPush', () => {
+    it('renders standard gases of certifications changed outside the component', async () => {
+        TestBed.configureTestingModule({
+            providers: planTestProviders,
+            imports: [ReactiveFormsModule, TanksSimpleComponent]
+        });
+        const fixture = await renderOnPush(TanksSimpleComponent);
+        const element = fixture.nativeElement as HTMLElement;
+        // the opened menu is moved to an overlay outside of the component
+        const gasItems = (): string[] => Array.from(document.querySelectorAll('.dropdown-item'))
+            .map(e => e.textContent?.trim() ?? '');
+        (element.querySelector('#o2Menu') as HTMLButtonElement).click();
+        await fixture.whenStable();
+        expect(gasItems()).toContain('EAN32');
+
+        TestBed.inject(ApplicationSettingsService).certifications = ['ssi.ow'];
+        await fixture.whenStable();
+
+        expect(gasItems()).toContain(GasNames.airName);
+        expect(gasItems()).not.toContain('EAN32');
+    });
+
+
     it('renders tank of the dive selected outside the component', async () => {
         TestBed.configureTestingModule({
             providers: planTestProviders,

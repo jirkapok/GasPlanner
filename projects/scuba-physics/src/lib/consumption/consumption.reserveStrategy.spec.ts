@@ -6,7 +6,7 @@ import { ConsumptionOptions, ReserveRules, ReserveStrategy } from './consumption
 import { ConsumptionByGas } from './consumptionByGas';
 import { Diver } from './Diver';
 import { DepthConverter } from '../physics/depth-converter';
-import { OptionExtensions } from '../algorithm/Options.spec';
+import { OptionExtensions } from '../algorithm/Options.testing';
 import { OpenCircuitBreathing } from '../ccr/BreathingModel';
 import { Salinity } from '../physics/pressure-converter';
 import { SafetyStop } from '../algorithm/Options';

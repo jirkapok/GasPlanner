@@ -252,19 +252,19 @@ describe('PlannerService', () => {
 
         it('All usable hides turn pressure', () => {
             calculateWith(ReserveStrategy.all);
-            expect(dive.needsReturn).toBeFalse();
+            expect(dive.needsReturn).toBe(false);
             expect(tanksService.firstTank.tank.reserve).toEqual(77);
         });
 
         it('Half usable shows turn pressure with rock bottom reserve', () => {
             calculateWith(ReserveStrategy.half);
-            expect(dive.needsReturn).toBeTrue();
+            expect(dive.needsReturn).toBe(true);
             expect(tanksService.firstTank.tank.reserve).toEqual(77);
         });
 
         it('Thirds usable adds third of gas above rock bottom to reserve', () => {
             calculateWith(ReserveStrategy.third);
-            expect(dive.needsReturn).toBeTrue();
+            expect(dive.needsReturn).toBe(true);
             // 77 + (200 - 77) / 3 = 118 bar in ideal gas, the rule is applied to real gas volumes
             expect(tanksService.firstTank.tank.reserve).toEqual(116);
             expect(dive.consumedGases[0].reserve).toBeGreaterThan(0);

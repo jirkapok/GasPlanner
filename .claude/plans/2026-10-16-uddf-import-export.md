@@ -160,11 +160,11 @@
 
 ### Task 13: E2E happy path
 
-- [ ] Status
+- [x] Status
 
 **Files:** Create `e2e/uddfImport.spec.ts`.
 
-- [ ] Steps: `/` → Dive menu → Import (setInputFiles with one-plan fixture) → 2 dives → `/diff` shows chart + table. Run `npm run e2e`, commit.
+- [x] Steps: `/` → Dive menu → Import (setInputFiles with one-plan fixture) → 2 dives → `/diff` shows chart + table. Run `npm run e2e`, commit.
 
 ### Task 14: XSD check of `applicationdata` (D7, AS4)
 

@@ -21,6 +21,9 @@
     "saveAsDefault": "Save as default",
     "loadDefault": "Load default",
     "share": "Share",
+    "exportUddf": "Export dive (UDDF)",
+    "exportAllUddf": "Export all dives (UDDF)",
+    "importUddf": "Import UDDF…",
     "delete": "Delete",
     "settings": "Settings",
     "compareDives": "Compare dives",
@@ -629,5 +632,26 @@
     "title": "Dive plan QR code",
     "close": "Close",
     "qrCode": "QR code with link to the dive plan"
+  },
+  "uddf": {
+    "importTitle": "UDDF import",
+    "imported": "Imported dives: {{count}}",
+    "diveLine": "Dive {{dive}}:",
+    "notUddf": "Not a UDDF file.",
+    "noDives": "File contains no dives.",
+    "fileTooLarge": "File too large.",
+    "readFailed": "The file could not be read.",
+    "logNotSupported": "Importing recorded dive logs is not supported yet.",
+    "noProfile": "The dive has no profile.",
+    "unsupportedDiveMode": "Only open circuit dives are supported.",
+    "brokenReference": "The dive refers to a gas mix, which is not defined in the file.",
+    "invalidMix": "A gas mix contains more than 100 % of oxygen and helium.",
+    "invalidDive": "The dive is out of the planner limits.",
+    "corruptApplicationData": "Dugong data of the dive are damaged, the dive was imported from standard UDDF values.",
+    "percentFraction": "Gas content was written in percent and was converted.",
+    "tankWithoutMix": "A tank without gas was assigned to a gas used by the profile.",
+    "tankDropped": "A tank without gas was ignored.",
+    "mixWithoutTank": "A tank with default size and pressure was added for a gas without tank.",
+    "tankPressureMissing": "A tank without start pressure got the default pressure."
   }
 }

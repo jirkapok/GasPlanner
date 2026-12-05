@@ -3,7 +3,7 @@
     "calculators": "Kalkulačky", "planner": "Plánovač", "rmvSac": "RMV/SAC", "nitrox": "Nitrox",
     "gasProperties": "Vlastnosti plynu", "altitude": "Nadmořská výška", "weight": "Zátěž", "ndlTable": "Tabulka NDL",
     "cylinderBalancing": "Vyvážení lahví", "gasBlender": "Míchání plynů", "dive": "Ponor", "clone": "Duplikovat", "deeper": "+5 m/15ft", "deeperTitle": "Prohloubit nejhlubší úsek o +5 m", "longer": "+5 min", "longerTitle": "Prodloužit čas v hloubce o +5 minut", "deeperAndLonger": "+5 min, +5 m/15ft", "deeperAndLongerTitle": "Přidat +5 min a +5 m k nejhlubšímu úseku",
-    "saveAsDefault": "Uložit jako výchozí", "loadDefault": "Načíst výchozí", "share": "Sdílet", "delete": "Smazat",
+    "saveAsDefault": "Uložit jako výchozí", "loadDefault": "Načíst výchozí", "share": "Sdílet", "exportUddf": "Export dive (UDDF)", "exportAllUddf": "Export all dives (UDDF)", "importUddf": "Import UDDF…", "delete": "Smazat",
     "settings": "Nastavení", "compareDives": "Porovnat ponory", "standardGases": "Standardní směsi", "help": "Nápověda",
     "learn": "Výuka", "about": "O aplikaci", "toggleNavigation": "Přepnout navigaci"
   },
@@ -240,5 +240,14 @@
     "title": "QR kód plánu ponoru",
     "close": "Zavřít",
     "qrCode": "QR kód s odkazem na plán ponoru"
+  },
+  "uddf": {
+    "importTitle": "UDDF import", "imported": "Imported dives: {{count}}", "diveLine": "Dive {{dive}}:",
+    "notUddf": "Not a UDDF file.", "noDives": "File contains no dives.", "fileTooLarge": "File too large.",
+    "readFailed": "The file could not be read.", "logNotSupported": "Importing recorded dive logs is not supported yet.", "noProfile": "The dive has no profile.",
+    "unsupportedDiveMode": "Only open circuit dives are supported.", "brokenReference": "The dive refers to a gas mix, which is not defined in the file.", "invalidMix": "A gas mix contains more than 100 % of oxygen and helium.",
+    "invalidDive": "The dive is out of the planner limits.", "corruptApplicationData": "Dugong data of the dive are damaged, the dive was imported from standard UDDF values.", "percentFraction": "Gas content was written in percent and was converted.",
+    "tankWithoutMix": "A tank without gas was assigned to a gas used by the profile.", "tankDropped": "A tank without gas was ignored.", "mixWithoutTank": "A tank with default size and pressure was added for a gas without tank.",
+    "tankPressureMissing": "A tank without start pressure got the default pressure."
   }
 }

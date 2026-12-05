@@ -3,7 +3,7 @@
     "calculators": "Calculatrices", "planner": "Planificateur", "rmvSac": "RMV/SAC", "nitrox": "Nitrox",
     "gasProperties": "Propriétés du gaz", "altitude": "Altitude", "weight": "Poids", "ndlTable": "Table NDL",
     "cylinderBalancing": "Équilibrage des blocs", "gasBlender": "Mélangeur de gaz", "dive": "Plongée", "clone": "Cloner", "deeper": "+5 m/15ft", "deeperTitle": "Ajouter +5 m au segment le plus profond", "longer": "+5 min", "longerTitle": "Prolonger le temps au fond de +5 minutes", "deeperAndLonger": "+5 min, +5 m/15ft", "deeperAndLongerTitle": "Ajouter +5 min et +5 m au segment le plus profond",
-    "saveAsDefault": "Enregistrer par défaut", "loadDefault": "Charger par défaut", "share": "Partager", "delete": "Supprimer",
+    "saveAsDefault": "Enregistrer par défaut", "loadDefault": "Charger par défaut", "share": "Partager", "exportUddf": "Export dive (UDDF)", "exportAllUddf": "Export all dives (UDDF)", "importUddf": "Import UDDF…", "delete": "Supprimer",
     "settings": "Paramètres", "compareDives": "Comparer les plongées", "standardGases": "Gaz standards", "help": "Aide",
     "learn": "Apprendre", "about": "À propos", "toggleNavigation": "Afficher/masquer la navigation"
   },
@@ -240,5 +240,14 @@
     "title": "QR code du plan de plongée",
     "close": "Fermer",
     "qrCode": "QR code avec lien vers le plan de plongée"
+  },
+  "uddf": {
+    "importTitle": "UDDF import", "imported": "Imported dives: {{count}}", "diveLine": "Dive {{dive}}:",
+    "notUddf": "Not a UDDF file.", "noDives": "File contains no dives.", "fileTooLarge": "File too large.",
+    "readFailed": "The file could not be read.", "logNotSupported": "Importing recorded dive logs is not supported yet.", "noProfile": "The dive has no profile.",
+    "unsupportedDiveMode": "Only open circuit dives are supported.", "brokenReference": "The dive refers to a gas mix, which is not defined in the file.", "invalidMix": "A gas mix contains more than 100 % of oxygen and helium.",
+    "invalidDive": "The dive is out of the planner limits.", "corruptApplicationData": "Dugong data of the dive are damaged, the dive was imported from standard UDDF values.", "percentFraction": "Gas content was written in percent and was converted.",
+    "tankWithoutMix": "A tank without gas was assigned to a gas used by the profile.", "tankDropped": "A tank without gas was ignored.", "mixWithoutTank": "A tank with default size and pressure was added for a gas without tank.",
+    "tankPressureMissing": "A tank without start pressure got the default pressure."
   }
 }

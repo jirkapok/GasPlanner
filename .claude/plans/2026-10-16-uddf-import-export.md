@@ -152,11 +152,11 @@
 
 ### Task 12: Menu items, report toast, i18n
 
-- [ ] Status
+- [x] Status
 
 **Files:** Modify `mainmenu.component.html/.ts` (+spec), `assets/i18n/*.json`.
 
-- [ ] Steps: component spec — items present, export-all hidden with one dive, import input calls service; add keys to all locales; implement thin handlers; test, lint, commit.
+- [x] Steps: component spec — items present, export-all hidden with one dive, import input calls service; add keys to all locales; implement thin handlers; test, lint, commit.
 
 ### Task 13: E2E happy path
 

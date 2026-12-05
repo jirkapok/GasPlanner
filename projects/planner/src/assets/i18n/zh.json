@@ -3,7 +3,7 @@
     "calculators": "计算器", "planner": "计划", "rmvSac": "RMV/SAC", "nitrox": "氮氧",
     "gasProperties": "气体属性", "altitude": "海拔", "weight": "配重", "ndlTable": "NDL表",
     "cylinderBalancing": "气瓶平衡", "gasBlender": "气体混合", "dive": "潜水", "clone": "克隆", "deeper": "+5 米/15 英尺", "deeperTitle": "将最深段增加 5 米", "longer": "+5 分钟", "longerTitle": "将水底时间延长 5 分钟", "deeperAndLonger": "+5 分钟, +5 米/15 英尺", "deeperAndLongerTitle": "将最深段增加 5 分钟和 5 米",
-    "saveAsDefault": "保存为默认", "loadDefault": "加载默认", "share": "分享", "delete": "删除",
+    "saveAsDefault": "保存为默认", "loadDefault": "加载默认", "share": "分享", "exportUddf": "Export dive (UDDF)", "exportAllUddf": "Export all dives (UDDF)", "importUddf": "Import UDDF…", "delete": "删除",
     "settings": "设置", "compareDives": "比较潜水", "standardGases": "标准气体", "help": "帮助",
     "learn": "学习", "about": "关于", "toggleNavigation": "切换导航"
   },
@@ -240,5 +240,14 @@
     "title": "潜水计划二维码",
     "close": "关闭",
     "qrCode": "包含潜水计划链接的二维码"
+  },
+  "uddf": {
+    "importTitle": "UDDF import", "imported": "Imported dives: {{count}}", "diveLine": "Dive {{dive}}:",
+    "notUddf": "Not a UDDF file.", "noDives": "File contains no dives.", "fileTooLarge": "File too large.",
+    "readFailed": "The file could not be read.", "logNotSupported": "Importing recorded dive logs is not supported yet.", "noProfile": "The dive has no profile.",
+    "unsupportedDiveMode": "Only open circuit dives are supported.", "brokenReference": "The dive refers to a gas mix, which is not defined in the file.", "invalidMix": "A gas mix contains more than 100 % of oxygen and helium.",
+    "invalidDive": "The dive is out of the planner limits.", "corruptApplicationData": "Dugong data of the dive are damaged, the dive was imported from standard UDDF values.", "percentFraction": "Gas content was written in percent and was converted.",
+    "tankWithoutMix": "A tank without gas was assigned to a gas used by the profile.", "tankDropped": "A tank without gas was ignored.", "mixWithoutTank": "A tank with default size and pressure was added for a gas without tank.",
+    "tankPressureMissing": "A tank without start pressure got the default pressure."
   }
 }

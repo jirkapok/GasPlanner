@@ -161,6 +161,7 @@ export class PlannerService extends Streamed {
         const filteredEvents = this.ignoredIssues.filterIgnored(events.items)
             .map(e => new BoundEvent(this.units, e));
         const density = DtoSerialization.toDensity(diveInfoResult.density);
+        diveResult.updateDiveFacts(diveInfoResult.diveFacts);
         diveResult.updateDiveInfo(
             diveInfoResult.noDeco,
             dive.depths.notEnoughTime,

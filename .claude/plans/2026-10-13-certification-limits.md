@@ -1572,7 +1572,7 @@ git commit -m "feat(scuba-physics): #67 certification capabilities for ui hiding
 
 ### Task 6: Dive facts through the diveInfo worker into DiveResults (planner)
 
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Modify: `projects/planner/src/app/shared/serialization.model.ts` (`DiveInfoResultDto`)
@@ -1590,7 +1590,7 @@ and the browser worker serialises the same plain object (`DiveFacts` contains on
 - Produces: `DiveInfoResultDto.diveFacts: DiveFactsDto` where `export type DiveFactsDto = DiveFacts;`;
   `DiveResults.diveFacts: DiveFacts | undefined`; `DiveResults.updateDiveFacts(facts: DiveFacts): void`.
 
-- [ ] **Step 1: Write the failing test** — append inside `describe('PlannerService')` in `planner.service.spec.ts`
+- [x] **Step 1: Write the failing test** — append inside `describe('PlannerService')` in `planner.service.spec.ts`
   (the shared `beforeEach` plans 30 m with safety stop and calls `planner.calculate(1)`):
 
 ```ts
@@ -1616,12 +1616,12 @@ and the browser worker serialises the same plain object (`DiveFacts` contains on
 (If `depthsService.planDuration` has no setter in upstream, use the setter the existing specs use for bottom time —
 `grep -n "planDuration\|assignDuration" projects/planner/src/app/shared/depths.service.ts`.)
 
-- [ ] **Step 2: Run to verify failure**
+- [x] **Step 2: Run to verify failure**
 
 Run: `$NPM run build-lib && $NPM exec -- ng test --project planner --browsers=ChromeHeadless --no-watch --include='**/shared/planner.service.spec.ts'`
 Expected: compilation FAIL — `Property 'diveFacts' does not exist on type 'DiveResults'`.
 
-- [ ] **Step 3: DTO** — in `serialization.model.ts` add `DiveFacts` to the `scuba-physics` import and:
+- [x] **Step 3: DTO** — in `serialization.model.ts` add `DiveFacts` to the `scuba-physics` import and:
 
 ```ts
 /** Plain data, safe to pass through the worker boundary as is */
@@ -1635,7 +1635,7 @@ and in `DiveInfoResultDto` add the field:
     diveFacts: DiveFactsDto;
 ```
 
-- [ ] **Step 4: Worker** — in `PlanningTasks.diveInfo` (`planning.tasks.ts`) add `DiveFactsFactory` to the
+- [x] **Step 4: Worker** — in `PlanningTasks.diveInfo` (`planning.tasks.ts`) add `DiveFactsFactory` to the
   `scuba-physics` import, after `const events = …`:
 
 ```ts
@@ -1646,7 +1646,7 @@ and in `DiveInfoResultDto` add the field:
 
 and add `diveFacts: diveFacts` to the returned object.
 
-- [ ] **Step 5: DiveResults** — in `diveresults.ts` add `DiveFacts` to the import, a field, getter and updater:
+- [x] **Step 5: DiveResults** — in `diveresults.ts` add `DiveFacts` to the import, a field, getter and updater:
 
 ```ts
     private _diveFacts?: DiveFacts;
@@ -1663,16 +1663,16 @@ and add `diveFacts: diveFacts` to the returned object.
 
 In `emptyDiveInfo()` reset `this._diveFacts = undefined;`.
 
-- [ ] **Step 6: PlannerService** — in `finishDiveInfo`, before `diveResult.updateDiveInfo(`:
+- [x] **Step 6: PlannerService** — in `finishDiveInfo`, before `diveResult.updateDiveInfo(`:
 
 ```ts
         diveResult.updateDiveFacts(diveInfoResult.diveFacts);
 ```
 
-- [ ] **Step 7: Run tests** — Step 2 command, then `$NPM run test-ci`, `$NPM run lint`. Expected: PASS, no new lint
+- [x] **Step 7: Run tests** — Step 2 command, then `$NPM run test-ci`, `$NPM run lint`. Expected: PASS, no new lint
   problems.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add projects/planner/src/app

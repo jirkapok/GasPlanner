@@ -245,6 +245,11 @@ export class TankBound implements IGasContent, ITankSize {
         return this.tank.hasReserve;
     }
 
+    /** Included in the calculation, see Tank.enabled */
+    public get enabled(): boolean {
+        return this.tank.enabled;
+    }
+
     public get label(): string {
         const volume = Precision.round(this.size, 1);
         const startPressure = Precision.round(this.startPressure, 1);
@@ -304,6 +309,11 @@ export class TankBound implements IGasContent, ITankSize {
         }
 
         this._workingPressureBars = newValue;
+        this.changed();
+    }
+
+    public set enabled(newValue: boolean) {
+        this._tank.enabled = newValue;
         this.changed();
     }
 

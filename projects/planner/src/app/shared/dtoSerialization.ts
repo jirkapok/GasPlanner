@@ -26,6 +26,7 @@ export class DtoSerialization {
             converted.gas.fHe = tank.gas.fHe;
             // design gap, changing content of the gas does not fix the volumes
             converted.startPressure = tank.startPressure;
+            converted.enabled = tank.enabled !== false;
             result.push(converted);
         });
 
@@ -42,7 +43,8 @@ export class DtoSerialization {
                 size: tank.size,
                 workPressure: t.workingPressureBars,
                 startPressure: tank.startPressure,
-                gas: DtoSerialization.fromGas(tank.gas)
+                gas: DtoSerialization.fromGas(tank.gas),
+                enabled: tank.enabled
             };
             result.push(serialized);
         });

@@ -216,6 +216,8 @@ export interface TankDto {
     workPressure: number;
     startPressure: number;
     gas: GasDto;
+    /** Missing value means enabled, to keep older stored data compatible */
+    enabled?: boolean;
 }
 
 export interface SegmentDto {

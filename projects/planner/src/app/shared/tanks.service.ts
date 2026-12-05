@@ -54,6 +54,16 @@ export class TanksService {
             .value();
     }
 
+    /** Tanks included in the calculation */
+    public get enabledTanks(): TankBound[] {
+        return this._tanks().filter(t => t.enabled);
+    }
+
+    /** Algorithm tanks included in the calculation */
+    public get enabledTankData(): Tank[] {
+        return Tanks.enabled(this.tankData);
+    }
+
     public addTank(): void {
         const defaultTanks = this.units.defaults.tanks;
         this.addTankBy(defaultTanks.stage.size, defaultTanks.stage.workingPressure);
@@ -76,6 +86,25 @@ export class TanksService {
     }
 
     /**
+     * Only optional tanks not used in the plan can be disabled. First tank and rebreather tanks are always used.
+     * Already disabled tank can always be enabled again.
+     * @param usedTanks tanks referenced by the planned depths segments
+     */
+    public canDisable(tank: TankBound, circuit: CircuitType, usedTanks: Tank[]): boolean {
+        if (!tank.enabled) {
+            return true;
+        }
+
+        const isFirst = this._tanks().indexOf(tank) === 0;
+        return !isFirst && this.canRemove(tank, circuit) && !usedTanks.includes(tank.algorithmTank);
+    }
+
+    public setEnabled(tank: TankBound, enabled: boolean): void {
+        tank.enabled = enabled;
+        this.dispatcher.sendTankChanged();
+    }
+
+    /**
      * Ensures the second tank is oxygen without overwriting any existing tank.
      * Existing oxygen tank is moved to the second position, otherwise new oxygen tank is inserted.
      */
@@ -93,6 +122,9 @@ export class TanksService {
 
             tanks.splice(oxygenIndex, 0, oxygen);
         }
+
+        // the loop is always breathed, so its tanks can't stay excluded from the calculation
+        tanks.slice(0, oxygenIndex + 1).forEach(t => t.enabled = true);
 
         this._tanks.set(tanks);
         this.renumberIds();

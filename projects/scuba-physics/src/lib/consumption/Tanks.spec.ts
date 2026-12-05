@@ -1,4 +1,4 @@
-import { Tank } from './Tanks';
+import { Tank, Tanks } from './Tanks';
 import { StandardGases } from '../gases/StandardGases';
 
 describe('Tank', () => {
@@ -6,6 +6,28 @@ describe('Tank', () => {
 
     beforeEach(() => {
         tank = Tank.createDefault();
+    });
+
+    describe('Enabled', () => {
+        it('New tank is enabled', () => {
+            expect(tank.enabled).toBe(true);
+        });
+
+        it('Load from copies enabled', () => {
+            const source = Tank.createDefault();
+            source.enabled = false;
+            tank.loadFrom(source);
+            expect(tank.enabled).toBe(false);
+        });
+
+        it('Filters only enabled tanks keeping ids', () => {
+            const second = Tank.createDefault();
+            second.id = 2;
+            second.enabled = false;
+            const third = Tank.createDefault();
+            third.id = 3;
+            expect(Tanks.enabled([tank, second, third])).toEqual([tank, third]);
+        });
     });
 
     describe('Gas content precision', () => {

@@ -94,6 +94,13 @@ describe('Depths Complex Component', () => {
         complexPage = new ComplexDepthsPage(fixture);
     });
 
+    it('Offers only enabled tanks', () => {
+        const tanks = TestBed.inject(DiveSchedules).selected.tanksService;
+        tanks.addTank();
+        tanks.setEnabled(tanks.tanks[1], false);
+        expect(fixture.componentInstance.tanks.length).toBe(1);
+    });
+
     it('Switch to simple view', () => {
         fixture.detectChanges();
         complexPage.durationInput(1).value = '20';

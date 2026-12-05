@@ -151,6 +151,63 @@ describe('Tanks Complex component', () => {
         expect(complexPage.removeButtons()).toBe(2);
     });
 
+    it('Checkbox disables unused tank', () => {
+        fixture.detectChanges();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+        checkbox.click();
+
+        expect(component.tanks[1].tank.enabled).toBe(false);
+    });
+
+    it('First tank checkbox is disabled', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-0')).nativeElement as HTMLInputElement;
+        expect(checkbox.disabled).toBe(true);
+    });
+
+    describe('Disabled tank', () => {
+        beforeEach(() => {
+            fixture.detectChanges();
+            component.addTank();
+            fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+            fixture.detectChanges();
+            const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+            checkbox.click();
+            fixture.detectChanges();
+        });
+
+        it('Has disabled inputs', () => {
+            expect(complexPage.sizeInput(1).disabled).toBe(true);
+            expect(complexPage.pressureInput(1).disabled).toBe(true);
+            expect(complexPage.o2Input(1).disabled).toBe(true);
+            expect(complexPage.heInput(1).disabled).toBe(true);
+            const sizeMenu = fixture.debugElement.query(By.css('#sizeItemB-1 #sizeMenu')).nativeElement as HTMLButtonElement;
+            expect(sizeMenu.disabled).toBe(true);
+        });
+
+        it('Row is marked as excluded', () => {
+            const row = fixture.debugElement.query(By.css('#tankRow-1')).nativeElement as HTMLElement;
+            expect(row.classList).toContain('opacity-50');
+        });
+
+        it('Mobile header is marked as excluded', () => {
+            const items = fixture.debugElement.queryAll(By.css('mdb-accordion-item'));
+            const header = (items[1].nativeElement as HTMLElement).textContent;
+            expect(header).toContain('tanksComplex.excluded');
+        });
+
+        it('Enabled again has editable inputs', () => {
+            const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+            checkbox.click();
+            fixture.detectChanges();
+            expect(complexPage.pressureInput(1).disabled).toBe(false);
+            expect(complexPage.heInput(1).disabled).toBe(false);
+        });
+    });
+
     it('Invalid change in complex mode prevents calculate', () => {
         fixture.detectChanges();
         complexPage.sizeInput(0).value = 'aaa';

@@ -86,7 +86,7 @@ export class DiveInfoComponent extends Streamed implements AfterViewInit {
     }
 
     public get tanks(): TankBound[] {
-        return this.schedules.selectedTanks.tanks;
+        return this.schedules.selectedTanks.enabledTanks;
     }
 
     /** Rebreather dives show the consumed tanks grouped to rebreather and bailout tanks */

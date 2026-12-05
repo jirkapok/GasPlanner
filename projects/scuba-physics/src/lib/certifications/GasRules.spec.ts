@@ -1,10 +1,10 @@
 import { GasRules } from './GasRules';
 import { ViolationKind } from './Certification';
-import { air, ean32, ean36, trimix2135, triox3030 } from './CertificationFixtures.spec';
+import { air, ean32, ean36, trimix2135, triox3030 } from './CertificationFixtures.testing';
 
 describe('GasRules', () => {
     it('undefined limits allow any gas', () => {
-        expect(GasRules.allowed({}, trimix2135)).toBeTrue();
+        expect(GasRules.allowed({}, trimix2135)).toBe(true);
     });
 
     it('equal to maxO2 is allowed, above is maxO2', () => {
@@ -13,7 +13,7 @@ describe('GasRules', () => {
     });
 
     it('air (0.209) passes minO2 0.21 within tolerance', () => {
-        expect(GasRules.allowed({ minO2: 0.21 }, air)).toBeTrue();
+        expect(GasRules.allowed({ minO2: 0.21 }, air)).toBe(true);
     });
 
     it('below minO2 is minO2', () => {

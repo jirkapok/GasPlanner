@@ -2,7 +2,7 @@ import { CertificationLimitsChecker, DiveFacts } from './CertificationLimitsChec
 import { ViolationKind } from './Certification';
 import {
     Fixtures, air, ean25, ean32, ean36, ean50, oxygen, trimix2135, triox3030, minutes
-} from './CertificationFixtures.spec';
+} from './CertificationFixtures.testing';
 
 const facts = (overrides: Partial<DiveFacts>): DiveFacts => ({
     maxDepth: 20, isDeco: false, decoTime: 0, bottomGases: [air], decoGases: [], ...overrides

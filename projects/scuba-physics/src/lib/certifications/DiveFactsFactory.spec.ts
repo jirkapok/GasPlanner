@@ -1,7 +1,7 @@
 import { DiveFactsFactory } from './DiveFactsFactory';
 import { BuhlmannAlgorithm } from '../algorithm/BuhlmannAlgorithm';
 import { AlgorithmParams } from '../algorithm/BuhlmannAlgorithmParameters';
-import { OptionExtensions } from '../algorithm/Options.spec';
+import { OptionExtensions } from '../algorithm/Options.testing';
 import { Options, SafetyStop } from '../algorithm/Options';
 import { Gases } from '../gases/Gases';
 import { Segment, Segments } from '../depths/Segments';
@@ -48,7 +48,7 @@ describe('DiveFactsFactory', () => {
 
     it('no-deco dive with safety stop: not deco, decoTime 0', () => {
         const result = calculate(singleLevel(18, 20), airOnly, createOptions(SafetyStop.always));
-        expect(result.facts.isDeco).toBeFalse();
+        expect(result.facts.isDeco).toBe(false);
         expect(result.facts.decoTime).toBe(0);
         expect(result.facts.maxDepth).toBe(18);
     });
@@ -58,7 +58,7 @@ describe('DiveFactsFactory', () => {
         gases.add(StandardGases.air);
         gases.add(StandardGases.ean50);
         const result = calculate(singleLevel(18, 15), gases, createOptions(SafetyStop.always));
-        expect(result.facts.isDeco).toBeFalse();
+        expect(result.facts.isDeco).toBe(false);
         expect(result.facts.decoTime).toBe(0);
     });
 
@@ -67,7 +67,7 @@ describe('DiveFactsFactory', () => {
 
         it('is deco and has positive deco time', () => {
             const result = calculate(plan(), airOnly, createOptions(SafetyStop.never));
-            expect(result.facts.isDeco).toBeTrue();
+            expect(result.facts.isDeco).toBe(true);
             expect(result.facts.decoTime).toBeGreaterThan(0);
         });
 

@@ -73,28 +73,30 @@ describe('CertificationCatalog', () => {
         expect(new Set(all.map(c => c.id)).size).toBe(all.length);
     });
 
-    it('every cert has a name and edition', () => {
-        all.forEach(c => {
-            expect(c.name.length).withContext(c.id).toBeGreaterThan(0);
-            expect(c.edition.length).withContext(c.id).toBeGreaterThan(0);
+    all.forEach(c => {
+        it(`${c.id} has a name and edition`, () => {
+            expect(c.name.length).toBeGreaterThan(0);
+            expect(c.edition.length).toBeGreaterThan(0);
         });
-    });
 
-    it('every defined limit has a source url and no source exists without a limit (D3)', () => {
-        all.forEach(c => {
+        it(`${c.id} defines a source url for every limit and no source without a limit (D3)`, () => {
             const limitKeys = Object.keys(c.limits).sort();
             const sourceKeys = Object.keys(c.sources).sort();
-            expect(sourceKeys).withContext(c.id).toEqual(limitKeys);
-            Object.values(c.sources).forEach(url => expect(url).withContext(c.id).toMatch(/^https:\/\//));
+            expect(sourceKeys).toEqual(limitKeys);
+            Object.values(c.sources).forEach(url => expect(url).toMatch(/^https:\/\//));
         });
     });
 
-    it('exactly the nitrox certs are gas-only and define gas limits only (D5)', () => {
+    it('exactly the nitrox certs are gas-only', () => {
         const gasOnly = all.filter(c => c.gasOnly).map(c => c.id);
         expect(gasOnly).toEqual(['padi.ean', 'ssi.ean', 'ssi.ean40', 'tdi.ean']);
-        const gasKeys = ['maxO2', 'minO2', 'heliumAllowed', 'maxHe'];
-        all.filter(c => c.gasOnly).forEach(c =>
-            Object.keys(c.limits).forEach(k => expect(gasKeys).withContext(c.id).toContain(k)));
+    });
+
+    all.filter(c => c.gasOnly).forEach(c => {
+        it(`gas-only ${c.id} defines gas limits only (D5)`, () => {
+            const gasKeys = ['maxO2', 'minO2', 'heliumAllowed', 'maxHe'];
+            Object.keys(c.limits).forEach(k => expect(gasKeys).toContain(k));
+        });
     });
 
     it('spot checks D3/D4', () => {

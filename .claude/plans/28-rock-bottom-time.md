@@ -1,6 +1,6 @@
 # #28 Custom rock bottom time — implementation plan
 
-Spec: `docs/superpowers/specs/2026-10-16-28-rock-bottom-time-design.md`.
+Spec: `.claude/plans/28-rock-bottom-time-design.md`.
 Each task: failing test first, implement, `npm run lint`, commit `feat: #28 ...`.
 
 ## Task 1: Library – `Segments.partUntil`

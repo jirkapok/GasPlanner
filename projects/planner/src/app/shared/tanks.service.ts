@@ -59,6 +59,11 @@ export class TanksService {
         return this._tanks().filter(t => t.enabled);
     }
 
+    /** Algorithm tanks included in the calculation */
+    public get enabledTankData(): Tank[] {
+        return Tanks.enabled(this.tankData);
+    }
+
     public addTank(): void {
         const defaultTanks = this.units.defaults.tanks;
         this.addTankBy(defaultTanks.stage.size, defaultTanks.stage.workingPressure);

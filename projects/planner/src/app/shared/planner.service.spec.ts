@@ -625,4 +625,18 @@ describe('PlannerService', () => {
             expect(dive.diveFacts).toBeUndefined();
         });
     });
+
+    describe('Certification check', () => {
+        it('warns when plan exceeds selected certification', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certifications = ['padi.ow'];
+                planner.calculate(1);
+                expect(dive.certificationCheck.closest?.id).toBe('padi.ow');
+                expect(dive.hasCertificationViolations).toBe(true);
+            }));
+
+        it('no warning without certifications', () => {
+            expect(dive.hasCertificationViolations).toBe(false);
+        });
+    });
 });

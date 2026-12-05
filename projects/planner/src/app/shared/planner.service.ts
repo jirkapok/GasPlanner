@@ -22,6 +22,7 @@ import { ViewSwitchService } from './viewSwitchService';
 import { WayPoint } from './wayPoint';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { IgnoredIssuesService } from './IgnoredIssues.service';
+import { CertificationLimitsService } from './certificationLimits.service';
 import { BoundEvent } from './models';
 
 
@@ -32,6 +33,7 @@ export class PlannerService extends Streamed {
     private diveInfoTask: IBackgroundTask<DiveInfoRequestDto, DiveInfoResultDto>;
     private waypoints: WayPointsService;
     private ignoredIssues: IgnoredIssuesService;
+    private certificationLimits: CertificationLimitsService;
 
     constructor(
         private schedules: DiveSchedules,
@@ -44,6 +46,7 @@ export class PlannerService extends Streamed {
 
         this.waypoints = new WayPointsService(units);
         this.ignoredIssues = new IgnoredIssuesService(this.appSettings);
+        this.certificationLimits = new CertificationLimitsService(this.appSettings);
         this.profileTask = workerFactory.createProfileWorker();
         this.profileTask.calculated$.pipe(takeUntil(this.unsubscribe$))
             .subscribe((data) => this.continueCalculation(data));
@@ -162,6 +165,7 @@ export class PlannerService extends Streamed {
             .map(e => new BoundEvent(this.units, e));
         const density = DtoSerialization.toDensity(diveInfoResult.density);
         diveResult.updateDiveFacts(diveInfoResult.diveFacts);
+        diveResult.updateCertificationCheck(this.certificationLimits.check(diveInfoResult.diveFacts));
         diveResult.updateDiveInfo(
             diveInfoResult.noDeco,
             dive.depths.notEnoughTime,

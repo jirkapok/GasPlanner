@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ComponentFixture } from '@angular/core/testing';
-import { HighestDensity, ProfileTissues, Segment, StandardGases } from 'scuba-physics';
+import { HighestDensity, ProfileTissues, Segment, StandardGases, ViolationKind } from 'scuba-physics';
 import { DiveResults } from './diveresults';
 import { UnitConversion } from './UnitConversion';
 import { WayPoint } from './wayPoint';
@@ -176,6 +176,38 @@ describe('DiveResults', () => {
         it('Uses daily CNS when higher', () => {
             updateCns(30, 95);
             expect(sut.cnsWarningLevel).toBe(95);
+        });
+    });
+
+    describe('Certification check', () => {
+        it('no violations by default', () => {
+            expect(sut.hasCertificationViolations).toBe(false);
+            expect(sut.certificationCheck.violations).toEqual([]);
+        });
+
+        it('violations raise the warning badge', () => {
+            sut.updateCertificationCheck({ violations: [{ kind: ViolationKind.maxDepth, limit: 18, actual: 20 }] });
+            expect(sut.hasCertificationViolations).toBe(true);
+            expect(sut.certificationClosestExceeded).toBe(true);
+            expect(sut.hasWarningEvent).toBe(true);
+        });
+
+        it('deco gas only violations are not closest exceeded', () => {
+            sut.updateCertificationCheck({ violations: [{ kind: ViolationKind.decoGas, gas: { fO2: 1, fHe: 0 } }] });
+            expect(sut.certificationClosestExceeded).toBe(false);
+            expect(sut.certificationNoDiveCert).toBe(false);
+        });
+
+        it('no dive cert', () => {
+            sut.updateCertificationCheck({ violations: [{ kind: ViolationKind.noDiveCert }] });
+            expect(sut.certificationNoDiveCert).toBe(true);
+            expect(sut.certificationClosestExceeded).toBe(false);
+        });
+
+        it('is removed when the calculation fails', () => {
+            sut.updateCertificationCheck({ violations: [{ kind: ViolationKind.noDiveCert }] });
+            sut.endFailed();
+            expect(sut.hasCertificationViolations).toBe(false);
         });
     });
 });

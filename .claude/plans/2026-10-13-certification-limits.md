@@ -1829,7 +1829,7 @@ git commit -m "feat: #67 persist selected certifications"
 
 ### Task 8: Check calculated dives against selected certifications (planner)
 
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Create: `projects/planner/src/app/shared/certificationLimits.service.ts`
@@ -1849,7 +1849,7 @@ git commit -m "feat: #67 persist selected certifications"
     `certificationClosestExceeded: boolean` (closest cert has own violations, i.e. any kind other than `decoGas`/`noDiveCert`),
     `certificationNoDiveCert: boolean`. `hasWarningEvent` includes `hasCertificationViolations`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `certificationLimits.service.spec.ts`:
 
@@ -1939,12 +1939,12 @@ Append to `planner.service.spec.ts`:
     });
 ```
 
-- [ ] **Step 2: Run to verify failure**
+- [x] **Step 2: Run to verify failure**
 
 Run: `$NPM run build-lib && $NPM exec -- ng test --project planner --browsers=ChromeHeadless --no-watch --include='**/shared/{certificationLimits.service,diveresults,planner.service}.spec.ts'`
 Expected: compilation FAIL — module `./certificationLimits.service` not found / missing `DiveResults` members.
 
-- [ ] **Step 3: Implement the service**
+- [x] **Step 3: Implement the service**
 
 ```ts
 import {
@@ -1964,7 +1964,7 @@ export class CertificationLimitsService {
 }
 ```
 
-- [ ] **Step 4: DiveResults**
+- [x] **Step 4: DiveResults**
 
 ```ts
     private _certificationCheck: CertificationCheckResult = { violations: [] };
@@ -2001,7 +2001,7 @@ export class CertificationLimitsService {
 
 `emptyDiveInfo()` adds `this._certificationCheck = { violations: [] };`.
 
-- [ ] **Step 5: PlannerService** — field `private certificationLimits: CertificationLimitsService;`, in the
+- [x] **Step 5: PlannerService** — field `private certificationLimits: CertificationLimitsService;`, in the
   constructor next to `IgnoredIssuesService`:
 
 ```ts
@@ -2014,9 +2014,9 @@ and in `finishDiveInfo` after `updateDiveFacts`:
         diveResult.updateCertificationCheck(this.certificationLimits.check(diveInfoResult.diveFacts));
 ```
 
-- [ ] **Step 6: Run tests** — Step 2 command, `$NPM run test-ci`, `$NPM run lint`. Expected: PASS.
+- [x] **Step 6: Run tests** — Step 2 command, `$NPM run test-ci`, `$NPM run lint`. Expected: PASS.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add projects/planner/src/app/shared

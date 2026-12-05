@@ -117,7 +117,9 @@
     "sharePlanTitle": "Partager le plan", "shareUrlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
   },
   "depth": { "label": "Profondeur", "bestMixLabel": "Le meilleur mélange est", "maxDepthTitle": "Définir la profondeur maximale selon la limite narcotique du gaz", "maxButton": "Max" },
-  "depthsComplex": { "cardTitle": "Profondeurs", "modify": "Modifier", "from": "De", "to": "À", "duration": "Durée", "tank": "Bloc", "endDepthLabel": "Profondeur finale" },
+  "depthsComplex": { "cardTitle": "Profondeurs", "modify": "Modifier", "from": "De", "to": "À", "duration": "Durée", "tank": "Bloc", "endDepthLabel": "Profondeur finale",
+    "rockBottomTime": "Moment de la réserve", "rockBottomDeepest": "Point le plus profond", "rockBottomLevelEnd": "Fin du niveau {{index}}",
+    "rockBottomInvalid": "Le moment de la réserve doit être compris dans la plongée." },
   "depthsSimple": { "cardTitle": "Profondeur", "bottomTime": "Temps de fond", "noDecoLimit": "Limite sans déco", "maxDurationTitle": "Définir le temps de plongée au maximum selon le gaz consommé", "maxButton": "Max", "noDecoTitle": "Définir le temps de plongée à la limite sans déco", "noDecoButton": "Sans déco" },
   "diveIssues": {
     "calculationError": "Une erreur s'est produite lors du calcul du profil.",
@@ -140,11 +142,7 @@
     "missingAirbreak": "Il est recommandé de ne pas respirer d'oxygène pur pendant plus de 20 minutes. Utilisez l'option pause O2 pour générer les changements de gaz appropriés ou ajoutez manuellement un changement vers le gaz de fond.",
     "noDecoPrefix": "Temps sans décompression pour la profondeur actuelle dépassé (pour une plongée sans décompression, définissez le temps de plongée au maximum à", "noDecoSuffix": "min) !",
     "otuExceededPrefix": "Dépassement de 80 % des unités de toxicité à l'oxygène pour une exposition unique maximale", "otuExceededSuffix": "Il existe un risque élevé de lésion pulmonaire. Réduisez la quantité d'oxygène dans vos gaz, la durée de plongée ou les profondeurs visées.",
-    "cnsExceededPrefix": "Dépassement de 80 % de la toxicité à l'oxygène pour une exposition unique maximale", "cnsExceededSuffix": "Il existe un risque élevé de lésion du SNC. Réduisez la quantité d'oxygène dans vos gaz, la durée de plongée ou les profondeurs visées.",
-    "rockBottomTime": "Rock bottom time",
-    "rockBottomDeepest": "Deepest point",
-    "rockBottomLevelEnd": "End of level {{index}}",
-    "rockBottomInvalid": "Rock bottom time has to be within the dive."
+    "cnsExceededPrefix": "Dépassement de 80 % de la toxicité à l'oxygène pour une exposition unique maximale", "cnsExceededSuffix": "Il existe un risque élevé de lésion du SNC. Réduisez la quantité d'oxygène dans vos gaz, la durée de plongée ou les profondeurs visées."
   },
   "diveInfo": {
     "cardTitle": "Informations de plongée", "resultsTab": "Résultats", "shareTitle": "Partager l'adresse de la plongée", "share": "Partager",

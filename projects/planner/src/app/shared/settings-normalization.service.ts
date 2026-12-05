@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Precision } from 'scuba-physics';
+import { Precision, ReserveRules } from 'scuba-physics';
 import { OptionsService } from './options.service';
 import { TanksService } from './tanks.service';
 import { RangeConstants, UnitConversion } from './UnitConversion';
@@ -41,6 +41,7 @@ export class SettingsNormalizationService {
 
         settings.primaryTankReserve = this.fitPressureToRange(settings.primaryTankReserve, this.ranges.tankPressure);
         settings.stageTankReserve = this.fitPressureToRange(settings.stageTankReserve, this.ranges.tankPressure);
+        settings.reserveStrategy = ReserveRules.fit(settings.reserveStrategy);
     }
 
     private applyToOptions(options: OptionsService): void {

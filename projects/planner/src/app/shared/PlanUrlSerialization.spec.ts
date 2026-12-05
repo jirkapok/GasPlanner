@@ -14,7 +14,8 @@ import { englishCircuitNames } from './circuit-names.testing';
 import { SettingsNormalizationService } from './settings-normalization.service';
 import {
     AirBreakOptions, CircuitType, Diver,
-    RebreatherDefaults, RebreatherOptions
+    RebreatherDefaults, RebreatherOptions,
+    ReserveStrategy
 } from 'scuba-physics';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { QuizService } from './learn/quiz.service';
@@ -161,11 +162,13 @@ describe('Url Serialization', () => {
         complexSut.appSettings.maxGasDensity = 6;
         complexSut.appSettings.primaryTankReserve = 21;
         complexSut.appSettings.stageTankReserve = 22;
+        complexSut.appSettings.reserveStrategy = ReserveStrategy.third;
         complexSut.urlSerialization.fromUrl(complexViewUrl);
 
         expect(complexSut.appSettings.maxGasDensity).toBeCloseTo(6, 1);
         expect(complexSut.appSettings.primaryTankReserve).toBeCloseTo(21, 1);
         expect(complexSut.appSettings.stageTankReserve).toBeCloseTo(22, 1);
+        expect(complexSut.appSettings.reserveStrategy).toEqual(ReserveStrategy.third);
     });
 
     describe('Diver options', () => {

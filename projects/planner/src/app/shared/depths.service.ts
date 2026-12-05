@@ -77,10 +77,6 @@ export class DepthsService extends Streamed {
         return this.trackedPlan.startAscentTime;
     }
 
-    public get needsReturn(): boolean {
-        return this.trackedPlan.needsReturn;
-    }
-
     public get startAscentIndex(): number {
         return this.trackedPlan.startAscentIndex;
     }

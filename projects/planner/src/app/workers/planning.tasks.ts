@@ -133,6 +133,7 @@ export class PlanningTasks {
             diver: diver,
             primaryTankReserve: task.consumptionOptions.primaryTankReserve,
             stageTankReserve: task.consumptionOptions.stageTankReserve,
+            reserveStrategy: task.consumptionOptions.reserveStrategy,
         };
 
         const previousTissues = DtoSerialization.toTissues(task.previousTissues);

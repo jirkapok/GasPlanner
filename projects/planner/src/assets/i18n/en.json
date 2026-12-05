@@ -221,6 +221,10 @@
     "maxGasDensityLabel": "Max gas density",
     "primaryTankReserveLabel": "Minimum Primary tank reserve",
     "stageTankReserveLabel": "Minimum Stage tank reserve",
+    "reserveStrategyLabel": "Reserve strategy",
+    "allUsable": "All usable",
+    "halfUsable": "Half usable",
+    "thirdUsable": "Thirds usable",
     "ignoredIssuesCardTitle": "Ignored Issues (warnings/errors)",
     "icdLabel": "Isobaric counter diffusion (ICD)",
     "densityExceededLabel": "Maximum gas density Exceeded",
@@ -436,9 +440,6 @@
     "inLiters": "In liters"
   },
   "diveOptions": {
-    "allUsable": "All usable",
-    "halfUsable": "Half usable",
-    "thirdUsable": "Thirds usable",
     "cardTitle": "Options",
     "extendedTrimix": "Extended (Trimix)",
     "environmentTab": "Environment",

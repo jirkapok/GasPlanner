@@ -65,7 +65,8 @@
   "common": { "back": "Zpět", "use": "Použít" },
   "settings": {
     "limitsCardTitle": "Limity", "maxGasDensityLabel": "Maximální hustota plynu", "primaryTankReserveLabel": "Minimální rezerva hlavní lahve",
-    "stageTankReserveLabel": "Minimální rezerva stage lahve", "ignoredIssuesCardTitle": "Ignorované problémy (varování/chyby)",
+    "stageTankReserveLabel": "Minimální rezerva stage lahve", "reserveStrategyLabel": "Strategie rezervy",
+    "allUsable": "Celý objem využitelný", "halfUsable": "Polovina objemu využitelná", "thirdUsable": "Třetina objemu využitelná", "ignoredIssuesCardTitle": "Ignorované problémy (varování/chyby)",
     "icdLabel": "Izobarická kontradifúze (ICD)", "densityExceededLabel": "Překročena maximální hustota plynu",
     "noDecoReachedLabel": "Dosažen bezdekompresní limit", "missingAirBreakLabel": "Chybějící vzduchová přestávka", "resetToDefault": "Obnovit výchozí nastavení"
   },
@@ -152,7 +153,7 @@
     "otuToxicity": "Toxicita OTU", "cnsToxicity": "Toxicita CNS", "consumedTab": "Spotřeba", "rebreatherTanks": "Rebreather", "bailoutTanks": "Bailout", "bailoutRuntime": "bailout", "supply": "Zásobní", "issuesTab": "Problémy", "inLiters": "V litrech"
   },
   "diveOptions": {
-    "allUsable": "Celý objem využitelný", "halfUsable": "Polovina objemu využitelná", "thirdUsable": "Třetina objemu využitelná", "cardTitle": "Možnosti",
+    "cardTitle": "Možnosti",
     "extendedTrimix": "Rozšířený (Trimix)", "environmentTab": "Prostředí", "conservatismTab": "Konzervatismus", "gasesTab": "Plyny",
     "maxNarcoticDepth": "Maximální narkotická hloubka", "oxygenIsNarcotic": "Kyslík je narkotický", "airBreaksTab": "Vzduchové přestávky",
     "generateAirBreaks": "Generovat vzduchové přestávky", "maxOxygenStopDuration": "Maximální doba kyslíkové zastávky", "backGasDuration": "Doba na dnové směsi",

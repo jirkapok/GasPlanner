@@ -65,7 +65,8 @@
   "common": { "back": "返回", "use": "使用" },
   "settings": {
     "limitsCardTitle": "限制", "maxGasDensityLabel": "最大气体密度", "primaryTankReserveLabel": "主气瓶最低储备",
-    "stageTankReserveLabel": "副气瓶最低储备", "ignoredIssuesCardTitle": "忽略的问题（警告/错误）",
+    "stageTankReserveLabel": "副气瓶最低储备", "reserveStrategyLabel": "储备策略",
+    "allUsable": "全部可用", "halfUsable": "一半可用", "thirdUsable": "三分之一可用", "ignoredIssuesCardTitle": "忽略的问题（警告/错误）",
     "icdLabel": "等压逆向扩散 (ICD)", "densityExceededLabel": "超过最大气体密度",
     "noDecoReachedLabel": "已达到免减压极限", "missingAirBreakLabel": "缺少纯氧间歇", "resetToDefault": "恢复默认设置"
   },
@@ -152,7 +153,7 @@
     "otuToxicity": "OTU毒性", "cnsToxicity": "CNS毒性", "consumedTab": "消耗量", "rebreatherTanks": "循环呼吸器", "bailoutTanks": "应急脱困", "bailoutRuntime": "应急脱困", "supply": "供气", "issuesTab": "问题", "inLiters": "以升为单位"
   },
   "diveOptions": {
-    "allUsable": "全部可用", "halfUsable": "一半可用", "thirdUsable": "三分之一可用", "cardTitle": "选项",
+    "cardTitle": "选项",
     "extendedTrimix": "扩展（三元气）", "environmentTab": "环境", "conservatismTab": "保守度", "gasesTab": "气体",
     "maxNarcoticDepth": "最大氮醉深度", "oxygenIsNarcotic": "氧气具有麻醉性", "airBreaksTab": "纯氧间歇",
     "generateAirBreaks": "生成纯氧间歇", "maxOxygenStopDuration": "最大纯氧停留时长", "backGasDuration": "水底气体持续时间",

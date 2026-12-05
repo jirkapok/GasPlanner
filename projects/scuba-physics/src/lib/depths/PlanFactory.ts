@@ -43,22 +43,47 @@ export class PlanFactory {
     }
 
     /**
-     * Calculates ascent from the deepest part of the dive, in case of problem.
-     * @param breathing Breathing model of the dive, used till the end of the deepest point.
+     * Custom rock bottom time is valid only if it is within the dive.
+     * @param plan Segments of the dive.
+     * @param rockBottomTime Seconds since start of the dive.
+     */
+    public static isValidRockBottomTime(plan: Segment[], rockBottomTime: number): boolean {
+        return rockBottomTime > 0 && rockBottomTime <= Segments.duration(plan);
+    }
+
+    /**
+     * Gets moment, when the emergency ascent starts in seconds since start of the dive.
+     * @param plan Segments of the dive.
+     * @param rockBottomTime Optional custom rock bottom time in seconds since start of the dive.
+     * If not valid, end of the deepest part of the dive is used.
+     */
+    public static rockBottomStart(plan: Segment[], rockBottomTime?: number): number {
+        const issuePart = PlanFactory.issuePart(plan, rockBottomTime);
+        return Segments.duration(issuePart);
+    }
+
+    /**
+     * Calculates ascent from the deepest part of the dive (or custom rock bottom time), in case of problem.
+     * @param breathing Breathing model of the dive, used till the end of the deepest point (or the custom rock bottom time).
      * Everything after it (problem solving, user defined and calculated ascent) is breathed as open circuit from the tanks (bailout).
+     * @param surfaceInterval Optional surface interval, resting from previous dive.
+     * @param rockBottomTime Optional custom moment in seconds since start of the dive, when the problem happens.
+     * If not valid, end of the deepest part of the dive is used.
      */
     public static emergencyAscent(originalPlan: Segment[], options: Options, tanks: Tank[],
-        breathing: BreathingModel, surfaceInterval?: RestingParameters): Segment[] {
-        const profile = Segments.fromCollection(originalPlan);
-        const emergencySegments = profile.deepestPart();
+        breathing: BreathingModel, surfaceInterval?: RestingParameters, rockBottomTime?: number): Segment[] {
+        const emergencySegments = PlanFactory.issuePart(originalPlan, rockBottomTime);
         const issueSegmentIndex = emergencySegments.length;
+        const issueTime = Segments.duration(emergencySegments);
 
         // 1. add after the deepest part the solving segment - because it may affect the calculated decompression
         PlanFactory.addSolvingSegment(emergencySegments, options.problemSolvingDuration);
 
         // 2. add any non deepest segments with tank (i.e. user defined segments)
         // - this covers overhead environment, where we need to follow user defined ascent
-        PlanFactory.addUserDefinedAscent(emergencySegments, originalPlan, issueSegmentIndex);
+        // - in case the issue happens inside a segment, its rest is followed from the interpolated depth
+        const afterIssue = Segments.fromCollection(originalPlan).partAfter(issueTime);
+        PlanFactory.addUserDefinedAscent(emergencySegments, afterIssue);
 
         // 3. calculate real ascent and return all segments after the deepest part
         const emergencyPlan = Segments.fromCollection(emergencySegments);
@@ -71,6 +96,16 @@ export class PlanFactory {
         const emergencyProfile = calculatedProfile.segments;
         const ascent = emergencyProfile.slice(issueSegmentIndex, emergencyProfile.length);
         return ascent;
+    }
+
+    private static issuePart(plan: Segment[], rockBottomTime?: number): Segment[] {
+        const profile = Segments.fromCollection(plan);
+
+        if (rockBottomTime !== undefined && PlanFactory.isValidRockBottomTime(plan, rockBottomTime)) {
+            return profile.partUntil(rockBottomTime);
+        }
+
+        return profile.deepestPart();
     }
 
     private static bailoutBreathing(options: Options, breathing: BreathingModel): BreathingModel {
@@ -95,9 +130,8 @@ export class PlanFactory {
     }
 
     // add only segments with tank, i.e. user defined
-    private static addUserDefinedAscent(emergencySegments: Segment[], originalPlan: Segment[], issueSegmentIndex: number): void {
-        for (let index = issueSegmentIndex; index < originalPlan.length; index++) {
-            const userSegment = originalPlan[index];
+    private static addUserDefinedAscent(emergencySegments: Segment[], afterIssue: Segment[]): void {
+        for (const userSegment of afterIssue) {
             if(!userSegment.tank) {
                 return;
             }

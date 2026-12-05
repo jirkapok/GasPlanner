@@ -554,6 +554,30 @@ describe('Url Serialization', () => {
         });
     });
 
+    describe('Rock bottom time', () => {
+        it('Default deepest point is not part of url', () => {
+            expect(complexViewUrl.indexOf('&rb=')).toEqual(-1);
+        });
+
+        it('Restores custom rock bottom time', () => {
+            const source = createComplexSut();
+            source.depths.rockBottomTime = source.depths.rockBottomTimes[2];
+            const url = source.urlSerialization.toUrl();
+            expect(url.indexOf('&rb=')).not.toEqual(-1);
+
+            const current = createComplexSut();
+            current.urlSerialization.fromUrl(url);
+            expect(current.depths.rockBottomTime).toEqual(source.depths.rockBottomTime);
+        });
+
+        it('Url without rock bottom time loads deepest point', () => {
+            const current = createComplexSut();
+            current.depths.rockBottomTime = current.depths.rockBottomTimes[2];
+            current.urlSerialization.fromUrl(complexViewUrl);
+            expect(current.depths.rockBottomTime).toEqual(0);
+        });
+    });
+
     describe('Switching units', () => {
         it('From metric units', () => {
             complexSut.tanksService.firstTank.size = 24;

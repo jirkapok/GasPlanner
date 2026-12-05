@@ -173,6 +173,35 @@ describe('PreferencesStore', () => {
                 expect(depthsService.segments[2].tank?.id).toEqual(2);
             }));
 
+        it('Rock bottom time is loaded after save', inject([ViewSwitchService],
+            (viewSwitch: ViewSwitchService) => {
+                viewSwitch.isComplex = true;
+                depthsService.addSegment();
+                const customTime = depthsService.rockBottomTimes[2];
+                depthsService.rockBottomTime = customTime;
+                sut.save();
+                depthsService.rockBottomTime = 0;
+                sut.load();
+
+                const loaded = TestBed.inject(DiveSchedules).dives[0].depths;
+                expect(loaded.rockBottomTime).toEqual(customTime);
+            }));
+
+        it('Legacy preferences without rock bottom time load deepest point', inject([ViewSwitchService],
+            (viewSwitch: ViewSwitchService) => {
+                viewSwitch.isComplex = true;
+                depthsService.addSegment();
+                depthsService.rockBottomTime = depthsService.rockBottomTimes[2];
+                sut.save();
+                const stored = JSON.parse(localStorage.getItem('preferences') ?? '{}') as AppPreferences;
+                stored.dives.forEach(d => delete d.rockBottomTime);
+                localStorage.setItem('preferences', JSON.stringify(stored));
+                sut.load();
+
+                const loaded = TestBed.inject(DiveSchedules).dives[0].depths;
+                expect(loaded.rockBottomTime).toEqual(0);
+            }));
+
         it('Simple profile is loaded after save and trims tank', inject([PlannerService],
             (planner: PlannerService) => {
                 const optionsResetToSimple = vi.spyOn(options, 'resetToSimple');

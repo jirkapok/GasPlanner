@@ -89,6 +89,36 @@ describe('Depths service', () => {
         });
     });
 
+    describe('Rock bottom time', () => {
+        it('Default is deepest point', () => {
+            expect(depthService.rockBottomTime).toBe(0);
+            expect(depthService.rockBottomTimeValid).toBe(true);
+            expect(depthService.rockBottomStart).toBe(720);
+        });
+
+        it('Offers end of each level', () => {
+            depthService.addSegment();
+            expect(depthService.rockBottomTimes).toEqual([102, 720, 1320]);
+        });
+
+        it('Custom time is used as start and fires depth change', () => {
+            const dispatcher = TestBed.inject(ReloadDispatcher);
+            const spy = vi.spyOn(dispatcher, 'sendDepthChanged');
+            depthService.addSegment();
+            depthService.rockBottomTime = 1320;
+            expect(depthService.rockBottomStart).toBe(1320);
+            expect(spy).toHaveBeenCalledWith();
+        });
+
+        it('Time out of dive is invalid and falls back to deepest point', () => {
+            depthService.addSegment();
+            depthService.rockBottomTime = 1320;
+            depthService.removeSegment(depthService.levels[2]);
+            expect(depthService.rockBottomTimeValid).toBe(false);
+            expect(depthService.rockBottomStart).toBe(720);
+        });
+    });
+
     describe('Depths', () => {
         let tanksService: TanksService;
 

@@ -29,6 +29,8 @@ export interface DiveDto {
     tanks: TankDto[];
     plan: SegmentDto[];
     surfaceInterval?: number;
+    /** Custom rock bottom time in seconds since start of the dive, missing or 0 = deepest point */
+    rockBottomTime?: number;
 }
 
 /**
@@ -173,6 +175,8 @@ export interface ConsumptionRequestDto {
     tanks: TankDto[];
     previousTissues: LoadedTissueDto[];
     surfaceInterval: number;
+    /** Custom rock bottom time in seconds since start of the dive, 0 = deepest point */
+    rockBottomTime: number;
 }
 
 export interface ConsumptionOptionsDto {

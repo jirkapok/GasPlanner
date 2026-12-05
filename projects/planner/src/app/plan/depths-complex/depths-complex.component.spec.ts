@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { ComponentFixture, TestBed, inject } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -72,7 +72,7 @@ describe('Depths Complex Component', () => {
             providers: [
                 WorkersFactoryCommon, PlannerService,
                 UnitConversion, InputControls,
-                ValidatorGroups, DecimalPipe,
+                ValidatorGroups, DecimalPipe, DatePipe,
                 ViewSwitchService, WayPointsService,
                 SubViewStorage, ViewStates, DiveSchedules,
                 PreferencesStore, Preferences,
@@ -111,6 +111,25 @@ describe('Depths Complex Component', () => {
             // in case of wrong binding, the algorithm ads segment with 0 duration
             expect(eventFired).toBeTruthy();
         }));
+
+    describe('Rock bottom time', () => {
+        it('Shows deepest point by default', () => {
+            const input = complexPage.debugElement('#rockBottomTime');
+            expect(input.value).toBe('depthsComplex.rockBottomDeepest');
+        });
+
+        it('Selecting level end applies custom time', () => {
+            fixture.componentInstance.selectRockBottomTime(depths.rockBottomTimes[1]);
+            expect(depths.rockBottomTime).toBe(depths.rockBottomTimes[1]);
+        });
+
+        it('Time out of dive is reported as invalid', () => {
+            depths.addSegment();
+            depths.rockBottomTime = depths.rockBottomTimes[2];
+            depths.removeSegment(depths.levels[2]);
+            expect(fixture.componentInstance.rockBottomInvalid).toBe(true);
+        });
+    });
 
     describe('Levels enforce calculation', () => {
         it('Adds level to end of profile segments', () => {
@@ -204,6 +223,22 @@ describe('Depths Complex Component OnPush', () => {
             providers: planTestProviders
         });
         fixture = await renderOnPush(DepthsComplexComponent);
+    });
+
+    it('renders rock bottom time out of dive as invalid', async () => {
+        const depths = TestBed.inject(DiveSchedules).selectedDepths;
+        const input = (): HTMLInputElement => (fixture.nativeElement as HTMLElement).querySelector('#rockBottomTime') as HTMLInputElement;
+        const message = (): Element | null => (fixture.nativeElement as HTMLElement).querySelector('#rockBottomInvalid');
+        expect(input().classList).not.toContain('is-invalid');
+        expect(message()).toBeNull();
+
+        depths.addSegment();
+        depths.rockBottomTime = depths.rockBottomTimes[2];
+        depths.removeSegment(depths.levels[2]);
+        await fixture.whenStable();
+
+        expect(input().classList).toContain('is-invalid');
+        expect(message()).not.toBeNull();
     });
 
     it('renders gas of a tank changed in tanks', async () => {

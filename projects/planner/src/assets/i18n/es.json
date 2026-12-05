@@ -67,7 +67,12 @@
     "limitsCardTitle": "Límites", "maxGasDensityLabel": "Densidad máxima del gas", "primaryTankReserveLabel": "Reserva mínima de la botella principal",
     "stageTankReserveLabel": "Reserva mínima de la botella de etapa", "ignoredIssuesCardTitle": "Problemas ignorados (avisos/errores)",
     "icdLabel": "Contradifusión isobárica (ICD)", "densityExceededLabel": "Densidad máxima del gas superada",
-    "noDecoReachedLabel": "Límite sin descompresión alcanzado", "missingAirBreakLabel": "Falta pausa de aire", "resetToDefault": "Restablecer valores predeterminados"
+    "noDecoReachedLabel": "Límite sin descompresión alcanzado", "missingAirBreakLabel": "Falta pausa de aire", "resetToDefault": "Restablecer valores predeterminados",
+    "certificationsCardTitle": "Certifications", "certificationsHint": "Select all your certifications. Calculated plans are checked against them.",
+    "gasOnlyHint": "nitrox only, combine with a diving certification", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "mostPermissive": "Most permissive:", "maxDepth": "max.", "noDepthLimit": "no depth limit", "decoAllowed": "deco", "noDeco": "no deco",
+    "o2UpTo": "O2 up to", "anyO2": "any O2", "helium": "helium", "noHelium": "no helium",
+    "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked."
   },
   "altitudeCalc": { "cardTitle": "Calculadora de altitud", "pressureLabel": "Presión atmosférica", "actualDepthLabel": "Profundidad real", "theoreticalDepthLabel": "Profundidad teórica a nivel del mar" },
   "gasBlender": {

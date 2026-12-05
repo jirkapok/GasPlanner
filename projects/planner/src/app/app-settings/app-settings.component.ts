@@ -11,7 +11,9 @@ import { SubViewStorage } from '../shared/subViewStorage';
 import { ApplicationSettingsService } from '../shared/ApplicationSettings';
 import { InputControls } from '../shared/inputcontrols';
 import { ValidatorGroups } from '../shared/ValidatorGroups';
-import { Precision } from 'scuba-physics';
+import {
+    Agency, Capabilities, Certification, CertificationCatalog, Precision
+} from 'scuba-physics';
 import { ReloadDispatcher } from '../shared/reloadDispatcher';
 import { ViewState } from '../shared/views.model';
 import { KnownViews } from '../shared/viewStates';
@@ -20,6 +22,7 @@ import { MdbCheckboxModule } from 'mdb-angular-ui-kit/checkbox';
 import { MdbFormsModule } from 'mdb-angular-ui-kit/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageDropdownComponent } from '../language-dropdown/language-dropdown.component';
+import { CertificationsService } from '../shared/certifications.service';
 
 @Component({
     selector: 'app-app-settings',
@@ -37,6 +40,7 @@ import { LanguageDropdownComponent } from '../language-dropdown/language-dropdow
 export class AppSettingsComponent implements OnInit {
     public readonly flagIcon = faFlag;
     public readonly diverIcon = faUserCog;
+    public readonly agencies = CertificationCatalog.agencies();
 
     public settingsForm!: FormGroup<{
         imperialUnits: FormControl<boolean>;
@@ -47,6 +51,8 @@ export class AppSettingsComponent implements OnInit {
         densityIgnored: FormControl<boolean>;
         noDecoIgnored: FormControl<boolean>;
         missingAirBreak: FormControl<boolean>;
+        certifications: FormControl<string[]>;
+        hideBeyondCertifications: FormControl<boolean>;
     }>;
 
     constructor(
@@ -59,6 +65,7 @@ export class AppSettingsComponent implements OnInit {
         private formBuilder: NonNullableFormBuilder,
         private cd: ChangeDetectorRef,
         private validators: ValidatorGroups,
+        private certifications: CertificationsService,
         public location: Location) {
         this.loadState();
         this.saveState();
@@ -81,6 +88,15 @@ export class AppSettingsComponent implements OnInit {
     public get stageTankReserveInvalid(): boolean {
         const control = this.settingsForm.controls.stageTankReserve;
         return InputControls.isControlInvalid(control);
+    }
+
+    public get selectedCertifications(): string[] {
+        return this.settingsForm.controls.certifications.value;
+    }
+
+    /** Most permissive capabilities of the current, not yet applied, form selection */
+    public get capabilities(): Capabilities {
+        return this.certifications.capabilitiesFor(this.selectedCertifications);
     }
 
     public get densityStep(): number {
@@ -111,7 +127,9 @@ export class AppSettingsComponent implements OnInit {
             densityIgnored: [this.appSettings.densityIgnored, this.validators.required],
             icdIgnored: [this.appSettings.icdIgnored, this.validators.required],
             noDecoIgnored: [this.appSettings.noDecoIgnored, this.validators.required],
-            missingAirBreak: [this.appSettings.missingAirBreakIgnored, this.validators.required]
+            missingAirBreak: [this.appSettings.missingAirBreakIgnored, this.validators.required],
+            certifications: [this.appSettings.certifications],
+            hideBeyondCertifications: [this.appSettings.hideBeyondCertifications, this.validators.required]
         });
     }
 
@@ -132,6 +150,8 @@ export class AppSettingsComponent implements OnInit {
         this.appSettings.maxGasDensity = Number(newValues.maxDensity);
         this.appSettings.primaryTankReserve = Number(newValues.primaryTankReserve);
         this.appSettings.stageTankReserve = Number(newValues.stageTankReserve);
+        this.appSettings.certifications = newValues.certifications ?? [];
+        this.appSettings.hideBeyondCertifications = Boolean(newValues.hideBeyondCertifications);
         // apply imperial last, to be able to apply in current units
         this.units.imperialUnits = Boolean(newValues.imperialUnits);
 
@@ -156,7 +176,35 @@ export class AppSettingsComponent implements OnInit {
             densityIgnored: false,
             noDecoIgnored: false,
             missingAirBreak: false,
+            certifications: [],
+            hideBeyondCertifications: true
         });
+    }
+
+    public certificationsOf(agency: Agency): Certification[] {
+        return CertificationCatalog.byAgency(agency);
+    }
+
+    public agencyName(agency: Agency): string {
+        return CertificationCatalog.agencyName(agency);
+    }
+
+    public isCertificationSelected(id: string): boolean {
+        return this.selectedCertifications.includes(id);
+    }
+
+    public certificationToggled(id: string, event: Event): void {
+        const selected = (event.target as HTMLInputElement).checked;
+        const ids = this.certifications.toggled(this.selectedCertifications, id, selected);
+        this.settingsForm.controls.certifications.setValue(ids);
+    }
+
+    public maxDepthDisplay(meters: number): number {
+        return Precision.round(this.units.fromMeters(meters));
+    }
+
+    public o2Percent(fraction: number): number {
+        return Precision.round(fraction * 100);
     }
 
     private reLoad(): void {

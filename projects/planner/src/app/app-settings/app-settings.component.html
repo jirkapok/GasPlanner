@@ -90,6 +90,56 @@
                 </div>
             </div>
         </div>
+        <div class="col col-12 col-sm-7 col-lg-5 col-xl-4 col-xxl-3 mt-3">
+            <div class="card">
+                <app-card-header
+                    [cardTitle]="'settings.certificationsCardTitle' | translate"
+                    [headerIcon]="diverIcon"
+                    helpDocument="settings">
+                </app-card-header>
+                <div class="card-body">
+                    <p class="small">{{ 'settings.certificationsHint' | translate }}</p>
+                    @for (agency of agencies; track agency) {
+                        <h6 class="mt-3">{{ agencyName(agency) }}</h6>
+                        @for (cert of certificationsOf(agency); track cert.id) {
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" [id]="'cert-' + cert.id"
+                                       [checked]="isCertificationSelected(cert.id)"
+                                       (change)="certificationToggled(cert.id, $event)" />
+                                <label class="form-check-label" [for]="'cert-' + cert.id">{{ cert.name }}
+                                    @if (cert.gasOnly) {
+                                        <small class="text-muted">({{ 'settings.gasOnlyHint' | translate }})</small>
+                                    }
+                                </label>
+                            </div>
+                        }
+                    }
+                    @if (selectedCertifications.length > 0) {
+                        <p class="mt-3 mb-1" id="certificationsSummary">
+                            {{ 'settings.mostPermissive' | translate }}
+                            @if (capabilities.maxDepth !== undefined) {
+                                {{ 'settings.maxDepth' | translate }} {{ maxDepthDisplay(capabilities.maxDepth) }} {{ units.length }},
+                            } @else {
+                                {{ 'settings.noDepthLimit' | translate }},
+                            }
+                            {{ (capabilities.decoAllowed ? 'settings.decoAllowed' : 'settings.noDeco') | translate }},
+                            @if (capabilities.maxO2 !== undefined) {
+                                {{ 'settings.o2UpTo' | translate }} {{ o2Percent(capabilities.maxO2) }} %,
+                            } @else {
+                                {{ 'settings.anyO2' | translate }},
+                            }
+                            {{ (capabilities.heliumAllowed ? 'settings.helium' : 'settings.noHelium') | translate }}
+                        </p>
+                    }
+                    <div class="form-check form-switch mt-3">
+                        <input type="checkbox" class="form-check-input" id="hideBeyondCertifications"
+                               formControlName="hideBeyondCertifications" mdbCheckbox />
+                        <label class="custom-control-label" for="hideBeyondCertifications">{{ 'settings.hideBeyondCertificationsLabel' | translate }}</label>
+                    </div>
+                    <p class="small text-muted mt-3 mb-0">{{ 'settings.certificationsDisclaimer' | translate }}</p>
+                </div>
+            </div>
+        </div>
     </form>
 </div>
 <div class="row">

@@ -67,7 +67,12 @@
     "limitsCardTitle": "Ограничения", "maxGasDensityLabel": "Максимальная плотность газа", "primaryTankReserveLabel": "Минимальный резерв основного баллона",
     "stageTankReserveLabel": "Минимальный резерв стейдж-баллона", "ignoredIssuesCardTitle": "Игнорируемые проблемы (предупреждения/ошибки)",
     "icdLabel": "Изобарическая противодиффузия (ICD)", "densityExceededLabel": "Превышена максимальная плотность газа",
-    "noDecoReachedLabel": "Достигнут бездекомпрессионный предел", "missingAirBreakLabel": "Отсутствует воздушная пауза", "resetToDefault": "Сбросить по умолчанию"
+    "noDecoReachedLabel": "Достигнут бездекомпрессионный предел", "missingAirBreakLabel": "Отсутствует воздушная пауза", "resetToDefault": "Сбросить по умолчанию",
+    "certificationsCardTitle": "Certifications", "certificationsHint": "Select all your certifications. Calculated plans are checked against them.",
+    "gasOnlyHint": "nitrox only, combine with a diving certification", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "mostPermissive": "Most permissive:", "maxDepth": "max.", "noDepthLimit": "no depth limit", "decoAllowed": "deco", "noDeco": "no deco",
+    "o2UpTo": "O2 up to", "anyO2": "any O2", "helium": "helium", "noHelium": "no helium",
+    "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked."
   },
   "altitudeCalc": { "cardTitle": "Калькулятор высоты", "pressureLabel": "Атмосферное давление", "actualDepthLabel": "Фактическая глубина", "theoreticalDepthLabel": "Теоретическая глубина на уровне моря" },
   "gasBlender": {

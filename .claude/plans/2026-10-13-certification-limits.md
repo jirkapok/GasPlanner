@@ -2245,7 +2245,7 @@ git commit -m "feat: #67 show certification limit warnings in dive issues"
 
 ### Task 10: Certifications settings card (planner)
 
-- [ ] Status
+- [x] Status
 
 Implements spec §6.
 
@@ -2285,7 +2285,7 @@ i18n keys (section `settings`):
 | `noHelium` | `no helium` |
 | `certificationsDisclaimer` | `Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked.` |
 
-- [ ] **Step 1: Write the failing service test** — `certifications.service.spec.ts`:
+- [x] **Step 1: Write the failing service test** — `certifications.service.spec.ts`:
 
 ```ts
 import { TestBed } from '@angular/core/testing';
@@ -2319,7 +2319,7 @@ describe('CertificationsService', () => {
 });
 ```
 
-- [ ] **Step 2: Write the failing component tests** — extend `AppSettingsPage` and add specs in
+- [x] **Step 2: Write the failing component tests** — extend `AppSettingsPage` and add specs in
   `app-settings.component.spec.ts` (provide `CertificationsService` in the `TestBed` providers; reuse the existing
   setup):
 
@@ -2386,12 +2386,12 @@ describe('CertificationsService', () => {
 `scuba-physics`. The recalculation test covers Review Focus #5: `use()` → `sendSetSimple` recalculates all dives, so
 the warning disappears when certs are cleared.)
 
-- [ ] **Step 3: Run to verify failure**
+- [x] **Step 3: Run to verify failure**
 
 Run: `$NPM run build-lib && $NPM exec -- ng test --project planner --browsers=ChromeHeadless --no-watch --include='**/{certifications.service,app-settings.component}.spec.ts'`
 Expected: FAIL — module `./certifications.service` not found.
 
-- [ ] **Step 4: Implement `CertificationsService`**
+- [x] **Step 4: Implement `CertificationsService`**
 
 ```ts
 import { Injectable } from '@angular/core';
@@ -2418,7 +2418,7 @@ export class CertificationsService {
 
 Register `CertificationsService` in `app.config.ts` `SERVICES` next to `ApplicationSettingsService`.
 
-- [ ] **Step 5: Component** — `AppSettingsComponent`:
+- [x] **Step 5: Component** — `AppSettingsComponent`:
   - inject `private certifications: CertificationsService`;
   - form type gains `certifications: FormControl<string[]>; hideBeyondCertifications: FormControl<boolean>;`;
   - `ngOnInit` group adds `certifications: [this.appSettings.certifications]` and
@@ -2470,7 +2470,7 @@ Register `CertificationsService` in `app.config.ts` `SERVICES` next to `Applicat
     }
 ```
 
-- [ ] **Step 6: Template** — new card after the "Ignored issues" card, inside the `<form>`:
+- [x] **Step 6: Template** — new card after the "Ignored issues" card, inside the `<form>`:
 
 ```html
         <div class="col col-12 col-sm-7 col-lg-5 col-xl-4 col-xxl-3 mt-3">
@@ -2528,17 +2528,17 @@ Register `CertificationsService` in `app.config.ts` `SERVICES` next to `Applicat
 If `$any(...)` is rejected by template lint, add a thin handler `certificationToggled(id: string, event: Event)` that
 reads `(event.target as HTMLInputElement).checked` and calls `certificationChanged`.
 
-- [ ] **Step 7: i18n** — same `jq` loop as Task 9 Step 5 with `.settings += $k` and the keys from the table above.
+- [x] **Step 7: i18n** — same `jq` loop as Task 9 Step 5 with `.settings += $k` and the keys from the table above.
 
-- [ ] **Step 8: Help** — add `## Certifications` to `doc/settings.md` (before `## Action buttons`): selecting certs,
+- [x] **Step 8: Help** — add `## Certifications` to `doc/settings.md` (before `## Action buttons`): selecting certs,
   gas-only (nitrox) certs need a diving cert, the "most permissive" summary, the hide switch (and that fields already
   holding a value stay visible), the disclaimer text, and that changes apply after `Use`.
 
-- [ ] **Step 9: Run tests** — Step 3 command, `$NPM run test-ci` (fix any spec that now fails with
+- [x] **Step 9: Run tests** — Step 3 command, `$NPM run test-ci` (fix any spec that now fails with
   `NullInjectorError: No provider for CertificationsService` by adding it to that spec's providers), `$NPM run lint`.
   Expected: PASS.
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add projects/planner/src/app projects/planner/src/assets/i18n doc/settings.md

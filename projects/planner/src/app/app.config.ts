@@ -113,6 +113,7 @@ import { ResultsComparison } from './shared/diff/results-comparison.service';
 import { SelectedDiffWaypoint } from './shared/diff/selected-diff-waypoint.service';
 import { ResamplingService } from './shared/ResamplingService';
 import { ApplicationSettingsService } from './shared/ApplicationSettings';
+import { CertificationsService } from './shared/certifications.service';
 import { IgnoredIssuesService } from './shared/IgnoredIssues.service';
 import { BlendPricingService } from './shared/blend-pricing.service';
 import { ShareDiveService } from './shared/ShareDiveService';
@@ -250,6 +251,7 @@ const SERVICES = [
     ResultsComparison,
     ResamplingService,
     ApplicationSettingsService,
+    CertificationsService,
     IgnoredIssuesService,
     BlendPricingService,
     ShareDiveService

@@ -5,7 +5,7 @@
 **Architecture:** `Tank.enabled` flag in `scuba-physics`; workers pass only enabled tanks to calculations;
 DTO/URL carry optional flag; `TanksService` owns rules; component only wires checkbox.
 
-Spec: `docs/superpowers/specs/2026-10-16-115-disable-tanks-design.md`
+Spec: `.claude/plans/2026-10-16-115-disable-tanks-design.md`
 
 ## Task 1: Tank.enabled in scuba-physics
 
@@ -13,7 +13,7 @@ Spec: `docs/superpowers/specs/2026-10-16-115-disable-tanks-design.md`
 - Files: `projects/scuba-physics/src/lib/consumption/Tanks.ts`, `Tanks.spec.ts`
 - Test: new tank enabled by default; `Tanks.enabled` filters disabled tanks; `copy`/`loadFrom` keep the flag.
 - Implement `enabled = true` field, `Tanks.enabled()`.
-- Verify: `npm exec -- ng test --project scuba-physics --include='**/Tanks.spec.ts'`, lint.
+- Verify: `ng test scuba-physics --no-watch --include='**/Tanks.spec.ts'`, lint.
 
 ## Task 2: DTO + worker calculation uses enabled tanks only
 

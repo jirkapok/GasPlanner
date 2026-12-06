@@ -4,7 +4,7 @@ import {
     faBars, faMountainSun, faHouse, faLungs, faTable,
     faWeightHanging, faPercent, faFileLines,
     faFaucet, faShareFromSquare, faTrashCan,
-    faClone
+    faClone, faFileExport, faFileImport
 } from '@fortawesome/free-solid-svg-icons';
 import { ManagedDiveSchedules } from '../shared/managedDiveSchedules';
 import { ShareDiveService } from '../shared/ShareDiveService';
@@ -22,6 +22,8 @@ import { MdbDropdownModule } from 'mdb-angular-ui-kit/dropdown';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageDropdownComponent } from '../language-dropdown/language-dropdown.component';
 import { LayoutService } from '../shared/layout.service';
+import { UddfExportService } from '../shared/uddf/uddf-export.service';
+import { UddfImportReport, UddfImportService } from '../shared/uddf/uddf-import.service';
 
 @Component({
     selector: 'app-mainmenu',
@@ -53,6 +55,8 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
     public iconShare = faShareFromSquare;
     public iconClone = faClone;
     public iconDelete = faTrashCan;
+    public iconExport = faFileExport;
+    public iconImport = faFileImport;
     // changed by router events outside Angular template events
     private readonly _inPlanner = signal(false);
 
@@ -62,6 +66,8 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
         private schedules: ManagedDiveSchedules,
         private share: ShareDiveService,
         private layoutService: LayoutService,
+        private uddfExport: UddfExportService,
+        private uddfImport: UddfImportService,
         public urls: Urls) {
         super();
         this.router.events.pipe(
@@ -78,6 +84,22 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
         return this._inPlanner();
     }
 
+    public get canDeleteDive(): boolean {
+        return !this.schedules.empty;
+    }
+
+    public get canExportUddf(): boolean {
+        return this.uddfExport.canExport;
+    }
+
+    public get canExportAllUddf(): boolean {
+        return this.uddfExport.canExportAll;
+    }
+
+    public get importReport(): UddfImportReport | undefined {
+        return this.uddfImport.report;
+    }
+
     // Register component's height with LayoutService
     ngAfterViewInit(): void {
         const element = this.mainMenuElement.nativeElement;
@@ -92,10 +114,6 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
             resizeObserver.disconnect();
             this.layoutService.mainMenuHeight = 0;
         });
-    }
-
-    public get canDeleteDive(): boolean {
-        return !this.schedules.empty;
     }
 
     public saveDefaults(): void {
@@ -123,7 +141,29 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
     }
 
     public shareDive(): void {
-        this.share.sharePlan();
+        void this.share.sharePlan();
+    }
+
+    public exportUddf(): void {
+        void this.uddfExport.downloadSelected();
+    }
+
+    public exportAllUddf(): void {
+        void this.uddfExport.downloadAll();
+    }
+
+    public importUddf(input: HTMLInputElement): void {
+        const file = input.files?.[0];
+        // allows to import the same file again
+        input.value = '';
+
+        if (file) {
+            void this.uddfImport.importFile(file);
+        }
+    }
+
+    public hideImportReport(): void {
+        this.uddfImport.hideReport();
     }
 
     public deleteDive(): void {

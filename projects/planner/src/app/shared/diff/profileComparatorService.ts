@@ -208,6 +208,18 @@ export class ProfileComparatorService extends Streamed {
         this._onSelectionChanged.next();
     }
 
+    /** Compares the given dives, e.g. the planned dive with the imported one */
+    public compare(profileAIndex: number, profileBIndex: number): void {
+        const maxIndex = this.schedules.length;
+        if (profileAIndex < 0 || profileAIndex >= maxIndex || profileBIndex < 0 || profileBIndex >= maxIndex) {
+            return;
+        }
+
+        this._profileAIndex.set(profileAIndex);
+        this._profileBIndex.set(profileBIndex);
+        this._onSelectionChanged.next();
+    }
+
     private resetSelection(): void {
         const maxIndex = this.schedules.length;
 

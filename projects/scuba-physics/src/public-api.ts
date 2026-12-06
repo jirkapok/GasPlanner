@@ -57,3 +57,8 @@ export * from './lib/algorithm/Tissues.api';
 export * from './lib/physics/units';
 export * from './lib/calculators/weight';
 export { GasNames } from './lib/gases/GasNames';
+export * from './lib/io/uddf/uddf.model';
+export * from './lib/io/uddf/uddf.units';
+export * from './lib/io/uddf/profile.classifier';
+export * from './lib/io/uddf/waypoints.converter';
+export * from './lib/io/uddf/gas-tank.mapper';

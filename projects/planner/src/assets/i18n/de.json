@@ -3,7 +3,7 @@
     "calculators": "Rechner", "planner": "Planer", "rmvSac": "RMV/SAC", "nitrox": "Nitrox",
     "gasProperties": "Gaseigenschaften", "altitude": "Höhe", "weight": "Gewicht", "ndlTable": "NDL-Tabelle",
     "cylinderBalancing": "Flaschenbalance", "gasBlender": "Gasmischer", "dive": "Tauchgang", "clone": "Duplizieren", "deeper": "+5 m/15ft", "deeperTitle": "Den tiefsten Abschnitt um +5 m vertiefen", "longer": "+5 min", "longerTitle": "Die Zeit in der Tiefe um +5 Minuten verlängern", "deeperAndLonger": "+5 min, +5 m/15ft", "deeperAndLongerTitle": "Dem tiefsten Abschnitt +5 min und +5 m hinzufügen",
-    "saveAsDefault": "Als Standard speichern", "loadDefault": "Standard laden", "share": "Teilen", "delete": "Löschen",
+    "saveAsDefault": "Als Standard speichern", "loadDefault": "Standard laden", "share": "Teilen", "exportUddf": "Export dive (UDDF)", "exportAllUddf": "Export all dives (UDDF)", "importUddf": "Import UDDF…", "delete": "Löschen",
     "settings": "Einstellungen", "compareDives": "Tauchgänge vergleichen", "standardGases": "Standardgase", "help": "Hilfe",
     "learn": "Lernen", "about": "Über", "toggleNavigation": "Navigation umschalten"
   },
@@ -240,5 +240,14 @@
     "title": "QR-Code des Tauchplans",
     "close": "Schließen",
     "qrCode": "QR-Code mit Link zum Tauchplan"
+  },
+  "uddf": {
+    "importTitle": "UDDF import", "imported": "Imported dives: {{count}}", "diveLine": "Dive {{dive}}:",
+    "notUddf": "Not a UDDF file.", "noDives": "File contains no dives.", "fileTooLarge": "File too large.",
+    "readFailed": "The file could not be read.", "logNotSupported": "Importing recorded dive logs is not supported yet.", "noProfile": "The dive has no profile.",
+    "unsupportedDiveMode": "Only open circuit dives are supported.", "brokenReference": "The dive refers to a gas mix, which is not defined in the file.", "invalidMix": "A gas mix contains more than 100 % of oxygen and helium.",
+    "invalidDive": "The dive is out of the planner limits.", "corruptApplicationData": "Dugong data of the dive are damaged, the dive was imported from standard UDDF values.", "percentFraction": "Gas content was written in percent and was converted.",
+    "tankWithoutMix": "A tank without gas was assigned to a gas used by the profile.", "tankDropped": "A tank without gas was ignored.", "mixWithoutTank": "A tank with default size and pressure was added for a gas without tank.",
+    "tankPressureMissing": "A tank without start pressure got the default pressure.", "gradientFactorsIgnored": "Gradient factors of the dive are out of range, the default values are used."
   }
 }

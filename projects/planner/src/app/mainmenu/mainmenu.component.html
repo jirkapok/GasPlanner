@@ -36,6 +36,15 @@
               <li><a class="dropdown-item" (click)="saveDefaults()">{{ 'menu.saveAsDefault' | translate }}</a></li>
               <li><a class="dropdown-item" (click)="loadDefaults()">{{ 'menu.loadDefault' | translate }}</a></li>
               <li><a class="dropdown-item" (click)="shareDive()"><fa-icon [icon]="iconShare" class="me-2"></fa-icon>{{ 'menu.share' | translate }}</a></li>
+              <li><button type="button" class="dropdown-item" id="menuExportUddf" [disabled]="!canExportUddf" (click)="exportUddf()">
+                <fa-icon [icon]="iconExport" class="me-2"></fa-icon>{{ 'menu.exportUddf' | translate }}</button></li>
+              @if (canExportAllUddf) {
+                <li><button type="button" class="dropdown-item" id="menuExportAllUddf" (click)="exportAllUddf()">
+                  <fa-icon [icon]="iconExport" class="me-2"></fa-icon>{{ 'menu.exportAllUddf' | translate }}</button></li>
+              }
+              <li><button type="button" class="dropdown-item" id="menuImportUddf" (click)="uddfFile.click()">
+                <fa-icon [icon]="iconImport" class="me-2"></fa-icon>{{ 'menu.importUddf' | translate }}</button>
+              </li>
               <li>@if (canDeleteDive) {
                 <a class="dropdown-item" (click)="deleteDive()">
                   <fa-icon [icon]="iconDelete" class="me-2"></fa-icon>{{ 'menu.delete' | translate }}</a>
@@ -56,4 +65,33 @@
       </ul>
     </div>
   </div>
+  <!-- outside of the dropdown, which is removed when closed before the file is selected -->
+  <input #uddfFile type="file" class="d-none" id="uddfFileInput" accept=".uddf,.xml,application/xml,text/xml"
+    (change)="importUddf(uddfFile)">
+  @if (importReport; as report) {
+    <div class="position-fixed top-0 end-0 px-3 py-2 mt-5">
+      <div id="uddfImportToast" role="alert" aria-live="assertive" aria-atomic="true" class="toast fade show text-dark"
+        [class.bg-success]="!report.error && report.skipped.length === 0"
+        [class.bg-warning]="report.error || report.skipped.length > 0">
+        <div class="toast-header">
+          <fa-icon [icon]="iconImport" class="me-2"></fa-icon>
+          <strong class="me-auto">{{ 'uddf.importTitle' | translate }}</strong>
+          <button type="button" class="btn-close" aria-label="{{ 'helpModal.close' | translate }}" (click)="hideImportReport()"></button>
+        </div>
+        <div class="toast-body bg-light">
+          @if (report.error) {
+            <div>{{ report.error | translate }}</div>
+          } @else {
+            <div>{{ 'uddf.imported' | translate: { count: report.imported } }}</div>
+            @for (line of report.skipped; track $index) {
+              <div class="text-danger">{{ 'uddf.diveLine' | translate: { dive: line.diveIndex } }} {{ line.key | translate }}</div>
+            }
+            @for (line of report.warnings; track $index) {
+              <div class="text-muted">{{ 'uddf.diveLine' | translate: { dive: line.diveIndex } }} {{ line.key | translate }}</div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  }
 </nav>

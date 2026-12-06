@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1795657554960,
+  "timestamp": 1796599752769,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -20,7 +20,7 @@
         "/assets/i18n/zh.json",
         "/favicon.ico",
         "/index.html",
-        "/main-NZL6YRQZ.js",
+        "/main-G2W64YLD.js",
         "/manifest.cs.webmanifest",
         "/manifest.de.webmanifest",
         "/manifest.es.webmanifest",
@@ -218,8 +218,8 @@
     "/assets/splash/apple_splash_640.png": "aa065aaea122cf10e2b3da73b58a3a61a8c8c694",
     "/assets/splash/apple_splash_750.png": "d31ed0f6f9ce5cab5294b6789739d2179b1acb08",
     "/favicon.ico": "010b086b99a2ed272b98e651e1dfaa5011b3ac6f",
-    "/index.html": "7d20e350be79627d5e3e88194da10d9605b8050d",
-    "/main-NZL6YRQZ.js": "58e078dce26581709add4733b43382d6a0c46c7a",
+    "/index.html": "24e9a4a637008cd3e6b624f5b7af87f9fa216532",
+    "/main-G2W64YLD.js": "4ef7b5ca9976b3edd58ba07e5534f52c5b939dab",
     "/manifest.cs.webmanifest": "87bb68cd4f7a03f76618308178e23375b8023aaa",
     "/manifest.de.webmanifest": "2b6e9a9c9927ca58c6036051506dd6abdd670f49",
     "/manifest.es.webmanifest": "0912bac22ed373b80c44bdcdaeab0c2a212d60b1",

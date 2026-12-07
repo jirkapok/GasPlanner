@@ -23,6 +23,11 @@ export class Tanks {
         return gases;
     }
 
+    /** Returns only tanks included in the calculation, keeps the same instances and ids */
+    public static enabled(tanks: Tank[]): Tank[] {
+        return tanks.filter(t => t.enabled);
+    }
+
     /**
      * Checks, if all tanks have more remaining gas than their reserve.
      * See also Tank.hasReserve
@@ -69,6 +74,8 @@ export class Tank implements TankFill {
     private static minimumZero = 0;
     /** Gets or sets a unique identifier of the tank in its collection */
     public id = 0;
+    /** Gets or sets flag, if the tank is included in the calculation. Disabled tank stays only in the list. */
+    public enabled = true;
     private _size = 0;
     // Primary storage is always in liters to keep precision.
     private _startVolume = 0;
@@ -367,6 +374,7 @@ export class Tank implements TankFill {
         this.consumedVolume = other.consumedVolume;
         // both values as they are, to prevent precision loss by rounding
         this.updateReserve(other.reserve, other.reserveVolume);
+        this.enabled = other.enabled;
     }
 
     public toString(): string {

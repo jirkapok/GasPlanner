@@ -117,6 +117,22 @@ describe('ProfileComparatorService', () => {
             expect(sut.profileBConsumed).toBeDefined();
             expect(combineMethod).toHaveBeenCalledWith(sut.profileB.tanksService.tankData);
         });
+
+        it('excludes disabled tanks of Profile A', () => {
+            const tanks = sut.profileA.tanksService;
+            tanks.addTank();
+            tanks.setEnabled(tanks.tanks[1], false);
+            expect(sut.profileAConsumed).toBeDefined();
+            expect(combineMethod).toHaveBeenCalledWith([tanks.tanks[0].algorithmTank]);
+        });
+
+        it('excludes disabled tanks of Profile B', () => {
+            const tanks = sut.profileB.tanksService;
+            tanks.addTank();
+            tanks.setEnabled(tanks.tanks[1], false);
+            expect(sut.profileBConsumed).toBeDefined();
+            expect(combineMethod).toHaveBeenCalledWith([tanks.tanks[0].algorithmTank]);
+        });
     });
 
     describe('Handles only calculated profiles', () => {

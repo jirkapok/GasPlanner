@@ -77,7 +77,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
 
     // only to get their label, formatted in the tankLabel
     public get tanks(): TankBound[] {
-        return this.schedules.selectedTanks.tanks;
+        return this.schedules.selectedTanks.enabledTanks;
     }
 
     public get levelControls(): FormArray<FormGroup<LevelRow>> {

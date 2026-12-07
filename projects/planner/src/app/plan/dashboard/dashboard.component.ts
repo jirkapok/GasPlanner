@@ -55,6 +55,15 @@ export class DashboardComponent extends Streamed implements OnInit {
         return this.units.imperialUnits;
     }
 
+    public get toastVisible(): boolean {
+        return this.shareDive.toastVisible;
+    }
+
+    @HostListener('window:beforeinstallprompt', ['$event'])
+    public onbeforeinstallprompt(e: Event): void {
+        this.startup.onbeforeinstallprompt(e);
+    }
+
     public ngOnInit(): void {
         this.startup.onDashboard();
 
@@ -73,16 +82,7 @@ export class DashboardComponent extends Streamed implements OnInit {
             });
     }
 
-    public get toastVisible(): boolean {
-        return this.shareDive.toastVisible;
-    }
-
     public hideToast(): void {
         this.shareDive.hideToast();
-    }
-
-    @HostListener('window:beforeinstallprompt', ['$event'])
-    public onbeforeinstallprompt(e: Event): void {
-        this.startup.onbeforeinstallprompt(e);
     }
 }

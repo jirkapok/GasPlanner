@@ -1,3 +1,10 @@
+## [0.26.2](https://github.com/jirkapok/GasPlanner/compare/v0.26.1...v0.26.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* [#21](https://github.com/jirkapok/GasPlanner/issues/21) show duration validation of loaded too short segment in complex depths ([#144](https://github.com/jirkapok/GasPlanner/issues/144)) ([ba97d43](https://github.com/jirkapok/GasPlanner/commit/ba97d43a120f8854d65016bdb0c2d91f70cfac63))
+
 ## [0.26.1](https://github.com/jirkapok/GasPlanner/compare/v0.26.0...v0.26.1) (2026-11-25)
 
 # [0.26.0](https://github.com/jirkapok/GasPlanner/compare/v0.25.3...v0.26.0) (2026-11-23)

@@ -1,12 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
 import { AppSettings } from './models';
-import { Consumption, GasDensity } from 'scuba-physics';
+import { CertificationCatalog, Consumption, GasDensity } from 'scuba-physics';
 import { AppOptionsDto } from './serialization.model';
 
 @Injectable()
 export class ApplicationSettingsService {
     public appSettings = new AppSettings();
+    /** Certifications are read by OnPush views (UI hiding), increased by each certification write */
+    private readonly _certificationsVersion = signal(0);
 
     constructor(private units: UnitConversion) {
     }
@@ -58,6 +60,17 @@ export class ApplicationSettingsService {
         return this.appSettings.missingAirBreakIgnored;
     }
 
+    /** selected certification catalog ids */
+    public get certifications(): string[] {
+        this._certificationsVersion();
+        return this.appSettings.certifications;
+    }
+
+    public get hideBeyondCertifications(): boolean {
+        this._certificationsVersion();
+        return this.appSettings.hideBeyondCertifications;
+    }
+
     public set maxGasDensity(value: number) {
         this.appSettings.maxGasDensity = this.units.toGramPerLiter(value);
     }
@@ -86,6 +99,16 @@ export class ApplicationSettingsService {
         this.appSettings.missingAirBreakIgnored = newValue;
     }
 
+    public set certifications(newValue: string[]) {
+        this.appSettings.certifications = newValue;
+        this.certificationsChanged();
+    }
+
+    public set hideBeyondCertifications(newValue: boolean) {
+        this.appSettings.hideBeyondCertifications = newValue;
+        this.certificationsChanged();
+    }
+
     public loadFrom(source: AppOptionsDto): void {
         this.settings.maxGasDensity = source.maxDensity || GasDensity.recommendedMaximum;
         this.settings.primaryTankReserve = source.primaryTankReserve || Consumption.defaultPrimaryReserve;
@@ -94,5 +117,14 @@ export class ApplicationSettingsService {
         this.settings.densityIgnored = source.densityIgnored || false;
         this.settings.noDecoIgnored = source.noDecoIgnored || false;
         this.settings.missingAirBreakIgnored = source.missingAirBreakIgnored || false;
+        // ids of renamed or removed catalog entries stored by older versions are dropped silently
+        this.settings.certifications = (source.certifications ?? [])
+            .filter(id => CertificationCatalog.byId(id) !== undefined);
+        this.settings.hideBeyondCertifications = source.hideBeyondCertifications ?? true;
+        this.certificationsChanged();
+    }
+
+    private certificationsChanged(): void {
+        this._certificationsVersion.update(v => v + 1);
     }
 }

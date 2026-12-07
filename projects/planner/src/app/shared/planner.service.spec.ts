@@ -526,7 +526,8 @@ describe('PlannerService', () => {
                         offgasingStartDepth: 0,
                         ceilings: [],
                         tissues: new Float64Array(0),
-                        tissueOverPressures: []
+                        tissueOverPressures: [],
+                        diveFacts: { maxDepth: 0, isDeco: false, decoTime: 0, bottomGases: [], decoGases: [] }
                     }));
 
                 expect( () => planner.calculate(1)).not.toThrow();
@@ -599,6 +600,43 @@ describe('PlannerService', () => {
 
         it('Keeps algorithm events', () => {
             expect(dive.algorithmEvents.length).toBeGreaterThanOrEqual(dive.events.length);
+        });
+    });
+
+    describe('Dive facts', () => {
+        it('are calculated for certification checks', () => {
+            const facts = dive.diveFacts;
+            expect(facts).toBeDefined();
+            expect(facts?.maxDepth).toBe(30);
+            expect(facts?.bottomGases).toEqual([{ fO2: StandardGases.air.fO2, fHe: 0 }]);
+            expect(facts?.decoGases).toEqual([]);
+        });
+
+        it('deco dive has deco time', () => {
+            depthsService.plannedDepth = 40;
+            depthsService.planDuration = 30;
+            planner.calculate(1);
+            expect(dive.diveFacts?.isDeco).toBe(true);
+            expect(dive.diveFacts?.decoTime).toBeGreaterThan(0);
+        });
+
+        it('are removed when the calculation fails', () => {
+            dive.endFailed();
+            expect(dive.diveFacts).toBeUndefined();
+        });
+    });
+
+    describe('Certification check', () => {
+        it('warns when plan exceeds selected certification', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certifications = ['padi.ow'];
+                planner.calculate(1);
+                expect(dive.certificationCheck.closest?.id).toBe('padi.ow');
+                expect(dive.hasCertificationViolations).toBe(true);
+            }));
+
+        it('no warning without certifications', () => {
+            expect(dive.hasCertificationViolations).toBe(false);
         });
     });
 });

@@ -1,7 +1,8 @@
 import {
     Tank, Ceiling, EventType,
     Salinity, SafetyStop, CircuitType,
-    TissueOverPressures, ComputerData, RunTimePoint
+    TissueOverPressures, ComputerData, RunTimePoint,
+    DiveFacts
 } from 'scuba-physics';
 import { ViewState } from './views.model';
 
@@ -49,6 +50,9 @@ export interface AppOptionsDto {
     densityIgnored: boolean;
     noDecoIgnored: boolean;
     missingAirBreakIgnored: boolean;
+    /** optional, missing in preferences stored before certifications existed */
+    certifications?: string[];
+    hideBeyondCertifications?: boolean;
 }
 
 /**
@@ -115,7 +119,12 @@ export interface DiveInfoResultDto {
     /** Tissues history sampled at the same times as the ceilings, see DtoSerialization.packTissuesHistory */
     tissues: Float64Array;
     tissueOverPressures: TissueOverPressures[];
+    /** cert-independent facts for certification checks */
+    diveFacts: DiveFactsDto;
 }
+
+/** Plain data, safe to pass through the worker boundary as is */
+export type DiveFactsDto = DiveFacts;
 
 /** Tissues after the dive, while the diver rests on the surface */
 export interface RestIntervalRequestDto {

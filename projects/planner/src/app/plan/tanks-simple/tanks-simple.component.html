@@ -39,7 +39,7 @@
         <div class="mb-4 col col-12 col-md-6 col-lg-12 col-xl-6">
           <app-oxygen [tank]="firstTank" [toxicity]="toxicity" (gasChange)="applySimple()"
             (assignBestMix)="assignBestMix()" (standardGasApplied)="applySimple()" controlName="o2"
-          [nitroxForm]="tanksForm"></app-oxygen>
+          [nitroxForm]="tanksForm" [gasNames]="standardGases"></app-oxygen>
         </div>
       </div>
     </div>

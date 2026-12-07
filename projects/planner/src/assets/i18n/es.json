@@ -67,7 +67,12 @@
     "limitsCardTitle": "Límites", "maxGasDensityLabel": "Densidad máxima del gas", "primaryTankReserveLabel": "Reserva mínima de la botella principal",
     "stageTankReserveLabel": "Reserva mínima de la botella de etapa", "ignoredIssuesCardTitle": "Problemas ignorados (avisos/errores)",
     "icdLabel": "Contradifusión isobárica (ICD)", "densityExceededLabel": "Densidad máxima del gas superada",
-    "noDecoReachedLabel": "Límite sin descompresión alcanzado", "missingAirBreakLabel": "Falta pausa de aire", "resetToDefault": "Restablecer valores predeterminados"
+    "noDecoReachedLabel": "Límite sin descompresión alcanzado", "missingAirBreakLabel": "Falta pausa de aire", "resetToDefault": "Restablecer valores predeterminados",
+    "certificationsCardTitle": "Certifications", "certificationsHint": "Select all your certifications. Calculated plans are checked against them.",
+    "gasOnlyHint": "nitrox only, combine with a diving certification", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "mostPermissive": "Most permissive:", "maxDepth": "max.", "noDepthLimit": "no depth limit", "decoAllowed": "deco", "noDeco": "no deco",
+    "o2UpTo": "O2 up to", "anyO2": "any O2", "helium": "helium", "noHelium": "no helium",
+    "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked."
   },
   "altitudeCalc": { "cardTitle": "Calculadora de altitud", "pressureLabel": "Presión atmosférica", "actualDepthLabel": "Profundidad real", "theoreticalDepthLabel": "Profundidad teórica a nivel del mar" },
   "gasBlender": {
@@ -140,7 +145,12 @@
     "missingAirbreak": "Se recomienda no respirar oxígeno puro durante más de 20 minutos. Usa la opción de pausas de aire para generar los cambios de gas adecuados o añade manualmente un cambio al gas de fondo.",
     "noDecoPrefix": "Se ha superado el tiempo sin descompresión para la profundidad actual (para una inmersión sin descompresión, establece el tiempo máximo de inmersión en", "noDecoSuffix": "min)!",
     "otuExceededPrefix": "Se ha superado el 80 % de las unidades máximas de toxicidad de oxígeno por exposición única", "otuExceededSuffix": "Existe un alto riesgo de lesión pulmonar. Reduce la cantidad de oxígeno en tus gases, la duración de la inmersión o las profundidades objetivo.",
-    "cnsExceededPrefix": "Se ha superado el 80 % de la toxicidad máxima de oxígeno por exposición única", "cnsExceededSuffix": "Existe un alto riesgo de lesión del CNS. Reduce la cantidad de oxígeno en tus gases, la duración de la inmersión o las profundidades objetivo."
+    "cnsExceededPrefix": "Se ha superado el 80 % de la toxicidad máxima de oxígeno por exposición única", "cnsExceededSuffix": "Existe un alto riesgo de lesión del CNS. Reduce la cantidad de oxígeno en tus gases, la duración de la inmersión o las profundidades objetivo.",
+    "certExceedsClosest": "Plan exceeds your certification. Closest certification:", "certExceeds": "Plan exceeds your certifications:",
+    "certNoDiveCert": "Selected certifications cover only breathing gases. Select your diving certification in settings.",
+    "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time", "certMaxO2": "Max. O2", "certMinO2": "Min. O2", "certHelium": "Helium is not allowed", "certMaxHe": "Max. He",
+    "certDecoGas": "Deco gas not allowed by any selected certification:"
   },
   "diveInfo": {
     "cardTitle": "Información de la inmersión", "resultsTab": "Resultados", "shareTitle": "Compartir la dirección de la inmersión", "share": "Compartir",

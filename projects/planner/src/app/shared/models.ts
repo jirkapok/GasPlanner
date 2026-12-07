@@ -77,6 +77,9 @@ export class AppSettings {
     public noDecoIgnored = false;
     public densityIgnored = false;
     public missingAirBreakIgnored = false;
+    /** selected certification catalog ids */
+    public certifications: string[] = [];
+    public hideBeyondCertifications = true;
 }
 
 export class DiverOptions {

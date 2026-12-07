@@ -67,7 +67,12 @@
     "limitsCardTitle": "Ограничения", "maxGasDensityLabel": "Максимальная плотность газа", "primaryTankReserveLabel": "Минимальный резерв основного баллона",
     "stageTankReserveLabel": "Минимальный резерв стейдж-баллона", "ignoredIssuesCardTitle": "Игнорируемые проблемы (предупреждения/ошибки)",
     "icdLabel": "Изобарическая противодиффузия (ICD)", "densityExceededLabel": "Превышена максимальная плотность газа",
-    "noDecoReachedLabel": "Достигнут бездекомпрессионный предел", "missingAirBreakLabel": "Отсутствует воздушная пауза", "resetToDefault": "Сбросить по умолчанию"
+    "noDecoReachedLabel": "Достигнут бездекомпрессионный предел", "missingAirBreakLabel": "Отсутствует воздушная пауза", "resetToDefault": "Сбросить по умолчанию",
+    "certificationsCardTitle": "Certifications", "certificationsHint": "Select all your certifications. Calculated plans are checked against them.",
+    "gasOnlyHint": "nitrox only, combine with a diving certification", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "mostPermissive": "Most permissive:", "maxDepth": "max.", "noDepthLimit": "no depth limit", "decoAllowed": "deco", "noDeco": "no deco",
+    "o2UpTo": "O2 up to", "anyO2": "any O2", "helium": "helium", "noHelium": "no helium",
+    "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked."
   },
   "altitudeCalc": { "cardTitle": "Калькулятор высоты", "pressureLabel": "Атмосферное давление", "actualDepthLabel": "Фактическая глубина", "theoreticalDepthLabel": "Теоретическая глубина на уровне моря" },
   "gasBlender": {
@@ -140,7 +145,12 @@
     "missingAirbreak": "Рекомендуется не дышать чистым кислородом дольше 20 минут. Используйте опцию воздушных пауз для автоматической генерации переключений газа или вручную добавьте переключение на донный газ.",
     "noDecoPrefix": "Превышено бездекомпрессионное время для текущей глубины (для бездекомпрессионного погружения установите максимальное время погружения", "noDecoSuffix": "мин)!",
     "otuExceededPrefix": "Превышено 80 % от максимальных единиц токсичности кислорода при однократном воздействии", "otuExceededSuffix": "Существует высокий риск повреждения лёгких. Уменьшите содержание кислорода в газах, длительность погружения или целевые глубины.",
-    "cnsExceededPrefix": "Превышено 80 % от максимальной токсичности кислорода при однократном воздействии", "cnsExceededSuffix": "Существует высокий риск поражения ЦНС. Уменьшите содержание кислорода в газах, длительность погружения или целевые глубины."
+    "cnsExceededPrefix": "Превышено 80 % от максимальной токсичности кислорода при однократном воздействии", "cnsExceededSuffix": "Существует высокий риск поражения ЦНС. Уменьшите содержание кислорода в газах, длительность погружения или целевые глубины.",
+    "certExceedsClosest": "Plan exceeds your certification. Closest certification:", "certExceeds": "Plan exceeds your certifications:",
+    "certNoDiveCert": "Selected certifications cover only breathing gases. Select your diving certification in settings.",
+    "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time", "certMaxO2": "Max. O2", "certMinO2": "Min. O2", "certHelium": "Helium is not allowed", "certMaxHe": "Max. He",
+    "certDecoGas": "Deco gas not allowed by any selected certification:"
   },
   "diveInfo": {
     "cardTitle": "Информация о погружении", "resultsTab": "Результаты", "shareTitle": "Поделиться ссылкой на погружение", "share": "Поделиться",

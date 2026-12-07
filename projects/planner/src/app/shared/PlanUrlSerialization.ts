@@ -445,6 +445,9 @@ export class PlanUrlSerialization {
             densityIgnored: this.appSettings.settings.densityIgnored,
             noDecoIgnored: this.appSettings.settings.noDecoIgnored,
             missingAirBreakIgnored: this.appSettings.settings.missingAirBreakIgnored,
+            // receiver's certifications win
+            certifications: this.appSettings.settings.certifications,
+            hideBeyondCertifications: this.appSettings.settings.hideBeyondCertifications,
             consumptionInLiters: this.viewSwitch.consumptionInLiters
         };
     }

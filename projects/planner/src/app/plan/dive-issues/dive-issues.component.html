@@ -135,6 +135,53 @@
       </div>
     }
   }
+  @if (dive.diveInfoCalculated && dive.hasCertificationViolations) {
+    <div class="alert alert-warning" id="certificationWarning">
+      <fa-icon [icon]="warning" class="me-2"></fa-icon>
+      @if (dive.certificationNoDiveCert) {
+        <span>{{ 'diveIssues.certNoDiveCert' | translate }}</span>
+      } @else if (dive.certificationClosestExceeded) {
+        <span>{{ 'diveIssues.certExceedsClosest' | translate }} {{ closestName }}</span>
+      } @else {
+        <span>{{ 'diveIssues.certExceeds' | translate }}</span>
+      }
+      <ul class="mb-0">
+        @for (violation of dive.certificationCheck.violations; track $index) {
+          @switch (violation.kind) {
+            @case (kinds.maxDepth) {
+              <li>{{ 'diveIssues.certMaxDepth' | translate }} {{ depth(violation.limit) | number:'1.0-0' }} {{ units.length }},
+                {{ 'diveIssues.certPlanned' | translate }} {{ depth(violation.actual) | number:'1.0-0' }} {{ units.length }}</li>
+            }
+            @case (kinds.decoNotAllowed) {
+              <li>{{ 'diveIssues.certDecoNotAllowed' | translate }}</li>
+            }
+            @case (kinds.maxDecoTime) {
+              <li>{{ 'diveIssues.certMaxDecoTime' | translate }} {{ minutes(violation.limit) }} min,
+                {{ 'diveIssues.certPlanned' | translate }} {{ minutes(violation.actual) }} min</li>
+            }
+            @case (kinds.maxO2) {
+              <li>{{ 'diveIssues.certMaxO2' | translate }} {{ percent(violation.limit) }} %,
+                {{ 'diveIssues.certPlanned' | translate }} {{ percent(violation.actual) }} % ({{ gasName(violation.gas) }})</li>
+            }
+            @case (kinds.minO2) {
+              <li>{{ 'diveIssues.certMinO2' | translate }} {{ percent(violation.limit) }} %,
+                {{ 'diveIssues.certPlanned' | translate }} {{ percent(violation.actual) }} % ({{ gasName(violation.gas) }})</li>
+            }
+            @case (kinds.helium) {
+              <li>{{ 'diveIssues.certHelium' | translate }} ({{ gasName(violation.gas) }})</li>
+            }
+            @case (kinds.maxHe) {
+              <li>{{ 'diveIssues.certMaxHe' | translate }} {{ percent(violation.limit) }} %,
+                {{ 'diveIssues.certPlanned' | translate }} {{ percent(violation.actual) }} % ({{ gasName(violation.gas) }})</li>
+            }
+            @case (kinds.decoGas) {
+              <li>{{ 'diveIssues.certDecoGas' | translate }} {{ gasName(violation.gas) }}</li>
+            }
+          }
+        }
+      </ul>
+    </div>
+  }
   @if (dive.diveInfoCalculated && dive.otuExceeded) {
     <div class="alert alert-warning">
       <fa-icon [icon]="warning" class="me-2"></fa-icon>

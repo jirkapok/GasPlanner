@@ -3,7 +3,8 @@ import {
     TissueOverPressures, LoadedTissues,
     OtuCalculator, ProfileTissues, CnsExposure,
     CnsCalculator, CnsDailyCalculator, ConsumedGas, ConsumptionByGas,
-    Event, Segment
+    Event, Segment, DiveFacts,
+    CertificationCheckResult, ViolationKind
 } from 'scuba-physics';
 import _ from 'lodash';
 import { Injectable, signal } from '@angular/core';
@@ -130,6 +131,8 @@ export class DiveResults {
     private consumptionCalculation = new CalculationState();
     private diveInfoCalculation = new CalculationState();
     private readonly _calculationFailed = signal(false);
+    private readonly _diveFacts = signal<DiveFacts | undefined>(undefined);
+    private readonly _certificationCheck = signal<CertificationCheckResult>({ violations: [] });
 
     public get wayPoints(): WayPoint[] {
         return this._profileState().wayPoints;
@@ -227,6 +230,29 @@ export class DiveResults {
     /** All events calculated by the algorithm, not filtered by the ignored issues. Used by the dive computer. */
     public get algorithmEvents(): Event[] {
         return this._diveInfoState().algorithmEvents;
+    }
+
+    /** Undefined until dive info is calculated */
+    public get diveFacts(): DiveFacts | undefined {
+        return this._diveFacts();
+    }
+
+    public get certificationCheck(): CertificationCheckResult {
+        return this._certificationCheck();
+    }
+
+    public get hasCertificationViolations(): boolean {
+        return this.certificationCheck.violations.length > 0;
+    }
+
+    /** The closest certification has own violations (not only deco gases) */
+    public get certificationClosestExceeded(): boolean {
+        return this.certificationCheck.violations
+            .some(v => v.kind !== ViolationKind.decoGas && v.kind !== ViolationKind.noDiveCert);
+    }
+
+    public get certificationNoDiveCert(): boolean {
+        return this.certificationCheck.violations.some(v => v.kind === ViolationKind.noDiveCert);
     }
 
     public get maxTime(): number {
@@ -353,7 +379,7 @@ export class DiveResults {
 
     public get hasWarningEvent(): boolean {
         // TODO move csn and otu to events
-        return this.otuExceeded || this.cnsExceeded ||
+        return this.otuExceeded || this.cnsExceeded || this.hasCertificationViolations ||
             this.events.some(e => e.isWarning);
     }
 
@@ -381,6 +407,7 @@ export class DiveResults {
         this.diveInfoCalculation.finished();
         this._profileState.set(emptyProfile());
         this._diveInfoState.set(emptyDiveInfo());
+        this.emptyCertificationState();
         this._consumptionState.set(emptyConsumption());
         this._calculationFailed.set(true);
     }
@@ -431,6 +458,15 @@ export class DiveResults {
         this.diveInfoCalculation.finished();
     }
 
+    /** Call before updateDiveInfo, which marks the dive info as calculated */
+    public updateDiveFacts(facts: DiveFacts): void {
+        this._diveFacts.set(facts);
+    }
+
+    public updateCertificationCheck(check: CertificationCheckResult): void {
+        this._certificationCheck.set(check);
+    }
+
     public updateConsumption(
         maxTime: number,
         timeToSurface: number,
@@ -463,6 +499,7 @@ export class DiveResults {
 
         if(this.diveInfoCalculation.running) {
             this._diveInfoState.set(emptyDiveInfo());
+            this.emptyCertificationState();
         }
 
         if(this.consumptionCalculation.running) {
@@ -472,5 +509,10 @@ export class DiveResults {
         this.profileCalculation.stillRunning();
         this.consumptionCalculation.stillRunning();
         this.diveInfoCalculation.stillRunning();
+    }
+
+    private emptyCertificationState(): void {
+        this._diveFacts.set(undefined);
+        this._certificationCheck.set({ violations: [] });
     }
 }

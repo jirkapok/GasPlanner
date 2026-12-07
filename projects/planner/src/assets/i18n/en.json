@@ -226,7 +226,21 @@
     "densityExceededLabel": "Maximum gas density Exceeded",
     "noDecoReachedLabel": "No decompression limit reached",
     "missingAirBreakLabel": "Missing air break",
-    "resetToDefault": "Reset to Default"
+    "resetToDefault": "Reset to Default",
+    "certificationsCardTitle": "Certifications",
+    "certificationsHint": "Select all your certifications. Calculated plans are checked against them.",
+    "gasOnlyHint": "nitrox only, combine with a diving certification",
+    "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "mostPermissive": "Most permissive:",
+    "maxDepth": "max.",
+    "noDepthLimit": "no depth limit",
+    "decoAllowed": "deco",
+    "noDeco": "no deco",
+    "o2UpTo": "O2 up to",
+    "anyO2": "any O2",
+    "helium": "helium",
+    "noHelium": "no helium",
+    "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked."
   },
   "altitudeCalc": {
     "cardTitle": "Altitude calculator",
@@ -403,7 +417,19 @@
     "otuExceededPrefix": "Exceeded 80 % of maximum single exposure oxygen toxicity units",
     "otuExceededSuffix": "There is a high risk of lungs injury. Reduce amount of oxygen in your gases, dive duration or target depths.",
     "cnsExceededPrefix": "Exceeded 80 % of maximum single exposure oxygen toxicity",
-    "cnsExceededSuffix": "There is a high risk of CNS injury. Reduce amount of oxygen in your gases, dive duration or target depths."
+    "cnsExceededSuffix": "There is a high risk of CNS injury. Reduce amount of oxygen in your gases, dive duration or target depths.",
+    "certExceedsClosest": "Plan exceeds your certification. Closest certification:",
+    "certExceeds": "Plan exceeds your certifications:",
+    "certNoDiveCert": "Selected certifications cover only breathing gases. Select your diving certification in settings.",
+    "certMaxDepth": "Max. depth",
+    "certPlanned": "planned",
+    "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time",
+    "certMaxO2": "Max. O2",
+    "certMinO2": "Min. O2",
+    "certHelium": "Helium is not allowed",
+    "certMaxHe": "Max. He",
+    "certDecoGas": "Deco gas not allowed by any selected certification:"
   },
   "diveInfo": {
     "cardTitle": "Dive Info",

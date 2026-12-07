@@ -117,7 +117,9 @@
     "sharePlanTitle": "Partager le plan", "shareUrlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
   },
   "depth": { "label": "Profondeur", "bestMixLabel": "Le meilleur mélange est", "maxDepthTitle": "Définir la profondeur maximale selon la limite narcotique du gaz", "maxButton": "Max" },
-  "depthsComplex": { "cardTitle": "Profondeurs", "modify": "Modifier", "from": "De", "to": "À", "duration": "Durée", "tank": "Bloc", "endDepthLabel": "Profondeur finale" },
+  "depthsComplex": { "cardTitle": "Profondeurs", "modify": "Modifier", "from": "De", "to": "À", "duration": "Durée", "tank": "Bloc", "endDepthLabel": "Profondeur finale",
+    "rockBottomTime": "Moment de la réserve", "rockBottomDeepest": "Point le plus profond", "rockBottomLevelEnd": "Fin du niveau {{index}}",
+    "rockBottomInvalid": "Le moment de la réserve doit être compris dans la plongée." },
   "depthsSimple": { "cardTitle": "Profondeur", "bottomTime": "Temps de fond", "noDecoLimit": "Limite sans déco", "maxDurationTitle": "Définir le temps de plongée au maximum selon le gaz consommé", "maxButton": "Max", "noDecoTitle": "Définir le temps de plongée à la limite sans déco", "noDecoButton": "Sans déco" },
   "diveIssues": {
     "calculationError": "Une erreur s'est produite lors du calcul du profil.",

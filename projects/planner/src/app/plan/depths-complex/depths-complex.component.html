@@ -177,6 +177,30 @@
                       </div>
                     }
                   </div>
+                  <div class="row col-12 col-md-6 col-lg-12 col-xl-6 pt-2">
+                    <label for="rockBottomTime" class="form-label">{{ 'depthsComplex.rockBottomTime' | translate }}:</label>
+                    <div mdbDropdown class="input-group dropdown form-outline">
+                      <input id="rockBottomTime" class="form-control" type="text" readonly
+                        [class.is-invalid]="rockBottomInvalid"
+                        [value]="rockBottomTime === 0 ? ('depthsComplex.rockBottomDeepest' | translate) : (rockBottomTime | duration:rockBottomTime)" />
+                      <button class="btn btn-default dropdown-toggle dropdown-toggle-split" id="rockBottomMenu"
+                        type="button" mdbDropdownToggle aria-expanded="false"></button>
+                      <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
+                        <li id="rockBottomItem-0" (click)="selectRockBottomTime(0)">
+                          <a class="dropdown-item">{{ 'depthsComplex.rockBottomDeepest' | translate }}</a>
+                        </li>
+                        @for (time of rockBottomTimes; track $index; let j = $index) {
+                          <li id="rockBottomItem-{{ j + 1 }}" (click)="selectRockBottomTime(time)">
+                            <a class="dropdown-item">{{ 'depthsComplex.rockBottomLevelEnd' | translate:{ index: j + 1 } }}
+                              ({{ time | duration:time }})</a>
+                          </li>
+                        }
+                      </ul>
+                    </div>
+                    @if (rockBottomInvalid) {
+                      <div class="text-danger" id="rockBottomInvalid">{{ 'depthsComplex.rockBottomInvalid' | translate }}</div>
+                    }
+                  </div>
                 </div>
               </form>
             </div>

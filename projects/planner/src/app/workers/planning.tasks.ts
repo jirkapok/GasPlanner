@@ -141,7 +141,8 @@ export class PlanningTasks {
         const maxTime = consumption.calculateMaxBottomTime(plan, tanks, consumptionOptions, options, surfaceInterval);
 
         // bottom is breathed by the dive breathing model, the ascent from bailout gases as open circuit
-        const emergencyAscent = PlanFactory.emergencyAscent(originProfile, options, tanks, breathing, surfaceInterval);
+        const emergencyAscent = PlanFactory.emergencyAscent(originProfile, options, tanks, breathing,
+            surfaceInterval, task.rockBottomTime);
         let timeToSurface = Segments.duration(emergencyAscent);
         timeToSurface = Time.toMinutes(timeToSurface);
         consumption.consumeFromTanks2(originProfile, emergencyAscent, tanks, consumptionOptions);

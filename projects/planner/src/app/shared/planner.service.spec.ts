@@ -573,6 +573,38 @@ describe('PlannerService', () => {
         });
     });
 
+    describe('Custom rock bottom time', () => {
+        let customTime: number;
+
+        beforeEach(() => {
+            depthsService.addSegment();
+            depthsService.levels[2].endDepth = 20;
+            depthsService.levelChanged();
+            customTime = depthsService.rockBottomTimes[2];
+            depthsService.rockBottomTime = customTime;
+        });
+
+        it('Extended view starts emergency ascent at custom time', () => {
+            TestBed.inject(ViewSwitchService).isComplex = true;
+            planner.calculate(1);
+            expect(dive.emergencyAscentStart).toEqual(customTime);
+            expect(dive.emergencyAscent[0].startDepth).toEqual(20);
+            expect(dive.emergencyAscent[0].startTime).toEqual(customTime);
+        });
+
+        it('Extended view sends custom time to consumption', () => {
+            TestBed.inject(ViewSwitchService).isComplex = true;
+            const spy = vi.spyOn(PlanningTasks, 'calculateConsumption');
+            planner.calculate(1);
+            expect(spy).toHaveBeenCalledWith(expect.objectContaining({ rockBottomTime: customTime }));
+        });
+
+        it('Simple view ignores custom time', () => {
+            planner.calculate(1);
+            expect(dive.emergencyAscentStart).toEqual(depthsService.startAscentTime);
+        });
+    });
+
     describe('Deco stop distance is applied', () => {
 
         it('applies 5 m stop interval when decoStopDistance = 5 m', () => {

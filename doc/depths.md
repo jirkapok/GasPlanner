@@ -18,6 +18,7 @@ In extended view you can define more complex profile for profiles like following
 * `To` [m]: It is target depth the diver reaches at end of the waypoint duration. It doesn't have to be the same depth as start depth. You can define whole profile up to the surface.  
 * `Duration` [min]: Total duration of selected waypoint.
 * `Tank`: You can select any tank defined in tanks. This does not prevent to select tank, which is not breathable at selected depth.
+* `Rock bottom time`: Moment of the dive, when the problem (emergency ascent) is expected. By default it is the `Deepest point` (end of the deepest part of the dive). You can select end of any level instead, e.g. when a shallower level later in the dive is the critical point. The rock bottom (reserve), time to surface, emergency ascent in profile chart and `Rock bottom at` in dive info are calculated from this moment. If the selected time is no longer within the dive (e.g. level was removed), the field is marked invalid and the deepest point is used. Available only in extended view.
 
 
 > When switching back to simple view, all the depths will be reset to single descent to target depth.

@@ -65,7 +65,8 @@
   "common": { "back": "Назад", "use": "Использовать" },
   "settings": {
     "limitsCardTitle": "Ограничения", "maxGasDensityLabel": "Максимальная плотность газа", "primaryTankReserveLabel": "Минимальный резерв основного баллона",
-    "stageTankReserveLabel": "Минимальный резерв стейдж-баллона", "ignoredIssuesCardTitle": "Игнорируемые проблемы (предупреждения/ошибки)",
+    "stageTankReserveLabel": "Минимальный резерв стейдж-баллона", "reserveStrategyLabel": "Стратегия резерва",
+    "allUsable": "Полностью используемый", "halfUsable": "Наполовину используемый", "thirdUsable": "На треть используемый", "ignoredIssuesCardTitle": "Игнорируемые проблемы (предупреждения/ошибки)",
     "icdLabel": "Изобарическая противодиффузия (ICD)", "densityExceededLabel": "Превышена максимальная плотность газа",
     "noDecoReachedLabel": "Достигнут бездекомпрессионный предел", "missingAirBreakLabel": "Отсутствует воздушная пауза", "resetToDefault": "Сбросить по умолчанию"
   },
@@ -152,7 +153,7 @@
     "otuToxicity": "Токсичность OTU", "cnsToxicity": "Токсичность CNS", "consumedTab": "Расход", "rebreatherTanks": "Ребризер", "bailoutTanks": "Бейлаут", "bailoutRuntime": "бейлаут", "supply": "Подача", "issuesTab": "Проблемы", "inLiters": "В литрах"
   },
   "diveOptions": {
-    "allUsable": "Полностью используемый", "halfUsable": "Наполовину используемый", "thirdUsable": "На треть используемый", "cardTitle": "Параметры",
+    "cardTitle": "Параметры",
     "extendedTrimix": "Расширенный (Тримикс)", "environmentTab": "Окружение", "conservatismTab": "Консерватизм", "gasesTab": "Газы",
     "maxNarcoticDepth": "Максимальная наркотическая глубина", "oxygenIsNarcotic": "Кислород наркотически активен", "airBreaksTab": "Воздушные паузы",
     "generateAirBreaks": "Генерировать воздушные паузы", "maxOxygenStopDuration": "Максимальная длительность кислородной остановки", "backGasDuration": "Длительность на донном газе",

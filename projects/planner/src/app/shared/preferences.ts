@@ -139,6 +139,7 @@ export class Preferences {
             maxDensity: settings.maxGasDensity,
             primaryTankReserve: settings.primaryTankReserve,
             stageTankReserve: settings.stageTankReserve,
+            reserveStrategy: settings.reserveStrategy,
             icdIgnored: settings.icdIgnored,
             densityIgnored: settings.densityIgnored,
             noDecoIgnored: settings.noDecoIgnored,

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { Diver, Options } from 'scuba-physics';
+import { Diver, Options, ReserveStrategy } from 'scuba-physics';
 import { DepthsService } from './depths.service';
 import { OptionsService } from './options.service';
 import { SettingsNormalizationService } from './settings-normalization.service';
@@ -158,6 +158,12 @@ describe('SettingsNormalizationService', () => {
             appSettings.stageTankReserve = 390;
             service.apply();
             expect(appSettings.stageTankReserve).toBe(350);
+        });
+
+        it('Unknown reserve strategy is normalized to all usable', () => {
+            appSettings.reserveStrategy = 7 as ReserveStrategy;
+            service.apply();
+            expect(appSettings.reserveStrategy).toBe(ReserveStrategy.all);
         });
     });
 

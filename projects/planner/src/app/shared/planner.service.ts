@@ -120,7 +120,8 @@ export class PlannerService extends Streamed {
             consumptionOptions: {
                 diver: DtoSerialization.fromDiver(dive.optionsService.getDiver()),
                 primaryTankReserve: this.appSettings.primaryTankReserve,
-                stageTankReserve: this.appSettings.stageTankReserve
+                stageTankReserve: this.appSettings.stageTankReserve,
+                reserveStrategy: this.appSettings.reserveStrategy
             },
             tanks: infoRequest.tanks,
             previousTissues: previousTissues,
@@ -200,7 +201,7 @@ export class PlannerService extends Streamed {
         const diveResult = dive.diveResult;
         const turnPressure = tanks.calculateTurnPressure();
         // this needs to be moved to each gas or do we have other option?
-        const needsReturn = dive.depths.needsReturn && tanks.singleTank;
+        const needsReturn = this.appSettings.needsReturn && tanks.singleTank;
         const turnTime = Precision.floor(dive.depths.planDuration / 2);
         const emergencyAscentSegments = DtoSerialization.toSegments(result.emergencyAscent, tanks.tankData);
         const ascentStart = dive.depths.startAscentTime;

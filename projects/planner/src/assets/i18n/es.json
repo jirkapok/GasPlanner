@@ -65,7 +65,8 @@
   "common": { "back": "Atrás", "use": "Usar" },
   "settings": {
     "limitsCardTitle": "Límites", "maxGasDensityLabel": "Densidad máxima del gas", "primaryTankReserveLabel": "Reserva mínima de la botella principal",
-    "stageTankReserveLabel": "Reserva mínima de la botella de etapa", "ignoredIssuesCardTitle": "Problemas ignorados (avisos/errores)",
+    "stageTankReserveLabel": "Reserva mínima de la botella de etapa", "reserveStrategyLabel": "Estrategia de reserva",
+    "allUsable": "Totalmente utilizable", "halfUsable": "Mitad utilizable", "thirdUsable": "Un tercio utilizable", "ignoredIssuesCardTitle": "Problemas ignorados (avisos/errores)",
     "icdLabel": "Contradifusión isobárica (ICD)", "densityExceededLabel": "Densidad máxima del gas superada",
     "noDecoReachedLabel": "Límite sin descompresión alcanzado", "missingAirBreakLabel": "Falta pausa de aire", "resetToDefault": "Restablecer valores predeterminados"
   },
@@ -152,7 +153,7 @@
     "otuToxicity": "Toxicidad OTU", "cnsToxicity": "Toxicidad CNS", "consumedTab": "Consumido", "rebreatherTanks": "Recirculador", "bailoutTanks": "Bailout", "bailoutRuntime": "bailout", "supply": "Suministro", "issuesTab": "Problemas", "inLiters": "En litros"
   },
   "diveOptions": {
-    "allUsable": "Totalmente utilizable", "halfUsable": "Mitad utilizable", "thirdUsable": "Un tercio utilizable", "cardTitle": "Opciones",
+    "cardTitle": "Opciones",
     "extendedTrimix": "Extendido (Trimix)", "environmentTab": "Entorno", "conservatismTab": "Conservadurismo", "gasesTab": "Gases",
     "maxNarcoticDepth": "Profundidad narcótica máxima", "oxygenIsNarcotic": "El oxígeno es narcótico", "airBreaksTab": "Pausas de aire",
     "generateAirBreaks": "Generar pausas de aire", "maxOxygenStopDuration": "Duración máxima de la parada de oxígeno", "backGasDuration": "Duración del gas de fondo",

@@ -20,6 +20,7 @@ import { ViewStates } from '../shared/viewStates';
 import { PreferencesStore } from '../shared/preferencesStore';
 import { Preferences } from '../shared/preferences';
 import { ViewSwitchService } from '../shared/viewSwitchService';
+import { ReserveStrategy } from 'scuba-physics';
 
 export class AppSettingsPage {
     constructor(private fixture: ComponentFixture<AppSettingsComponent>) { }
@@ -52,6 +53,17 @@ export class AppSettingsPage {
     public get stageReserveInput(): HTMLInputElement {
         return this.fixture.debugElement.query(By.css('[formControlName="stageTankReserve"]')).nativeElement as HTMLInputElement;
 
+    }
+
+    public get reserveStrategySelect(): HTMLSelectElement {
+        return this.fixture.debugElement.query(By.css('#reserveStrategy')).nativeElement as HTMLSelectElement;
+    }
+
+    public selectReserveStrategy(value: ReserveStrategy): void {
+        const select = this.reserveStrategySelect;
+        select.value = select.options[value - 1].value;
+        select.dispatchEvent(new Event('change'));
+        this.fixture.detectChanges();
     }
 
     public setInputValue(input: HTMLInputElement, value: number | string): void {
@@ -123,6 +135,36 @@ describe('App settings component', () => {
         page = new AppSettingsPage(fixture);
     });
 
+    describe('Reserve strategy', () => {
+        it('Offers all, half and thirds usable', () => {
+            expect(page.reserveStrategySelect.options.length).toBe(3);
+        });
+
+        it('Selected strategy is applied to application settings', () => {
+            page.selectReserveStrategy(ReserveStrategy.third);
+            page.useButton.click();
+
+            const appSettings = TestBed.inject(ApplicationSettingsService);
+            expect(appSettings.reserveStrategy).toBe(ReserveStrategy.third);
+        });
+
+        it('Is restored when returning to the page', () => {
+            page.selectReserveStrategy(ReserveStrategy.half);
+            component.use();
+
+            const reopened = TestBed.createComponent(AppSettingsComponent);
+            reopened.detectChanges();
+            expect(reopened.componentInstance.settingsForm.getRawValue().reserveStrategy).toBe(ReserveStrategy.half);
+        });
+
+        it('Reset to default selects all usable', () => {
+            page.selectReserveStrategy(ReserveStrategy.third);
+            page.resetToDefault.click();
+
+            expect(component.settingsForm.getRawValue().reserveStrategy).toBe(ReserveStrategy.all);
+        });
+    });
+
     describe('Imperial units', () => {
         let options: OptionsService;
 
@@ -155,13 +197,9 @@ describe('App settings component', () => {
     });
 
     describe('Metric units', () => {
-        let options: OptionsService;
-
         beforeEach(() => {
             page.metricRadio.click();
             component.use();
-            const schedules = TestBed.inject(DiveSchedules);
-            options = schedules.selected.optionsService;
         });
 
         it('Should set Max Gas density after switch to metric units', () => {

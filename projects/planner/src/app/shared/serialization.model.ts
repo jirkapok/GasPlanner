@@ -1,7 +1,7 @@
 import {
     Tank, Ceiling, EventType,
     Salinity, SafetyStop, CircuitType,
-    TissueOverPressures, ComputerData, RunTimePoint
+    TissueOverPressures, ComputerData, RunTimePoint, ReserveStrategy
 } from 'scuba-physics';
 import { ViewState } from './views.model';
 
@@ -45,6 +45,8 @@ export interface AppOptionsDto {
     maxDensity: number;
     primaryTankReserve: number;
     stageTankReserve: number;
+    /** Optional for backwards compatibility, missing means all usable */
+    reserveStrategy?: ReserveStrategy;
     icdIgnored: boolean;
     densityIgnored: boolean;
     noDecoIgnored: boolean;
@@ -179,6 +181,8 @@ export interface ConsumptionOptionsDto {
     diver: DiverDto;
     primaryTankReserve: number;
     stageTankReserve: number;
+    /** Optional for backwards compatibility, missing means all usable */
+    reserveStrategy?: ReserveStrategy;
 }
 
 export interface ConsumedDto {

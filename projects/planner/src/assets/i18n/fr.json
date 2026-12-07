@@ -65,7 +65,8 @@
   "common": { "back": "Retour", "use": "Utiliser" },
   "settings": {
     "limitsCardTitle": "Limites", "maxGasDensityLabel": "Densité de gaz maximale", "primaryTankReserveLabel": "Réserve minimale bloc principal",
-    "stageTankReserveLabel": "Réserve minimale bloc relais", "ignoredIssuesCardTitle": "Problèmes ignorés (avertissements/erreurs)",
+    "stageTankReserveLabel": "Réserve minimale bloc relais", "reserveStrategyLabel": "Stratégie de réserve",
+    "allUsable": "Tout utilisable", "halfUsable": "Moitié utilisable", "thirdUsable": "Tiers utilisables", "ignoredIssuesCardTitle": "Problèmes ignorés (avertissements/erreurs)",
     "icdLabel": "Contre-diffusion isobare (ICD)", "densityExceededLabel": "Densité de gaz maximale dépassée",
     "noDecoReachedLabel": "Limite de non-décompression atteinte", "missingAirBreakLabel": "Pause O2 manquante", "resetToDefault": "Réinitialiser par défaut"
   },
@@ -152,7 +153,7 @@
     "otuToxicity": "Toxicité OTU", "cnsToxicity": "Toxicité CNS", "consumedTab": "Consommé", "rebreatherTanks": "Recycleur", "bailoutTanks": "Bailout", "bailoutRuntime": "bailout", "supply": "Alimentation", "issuesTab": "Problèmes", "inLiters": "En litres"
   },
   "diveOptions": {
-    "allUsable": "Tout utilisable", "halfUsable": "Moitié utilisable", "thirdUsable": "Tiers utilisables", "cardTitle": "Options",
+    "cardTitle": "Options",
     "extendedTrimix": "Étendu (Trimix)", "environmentTab": "Environnement", "conservatismTab": "Conservatisme", "gasesTab": "Gaz",
     "maxNarcoticDepth": "Profondeur narcotique maximale", "oxygenIsNarcotic": "L'oxygène est narcotique", "airBreaksTab": "Pauses O2",
     "generateAirBreaks": "Générer les pauses O2", "maxOxygenStopDuration": "Durée maximale du palier à l'oxygène", "backGasDuration": "Durée du gaz de fond",

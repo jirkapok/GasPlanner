@@ -60,6 +60,14 @@
                                [max]="ranges.tankPressure[1]" step="1" [class.is-invalid]="stageTankReserveInvalid" />
                         <div class="invalid-feedback position-absolute">{{ 'validation.needsNumber' | translate }} {{ranges.tankPressureLabel}}</div>
                     </div>
+                    <div class="mb-4 col col-12 col-md-6 col-lg-12 col-xl-6">
+                        <label for="reserveStrategy" class="form-label" mdbLabel>{{ 'settings.reserveStrategyLabel' | translate }}:</label>
+                        <select class="form-select" id="reserveStrategy" formControlName="reserveStrategy">
+                            <option [ngValue]="strategies.all">{{ 'settings.allUsable' | translate }}</option>
+                            <option [ngValue]="strategies.half">{{ 'settings.halfUsable' | translate }}</option>
+                            <option [ngValue]="strategies.third">{{ 'settings.thirdUsable' | translate }}</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>

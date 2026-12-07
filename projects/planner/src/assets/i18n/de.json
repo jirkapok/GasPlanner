@@ -65,7 +65,8 @@
   "common": { "back": "Zurück", "use": "Verwenden" },
   "settings": {
     "limitsCardTitle": "Grenzwerte", "maxGasDensityLabel": "Maximale Gasdichte", "primaryTankReserveLabel": "Minimale Reserve Hauptflasche",
-    "stageTankReserveLabel": "Minimale Reserve Stage-Flasche", "ignoredIssuesCardTitle": "Ignorierte Probleme (Warnungen/Fehler)",
+    "stageTankReserveLabel": "Minimale Reserve Stage-Flasche", "reserveStrategyLabel": "Reservestrategie",
+    "allUsable": "Vollständig nutzbar", "halfUsable": "Zur Hälfte nutzbar", "thirdUsable": "Zu einem Drittel nutzbar", "ignoredIssuesCardTitle": "Ignorierte Probleme (Warnungen/Fehler)",
     "icdLabel": "Isobare Gegendiffusion (ICD)", "densityExceededLabel": "Maximale Gasdichte überschritten",
     "noDecoReachedLabel": "Nullzeitgrenze erreicht", "missingAirBreakLabel": "Fehlende Luftpause", "resetToDefault": "Auf Standard zurücksetzen"
   },
@@ -152,7 +153,7 @@
     "otuToxicity": "OTU-Toxizität", "cnsToxicity": "CNS-Toxizität", "consumedTab": "Verbraucht", "rebreatherTanks": "Kreislaufgerät", "bailoutTanks": "Bailout", "bailoutRuntime": "Bailout", "supply": "Versorgung", "issuesTab": "Probleme", "inLiters": "In Litern"
   },
   "diveOptions": {
-    "allUsable": "Vollständig nutzbar", "halfUsable": "Zur Hälfte nutzbar", "thirdUsable": "Zu einem Drittel nutzbar", "cardTitle": "Optionen",
+    "cardTitle": "Optionen",
     "extendedTrimix": "Erweitert (Trimix)", "environmentTab": "Umgebung", "conservatismTab": "Konservatismus", "gasesTab": "Gase",
     "maxNarcoticDepth": "Maximale narkotische Tiefe", "oxygenIsNarcotic": "Sauerstoff wirkt narkotisch", "airBreaksTab": "Luftpausen",
     "generateAirBreaks": "Luftpausen generieren", "maxOxygenStopDuration": "Maximale Dauer des Sauerstoffstopps", "backGasDuration": "Dauer Grundgas",

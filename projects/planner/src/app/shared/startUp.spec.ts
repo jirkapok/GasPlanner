@@ -68,10 +68,13 @@ const macAgent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/60
 const androidAgent = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
 
-const createPlatform = (userAgent: string, maxTouchPoints = 0, standalone = false, displayStandalone = false): InstallPlatform => ({
-    navigator: { userAgent, maxTouchPoints, standalone },
-    matchMedia: (query: string) => ({ matches: displayStandalone && query === '(display-mode: standalone)' })
-});
+const createPlatform = (
+    userAgent: string, maxTouchPoints = 0, standalone = false, displayStandalone = false
+): InstallPlatform & EventTarget =>
+    Object.assign(new EventTarget(), {
+        navigator: { userAgent, maxTouchPoints, standalone },
+        matchMedia: (query: string) => ({ matches: displayStandalone && query === '(display-mode: standalone)' })
+    });
 
 describe('DashboardStartUp install', () => {
     let installEnabled: boolean;
@@ -150,6 +153,13 @@ describe('DashboardStartUp install', () => {
         it('shows install button after install prompt event', () => {
             const sut = createSut(createPlatform(androidAgent, 5));
             sut.onbeforeinstallprompt(createPromptEvent());
+            expect(sut.showInstallButton).toBe(true);
+        });
+
+        it('shows install button after install prompt event fired outside of dashboard', () => {
+            const platform = createPlatform(androidAgent, 5);
+            const sut = createSut(platform);
+            platform.dispatchEvent(createPromptEvent());
             expect(sut.showInstallButton).toBe(true);
         });
     });

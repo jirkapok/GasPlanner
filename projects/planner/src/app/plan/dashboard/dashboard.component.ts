@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { faExclamationTriangle, faShareFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { takeUntil } from 'rxjs';
@@ -57,11 +57,6 @@ export class DashboardComponent extends Streamed implements OnInit {
 
     public get toastVisible(): boolean {
         return this.shareDive.toastVisible;
-    }
-
-    @HostListener('window:beforeinstallprompt', ['$event'])
-    public onbeforeinstallprompt(e: Event): void {
-        this.startup.onbeforeinstallprompt(e);
     }
 
     public ngOnInit(): void {

@@ -1,4 +1,4 @@
-import { Inject, Injectable, InjectionToken } from '@angular/core';
+import { Inject, Injectable, InjectionToken, signal } from '@angular/core';
 import { Location } from '@angular/common';
 import { PreferencesStore } from './preferencesStore';
 import { PlanUrlSerialization } from './PlanUrlSerialization';
@@ -21,6 +21,7 @@ export interface InstallPlatform {
         standalone?: boolean;
     };
     matchMedia(query: string): { matches: boolean };
+    addEventListener(type: 'beforeinstallprompt', listener: (e: Event) => void): void;
 }
 
 export const INSTALL_PLATFORM = new InjectionToken<InstallPlatform>('InstallPlatform', {
@@ -32,7 +33,8 @@ export const INSTALL_PLATFORM = new InjectionToken<InstallPlatform>('InstallPlat
 export class DashboardStartUp {
     private _showDisclaimer = true;
     private _showInstallButton = false;
-    private allowInstall = false;
+    /** Changed by browser event outside Angular, so kept in signal to refresh the dashboard */
+    private allowInstall = signal(false);
     private deferredPrompt: BeforeInstallPromptEvent | null = null;
 
     constructor(
@@ -46,6 +48,8 @@ export class DashboardStartUp {
     ) {
         this._showDisclaimer = this.preferences.disclaimerEnabled();
         this._showInstallButton = this.preferences.installEnabled();
+        // Chrome fires the event only once after page load, even when the dashboard isn't displayed yet
+        this.platform.addEventListener('beforeinstallprompt', (e: Event) => this.onbeforeinstallprompt(e));
     }
 
     public get showDisclaimer(): boolean {
@@ -54,7 +58,7 @@ export class DashboardStartUp {
 
     public get showInstallButton(): boolean {
         // iOS Safari never fires beforeinstallprompt, so the Apple hint can't depend on it
-        return this._showInstallButton && (this.allowInstall || this.showAppleInstall);
+        return this._showInstallButton && (this.allowInstall() || this.showAppleInstall);
     }
 
     public get showAppleInstall(): boolean {
@@ -122,11 +126,11 @@ export class DashboardStartUp {
     public onbeforeinstallprompt(e: Event): void {
         e.preventDefault();
         this.deferredPrompt = e as BeforeInstallPromptEvent;
-        this.allowInstall = true;
+        this.allowInstall.set(true);
     }
 
     public addToHomeScreen(): void {
-        this.allowInstall = false;
+        this.allowInstall.set(false);
         this.stopShowInstallButton();
 
         if (this.deferredPrompt) {

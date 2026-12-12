@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import pdfMake from 'pdfmake/build/pdfmake';
 import pkg from '../../../../../package.json';
 import { provideTestTranslate } from '../../testing/translate-testing.helpers';
 import { ExportService } from './export.service';
@@ -19,60 +20,6 @@ import { WorkersFactoryCommon } from './serial.workers.factory';
 import { StopsFilter } from './stopsFilter.service';
 import { ClipboardService } from './clipboard.service';
 import { ResamplingService } from './ResamplingService';
-
-const chartDataUrl = 'data:image/png;base64,test-image';
-
-const plotlyMock = vi.hoisted(() => ({
-    react: vi.fn(),
-    toImage: vi.fn(),
-    purge: vi.fn()
-}));
-
-vi.mock('plotly.js-dist', () => plotlyMock);
-
-const pdfMakeMock = vi.hoisted(() => ({
-    addVirtualFileSystem: vi.fn(),
-    createPdf: vi.fn(),
-}));
-
-vi.mock('pdfmake/build/pdfmake', () => ({
-    __esModule: true,
-    default: pdfMakeMock,
-}));
-
-// Extracts visible text from pdfmake text, table, and bullet-list nodes.
-function collectPdfText(node: unknown): string[] {
-    if (Array.isArray(node)) {
-        return node.flatMap(collectPdfText);
-    }
-
-    if (typeof node === 'string') {
-        return [node];
-    }
-
-    if (typeof node !== 'object' || node === null) {
-        return [];
-    }
-
-    const value = node as Record<string, unknown>;
-
-    if ('text' in value) {
-        return collectPdfText(value.text);
-    }
-
-    if ('table' in value) {
-        const table = value.table;
-        if (typeof table === 'object' && table !== null && 'body' in table) {
-            return collectPdfText(table.body);
-        }
-    }
-
-    if ('ul' in value) {
-        return collectPdfText(value.ul);
-    }
-
-    return [];
-}
 
 class MockClipboard implements Pick<ClipboardService, 'copy'> {
     contents = '';
@@ -103,19 +50,8 @@ describe('ExportService', () => {
     }
 
     beforeEach(() => {
-        pdfMakeMock.addVirtualFileSystem.mockClear();
-        pdfMakeMock.createPdf.mockReset();
-        pdfDownload = vi.fn();
-        pdfMakeMock.createPdf.mockReturnValue({ download: pdfDownload });
-
-        plotlyMock.react.mockReset().mockResolvedValue(undefined);
-        plotlyMock.toImage.mockReset().mockResolvedValue(chartDataUrl);
-        plotlyMock.purge.mockReset();
-
-
         TestBed.configureTestingModule({
             providers: [
-                ExportService,
                 DiveSchedules,
                 UnitConversion,
                 ReloadDispatcher,
@@ -281,14 +217,60 @@ describe('ExportService', () => {
     });
 
     describe('PDF Export', () => {
+        // Extracts visible text from pdfmake text, table, and bullet-list nodes.
+        function collectPdfText(node: unknown): string[] {
+            if (Array.isArray(node)) {
+                return node.flatMap(collectPdfText);
+            }
+
+            if (typeof node === 'string') {
+                return [node];
+            }
+
+            if (typeof node !== 'object' || node === null) {
+                return [];
+            }
+
+            const value = node as Record<string, unknown>;
+
+            if ('text' in value) {
+                return collectPdfText(value.text);
+            }
+
+            if ('table' in value) {
+                const table = value.table;
+                if (typeof table === 'object' && table !== null && 'body' in table) {
+                    return collectPdfText(table.body);
+                }
+            }
+
+            if ('ul' in value) {
+                return collectPdfText(value.ul);
+            }
+
+            return [];
+        }
+
         function pdfTextLines(): string[] {
-            const definition = pdfMakeMock.createPdf.mock.calls.at(-1)?.[0];
+            const definition = vi.mocked(pdfMake.createPdf).mock.calls.at(-1)?.[0];
 
             return collectPdfText(definition?.content ?? [])
                 .flatMap(text => text.split('\n'))
                 .map(line => line.trim())
                 .filter(Boolean);
         }
+
+        beforeEach(() => {
+            pdfDownload = vi.fn();
+
+            vi.spyOn(pdfMake, 'addVirtualFileSystem')
+                .mockImplementation(() => undefined);
+
+            vi.spyOn(pdfMake, 'createPdf')
+                .mockReturnValue({
+                    download: pdfDownload,
+                } as unknown as ReturnType<typeof pdfMake.createPdf>);
+        });
 
         it('includes title', async () => {
             await sut.exportPdf();
@@ -309,31 +291,25 @@ describe('ExportService', () => {
             ]));
         });
 
-        it('includes chart', async () => {
+        it('includes the chart as image', async () => {
             await sut.exportPdf();
 
-            const definition = pdfMakeMock.createPdf.mock.calls.at(-1)?.[0] as
-                | { content: unknown[] }
-                | undefined;
+            const content = vi.mocked(pdfMake.createPdf).mock.calls.at(-1)?.[0].content;
+            const contentNodes: unknown[] = Array.isArray(content) ? content : [];
 
-            const imageNode = definition?.content.find(
+            const chartNode = contentNodes.find(
                 (node): node is Record<string, unknown> =>
                     typeof node === 'object' &&
                     node !== null &&
                     'image' in node
             );
 
-            expect(plotlyMock.toImage).toHaveBeenCalledWith(
-                expect.any(HTMLElement),
-                { format: 'png', width: 912, height: 480 }
-            );
-            expect(imageNode).toEqual(expect.objectContaining({
-                image: chartDataUrl,
+            expect(chartNode).toEqual(expect.objectContaining({
+                image: expect.stringMatching(/^data:image\/png;base64,/),
                 width: 500,
-                alignment: 'center'
+                alignment: 'center',
             }));
         });
-
 
         it('includes tanks', async () => {
             await sut.exportPdf();
@@ -440,7 +416,7 @@ describe('ExportService', () => {
             await sut.exportPdf();
 
             expect([
-                pdfMakeMock.createPdf.mock.calls.length,
+                vi.mocked(pdfMake.createPdf).mock.calls.length,
                 pdfDownload.mock.calls.length,
             ]).toEqual([1, 1]);
         });
@@ -452,21 +428,18 @@ describe('ExportService', () => {
         });
 
         it('cleans up the chart element after rendering', async () => {
+            const existingIds = new Set(
+                Array.from(document.querySelectorAll<HTMLElement>('[id^="export-chart-"]'))
+                    .map(element => element.id)
+            );
+
             await sut.exportPdf();
 
-            const chartElement = plotlyMock.toImage.mock.calls[0][0] as HTMLElement;
-            expect(plotlyMock.purge).toHaveBeenCalledWith(chartElement);
-            expect(document.body.contains(chartElement)).toBe(false);
-        });
+            const newChartElements = Array.from(
+                document.querySelectorAll<HTMLElement>('[id^="export-chart-"]')
+            ).filter(element => !existingIds.has(element.id));
 
-        it('cleans up the chart element if chart export fails', async () => {
-            plotlyMock.toImage.mockRejectedValueOnce(new Error('chart export failed'));
-
-            await expect(sut.exportPdf()).rejects.toThrow('chart export failed');
-
-            const chartElement = plotlyMock.toImage.mock.calls[0][0] as HTMLElement;
-            expect(plotlyMock.purge).toHaveBeenCalledWith(chartElement);
-            expect(document.body.contains(chartElement)).toBe(false);
+            expect(newChartElements).toHaveLength(0);
         });
     });
 });

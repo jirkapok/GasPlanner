@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ExportDropdownComponent } from './export-dropdown.component';
 import { ExportService } from '../../shared/export.service';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 class ExportDropdownPage {
     constructor(private fixture: ComponentFixture<ExportDropdownComponent>) {}
@@ -17,11 +18,21 @@ class ExportDropdownPage {
         return this.fixture.debugElement.query(By.css('[data-testid="export-pdf"]'))
             .nativeElement as HTMLButtonElement;
     }
+
+    public async openDropdown(): Promise<void> {
+        const toggle = this.fixture.debugElement.query(By.css('[data-testid="dropdown-button"]'))
+            .nativeElement as HTMLButtonElement;
+
+        toggle.click();
+        this.fixture.detectChanges();
+        await this.fixture.whenStable();
+        this.fixture.detectChanges();
+    }
 }
 
 class ExportServiceMock implements Pick<ExportService, 'exportText' | 'exportPdf'> {
     public exportText = vi.fn();
-    public exportPdf = vi.fn();
+    public exportPdf = vi.fn().mockResolvedValue(undefined);
 }
 
 describe('ExportDropdown', () => {
@@ -34,6 +45,7 @@ describe('ExportDropdown', () => {
             imports: [ ExportDropdownComponent ],
             providers: [
                 { provide: ExportService, useClass: ExportServiceMock },
+                provideNoopAnimations(),  // MDB needs this for @fade.done
                 provideTestTranslate()
             ]
         });
@@ -44,15 +56,17 @@ describe('ExportDropdown', () => {
         fixture.detectChanges();
     });
 
-    it('exports text', () => {
+    it('exports text', async () => {
+        await page.openDropdown();
         page.exportTextButton.click();
 
-        expect(exportMock.exportText).toHaveBeenCalled();
+        expect(exportMock.exportText).toHaveBeenCalledOnce();
     });
 
-    it('export pdf', () => {
+    it('export pdf', async () => {
+        await page.openDropdown();
         page.exportPdfButton.click();
 
-        expect(exportMock.exportPdf).toHaveBeenCalled();
+        expect(exportMock.exportPdf).toHaveBeenCalledOnce();
     });
 });

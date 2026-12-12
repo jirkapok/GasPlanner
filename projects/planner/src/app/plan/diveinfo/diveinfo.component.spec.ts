@@ -22,6 +22,9 @@ import { provideTestTranslate } from '../../../testing/translate-testing.helpers
 import { LanguageService } from '../../shared/language.service';
 import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
 import { renderOnPush } from '../../../testing/onPush.testing';
+import { StandardGradientsService } from '../../shared/standard-gradients.service';
+import { ResamplingService } from '../../shared/ResamplingService';
+import { StopsFilter } from '../../shared/stopsFilter.service';
 
 const configureTestBed = (): void => {
     TestBed.configureTestingModule({
@@ -29,9 +32,9 @@ const configureTestBed = (): void => {
         declarations: [MdbTabComponent, MdbTabsComponent],
         providers: [
             UnitConversion, PlannerService, SubViewStorage,
-            WorkersFactoryCommon, WayPointsService,
-            ViewStates, PreferencesStore, Preferences,
-            ViewSwitchService, ReloadDispatcher,
+            WorkersFactoryCommon, WayPointsService, ResamplingService,
+            ViewStates, PreferencesStore, Preferences, StopsFilter,
+            ViewSwitchService, ReloadDispatcher, StandardGradientsService,
             DiveSchedules, ShareDiveService, ApplicationSettingsService, DatePipe,
             MdbModalService, provideTestTranslate(), LanguageService
         ]

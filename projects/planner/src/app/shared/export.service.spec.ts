@@ -448,7 +448,7 @@ describe('ExportService', () => {
         it('downloads the PDF with the dive title as the filename', async () => {
             await sut.exportPdf();
 
-            expect(pdfDownload).toHaveBeenCalledWith('2. CIRCUIT.OC 55 M, 45 MIN.pdf');
+            expect(pdfDownload).toHaveBeenCalledWith('2. circuit.oc 55 m, 45 min.pdf');
         });
 
         it('cleans up the chart element after rendering', async () => {
@@ -460,7 +460,9 @@ describe('ExportService', () => {
         });
 
         it('cleans up the chart element if chart export fails', async () => {
-            plotlyMock.toImage.mockRejectedValueOnce(new Error('image export failed'));
+            plotlyMock.toImage.mockRejectedValueOnce(new Error('chart export failed'));
+
+            await expect(sut.exportPdf()).rejects.toThrow('chart export failed');
 
             const chartElement = plotlyMock.toImage.mock.calls[0][0] as HTMLElement;
             expect(plotlyMock.purge).toHaveBeenCalledWith(chartElement);

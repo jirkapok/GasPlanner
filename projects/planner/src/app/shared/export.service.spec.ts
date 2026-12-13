@@ -37,6 +37,7 @@ describe('ExportService', () => {
     let serialization: PlanUrlSerialization;
     let planner: PlannerService;
 
+    // TODO: Optimize these helpers - instead of calculating, they should use pre-calculated data
     function loadSimpleDive(): void {
         const urlDive = '?t=1-15-0-200-0.209-0&de=0-30-102-1,30-30-618-1&di=20,30&o=0,9,3,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,0,20,5&ao=1,0';
         serialization.fromUrl(urlDive);

@@ -14,7 +14,6 @@ import { ApplicationSettingsService } from './ApplicationSettings';
 import { Preferences } from './preferences';
 import { ViewStates } from './viewStates';
 import { LanguageService } from './language.service';
-import { StandardGradientsService } from './standard-gradients.service';
 import { PlannerService } from './planner.service';
 import { WorkersFactoryCommon } from './serial.workers.factory';
 import { StopsFilter } from './stopsFilter.service';
@@ -64,7 +63,6 @@ describe('ExportService', () => {
                 ViewStates,
                 LanguageService,
                 StopsFilter,
-                StandardGradientsService,
                 ResamplingService,
                 PlannerService,
                 WorkersFactoryCommon,

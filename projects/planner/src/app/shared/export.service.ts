@@ -13,7 +13,7 @@ import type {
 import pkg from '../../../../../package.json';
 import { Salinity, OtuCalculator, GasMixtures } from 'scuba-physics';
 import { DiveSchedule, DiveSchedules } from './dive.schedules';
-import { StandardGradientsService } from './standard-gradients.service';
+import { StandardGradients } from './standard-gradients';
 import { UnitConversion } from './UnitConversion';
 import { DateFormats } from './formaters';
 import { LanguageService } from './language.service';
@@ -30,7 +30,6 @@ import { ResamplingService } from './ResamplingService';
 export class ExportService {
     private clipboard = inject(ClipboardService);
     private schedules = inject(DiveSchedules);
-    private gradients = inject(StandardGradientsService);
     private resampling = inject(ResamplingService);
     private translate = inject(TranslateService);
     private language = inject(LanguageService);
@@ -139,7 +138,7 @@ export class ExportService {
 
     private get options(): string[] {
         const options = this.schedules.selectedOptions;
-        const gradient = this.gradients.labelFor(options.gfLow, options.gfHigh);
+        const gradient = StandardGradients.labelFor(options.gfLow, options.gfHigh);
 
         return [
             `${this.translate.instant('salinity.label')} ${this.salinity}`,

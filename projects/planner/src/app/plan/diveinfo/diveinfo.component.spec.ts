@@ -22,7 +22,6 @@ import { provideTestTranslate } from '../../../testing/translate-testing.helpers
 import { LanguageService } from '../../shared/language.service';
 import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
 import { renderOnPush } from '../../../testing/onPush.testing';
-import { StandardGradientsService } from '../../shared/standard-gradients.service';
 import { ResamplingService } from '../../shared/ResamplingService';
 import { StopsFilter } from '../../shared/stopsFilter.service';
 
@@ -34,7 +33,7 @@ const configureTestBed = (): void => {
             UnitConversion, PlannerService, SubViewStorage,
             WorkersFactoryCommon, WayPointsService, ResamplingService,
             ViewStates, PreferencesStore, Preferences, StopsFilter,
-            ViewSwitchService, ReloadDispatcher, StandardGradientsService,
+            ViewSwitchService, ReloadDispatcher,
             DiveSchedules, ShareDiveService, ApplicationSettingsService, DatePipe,
             MdbModalService, provideTestTranslate(), LanguageService
         ]

@@ -20,10 +20,10 @@
         <button type="button" class="btn btn-default dropdown-toggle dropdown-toggle-split"
         id="conservatismMenu" mdbDropdownToggle data-mdb-toggle="dropdown" aria-expanded="false"></button>
         <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
-          <li (click)="lowConservatism()"><a class="dropdown-item">{{standards.lowName | translate}}</a></li>
-          <li (click)="mediumConservatism()"><a class="dropdown-item">{{standards.mediumName | translate}}</a>
+          <li (click)="lowConservatism()"><a class="dropdown-item">{{lowName | translate}}</a></li>
+          <li (click)="mediumConservatism()"><a class="dropdown-item">{{mediumName | translate}}</a>
         </li>
-        <li (click)="highConservatism()"><a class="dropdown-item">{{standards.highName | translate}}</a></li>
+        <li (click)="highConservatism()"><a class="dropdown-item">{{highName | translate}}</a></li>
       </ul>
     </div>
     @if (gfLowInvalid) {

@@ -247,7 +247,6 @@ export class ExportService {
         return this.textSection('export.summary', this.summary.join('\n'));
     }
 
-
     private get issuesText(): string {
         const issues = this.issues;
         const body = issues.map(issue => `- ${issue}`).join('\n');

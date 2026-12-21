@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Gradients, StandardGradients } from './standard-gradients';
 
 describe('StandardGradients', () => {
-    let sut = StandardGradients;
+    const sut = StandardGradients;
 
     it('returns 100% gf for unknown name', () => {
         const found = sut.get('unknown');

@@ -356,7 +356,7 @@ export class ExportService {
             ]
         };
 
-        pdfMake.createPdf(docDefinition).download(`${this.dive.title}.pdf`);
+        await pdfMake.createPdf(docDefinition).download(`${this.dive.title}.pdf`);
     }
 
     private toUppercase(str: string): string {

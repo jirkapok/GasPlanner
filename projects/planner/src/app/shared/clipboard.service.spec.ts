@@ -15,7 +15,7 @@ class MockClipboard implements Pick<Clipboard, 'copy' | 'copyResponse$'> {
     }
 
     public emitResponse(isSuccess: boolean): void {
-        this.responseSubject.next({ isSuccess } as IClipboardResponse);
+        this.responseSubject.next({ isSuccess });
     }
 }
 

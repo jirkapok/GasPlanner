@@ -1,3 +1,10 @@
+## [0.27.1](https://github.com/jirkapok/GasPlanner/compare/v0.27.0...v0.27.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* [#33](https://github.com/jirkapok/GasPlanner/issues/33) add missing localizations ([ab6548b](https://github.com/jirkapok/GasPlanner/commit/ab6548be3f05dabb871aaf6bd70ded0f968ca692))
+
 # [0.27.0](https://github.com/jirkapok/GasPlanner/compare/v0.26.2...v0.27.0) (2026-12-22)
 
 

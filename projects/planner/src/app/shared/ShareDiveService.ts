@@ -11,7 +11,7 @@ export class ShareDiveService {
     private translate = inject(TranslateService);
 
     public async sharePlan(): Promise<void> {
-        const copyMessage = this.translate.instant('dashboard.shareUrlCopied');
+        const copyMessage = this.translate.instant('shareDive.urlCopied');
         const url = window.location.href;
         const shareData: ShareData = { url };
 

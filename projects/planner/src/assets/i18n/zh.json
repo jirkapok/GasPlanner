@@ -113,8 +113,7 @@
   "weight": { "cardTitle": "配重计算器", "tankSizeLabel": "气瓶容量", "workingPressureLabel": "工作压力", "consumedLabel": "已消耗", "lostWeightLabel": "减少的配重" },
   "dashboard": {
     "installMessage": "要在离线模式下使用本应用程序，您需要将其添加（安装）到主屏幕。",
-    "installAppleMessage": "点击“分享”按钮，然后选择“添加到主屏幕”。", "addToHomeScreen": "添加到主屏幕",
-    "sharePlanTitle": "分享计划", "shareUrlCopied": "此潜水计划的URL地址已复制到剪贴板。"
+    "installAppleMessage": "点击“分享”按钮，然后选择“添加到主屏幕”。", "addToHomeScreen": "添加到主屏幕"
   },
   "depth": { "label": "深度", "bestMixLabel": "最佳配比为", "maxDepthTitle": "根据气体氮醉极限设置最大深度", "maxButton": "最大" },
   "depthsComplex": { "cardTitle": "深度", "modify": "修改", "from": "从", "to": "到", "duration": "持续时间", "tank": "气瓶", "endDepthLabel": "结束深度" },
@@ -253,5 +252,8 @@
     "summary": "摘要",
     "issues": "问题",
     "textExportSuccess": "潜水计划已复制到剪贴板"
+  },
+  "shareDive": {
+    "urlCopied": "此潜水计划的URL地址已复制到剪贴板。"
   }
 }

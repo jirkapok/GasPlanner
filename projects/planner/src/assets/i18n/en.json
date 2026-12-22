@@ -350,9 +350,7 @@
   "dashboard": {
     "installMessage": "To be able to use the application in offline mode, you need to add it (install) to your Home screen.",
     "installAppleMessage": "Tap \"Share\" button and than \"Add to home screen\".",
-    "addToHomeScreen": "Add to Home screen",
-    "sharePlanTitle": "Share plan",
-    "shareUrlCopied": "URL address of this dive plan was copied to the clipboard."
+    "addToHomeScreen": "Add to Home screen"
   },
   "depth": {
     "label": "Depth",
@@ -642,5 +640,8 @@
     "summary": "Summary",
     "issues": "Issues",
     "textExportSuccess": "Dive plan copied to clipboard"
+  },
+  "shareDive": {
+    "urlCopied": "URL address of this dive plan was copied to the clipboard."
   }
 }

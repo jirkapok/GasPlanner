@@ -11,7 +11,7 @@ describe('ShareDiveService', () => {
     let copy: ReturnType<typeof vi.fn>;
     let open: ReturnType<typeof vi.fn>;
 
-    const copyMessage = 'dashboard.shareUrlCopied';
+    const copyMessage = 'shareDive.urlCopied';
 
     beforeEach(() => {
         copy = vi.fn();

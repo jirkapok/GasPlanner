@@ -113,8 +113,7 @@
   "weight": { "cardTitle": "Calculadora de peso", "tankSizeLabel": "Tamaño de la botella", "workingPressureLabel": "Presión de trabajo", "consumedLabel": "Consumido", "lostWeightLabel": "Peso perdido" },
   "dashboard": {
     "installMessage": "Para poder usar la aplicación en modo sin conexión, debes añadirla (instalarla) a tu pantalla de inicio.",
-    "installAppleMessage": "Toca el botón \"Compartir\" y luego \"Añadir a pantalla de inicio\".", "addToHomeScreen": "Añadir a pantalla de inicio",
-    "sharePlanTitle": "Compartir plan", "shareUrlCopied": "La dirección URL de este plan de inmersión se copió al portapapeles."
+    "installAppleMessage": "Toca el botón \"Compartir\" y luego \"Añadir a pantalla de inicio\".", "addToHomeScreen": "Añadir a pantalla de inicio"
   },
   "depth": { "label": "Profundidad", "bestMixLabel": "La mejor mezcla es", "maxDepthTitle": "Establecer la profundidad máxima según el límite narcótico del gas", "maxButton": "Máx" },
   "depthsComplex": { "cardTitle": "Profundidades", "modify": "Modificar", "from": "Desde", "to": "Hasta", "duration": "Duración", "tank": "Botella", "endDepthLabel": "Profundidad final" },
@@ -253,5 +252,8 @@
     "summary": "Resumen",
     "issues": "Problemas",
     "textExportSuccess": "Plan de inmersión copiado al portapapeles"
+  },
+  "shareDive": {
+    "urlCopied": "La dirección URL de este plan de inmersión se copió al portapapeles."
   }
 }

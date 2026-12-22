@@ -113,8 +113,7 @@
   "weight": { "cardTitle": "Kalkulačka zátěže", "tankSizeLabel": "Objem lahve", "workingPressureLabel": "Pracovní tlak", "consumedLabel": "Spotřebováno", "lostWeightLabel": "Ztracená zátěž" },
   "dashboard": {
     "installMessage": "Aby bylo možné aplikaci používat v offline režimu, je potřeba ji přidat (nainstalovat) na plochu.",
-    "installAppleMessage": "Klepněte na tlačítko \"Sdílet\" a poté na \"Přidat na plochu\".", "addToHomeScreen": "Přidat na plochu",
-    "sharePlanTitle": "Sdílet plán", "shareUrlCopied": "Adresa URL tohoto plánu ponoru byla zkopírována do schránky."
+    "installAppleMessage": "Klepněte na tlačítko \"Sdílet\" a poté na \"Přidat na plochu\".", "addToHomeScreen": "Přidat na plochu"
   },
   "depth": { "label": "Hloubka", "bestMixLabel": "Nejlepší směs je", "maxDepthTitle": "Nastavit maximální hloubku podle narkotického limitu plynu", "maxButton": "Max" },
   "depthsComplex": { "cardTitle": "Hloubky", "modify": "Upravit", "from": "Od", "to": "Do", "duration": "Doba", "tank": "Lahev", "endDepthLabel": "Koncová hloubka" },
@@ -253,5 +252,8 @@
     "summary": "Souhrn",
     "issues": "Problémy",
     "textExportSuccess": "Plán ponoru zkopírován do schránky"
+  },
+  "shareDive": {
+    "urlCopied": "Adresa URL tohoto plánu ponoru byla zkopírována do schránky."
   }
 }

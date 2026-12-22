@@ -38,13 +38,17 @@ describe('ExportService', () => {
 
     // TODO: Optimize these helpers - instead of calculating, they should use pre-calculated data
     function loadSimpleDive(): void {
-        const urlDive = '?t=1-15-0-200-0.209-0&de=0-30-102-1,30-30-618-1&di=20,30&o=0,9,3,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,0,20,5&ao=1,0';
+        const urlDive = '?t=1-15-0-200-0.209-0' +
+
+            '&de=0-30-102-1,30-30-618-1&di=20,30&o=0,9,3,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,0,20,5&ao=1,0';
         serialization.fromUrl(urlDive);
         planner.calculate(1); // 1 because it's the default dive
     }
 
     function loadComplexDive(): void {
-        const urlDive = '?t=1-15-0-200-0.2-0.03,2-11.1-0-200-0.24-0,3-11.2-0-200-0.21-0.01&de=0-55-300-1,55-45-1800-3,45-40-600-2&di=20,30&o=5,9,3,3,3,18,2,0.75,0.3,3,1.6,30,1.4,10,1,1,0,2,2,0,20,5&si=3600&ao=1,0';
+        const urlDive = '?t=1-15-0-200-0.2-0.03,2-11.1-0-200-0.24-0,3-11.2-0-200-0.21-0.01' +
+
+            '&de=0-55-300-1,55-45-1800-3,45-40-600-2&di=20,30&o=5,9,3,3,3,18,2,0.75,0.3,3,1.6,30,1.4,10,1,1,0,2,2,0,20,5&si=3600&ao=1,0';
         serialization.fromUrl(urlDive);
         planner.calculate(2);
     }
@@ -104,13 +108,14 @@ describe('ExportService', () => {
 
             const expected = [
                 'EXPORT.TANKS',
-                '─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────',
-                'waypointsTable.gas  tanksComplex.size [l]  tanksComplex.pressure [bar]  diveInfo.consumedTab [bar]  export.rockBottom [bar]',
-                '─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────',
+                '─'.repeat(125),
+                'waypointsTable.gas  tanksComplex.size [l]  tanksComplex.pressure [bar]  ' +
+                'diveInfo.consumedTab [bar]  export.rockBottom [bar]',
+                '─'.repeat(125),
                 'Trimix 20/3                            15                          200  29                          30',
                 'EAN24                                  11                          200  200                         200',
                 'Helitrox 21/1                          11                          200  200                         200',
-                '─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────',
+                '─'.repeat(125),
             ].join('\n');
             expect(mockClipboard.contents).toContain(expected);
         });
@@ -120,9 +125,9 @@ describe('ExportService', () => {
 
             const expected = [
                 'EXPORT.PLAN',
-                '───────────────────────────────────────────────────────────────────────────────────────────────────────',
+                '─'.repeat(103),
                 'waypointsTable.gas  waypointsTable.depth [m]  waypointsTable.duration [min]  waypointsTable.run [min]',
-                '───────────────────────────────────────────────────────────────────────────────────────────────────────',
+                '─'.repeat(103),
                 'Trimix 20/3                               55                          05:00                     05:00',
                 'Helitrox 21/1                             45                          30:00                     35:00',
                 'EAN24                                     40                          10:00                     45:00',
@@ -143,7 +148,7 @@ describe('ExportService', () => {
                 'EAN24                                      3                          01:00                   2:07:48',
                 'EAN24                                      3                        1:03:47                   3:11:35',
                 'EAN24                                      0                          01:00                   3:12:35',
-                '───────────────────────────────────────────────────────────────────────────────────────────────────────',
+                '─'.repeat(103),
             ].join('\n');
             expect(mockClipboard.contents).toContain(expected);
         });
@@ -195,13 +200,13 @@ describe('ExportService', () => {
 
             const expected = [
                 'EXPORT.TANKS',
-                '─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────',
+                '─'.repeat(121),
                 'waypointsTable.gas  tanksComplex.size [l]  tanksComplex.pressure [bar]  diveInfo.consumedTab [l]  export.rockBottom [l]',
-                '─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────',
+                '─'.repeat(121),
                 'Trimix 20/3                            15                          200  376                       391',
                 'EAN24                                  11                          200  6,202                     9,643',
                 'Helitrox 21/1                          11                          200  3,608                     5,413',
-                '─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────',
+                '─'.repeat(121),
             ].join('\n');
             expect(mockClipboard.contents).toContain(expected);
         });
@@ -304,7 +309,7 @@ describe('ExportService', () => {
             );
 
             expect(chartNode).toEqual(expect.objectContaining({
-                image: expect.stringMatching(/^data:image\/png;base64,/),
+                image: expect.stringMatching(/^data:image\/png;base64,/) as string,
                 width: 500,
                 alignment: 'center',
             }));

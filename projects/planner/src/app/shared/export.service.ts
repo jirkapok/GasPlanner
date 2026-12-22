@@ -74,23 +74,23 @@ export class ExportService {
     private get salinity(): string {
         switch (this.schedules.selectedOptions.salinity) {
             case Salinity.salt:
-                return this.translate.instant('salinity.salt');
+                return this.t('salinity.salt');
             case Salinity.brackish:
-                return this.translate.instant('salinity.brackish');
+                return this.t('salinity.brackish');
             default:
-                return this.translate.instant('salinity.fresh');
+                return this.t('salinity.fresh');
         }
     }
 
     private get surfaceInterval(): string {
         return this.dive.surfaceInterval === Infinity
-            ? this.translate.instant('surfaceInterval.firstDive')
+            ? this.t('surfaceInterval.firstDive')
             : DateFormats.formatShortTime(this.dive.surfaceInterval) + ' min';
     }
 
     private get cns(): string {
         if (this.dive.diveResult.cns >= 1000) {
-            return this.translate.instant(TextConstants.cnsOverOneThousand);
+            return this.t(TextConstants.cnsOverOneThousand);
         }
 
         return this.language.formatNumber(this.dive.diveResult.cns, '1.0-0') + '%';
@@ -98,37 +98,37 @@ export class ExportService {
 
     private get tanksMetric(): [string[], string[][]] {
         return [[
-            this.translate.instant('waypointsTable.gas'),
-            `${this.translate.instant('tanksComplex.size')} [${this.units.volume}]`,
-            `${this.translate.instant('tanksComplex.pressure')} [${this.units.pressure}]`,
-            `${this.translate.instant('diveInfo.consumedTab')} [${this.units.pressure}]`,
-            `${this.translate.instant('export.rockBottom')} [${this.units.pressure}]`
+            this.t('waypointsTable.gas'),
+            `${this.t('tanksComplex.size')} [${this.units.volume}]`,
+            `${this.t('tanksComplex.pressure')} [${this.units.pressure}]`,
+            `${this.t('diveInfo.consumedTab')} [${this.units.pressure}]`,
+            `${this.t('export.rockBottom')} [${this.units.pressure}]`
         ],
         this.schedules.selectedTanks.tanks.map(tank => [
-                tank.name,
-                this.language.formatNumber(tank.size, '1.0-0'),
-                this.language.formatNumber(tank.startPressure, '1.0-0'),
-                this.language.formatNumber(tank.consumed, '1.0-0'),
-                this.language.formatNumber(tank.reserve, '1.0-0')
-            ]
+            tank.name,
+            this.language.formatNumber(tank.size, '1.0-0'),
+            this.language.formatNumber(tank.startPressure, '1.0-0'),
+            this.language.formatNumber(tank.consumed, '1.0-0'),
+            this.language.formatNumber(tank.reserve, '1.0-0')
+        ]
         )];
     }
 
     private get tanksImperial(): [string[], string[][]] {
         return [[
-            this.translate.instant('waypointsTable.gas'),
-            `${this.translate.instant('tanksComplex.size')} [${this.units.volume}]`,
-            `${this.translate.instant('tanksComplex.pressure')} [${this.units.pressure}]`,
-            `${this.translate.instant('diveInfo.consumedTab')} [${this.units.volume}]`,
-            `${this.translate.instant('export.rockBottom')} [${this.units.volume}]`
+            this.t('waypointsTable.gas'),
+            `${this.t('tanksComplex.size')} [${this.units.volume}]`,
+            `${this.t('tanksComplex.pressure')} [${this.units.pressure}]`,
+            `${this.t('diveInfo.consumedTab')} [${this.units.volume}]`,
+            `${this.t('export.rockBottom')} [${this.units.volume}]`
         ],
         this.schedules.selectedTanks.tanks.map((tank, i) => [
-                tank.name,
-                this.language.formatNumber(tank.size, '1.0-0'),
-                this.language.formatNumber(tank.startPressure, '1.0-0'),
-                this.language.formatNumber(this.dive.diveResult.consumedGases[i].consumed, '1.0-0'),
-                this.language.formatNumber(this.dive.diveResult.consumedGases[i].reserve, '1.0-0')
-            ]
+            tank.name,
+            this.language.formatNumber(tank.size, '1.0-0'),
+            this.language.formatNumber(tank.startPressure, '1.0-0'),
+            this.language.formatNumber(this.dive.diveResult.consumedGases[i].consumed, '1.0-0'),
+            this.language.formatNumber(this.dive.diveResult.consumedGases[i].reserve, '1.0-0')
+        ]
         )];
     }
 
@@ -141,10 +141,10 @@ export class ExportService {
         const gradient = StandardGradients.labelFor(options.gfLow, options.gfHigh);
 
         return [
-            `${this.translate.instant('salinity.label')} ${this.salinity}`,
-            `${this.translate.instant('altitude.label')}: ${options.altitude} ${this.units.altitude}`,
-            `${this.translate.instant('gradients.title')} ${this.translate.instant(gradient)}`,
-            `${this.translate.instant('surfaceInterval.label')}: ${this.surfaceInterval}`
+            `${this.t('salinity.label')} ${this.salinity}`,
+            `${this.t('altitude.label')}: ${options.altitude} ${this.units.altitude}`,
+            `${this.t('gradients.title')} ${this.t(gradient)}`,
+            `${this.t('surfaceInterval.label')}: ${this.surfaceInterval}`
         ];
     }
 
@@ -165,10 +165,10 @@ export class ExportService {
 
     private get plan(): [string[], string[][], Alignment[]] {
         const titles = [
-            this.translate.instant('waypointsTable.gas'),
-            `${this.translate.instant('waypointsTable.depth')} [${this.units.length}]`,
-            `${this.translate.instant('waypointsTable.duration')} [min]`,
-            `${this.translate.instant('waypointsTable.run')} [min]`
+            this.t('waypointsTable.gas'),
+            `${this.t('waypointsTable.depth')} [${this.units.length}]`,
+            `${this.t('waypointsTable.duration')} [min]`,
+            `${this.t('waypointsTable.run')} [min]`
         ] as string[];
         const contents = this.stops.wayPoints.map(waypoint => [
             waypoint.gasName,
@@ -195,11 +195,11 @@ export class ExportService {
         );
 
         return [
-            `${this.translate.instant('diveInfo.totalDiveTime')}: ${totalDuration} min`,
-            `${this.translate.instant('diveInfo.timeToSurface')}: ${this.language.formatNumber(result.timeToSurface, '1.0-0')} min`,
-            `${this.translate.instant('diveInfo.noDecoTime')}: ${this.language.formatNumber(result.noDecoTime, '1.0-0')} min`,
-            `${this.translate.instant('diveInfo.cnsToxicity')}: ${this.cns}`,
-            `${this.translate.instant('diveInfo.otuToxicity')}: ${this.language.formatNumber(result.otu, '1.0-0')}`
+            `${this.t('diveInfo.totalDiveTime')}: ${totalDuration} min`,
+            `${this.t('diveInfo.timeToSurface')}: ${this.language.formatNumber(result.timeToSurface, '1.0-0')} min`,
+            `${this.t('diveInfo.noDecoTime')}: ${this.language.formatNumber(result.noDecoTime, '1.0-0')} min`,
+            `${this.t('diveInfo.cnsToxicity')}: ${this.cns}`,
+            `${this.t('diveInfo.otuToxicity')}: ${this.language.formatNumber(result.otu, '1.0-0')}`
         ];
     }
 
@@ -220,7 +220,7 @@ export class ExportService {
 
     private get footer(): string[] {
         return [
-            this.translate.instant('about.disclaimerText'),
+            this.t('about.disclaimerText'),
             `GasPlanner ${pkg.version}`
         ];
     }
@@ -235,12 +235,12 @@ export class ExportService {
 
     private get tanksText(): string {
         const table = new TextExportTableBuilder(...this.tanks).build();
-        return `${this.toUppercase(this.translate.instant('export.tanks'))}\n${table}`;
+        return `${this.toUppercase(this.t('export.tanks'))}\n${table}`;
     }
 
     private get planText(): string {
         const table = new TextExportTableBuilder(...this.plan).build();
-        return `${this.toUppercase(this.translate.instant('export.plan'))}\n${table}`;
+        return `${this.toUppercase(this.t('export.plan'))}\n${table}`;
     }
 
     private get summaryText(): string {
@@ -275,21 +275,21 @@ export class ExportService {
 
     private get tanksPdf(): Content[] {
         return [
-            this.sectionHeadingPdf(this.translate.instant('export.tanks')),
+            this.sectionHeadingPdf(this.t('export.tanks')),
             new PdfExportTableBuilder(...this.tanks).build()
         ];
     }
 
     private get planPdf(): Content[] {
         return [
-            this.sectionHeadingPdf(this.translate.instant('export.plan')),
+            this.sectionHeadingPdf(this.t('export.plan')),
             new PdfExportTableBuilder(...this.plan).build()
         ];
     }
 
     private get summaryPdf(): Content[] {
         return this.pdfTextSection(
-            this.translate.instant('export.summary'),
+            this.t('export.summary'),
             this.summary.join('\n')
         );
     }
@@ -302,7 +302,7 @@ export class ExportService {
         }
 
         return [
-            this.sectionHeadingPdf(this.translate.instant('export.issues')),
+            this.sectionHeadingPdf(this.t('export.issues')),
             {
                 ul: [...issues],
                 style: 'body'
@@ -327,12 +327,12 @@ export class ExportService {
             this.issuesText,
             this.footerText
         ]
-        .filter(Boolean)  // Exclude issues if there are none
-        .join('\n');
+            .filter(Boolean)  // Exclude issues if there are none
+            .join('\n');
 
         this.clipboard.copy(
             text,
-            this.translate.instant('export.textExportSuccess')
+            this.t('export.textExportSuccess')
         );
     }
 
@@ -359,6 +359,10 @@ export class ExportService {
         await pdfMake.createPdf(docDefinition).download(`${this.dive.title}.pdf`);
     }
 
+    private t(key: string): string {
+        return this.translate.instant(key) as string;
+    }
+
     private toUppercase(str: string): string {
         return str.toLocaleUpperCase(this.language.localeId);
     }
@@ -368,7 +372,7 @@ export class ExportService {
             return '';
         }
 
-        const title = this.toUppercase(this.translate.instant(titleKey));
+        const title = this.toUppercase(this.t(titleKey));
         return `${title}\n${body}\n`;
     }
 
@@ -619,7 +623,7 @@ class ExportIssuesBuilder {
     }
 
     private translate(key: string, params?: InterpolationParameters): string {
-        return this.translateService.instant(key, params);
+        return this.translateService.instant(key, params) as string;
     }
 
     private num(value: number, digitsInfo = '1.0-0'): string {
@@ -666,7 +670,7 @@ class TextExportTableBuilder {
     }
 
     private get separator(): string {
-        return '─'.repeat(this.edges.at(-1)![1] + ROW_MARGIN);
+        return '─'.repeat((this.edges.at(-1) ?? [0, 0])[1] + ROW_MARGIN);
     }
 
     private get titlesRow(): string {
@@ -824,7 +828,7 @@ class PdfExportChartBuilder {
         const chartPlotterFactory = new ChartPlotterFactory(
             this.resampling,
             this.units,
-            key => this.translate.instant(key)
+            key => this.translate.instant(key) as string
         );
         const profileTraces = chartPlotterFactory.create(
             () => this.dive.diveResult

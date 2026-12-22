@@ -189,17 +189,17 @@ export class ProfileChartComponent extends Streamed implements OnInit, OnDestroy
     }
 
     private selectWayPoint(wayPoint: WayPoint | undefined) {
-        this.plotter.plotCursors(wayPoint);
+        void this.plotter.plotCursors(wayPoint);
     }
 
     private plotProfile(): void {
-        this.plotter.plotProfileChartsOnly();
+        void this.plotter.plotProfileChartsOnly();
         // drops running calculation of the previous profile, its heat map is shown until the new one is calculated
         this.heatMapTissues.cancel();
     }
 
     private plotAllCharts(): void {
-        this.plotter.plotAllCharts();
+        void this.plotter.plotAllCharts();
 
         // calculating the rest interval tissues is expensive, so only when shown
         if (this.showHeatMap) {

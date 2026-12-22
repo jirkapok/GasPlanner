@@ -627,7 +627,12 @@
   },
   "qrCodeModal": {
     "title": "Dive plan QR code",
-    "close": "Close",
     "qrCode": "QR code with link to the dive plan"
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "export": {
+    "export": "Export"
   }
 }

@@ -1,0 +1,25 @@
+<div class="dropdown" mdbDropdown>
+  <button
+    type="button"
+    [class]="buttonClass()"
+    mdbDropdownToggle
+    aria-expanded="false"
+    (click)="$event.stopPropagation()"
+    data-testid="dropdown-button"
+  >
+    {{ 'export.export' | translate }}
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
+    <li>
+      <button type="button" class="dropdown-item" (click)="exportText()" data-testid="export-text">
+        {{ 'export.exportText' | translate }}
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item" (click)="exportPdf()" data-testid="export-pdf">
+        {{ 'export.exportPdf' | translate }}
+      </button>
+    </li>
+  </ul>
+</div>

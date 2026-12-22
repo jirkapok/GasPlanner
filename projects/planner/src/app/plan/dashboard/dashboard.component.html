@@ -111,17 +111,22 @@
   </div>
 </div>
 
-<div class="position-fixed top-0 end-0 px-3 py-2 m-16 mt-5 success">
+<div class="position-fixed top-0 end-0 px-3 py-2 m-16 mt-5">
   @if (toastVisible) {
-    <div role="alert" aria-live="assertive" aria-atomic="true"
-      class="toast fade text-light mt-2 bg-success success" data-autohide="true">
-      <div class="toast-header bg-success success text-light">
-        <fa-icon [icon]="iconShare" class="me-2"></fa-icon>
-        <strong class="me-auto">{{ 'dashboard.sharePlanTitle' | translate }}</strong>
-        <button type="button" class="btn-close" aria-label="{{ 'helpModal.close' | translate }}" (click)="hideToast()"></button>
-      </div>
-      <div class="toast-body alert-success">
-        {{ 'dashboard.shareUrlCopied' | translate }}
+    <div
+      class="toast show fade text-light bg-success mt-2"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <div class="toast-body d-flex align-items-center">
+        <span class="flex-grow-1">{{ toastMessage }}</span>
+        <button
+          type="button"
+          class="btn-close btn-close-white ms-2"
+          aria-label="{{ 'modal.close' | translate }}"
+          (click)="hideToast()"
+        ></button>
       </div>
     </div>
   }

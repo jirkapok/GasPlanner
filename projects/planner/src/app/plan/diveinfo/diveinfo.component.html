@@ -9,6 +9,9 @@
     <button class="btn btn-sm btn-secondary ms-2" type="button" (click)="sharePlanQrCode()" title="{{ 'diveInfo.shareTitle' | translate }}">
       <fa-icon [icon]="qrCodeIcon"></fa-icon>
     </button>
+    @if (dive.calculated) {
+      <app-export-dropdown buttonClass="btn btn-sm btn-secondary ms-2 dropdown-toggle" />
+    }
   </app-card-header>
 
   <div class="card-body card-minheight">
@@ -25,7 +28,7 @@
                     <strong id="total-dive-time-value">{{ dive.totalDuration | duration:dive.totalDuration
                     }} </strong>
                     @if (isRebreather && dive.emergencyAscentEnd > 0) {
-                      (<span id="bailout-dive-time-label">{{ 'diveInfo.bailoutRuntime' | translate }}</span>&ngsp;<strong id="bailout-dive-time-value">{{ dive.emergencyAscentEnd | duration:dive.emergencyAscentEnd }}</strong>)
+                      (<span id="bailout-dive-time-label">{{ 'diveInfo.bailoutRuntime' | translate }}</span>&nbsp;<strong id="bailout-dive-time-value">{{ dive.emergencyAscentEnd | duration:dive.emergencyAscentEnd }}</strong>)
                     }
                   }
                 </td>

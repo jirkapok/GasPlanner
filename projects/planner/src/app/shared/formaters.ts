@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { Time, Precision } from 'scuba-physics';
 
 export class DateFormats {
@@ -26,6 +27,34 @@ export class DateFormats {
         return 'm:ss';
     }
 
+    /**
+     * Formats a duration in seconds, including hours when the maximum duration is at least one hour.
+     *
+     * @param seconds duration to format
+     * @param maxSeconds maximum duration used to select the time format
+     * @param locale locale used by Angular date formatting
+     * @returns formatted duration, or an empty string when the duration is zero or undefined
+     */
+    public static formatDuration(
+        seconds: number | undefined,
+        maxSeconds: number,
+        locale: string
+    ): string {
+        if (!seconds) {
+            return '';
+        }
+
+        const absoluteSeconds = Math.abs(seconds);
+        const absoluteMaxSeconds = Math.abs(maxSeconds);
+        const minutesPart = formatDate(
+            DateFormats.toDate(absoluteSeconds),
+            DateFormats.selectTimeFormat(absoluteMaxSeconds),
+            locale
+        );
+        const hours = Math.trunc(Time.toHours(absoluteSeconds));
+
+        return hours >= 1 ? `${hours}:${minutesPart}` : minutesPart;
+    }
 
     /**
      * Converts duration in seconds to Date structure

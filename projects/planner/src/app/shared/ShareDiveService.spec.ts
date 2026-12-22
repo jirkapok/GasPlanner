@@ -1,75 +1,97 @@
-import { Component } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Subject } from 'rxjs';
-import { ClipboardService, IClipboardResponse } from 'ngx-clipboard';
+import { TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MdbModalService } from 'mdb-angular-ui-kit/modal';
 import { ShareDiveService } from './ShareDiveService';
-import { createSpyObj } from '../../testing/spy-testing.helpers';
-import { renderOnPush } from '../../testing/onPush.testing';
-
-@Component({
-    selector: 'app-toast-host',
-    template: '@if (share.toastVisible) { <span class="toast">copied</span> }'
-})
-class ToastHostComponent {
-    constructor(public share: ShareDiveService) {
-    }
-}
+import { ClipboardService } from './clipboard.service';
+import { QrCodeModalComponent } from '../qr-code-modal/qr-code-modal.component';
+import { provideTestTranslate } from '../../testing/translate-testing.helpers';
 
 describe('ShareDiveService', () => {
     let sut: ShareDiveService;
-    let copyResponse: Subject<IClipboardResponse>;
-    let fixture: ComponentFixture<ToastHostComponent>;
+    let copy: ReturnType<typeof vi.fn>;
+    let open: ReturnType<typeof vi.fn>;
 
-    const toast = (): Element | null => (fixture.nativeElement as HTMLElement).querySelector('.toast');
+    const copyMessage = 'dashboard.shareUrlCopied';
 
-    beforeEach(async () => {
-        // only the share timers, Angular scheduler still uses real animation frames
-        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-        copyResponse = new Subject<IClipboardResponse>();
-        const clipboard = { copyResponse$: copyResponse.asObservable(), copy: vi.fn() };
+    beforeEach(() => {
+        copy = vi.fn();
+        open = vi.fn();
 
         TestBed.configureTestingModule({
             providers: [
                 ShareDiveService,
-                { provide: ClipboardService, useValue: clipboard },
-                { provide: MdbModalService, useValue: createSpyObj<MdbModalService>(['open']) }
-            ]
+                { provide: MdbModalService, useValue: { open } },
+                { provide: ClipboardService, useValue: { copy } },
+                provideTestTranslate()
+            ],
         });
 
-        fixture = await renderOnPush(ToastHostComponent);
         sut = TestBed.inject(ShareDiveService);
     });
 
     afterEach(() => {
-        vi.useRealTimers();
+        vi.unstubAllGlobals();
     });
 
-    it('renders toast shown by clipboard response outside Angular events', async () => {
-        copyResponse.next({ isSuccess: true });
-        await fixture.whenStable();
+    it('copies the URL when the Web Share API is unavailable', async () => {
+        vi.stubGlobal('navigator', {});
 
-        expect(sut.toastVisible).toBe(true);
-        expect(toast()).not.toBeNull();
+        await sut.sharePlan();
+
+        expect(copy).toHaveBeenCalledWith(window.location.href, copyMessage);
     });
 
-    it('renders toast hidden by timer outside Angular events', async () => {
-        copyResponse.next({ isSuccess: true });
-        await fixture.whenStable();
-        expect(toast()).not.toBeNull();
+    it('copies the URL when canShare rejects the share data', async () => {
+        const share = vi.fn();
+        const canShare = vi.fn().mockReturnValue(false);
+        vi.stubGlobal('navigator', { share, canShare });
 
-        vi.advanceTimersByTime(5000);
-        await fixture.whenStable();
+        await sut.sharePlan();
 
-        expect(sut.toastVisible).toBe(false);
-        expect(toast()).toBeNull();
+        expect(copy).toHaveBeenCalledWith(window.location.href, copyMessage);
     });
 
-    it('Does not show toast for failed copy', async () => {
-        copyResponse.next({ isSuccess: false });
-        await fixture.whenStable();
+    it('uses the Web Share API when sharing succeeds', async () => {
+        const share = vi.fn().mockResolvedValue(undefined);
+        vi.stubGlobal('navigator', { share });
 
-        expect(sut.toastVisible).toBe(false);
-        expect(toast()).toBeNull();
+        await sut.sharePlan();
+
+        expect(share).toHaveBeenCalledWith({ url: window.location.href });
+    });
+
+    it('does not copy when the user cancels sharing', async () => {
+        const share = vi.fn().mockRejectedValue(
+            new DOMException('Share cancelled', 'AbortError')
+        );
+        vi.stubGlobal('navigator', { share });
+
+        await sut.sharePlan();
+
+        expect(copy).not.toHaveBeenCalled();
+    });
+
+    it('copies the URL on InvalidStateError', async () => {
+        const error = new DOMException('Share is already active', 'InvalidStateError');
+        const share = vi.fn().mockRejectedValue(error);
+        vi.stubGlobal('navigator', { share });
+
+        await sut.sharePlan();
+
+        expect(copy).toHaveBeenCalledWith(window.location.href, copyMessage);
+    });
+
+    it('rethrows other share errors', async () => {
+        const error = new Error('Sharing failed');
+        const share = vi.fn().mockRejectedValue(error);
+        vi.stubGlobal('navigator', { share });
+
+        await expect(sut.sharePlan()).rejects.toBe(error);
+    });
+
+    it('opens the QR code modal', () => {
+        sut.sharePlanQrCode();
+
+        expect(open).toHaveBeenCalledWith(QrCodeModalComponent);
     });
 });

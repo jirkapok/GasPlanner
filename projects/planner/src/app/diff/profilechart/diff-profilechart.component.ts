@@ -167,7 +167,7 @@ export class ProfileDifferenceChartComponent extends Streamed implements OnInit,
     }
 
     private selectWayPoint(selected: ComparedWaypoint | undefined): void {
-        this.plotter.plotCursors(selected?.wayPointA, selected?.wayPointB);
+        void this.plotter.plotCursors(selected?.wayPointA, selected?.wayPointB);
     }
 
     /** Applies pending template changes first, because Plotly can't size hidden plot elements */
@@ -177,7 +177,7 @@ export class ProfileDifferenceChartComponent extends Streamed implements OnInit,
     }
 
     private plotCharts(): void {
-        this.plotter.plotAllCharts();
+        void this.plotter.plotAllCharts();
 
         // calculating the rest interval tissues is expensive, so only when shown
         if(this.showHeatMap) {

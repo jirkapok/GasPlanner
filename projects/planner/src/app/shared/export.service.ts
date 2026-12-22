@@ -2,8 +2,6 @@ import { inject, Service } from '@angular/core';
 import { InterpolationParameters, TranslateService } from '@ngx-translate/core';
 import * as Plotly from 'plotly.js-dist';
 import _ from 'lodash';
-import pdfMake from 'pdfmake/build/pdfmake';
-import pdfFonts from 'pdfmake/build/vfs_fonts';
 import type {
     Content,
     StyleDictionary,
@@ -337,6 +335,11 @@ export class ExportService {
     }
 
     public async exportPdf(): Promise<void> {
+        // Loaded on demand, the library with embedded fonts is too big for the initial bundle.
+        const [{ default: pdfMake }, { default: pdfFonts }] = await Promise.all([
+            import('pdfmake/build/pdfmake'),
+            import('pdfmake/build/vfs_fonts')
+        ]);
         pdfMake.addVirtualFileSystem(pdfFonts);
 
         const docDefinition: TDocumentDefinitions = {

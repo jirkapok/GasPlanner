@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { InterpolationParameters, TranslateService } from '@ngx-translate/core';
-import * as Plotly from 'plotly.js-dist';
+import { PlotlyLoader } from './plotly.loader';
 import _ from 'lodash';
 import type {
     Content,
@@ -808,7 +808,7 @@ class PdfExportChartBuilder {
                 margin: [0, 8, 0, 8]
             };
         } finally {
-            this.cleanupChartElement();
+            await this.cleanupChartElement();
         }
     }
 
@@ -847,15 +847,17 @@ class PdfExportChartBuilder {
     }
 
     private async chartToImageUrl(): Promise<string> {
-        return Plotly.toImage(this.element, {
+        const plotly = await PlotlyLoader.load();
+        return plotly.toImage(this.element, {
             format: 'png',
             width: 912,
             height: 480
         });
     }
 
-    private cleanupChartElement(): void {
-        Plotly.purge(this.element);
+    private async cleanupChartElement(): Promise<void> {
+        const plotly = await PlotlyLoader.load();
+        plotly.purge(this.element);
         this.element.remove();
     }
 }

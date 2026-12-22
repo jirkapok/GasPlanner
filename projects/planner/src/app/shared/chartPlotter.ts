@@ -1,4 +1,5 @@
-import * as Plotly from 'plotly.js-dist';
+import type * as Plotly from 'plotly.js-dist';
+import { PlotlyLoader } from './plotly.loader';
 import _ from 'lodash';
 import { UnitConversion } from './UnitConversion';
 import { ResamplingService } from './ResamplingService';
@@ -487,7 +488,9 @@ export class ChartPlotter {
         }
 
         const update: Partial<Plotly.Layout> = { shapes };
-        return Plotly.relayout(this.elementName, update).then(() => undefined);
+        return PlotlyLoader.load()
+            .then(plotly => plotly.relayout(this.elementName, update))
+            .then(() => undefined);
     }
 
     public plotCharts(getTraces: (b: DiveTracesBuilder) => Partial<Plotly.ScatterData>[]): Promise<void> {
@@ -496,7 +499,9 @@ export class ChartPlotter {
         const traces: Plotly.Data[] = _(this.builders).map(b => getTraces(b))
             .flatten()
             .toArray().value();
-        return Plotly.react(this.elementName, traces, this.layout, this.options).then(() => undefined);
+        return PlotlyLoader.load()
+            .then(plotly => plotly.react(this.elementName, traces, this.layout, this.options))
+            .then(() => undefined);
     }
 
     private updateLayoutThickFormat(): void {

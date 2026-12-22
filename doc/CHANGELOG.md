@@ -1,3 +1,16 @@
+## [0.27.2](https://github.com/jirkapok/GasPlanner/compare/v0.27.1...v0.27.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* lazy loaded plotly functions missing in the E2E dev server ([6a465e7](https://github.com/jirkapok/GasPlanner/commit/6a465e7779f5dd8d78f7f2a13de1f4cbbba42faf))
+
+
+### Performance Improvements
+
+* lazy load pdfmake with its fonts on first PDF export ([68e8e85](https://github.com/jirkapok/GasPlanner/commit/68e8e852844e2feb441888420b37fe2869a9d171))
+* lazy load plotly ([0abefcf](https://github.com/jirkapok/GasPlanner/commit/0abefcf15150c83b5fef3c82a5e5372a4af705f9))
+
 ## [0.27.1](https://github.com/jirkapok/GasPlanner/compare/v0.27.0...v0.27.1) (2026-12-22)
 
 

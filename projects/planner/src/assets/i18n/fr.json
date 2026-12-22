@@ -238,7 +238,20 @@
   },
   "qrCodeModal": {
     "title": "QR code du plan de plongée",
-    "close": "Fermer",
     "qrCode": "QR code avec lien vers le plan de plongée"
+  },
+  "modal": {
+    "close": "Fermer"
+  },
+  "export": {
+    "export": "Exporter",
+    "exportText": "Exporter en texte",
+    "exportPdf": "Exporter en PDF",
+    "rockBottom": "Réserve",
+    "tanks": "Blocs",
+    "plan": "Plan",
+    "summary": "Résumé",
+    "issues": "Problèmes",
+    "textExportSuccess": "Plan de plongée copié dans le presse-papiers"
   }
 }

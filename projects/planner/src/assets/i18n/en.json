@@ -633,6 +633,14 @@
     "close": "Close"
   },
   "export": {
-    "export": "Export"
+    "export": "Export",
+    "exportText": "Export as text",
+    "exportPdf": "Export as PDF",
+    "rockBottom": "Rock bottom",
+    "tanks": "Tanks",
+    "plan": "Plan",
+    "summary": "Summary",
+    "issues": "Issues",
+    "textExportSuccess": "Dive plan copied to clipboard"
   }
 }

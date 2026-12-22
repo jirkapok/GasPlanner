@@ -238,7 +238,20 @@
   },
   "qrCodeModal": {
     "title": "Código QR del plan de inmersión",
-    "close": "Cerrar",
     "qrCode": "Código QR con enlace al plan de inmersión"
+  },
+  "modal": {
+    "close": "Cerrar"
+  },
+  "export": {
+    "export": "Exportar",
+    "exportText": "Exportar como texto",
+    "exportPdf": "Exportar como PDF",
+    "rockBottom": "Reserva",
+    "tanks": "Botellas",
+    "plan": "Plan",
+    "summary": "Resumen",
+    "issues": "Problemas",
+    "textExportSuccess": "Plan de inmersión copiado al portapapeles"
   }
 }

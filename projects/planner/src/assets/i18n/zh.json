@@ -238,7 +238,20 @@
   },
   "qrCodeModal": {
     "title": "潜水计划二维码",
-    "close": "关闭",
     "qrCode": "包含潜水计划链接的二维码"
+  },
+  "modal": {
+    "close": "关闭"
+  },
+  "export": {
+    "export": "导出",
+    "exportText": "导出为文本",
+    "exportPdf": "导出为 PDF",
+    "rockBottom": "最低储备",
+    "tanks": "气瓶",
+    "plan": "计划",
+    "summary": "摘要",
+    "issues": "问题",
+    "textExportSuccess": "潜水计划已复制到剪贴板"
   }
 }

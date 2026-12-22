@@ -238,7 +238,20 @@
   },
   "qrCodeModal": {
     "title": "QR-Code des Tauchplans",
-    "close": "Schließen",
     "qrCode": "QR-Code mit Link zum Tauchplan"
+  },
+  "modal": {
+    "close": "Schließen"
+  },
+  "export": {
+    "export": "Exportieren",
+    "exportText": "Als Text exportieren",
+    "exportPdf": "Als PDF exportieren",
+    "rockBottom": "Reserve",
+    "tanks": "Flaschen",
+    "plan": "Plan",
+    "summary": "Zusammenfassung",
+    "issues": "Probleme",
+    "textExportSuccess": "Tauchplan in die Zwischenablage kopiert"
   }
 }

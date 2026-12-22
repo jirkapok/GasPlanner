@@ -238,7 +238,20 @@
   },
   "qrCodeModal": {
     "title": "QR kód plánu ponoru",
-    "close": "Zavřít",
     "qrCode": "QR kód s odkazem na plán ponoru"
+  },
+  "modal": {
+    "close": "Zavřít"
+  },
+  "export": {
+    "export": "Exportovat",
+    "exportText": "Exportovat jako text",
+    "exportPdf": "Exportovat jako PDF",
+    "rockBottom": "Rezerva",
+    "tanks": "Láhve",
+    "plan": "Plán",
+    "summary": "Souhrn",
+    "issues": "Problémy",
+    "textExportSuccess": "Plán ponoru zkopírován do schránky"
   }
 }

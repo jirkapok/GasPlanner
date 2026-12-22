@@ -6,7 +6,7 @@
           <div class="alert alert-warning alert-dismissible fade show mt-4" role="alert">
             <fa-icon [icon]="exclamation" class="me-2 fa-lg"></fa-icon>
             <span><strong>{{ 'about.disclaimerLabel' | translate }}</strong> {{ 'about.disclaimerText' | translate }}</span>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ 'helpModal.close' | translate }}"
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ 'modal.close' | translate }}"
           (click)="startup.stopDisclaimer()"></button>
         </div>
       }
@@ -22,7 +22,7 @@
             <button (click)="startup.addToHomeScreen()"
             class="btn btn-success btn-small mr-auto ms-3">{{ 'dashboard.addToHomeScreen' | translate }}</button>
           }
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ 'helpModal.close' | translate }}"
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ 'modal.close' | translate }}"
           (click)="startup.stopShowInstallButton()"></button>
         </div>
       }

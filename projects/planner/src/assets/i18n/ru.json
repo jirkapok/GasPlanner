@@ -238,7 +238,20 @@
   },
   "qrCodeModal": {
     "title": "QR-код плана погружения",
-    "close": "Закрыть",
     "qrCode": "QR-код со ссылкой на план погружения"
+  },
+  "modal": {
+    "close": "Закрыть"
+  },
+  "export": {
+    "export": "Экспорт",
+    "exportText": "Экспорт в текст",
+    "exportPdf": "Экспорт в PDF",
+    "rockBottom": "Резерв",
+    "tanks": "Баллоны",
+    "plan": "План",
+    "summary": "Сводка",
+    "issues": "Проблемы",
+    "textExportSuccess": "План погружения скопирован в буфер обмена"
   }
 }

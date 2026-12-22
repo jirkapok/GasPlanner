@@ -14,7 +14,7 @@
   "dir": "ltr",
   "display": "standalone",
   "id": "/",
-  "version": "0.26.1",
+  "version": "0.27.2",
   "scope": "./",
   "start_url": "./",
   "orientation": "portrait-primary",

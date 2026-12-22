@@ -113,8 +113,7 @@
   "weight": { "cardTitle": "Calculatrice de lestage", "tankSizeLabel": "Taille du bloc", "workingPressureLabel": "Pression de service", "consumedLabel": "Consommé", "lostWeightLabel": "Poids perdu" },
   "dashboard": {
     "installMessage": "Pour pouvoir utiliser l'application en mode hors ligne, vous devez l'ajouter (installer) sur votre écran d'accueil.",
-    "installAppleMessage": "Appuyez sur le bouton \"Partager\" puis sur \"Sur l'écran d'accueil\".", "addToHomeScreen": "Ajouter à l'écran d'accueil",
-    "sharePlanTitle": "Partager le plan", "shareUrlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
+    "installAppleMessage": "Appuyez sur le bouton \"Partager\" puis sur \"Sur l'écran d'accueil\".", "addToHomeScreen": "Ajouter à l'écran d'accueil"
   },
   "depth": { "label": "Profondeur", "bestMixLabel": "Le meilleur mélange est", "maxDepthTitle": "Définir la profondeur maximale selon la limite narcotique du gaz", "maxButton": "Max" },
   "depthsComplex": { "cardTitle": "Profondeurs", "modify": "Modifier", "from": "De", "to": "À", "duration": "Durée", "tank": "Bloc", "endDepthLabel": "Profondeur finale" },
@@ -238,7 +237,23 @@
   },
   "qrCodeModal": {
     "title": "QR code du plan de plongée",
-    "close": "Fermer",
     "qrCode": "QR code avec lien vers le plan de plongée"
+  },
+  "modal": {
+    "close": "Fermer"
+  },
+  "export": {
+    "export": "Exporter",
+    "exportText": "Exporter en texte",
+    "exportPdf": "Exporter en PDF",
+    "rockBottom": "Réserve",
+    "tanks": "Blocs",
+    "plan": "Plan",
+    "summary": "Résumé",
+    "issues": "Problèmes",
+    "textExportSuccess": "Plan de plongée copié dans le presse-papiers"
+  },
+  "shareDive": {
+    "urlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
   }
 }

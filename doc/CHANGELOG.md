@@ -1,3 +1,37 @@
+## [0.27.2](https://github.com/jirkapok/GasPlanner/compare/v0.27.1...v0.27.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* lazy loaded plotly functions missing in the E2E dev server ([6a465e7](https://github.com/jirkapok/GasPlanner/commit/6a465e7779f5dd8d78f7f2a13de1f4cbbba42faf))
+
+
+### Performance Improvements
+
+* lazy load pdfmake with its fonts on first PDF export ([68e8e85](https://github.com/jirkapok/GasPlanner/commit/68e8e852844e2feb441888420b37fe2869a9d171))
+* lazy load plotly ([0abefcf](https://github.com/jirkapok/GasPlanner/commit/0abefcf15150c83b5fef3c82a5e5372a4af705f9))
+
+## [0.27.1](https://github.com/jirkapok/GasPlanner/compare/v0.27.0...v0.27.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* [#33](https://github.com/jirkapok/GasPlanner/issues/33) add missing localizations ([ab6548b](https://github.com/jirkapok/GasPlanner/commit/ab6548be3f05dabb871aaf6bd70ded0f968ca692))
+
+# [0.27.0](https://github.com/jirkapok/GasPlanner/compare/v0.26.2...v0.27.0) (2026-12-22)
+
+
+### Features
+
+* [#33](https://github.com/jirkapok/GasPlanner/issues/33) Export dive ([#153](https://github.com/jirkapok/GasPlanner/issues/153)) ([e544e79](https://github.com/jirkapok/GasPlanner/commit/e544e79060e812466da88a8528a4c328b1b8b27d))
+
+## [0.26.2](https://github.com/jirkapok/GasPlanner/compare/v0.26.1...v0.26.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* [#21](https://github.com/jirkapok/GasPlanner/issues/21) show duration validation of loaded too short segment in complex depths ([#144](https://github.com/jirkapok/GasPlanner/issues/144)) ([ba97d43](https://github.com/jirkapok/GasPlanner/commit/ba97d43a120f8854d65016bdb0c2d91f70cfac63))
+
 ## [0.26.1](https://github.com/jirkapok/GasPlanner/compare/v0.26.0...v0.26.1) (2026-11-25)
 
 # [0.26.0](https://github.com/jirkapok/GasPlanner/compare/v0.25.3...v0.26.0) (2026-11-23)

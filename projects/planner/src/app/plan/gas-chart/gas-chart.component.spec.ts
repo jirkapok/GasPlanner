@@ -1,9 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ConsumedGas, StandardGases } from 'scuba-physics';
 import { GasChartComponent } from './gas-chart.component';
 import { UnitConversion } from '../../shared/UnitConversion';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { LanguageService } from '../../shared/language.service';
+
+function expectSnappedBorderWidth(element: HTMLElement, cssWidth: number): void {
+    const actual = Number.parseFloat(getComputedStyle(element).borderRightWidth);
+    const dpr = window.devicePixelRatio;
+    const expected = Math.round(cssWidth * dpr) / dpr;
+
+    expect(actual).toBeCloseTo(expected, 5);
+}
 
 describe('GasChartComponent', () => {
     let component: GasChartComponent;
@@ -85,7 +94,7 @@ describe('GasChartComponent', () => {
             const line = host().querySelector('.reserve-bar') as HTMLElement;
             const lineRect = line.getBoundingClientRect();
             expect(getComputedStyle(line).borderRightColor).toBe('rgb(255, 140, 0)');
-            expect(getComputedStyle(line).borderRightWidth).toBe('4px');
+            expectSnappedBorderWidth(line, 4);
             expect(lineRect.width / wrapper.width).toBeCloseTo(500 / 3000, 2);
             expect(lineRect.top).toBeCloseTo(frameRect.top + border, 0);
             expect(lineRect.bottom).toBeCloseTo(frameRect.bottom - border, 0);

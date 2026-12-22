@@ -12,7 +12,7 @@ import { PlanUrlSerialization } from '../../shared/PlanUrlSerialization';
 import { SubViewStorage } from '../../shared/subViewStorage';
 import { ViewStates } from '../../shared/viewStates';
 import { HelpService } from '../../shared/learn/help.service';
-import { ShareDiveService } from '../../shared/ShareDiveService';
+import { ToastService } from '../../shared/toast.service';
 import { ViewSwitchService } from '../../shared/viewSwitchService';
 import { UnitConversion } from '../../shared/UnitConversion';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
@@ -51,7 +51,7 @@ describe('DashboardComponent install banner', () => {
             providers: [
                 provideTestTranslate(),
                 { provide: DashboardStartUp, useValue: startUp },
-                { provide: ShareDiveService, useValue: { toastVisible: false } },
+                { provide: ToastService, useValue: { isVisible: false, textContent: '' } },
                 { provide: ViewSwitchService, useValue: { isComplex: false } },
                 { provide: UnitConversion, useValue: { imperialUnits: false } },
                 { provide: ReloadDispatcher, useValue: { infoCalculated$: NEVER, selectedChanged$: NEVER } },

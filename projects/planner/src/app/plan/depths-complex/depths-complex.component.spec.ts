@@ -147,6 +147,23 @@ describe('Depths Complex Component', () => {
         });
     });
 
+    describe('Loaded plan with segment shorter than minimum duration', () => {
+        beforeEach(() => {
+            depths.segments[0].duration = 36; // seconds, e.g. descent to 15 m imported from simple dive url
+            TestBed.inject(ReloadDispatcher).sendDepthsReloaded(depths);
+            fixture.detectChanges();
+        });
+
+        it('marks the descent duration field invalid', () => {
+            expect(complexPage.durationInput(0).classList).toContain('is-invalid');
+        });
+
+        it('shows the duration validation message', () => {
+            const messages = fixture.debugElement.queryAll(By.css('small.text-danger'));
+            expect(messages.length).toBe(1);
+        });
+    });
+
     describe('Modify dive menu', () => {
         let schedules: DiveSchedules;
         let originalDepth: number;

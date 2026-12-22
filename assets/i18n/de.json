@@ -113,8 +113,7 @@
   "weight": { "cardTitle": "Gewichtsrechner", "tankSizeLabel": "Flaschengröße", "workingPressureLabel": "Betriebsdruck", "consumedLabel": "Verbraucht", "lostWeightLabel": "Gewichtsverlust" },
   "dashboard": {
     "installMessage": "Um die Anwendung offline nutzen zu können, musst du sie zu deinem Startbildschirm hinzufügen (installieren).",
-    "installAppleMessage": "Tippe auf die Schaltfläche \"Teilen\" und dann auf \"Zum Home-Bildschirm\".", "addToHomeScreen": "Zum Startbildschirm hinzufügen",
-    "sharePlanTitle": "Plan teilen", "shareUrlCopied": "Die URL-Adresse dieses Tauchplans wurde in die Zwischenablage kopiert."
+    "installAppleMessage": "Tippe auf die Schaltfläche \"Teilen\" und dann auf \"Zum Home-Bildschirm\".", "addToHomeScreen": "Zum Startbildschirm hinzufügen"
   },
   "depth": { "label": "Tiefe", "bestMixLabel": "Beste Mischung ist", "maxDepthTitle": "Maximale Tiefe anhand der narkotischen Gasgrenze setzen", "maxButton": "Max" },
   "depthsComplex": { "cardTitle": "Tiefen", "modify": "Ändern", "from": "Von", "to": "Bis", "duration": "Dauer", "tank": "Flasche", "endDepthLabel": "Endtiefe" },
@@ -238,7 +237,23 @@
   },
   "qrCodeModal": {
     "title": "QR-Code des Tauchplans",
-    "close": "Schließen",
     "qrCode": "QR-Code mit Link zum Tauchplan"
+  },
+  "modal": {
+    "close": "Schließen"
+  },
+  "export": {
+    "export": "Exportieren",
+    "exportText": "Als Text exportieren",
+    "exportPdf": "Als PDF exportieren",
+    "rockBottom": "Reserve",
+    "tanks": "Flaschen",
+    "plan": "Plan",
+    "summary": "Zusammenfassung",
+    "issues": "Probleme",
+    "textExportSuccess": "Tauchplan in die Zwischenablage kopiert"
+  },
+  "shareDive": {
+    "urlCopied": "Die URL-Adresse dieses Tauchplans wurde in die Zwischenablage kopiert."
   }
 }

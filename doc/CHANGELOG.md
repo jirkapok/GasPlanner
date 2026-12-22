@@ -1,3 +1,10 @@
+# [0.27.0](https://github.com/jirkapok/GasPlanner/compare/v0.26.2...v0.27.0) (2026-12-22)
+
+
+### Features
+
+* [#33](https://github.com/jirkapok/GasPlanner/issues/33) Export dive ([#153](https://github.com/jirkapok/GasPlanner/issues/153)) ([e544e79](https://github.com/jirkapok/GasPlanner/commit/e544e79060e812466da88a8528a4c328b1b8b27d))
+
 ## [0.26.2](https://github.com/jirkapok/GasPlanner/compare/v0.26.1...v0.26.2) (2026-12-07)
 
 

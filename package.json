@@ -1,6 +1,6 @@
 {
   "name": "planner",
-  "version": "0.26.2",
+  "version": "0.27.0",
   "license": "MIT",
   "scripts": {
     "start": "ng build scuba-physics && ng serve",

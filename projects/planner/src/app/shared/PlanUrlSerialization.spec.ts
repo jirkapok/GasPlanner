@@ -1,8 +1,6 @@
 import { OptionsService } from './options.service';
-import { PlannerService } from './planner.service';
 import { PlanUrlSerialization } from './PlanUrlSerialization';
 import { Preferences } from './preferences';
-import { WorkersFactoryCommon } from './serial.workers.factory';
 import { TanksService } from './tanks.service';
 import { UnitConversion } from './UnitConversion';
 import { ViewStates } from './viewStates';
@@ -23,7 +21,6 @@ import { LanguageService } from './language.service';
 class TestSut {
     constructor(
         public schedules: DiveSchedules,
-        public planner: PlannerService,
         public viewSwitch: ViewSwitchService,
         public units: UnitConversion,
         public urlSerialization: PlanUrlSerialization,
@@ -44,9 +41,6 @@ class TestSut {
 }
 
 describe('Url Serialization', () => {
-    const irrelevantFactory = new WorkersFactoryCommon();
-
-
     // because we need custom instances to compare
     const createSimpleSut = (imperial = false): TestSut => {
         const units = new UnitConversion();
@@ -55,7 +49,6 @@ describe('Url Serialization', () => {
         const schedules = new DiveSchedules(units, dispatcher, englishCircuitNames());
         const viewSwitch = new ViewSwitchService(schedules);
         const appSettings = new ApplicationSettingsService(units);
-        const planner = new PlannerService(schedules, dispatcher, viewSwitch, appSettings, irrelevantFactory, units);
         const language = { currentLanguage: 'en', setLanguage: () => { /* noop */ } } as unknown as LanguageService;
         const preferences = new Preferences(viewSwitch, units, schedules, appSettings, new ViewStates(), new QuizService(), language);
         const normalization = new SettingsNormalizationService(units, appSettings, schedules);
@@ -63,13 +56,12 @@ describe('Url Serialization', () => {
             schedules, appSettings, preferences);
         const firstDive = schedules.dives[0];
         firstDive.depths.setSimple();
-        return new TestSut(schedules, planner, viewSwitch, units,  urlSerialization, appSettings);
+        return new TestSut(schedules, viewSwitch, units, urlSerialization, appSettings);
     };
 
     const createSimplePlan = () => {
         const simpleSut = createSimpleSut();
         simpleSut.tanksService.tanks[0].size = 18;
-        simpleSut.planner.calculate(1);
         return simpleSut;
     };
 
@@ -78,7 +70,6 @@ describe('Url Serialization', () => {
         created.viewSwitch.isComplex = true;
         created.tanksService.addTank();
         created.depths.addSegment();
-        created.planner.calculate(1);
         return created;
     };
 
@@ -138,7 +129,6 @@ describe('Url Serialization', () => {
         const current = createSimpleSut();
         current.urlSerialization.fromUrl(encodedParams);
         current.schedules.remove(current.schedules.dives[0]); // because the dive was added
-        current.planner.calculate(1);
         expectSelectedEquals(current, complexSut);
     });
 
@@ -450,7 +440,6 @@ describe('Url Serialization', () => {
         it('Load complex plan to simple view',() => {
             const current = createSimpleSut();
             current.urlSerialization.fromUrl(complexViewUrl);
-            current.planner.calculate(2);
             expectSelectedEquals(current, complexSut);
             expect(current.viewSwitch.isComplex).toBeTruthy();
         });
@@ -458,7 +447,6 @@ describe('Url Serialization', () => {
         it('Load simple plan to simple view', () => {
             const current = createSimpleSut();
             current.urlSerialization.fromUrl(simpleViewUrl);
-            current.planner.calculate(2);
             const simpleSut = createSimplePlan();
             expectSelectedEquals(current, simpleSut);
             expect(current.viewSwitch.isComplex).toBeFalsy();
@@ -468,7 +456,6 @@ describe('Url Serialization', () => {
             const simpleSut = createSimplePlan();
             const urlParams = simpleSut.urlSerialization.toUrl();
             complexSut.urlSerialization.fromUrl(urlParams);
-            complexSut.planner.calculate(2);
             expectSelectedEquals(simpleSut, complexSut);
             expect(complexSut.viewSwitch.isComplex).toBeTruthy();
         });
@@ -477,7 +464,6 @@ describe('Url Serialization', () => {
             const currentComplex = createSimpleSut();
             currentComplex.viewSwitch.isComplex = true;
             currentComplex.urlSerialization.fromUrl(complexViewUrl);
-            currentComplex.planner.calculate(2);
             expectSelectedEquals(currentComplex, complexSut);
             expect(currentComplex.viewSwitch.isComplex).toBeTruthy();
         });

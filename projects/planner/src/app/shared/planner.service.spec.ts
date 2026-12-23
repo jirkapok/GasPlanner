@@ -7,7 +7,6 @@ import _ from 'lodash';
 import { PlannerService } from './planner.service';
 import { OptionExtensions } from './Options.testing';
 import { inject, TestBed } from '@angular/core/testing';
-import { WorkersFactoryCommon } from './serial.workers.factory';
 import { PlanningTasks } from '../workers/planning.tasks';
 import {
     ConsumptionRequestDto,
@@ -25,9 +24,8 @@ import { ViewStates } from './viewStates';
 import { DiveResults } from './diveresults';
 import { ReloadDispatcher } from './reloadDispatcher';
 import { DiveSchedules } from './dive.schedules';
-import { ViewSwitchService } from './viewSwitchService';
 import { ApplicationSettingsService } from './ApplicationSettings';
-import { provideTestTranslate } from '../../testing/translate-testing.helpers';
+import { plannerTestProviders } from '../../testing/plan.testing';
 
 describe('PlannerService', () => {
     let planner: PlannerService;
@@ -41,12 +39,7 @@ describe('PlannerService', () => {
         await TestBed.configureTestingModule({
             declarations: [],
             providers: [
-                provideTestTranslate(),
-                WorkersFactoryCommon,
-                PlannerService, UnitConversion,
-                DiveSchedules, ReloadDispatcher,
-                SettingsNormalizationService, ViewStates,
-                ViewSwitchService, ApplicationSettingsService
+                ...plannerTestProviders, SettingsNormalizationService, ViewStates
             ],
             imports: []
         }).compileComponents();

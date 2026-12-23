@@ -2,23 +2,18 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pkg from '../../../../../package.json';
-import { provideTestTranslate } from '../../testing/translate-testing.helpers';
 import { ExportService } from './export.service';
-import { DiveSchedules } from './dive.schedules';
-import { UnitConversion } from './UnitConversion';
-import { ReloadDispatcher } from './reloadDispatcher';
 import { ViewSwitchService } from './viewSwitchService';
 import { PlanUrlSerialization } from './PlanUrlSerialization';
 import { SettingsNormalizationService } from './settings-normalization.service';
-import { ApplicationSettingsService } from './ApplicationSettings';
 import { Preferences } from './preferences';
 import { ViewStates } from './viewStates';
 import { LanguageService } from './language.service';
 import { PlannerService } from './planner.service';
-import { WorkersFactoryCommon } from './serial.workers.factory';
 import { StopsFilter } from './stopsFilter.service';
 import { ClipboardService } from './clipboard.service';
 import { ResamplingService } from './ResamplingService';
+import { plannerTestProviders } from '../../testing/plan.testing';
 
 class MockClipboard implements Pick<ClipboardService, 'copy'> {
     contents = '';
@@ -56,21 +51,8 @@ describe('ExportService', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
-                DiveSchedules,
-                UnitConversion,
-                ReloadDispatcher,
-                ViewSwitchService,
-                PlanUrlSerialization,
-                SettingsNormalizationService,
-                ApplicationSettingsService,
-                Preferences,
-                ViewStates,
-                LanguageService,
-                StopsFilter,
-                ResamplingService,
-                PlannerService,
-                WorkersFactoryCommon,
-                provideTestTranslate(),
+                ...plannerTestProviders, PlanUrlSerialization, SettingsNormalizationService, Preferences, ViewStates,
+                LanguageService, StopsFilter, ResamplingService,
                 { provide: ClipboardService, useClass: MockClipboard }
             ]
         });

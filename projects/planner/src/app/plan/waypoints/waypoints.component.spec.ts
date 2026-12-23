@@ -1,17 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DatePipe } from '@angular/common';
 import { WayPointsComponent } from './waypoints.component';
-import { UnitConversion } from '../../shared/UnitConversion';
 import { PlannerService } from '../../shared/planner.service';
-import { WorkersFactoryCommon } from '../../shared/serial.workers.factory';
 import { ViewSwitchService } from '../../shared/viewSwitchService';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
 import { DiveSchedules } from '../../shared/dive.schedules';
-import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
 import { SelectedWaypoint } from '../../shared/selectedwaypointService';
 import { StopsFilter } from '../../shared/stopsFilter.service';
-import { LanguageService } from '../../shared/language.service';
-import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { planTestProviders } from '../../../testing/plan.testing';
 import { CircuitType } from 'scuba-physics';
@@ -25,12 +19,7 @@ describe('WayPointsComponent', () => {
     beforeEach(async () => {
         TestBed.configureTestingModule({
             imports: [WayPointsComponent],
-            providers: [
-                UnitConversion, PlannerService, WorkersFactoryCommon,
-                ViewSwitchService, ReloadDispatcher, DiveSchedules,
-                ApplicationSettingsService, SelectedWaypoint, StopsFilter,
-                DatePipe, provideTestTranslate(), LanguageService
-            ]
+            providers: [...planTestProviders, SelectedWaypoint, StopsFilter]
         });
 
         fixture = await renderOnPush(WayPointsComponent);

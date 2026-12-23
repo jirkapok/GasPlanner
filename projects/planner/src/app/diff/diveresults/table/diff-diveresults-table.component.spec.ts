@@ -2,14 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
     DiveResultsTableDifferenceComponent
 } from './diff-diveresults-table.component';
-import { ViewSwitchService } from '../../../shared/viewSwitchService';
 import { DiveSchedules } from '../../../shared/dive.schedules';
-import { ReloadDispatcher } from '../../../shared/reloadDispatcher';
-import { UnitConversion } from '../../../shared/UnitConversion';
-import { ProfileComparatorService } from '../../../shared/diff/profileComparatorService';
-import { ResultsComparison } from '../../../shared/diff/results-comparison.service';
-import { provideTestTranslate } from '../../../../testing/translate-testing.helpers';
-import { LanguageService } from '../../../shared/language.service';
 import { renderOnPush } from '../../../../testing/onPush.testing';
 import { TranslateService } from '@ngx-translate/core';
 import { CircuitType } from 'scuba-physics';
@@ -23,16 +16,7 @@ describe('DiveResultsTableDifferenceComponent', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [DiveResultsTableDifferenceComponent],
-            providers: [
-                ViewSwitchService,
-                DiveSchedules,
-                ReloadDispatcher,
-                UnitConversion,
-                ProfileComparatorService,
-                ResultsComparison,
-                provideTestTranslate(),
-                LanguageService
-            ]
+            providers: diffTestProviders
         });
         fixture = TestBed.createComponent(DiveResultsTableDifferenceComponent);
         component = fixture.componentInstance;

@@ -1,15 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { CircuitType } from 'scuba-physics';
 import { PlannerService } from './planner.service';
-import { WorkersFactoryCommon } from './serial.workers.factory';
-import { UnitConversion } from './UnitConversion';
 import { SettingsNormalizationService } from './settings-normalization.service';
 import { ViewStates } from './viewStates';
-import { ReloadDispatcher } from './reloadDispatcher';
 import { DiveSchedule, DiveSchedules } from './dive.schedules';
 import { ViewSwitchService } from './viewSwitchService';
-import { ApplicationSettingsService } from './ApplicationSettings';
-import { provideTestTranslate } from '../../testing/translate-testing.helpers';
+import { plannerTestProviders } from '../../testing/plan.testing';
 
 /** The same inputs as the eCCR E2E test, so its expected values are calculated here */
 describe('PlannerService - eCCR reference dive', () => {
@@ -19,12 +15,7 @@ describe('PlannerService - eCCR reference dive', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             providers: [
-                provideTestTranslate(),
-                WorkersFactoryCommon,
-                PlannerService, UnitConversion,
-                DiveSchedules, ReloadDispatcher,
-                SettingsNormalizationService, ViewStates,
-                ViewSwitchService, ApplicationSettingsService
+                ...plannerTestProviders, SettingsNormalizationService, ViewStates
             ]
         }).compileComponents();
 

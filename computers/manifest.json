@@ -1,4 +1,29 @@
 {
   "schemaVersion": "1.0",
-  "plugins": []
+  "plugins": [
+    {
+      "id": "aqualung-i770r",
+      "name": "i770R",
+      "manufacturer": "Aqualung",
+      "version": "1.0.0",
+      "path": "aqualung-i770r.json",
+      "thumbnail": "aqualung_i770r.png"
+    },
+    {
+      "id": "mares-quad-ci",
+      "name": "Quad Ci",
+      "manufacturer": "Mares",
+      "version": "1.0.0",
+      "path": "mares-quad-ci.json",
+      "thumbnail": "mares_quadci.png"
+    },
+    {
+      "id": "shearwater-peregrine",
+      "name": "Peregrine",
+      "manufacturer": "Shearwater",
+      "version": "1.0.0",
+      "path": "shearwater-peregrine.json",
+      "thumbnail": "shearwater_peregrine.png"
+    }
+  ]
 }

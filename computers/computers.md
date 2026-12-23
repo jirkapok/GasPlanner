@@ -6,11 +6,25 @@ TODO
 * Do we need different screen layout in case of warning?
 * Show some Text with supported values/Unsupported dive types (air/trimix/nitrox, number of gases, gas source OC/CCR)
 
+
+## Questions
+
+* Why the files of the dive computers are in different directory, than rest of the images? What about to discover the files during the build automatically and create the manifest?
+* Arent we going to introduce any directory structure, like directory per plugin?
+* The plugins duplicate most of the values from the plugin json file and the manifest.json. Why it is needed?
+* Schema:
+  * Where are we going to have the schema documentation, directly in the schema definition?
+  * Are we going to keep different versions of the schema?
+  * Why Do we need plugin version and identifier we are in the same list already?
+  * Why do we need priority of the warning messages, since we need to define the font, text and colors anyway. Because they may differ between dive computers.
+  * Why do we need Zones for warnings? It looks like reusable. What about to reuse the Zones not only for warnings, but also for all texts.
+
+
 ## Aberrations/ Matrix
 
 * GTR - Gas time remaining in minutes at current depth until the reserve is reached
 * PSI, BAR - current tank pressure in pressure units
-* NDL - no decompression limit in meters
+* NDL - no decompression limit in minutes
 * Max - maximum depth till BT
 * BT, DT - bottom time, dive time currently elapsed time
 * AVG - average depth till now in meters
@@ -91,7 +105,7 @@ Screen 1: Recreational
 * right bottom row: TTS, white
 * bellow temperature: current time of the day, white
 * Warnings: whole last row
-  * "LOW PPO2" - high ppO2
+  * "HIGH PPO2" - high ppO2
   * "LOW PPO2" - low ppo2, bgd black, yellow text
   * "MISSED DECO STOP" - Yellow text, gbd black
   * "FAST ASCENT" - Asc speed, Yellow text, gbd black

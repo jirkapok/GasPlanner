@@ -62,8 +62,9 @@ describe('PlannerService', () => {
         optionsService.useSafetyOn();
         depthsService.plannedDepth = 30;
         dispatcher = TestBed.inject(ReloadDispatcher);
-        planner.calculate(1);
     });
+
+    const calculateDefaultDive = (): void => planner.calculate(1);
 
     describe('Still running', () => {
         afterEach(() => {
@@ -103,7 +104,17 @@ describe('PlannerService', () => {
         });
     });
 
+    it('Tissues history is kept as received from the worker without copying', () => {
+        const diveInfoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
+        planner.calculate(1);
+        const lastResult = diveInfoSpy.mock.results[diveInfoSpy.mock.results.length - 1];
+        const received = (lastResult.value as DiveInfoResultDto).tissues;
+        expect(dive.tissues).toBe(received);
+    });
+
     describe('Dive info calculated', () => {
+        beforeEach(calculateDefaultDive);
+
         it('No deco limit is calculated', () => {
             const noDecoLimit = dive.noDecoTime;
             expect(noDecoLimit).toEqual(13);
@@ -112,14 +123,6 @@ describe('PlannerService', () => {
         it('Tissues history is calculated for every second', () => {
             expect(DtoSerialization.tissuesHistorySamples(dive.tissues)).toEqual(dive.ceilings.length);
             expect(dive.tissues.length).toBeGreaterThan(0);
-        });
-
-        it('Tissues history is kept as received from the worker without copying', () => {
-            const diveInfoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
-            planner.calculate(1);
-            const lastResult = diveInfoSpy.mock.results[diveInfoSpy.mock.results.length - 1];
-            const received = (lastResult.value as DiveInfoResultDto).tissues;
-            expect(dive.tissues).toBe(received);
         });
 
         it('OTU limit is calculated', () => {
@@ -174,7 +177,6 @@ describe('PlannerService', () => {
         });
 
         it('Adds residual CNS of previous dive', () => {
-            calculateAll();
             schedules.dives[1].surfaceInterval = surfaceInterval;
             schedules.dives[2].surfaceInterval = surfaceInterval;
             calculateAll();
@@ -185,7 +187,6 @@ describe('PlannerService', () => {
         });
 
         it('Sums daily CNS of 3 dives within 24 hours', () => {
-            calculateAll();
             schedules.dives[1].surfaceInterval = surfaceInterval;
             schedules.dives[2].surfaceInterval = surfaceInterval;
             calculateAll();
@@ -216,6 +217,8 @@ describe('PlannerService', () => {
 
 
     describe('Successfully calculates 30m for 15 minutes (defaults)', () => {
+        beforeEach(calculateDefaultDive);
+
         it('8 minutes time to surface', () => {
             expect(dive.timeToSurface).toEqual(8);
         });
@@ -259,6 +262,8 @@ describe('PlannerService', () => {
     });
 
     describe('Updates dive', () => {
+        beforeEach(calculateDefaultDive);
+
         it('Average depth is calculated', () => {
             expect(dive.averageDepth).toBeCloseTo(21.75, 6);
         });
@@ -297,6 +302,8 @@ describe('PlannerService', () => {
     });
 
     describe('Errors', () => {
+        beforeEach(calculateDefaultDive);
+
         const createProfileResultDto = (): ProfileResultDto => {
             const events: Event[] = [ Event.createError('') ];
             const profile = CalculatedProfileStatistics.fromStatisticsErrors(depthsService.segments, events);
@@ -592,6 +599,8 @@ describe('PlannerService', () => {
     });
 
     describe('Calculated dive for the dive computer', () => {
+        beforeEach(calculateDefaultDive);
+
         it('Keeps calculated profile in meters', () => {
             expect(dive.profile.length).toEqual(dive.wayPoints.length);
             expect(dive.profile[0].endDepth).toEqual(30);

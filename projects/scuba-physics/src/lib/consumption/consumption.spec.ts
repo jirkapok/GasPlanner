@@ -28,6 +28,13 @@ describe('Consumption', () => {
     options.problemSolvingDuration = 2;
 
     describe('Max bottom time', () => {
+        const deepSegments = (tank: Tank): Segments => {
+            const segments = new Segments();
+            segments.add(40, tank.gas, Time.oneMinute * 2);
+            segments.addFlat(tank.gas, Time.oneMinute);
+            return segments;
+        };
+
         it('Is calculated for default simple plan', () => {
             const tank = new Tank(15, 200, 21);
             const tanks = [tank];
@@ -45,9 +52,7 @@ describe('Consumption', () => {
             const ean50Tank = new Tank(10, 200, 50);
             const tanks = [airTank, ean50Tank];
 
-            const segments = new Segments();
-            segments.add(40, airTank.gas, Time.oneMinute * 2);
-            segments.addFlat(airTank.gas, Time.oneMinute);
+            const segments = deepSegments(airTank);
 
             const maxBottomTime = consumption.calculateMaxBottomTime(segments, tanks, consumptionOptions, options);
             expect(maxBottomTime).toEqual(26);
@@ -58,9 +63,7 @@ describe('Consumption', () => {
             const ean50Tank = new Tank(10, 95, 50);
             const tanks = [airTank, ean50Tank];
 
-            const segments = new Segments();
-            segments.add(40, airTank.gas, Time.oneMinute * 2);
-            segments.addFlat(airTank.gas, Time.oneMinute);
+            const segments = deepSegments(airTank);
 
             const maxBottomTime = consumption.calculateMaxBottomTime(segments, tanks, consumptionOptions, options);
             expect(maxBottomTime).toEqual(5);
@@ -109,9 +112,7 @@ describe('Consumption', () => {
             const ean50Tank = new Tank(10, 200, 50);
             const tanks = [airTank, ean50Tank];
 
-            const segments = new Segments();
-            segments.add(40, airTank.gas, Time.oneMinute * 2);
-            segments.addFlat(airTank.gas, Time.oneMinute);
+            const segments = deepSegments(airTank);
 
             const previousTissues = ProfileTissues.createAtSurface(0);
             const altitudeOptions = OptionExtensions.createOptions(0.4, 0.85, 1.4, 1.6, Salinity.fresh);

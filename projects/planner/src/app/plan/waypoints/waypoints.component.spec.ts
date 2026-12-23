@@ -9,6 +9,10 @@ import { StopsFilter } from '../../shared/stopsFilter.service';
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { planTestProviders } from '../../../testing/plan.testing';
 import { CircuitType } from 'scuba-physics';
+import { withCachedPlanning } from '../../../testing/cachedPlanning.testing';
+
+const calculate = (diveId: number): void =>
+    withCachedPlanning(() => TestBed.inject(PlannerService).calculate(diveId));
 
 describe('WayPointsComponent', () => {
     let fixture: ComponentFixture<WayPointsComponent>;
@@ -26,7 +30,7 @@ describe('WayPointsComponent', () => {
     });
 
     it('renders way points calculated outside Angular events', async () => {
-        TestBed.inject(PlannerService).calculate(1);
+        calculate(1);
         await fixture.whenStable();
 
         const wayPoints = TestBed.inject(StopsFilter).wayPoints;
@@ -35,7 +39,7 @@ describe('WayPointsComponent', () => {
     });
 
     it('renders way point selected in profile chart', async () => {
-        TestBed.inject(PlannerService).calculate(1);
+        calculate(1);
         await fixture.whenStable();
 
         const selectedWaypoint = TestBed.inject(SelectedWaypoint);
@@ -75,7 +79,7 @@ describe('WayPointsComponent rebreather', () => {
         dive.tanksService.prepareForClosedCircuit();
         dive.optionsService.circuit = CircuitType.mccr;
         TestBed.inject(ReloadDispatcher).sendOptionsChanged();
-        TestBed.inject(PlannerService).calculate(dive.id);
+        calculate(dive.id);
         await fixture.whenStable();
     };
 
@@ -88,7 +92,7 @@ describe('WayPointsComponent rebreather', () => {
     });
 
     it('open circuit has no profile tabs', async () => {
-        TestBed.inject(PlannerService).calculate(1);
+        calculate(1);
         await fixture.whenStable();
         expect(element().querySelector('#waypointsDiveTab')).toBeNull();
     });

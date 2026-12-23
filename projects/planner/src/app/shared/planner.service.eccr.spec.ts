@@ -6,6 +6,7 @@ import { ViewStates } from './viewStates';
 import { DiveSchedule, DiveSchedules } from './dive.schedules';
 import { ViewSwitchService } from './viewSwitchService';
 import { plannerTestProviders } from '../../testing/plan.testing';
+import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
 
 /** The same inputs as the eCCR E2E test, so its expected values are calculated here */
 describe('PlannerService - eCCR reference dive', () => {
@@ -43,7 +44,7 @@ describe('PlannerService - eCCR reference dive', () => {
         options.descentSetpoint = 1.1;
         options.bottomSetpoint = 1.1;
         options.decoSetpoint = 1.3;
-        planner.calculate(dive.id);
+        withCachedPlanning(() => planner.calculate(dive.id));
     });
 
     it('calculates runtime 31:42', () => {

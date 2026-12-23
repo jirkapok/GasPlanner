@@ -14,6 +14,7 @@ import { StopsFilter } from './stopsFilter.service';
 import { ClipboardService } from './clipboard.service';
 import { ResamplingService } from './ResamplingService';
 import { plannerTestProviders } from '../../testing/plan.testing';
+import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
 
 class MockClipboard implements Pick<ClipboardService, 'copy'> {
     contents = '';
@@ -31,13 +32,12 @@ describe('ExportService', () => {
     let serialization: PlanUrlSerialization;
     let planner: PlannerService;
 
-    // TODO: Optimize these helpers - instead of calculating, they should use pre-calculated data
     function loadSimpleDive(): void {
         const urlDive = '?t=1-15-0-200-0.209-0' +
 
             '&de=0-30-102-1,30-30-618-1&di=20,30&o=0,9,3,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,0,20,5&ao=1,0';
         serialization.fromUrl(urlDive);
-        planner.calculate(1); // 1 because it's the default dive
+        withCachedPlanning(() => planner.calculate(1)); // 1 because it's the default dive
     }
 
     function loadComplexDive(): void {
@@ -45,7 +45,7 @@ describe('ExportService', () => {
 
             '&de=0-55-300-1,55-45-1800-3,45-40-600-2&di=20,30&o=5,9,3,3,3,18,2,0.75,0.3,3,1.6,30,1.4,10,1,1,0,2,2,0,20,5&si=3600&ao=1,0';
         serialization.fromUrl(urlDive);
-        planner.calculate(2);
+        withCachedPlanning(() => planner.calculate(2));
     }
 
     beforeEach(() => {

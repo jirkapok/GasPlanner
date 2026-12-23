@@ -26,6 +26,7 @@ import { ReloadDispatcher } from './reloadDispatcher';
 import { DiveSchedules } from './dive.schedules';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { plannerTestProviders } from '../../testing/plan.testing';
+import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
 
 describe('PlannerService', () => {
     let planner: PlannerService;
@@ -57,7 +58,7 @@ describe('PlannerService', () => {
         dispatcher = TestBed.inject(ReloadDispatcher);
     });
 
-    const calculateDefaultDive = (): void => planner.calculate(1);
+    const calculateDefaultDive = (): void => withCachedPlanning(() => planner.calculate(1));
 
     describe('Still running', () => {
         afterEach(() => {

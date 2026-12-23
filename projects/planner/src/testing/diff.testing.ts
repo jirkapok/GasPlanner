@@ -9,6 +9,7 @@ import { GasesComparisonService } from '../app/shared/diff/gases-comparison.serv
 import { ResultsComparison } from '../app/shared/diff/results-comparison.service';
 import { LanguageService } from '../app/shared/language.service';
 import { plannerTestProviders } from './plan.testing';
+import { withCachedPlanning } from './cachedPlanning.testing';
 
 /** Services needed to calculate and compare dives by the diff components */
 export const diffTestProviders: (Provider | EnvironmentProviders)[] = [
@@ -26,8 +27,10 @@ export const compareTwoCalculatedDives = (): void => {
     const second = schedules.add();
     second.depths.plannedDepth = 40;
     const planner = TestBed.inject(PlannerService);
-    planner.calculate(schedules.dives[0].id);
-    planner.calculate(second.id);
+    withCachedPlanning(() => {
+        planner.calculate(schedules.dives[0].id);
+        planner.calculate(second.id);
+    });
     TestBed.inject(ProfileComparatorService).selectProfile(1);
 };
 

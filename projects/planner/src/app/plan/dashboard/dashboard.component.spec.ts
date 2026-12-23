@@ -1,10 +1,5 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Location, NgClass } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { TranslatePipe } from '@ngx-translate/core';
-import { NEVER } from 'rxjs';
+import { Location } from '@angular/common';
 import { DashboardComponent } from './dashboard.component';
 import { DashboardStartUp, InstallPlatform } from '../../shared/startUp';
 import { PreferencesStore } from '../../shared/preferencesStore';
@@ -13,13 +8,13 @@ import { SubViewStorage } from '../../shared/subViewStorage';
 import { ViewStates } from '../../shared/viewStates';
 import { HelpService } from '../../shared/learn/help.service';
 import { ToastService } from '../../shared/toast.service';
-import { ViewSwitchService } from '../../shared/viewSwitchService';
-import { UnitConversion } from '../../shared/UnitConversion';
-import { ReloadDispatcher } from '../../shared/reloadDispatcher';
-import { DiveSchedules } from '../../shared/dive.schedules';
+import { ResamplingService } from '../../shared/ResamplingService';
+import { SelectedWaypoint } from '../../shared/selectedwaypointService';
+import { StopsFilter } from '../../shared/stopsFilter.service';
+import { ShareDiveService } from '../../shared/ShareDiveService';
 import { createSpyObj } from '../../../testing/spy-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
-import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
+import { planTestProviders } from '../../../testing/plan.testing';
 
 describe('DashboardComponent install banner', () => {
     const iPhoneAgent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 ' +
@@ -49,20 +44,11 @@ describe('DashboardComponent install banner', () => {
         await TestBed.configureTestingModule({
             imports: [DashboardComponent],
             providers: [
-                provideTestTranslate(),
+                ...planTestProviders, ResamplingService, SelectedWaypoint, StopsFilter, ShareDiveService,
                 { provide: DashboardStartUp, useValue: startUp },
-                { provide: ToastService, useValue: { isVisible: false, textContent: '' } },
-                { provide: ViewSwitchService, useValue: { isComplex: false } },
-                { provide: UnitConversion, useValue: { imperialUnits: false } },
-                { provide: ReloadDispatcher, useValue: { infoCalculated$: NEVER, selectedChanged$: NEVER } },
-                { provide: DiveSchedules, useValue: {} }
+                { provide: ToastService, useValue: { isVisible: false, textContent: '' } }
             ]
-        })
-            // render only the banners, child panels are out of scope here
-            .overrideComponent(DashboardComponent, {
-                set: { imports: [ReactiveFormsModule, FaIconComponent, NgClass, TranslatePipe], schemas: [CUSTOM_ELEMENTS_SCHEMA] }
-            })
-            .compileComponents();
+        }).compileComponents();
     };
 
     it('shows Apple add to home screen hint on iPhone without install prompt event', async () => {

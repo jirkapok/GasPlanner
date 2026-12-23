@@ -14,11 +14,18 @@ const requestKey = (name: TaskName, request: unknown): string =>
 /**
  * Calculation of a dive takes hundreds of milliseconds. Use it to prepare a dive needed by many tests,
  * each different dive is then calculated only once. Don't use it to test the calculation itself.
- * The tasks are replaced only during the action, so it doesn't affect spies of the tests.
+ * The tasks are replaced only during the action, so it doesn't affect spies of the tests created after it.
+ * Throws if any of the tasks is already spied, since its spy would be replaced and removed.
  */
 export const withCachedPlanning = <T>(action: () => T): T => {
+    const tasks = PlanningTasks as unknown as Record<TaskName, Task>;
+    const spied = taskNames.find(name => vi.isMockFunction(tasks[name]));
+
+    if (spied) {
+        throw new Error(`Unable to cache planning, ${spied} is already spied.`);
+    }
+
     const spies = taskNames.map(name => {
-        const tasks = PlanningTasks as unknown as Record<TaskName, Task>;
         const calculate = tasks[name].bind(PlanningTasks);
         return vi.spyOn(tasks, name).mockImplementation(request => {
             const key = requestKey(name, request);

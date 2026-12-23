@@ -61,4 +61,14 @@ describe('Cached planning', () => {
 
         expect(task()).toBe(original);
     });
+
+    it('refuses already spied task and keeps the spy', () => {
+        const request = createRequest(35);
+        const spy = vi.spyOn(PlanningTasks, 'calculateDecompression');
+
+        expect(() => calculate(request)).toThrowError(/calculateDecompression is already spied/);
+
+        PlanningTasks.calculateDecompression(request);
+        expect(spy).toHaveBeenCalledTimes(1);
+    });
 });

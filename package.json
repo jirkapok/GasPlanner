@@ -4,7 +4,7 @@
   "license": "MIT",
   "scripts": {
     "start": "ng build scuba-physics && ng serve",
-    "start-pwa": "ng build --configuration production planner && npx http-server -p 9090 -c-1 dist/planner",
+    "start-pwa": "ng build --configuration production planner && pwsh -NoProfile -File build/ssl-cert.ps1 && npx http-server -p 9090 -c-1 -S -C ssl/cert.pem -K ssl/key.pem dist/planner",
     "build": "ng build --configuration production planner",
     "build-lib": "ng build --configuration production scuba-physics",
     "test": "ng test planner --no-headless",

@@ -208,6 +208,10 @@ const SERVICES = [
         fallbackLang: 'en',
     }),
     provideAppInitializer(() => inject(LanguageService).ready()),
+    // listen for the install prompt from start, it may be fired before the dashboard is displayed
+    provideAppInitializer(() => {
+        inject(DashboardStartUp);
+    }),
     LanguageService,
     provideServiceWorker('ngsw-worker.js', {
         enabled: environment.production,

@@ -88,8 +88,6 @@ describe('Depths Complex Component', () => {
     beforeEach(() => {
         fixture = TestBed.createComponent(DepthsComplexComponent);
         depths = TestBed.inject(DiveSchedules).selected.depths;
-        const planner = TestBed.inject(PlannerService);
-        planner.calculate(1);
         fixture.detectChanges();
         complexPage = new ComplexDepthsPage(fixture);
     });

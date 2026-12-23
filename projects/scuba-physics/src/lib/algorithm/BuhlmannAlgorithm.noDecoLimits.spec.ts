@@ -1,3 +1,4 @@
+import _ from 'lodash';
 import { Time } from '../physics/Time';
 import { BuhlmannAlgorithm } from './BuhlmannAlgorithm';
 import { Gases } from '../gases/Gases';
@@ -26,26 +27,29 @@ describe('Buhlmann Algorithm - No decompression limits for every second', () => 
         s.addFlat(air, Time.oneMinute * 10);
     });
 
+    // prediction for every second takes long to calculate, the tests only read it
+    const squareLimits = _.once(() => algorithm.noDecoLimits(squareDive));
+
     it('Returns value for every second of the calculated profile', () => {
         const profile = algorithm.decompression(squareDive).segments;
         const seconds = profile.reduce((sum, s) => sum + Math.ceil(s.duration), 0);
-        expect(algorithm.noDecoLimits(squareDive).length).toEqual(seconds + 1);
+        expect(squareLimits().length).toEqual(seconds + 1);
     });
 
     it('Infinity at surface', () => {
-        const limits = algorithm.noDecoLimits(squareDive);
+        const limits = squareLimits();
         expect(limits[0]).toBe(Infinity);
         expect(limits[limits.length - 1]).toBe(Infinity);
     });
 
     it('Counts down while staying at the same depth', () => {
-        const limits = algorithm.noDecoLimits(squareDive);
+        const limits = squareLimits();
         expect(limits[200]).toEqual(limits[150] - 50);
     });
 
     it('Prediction at bottom corresponds to no deco limit of the dive', () => {
         const ndlMinutes = algorithm.noDecoLimit(paramsFor(s => s.add(30, air, Time.oneMinute * 2)));
-        const limits = algorithm.noDecoLimits(squareDive);
+        const limits = squareLimits();
         // noDecoLimit is floored to minutes and counted from the dive start
         const ndlFromStart = (120 + limits[120]) / Time.oneMinute;
         expect(ndlFromStart).toBeGreaterThanOrEqual(ndlMinutes);
@@ -91,7 +95,7 @@ describe('Buhlmann Algorithm - No decompression limits for every second', () => 
         const sequence = algorithm.noDecoLimitsSequence(squareDive);
         const first = sequence.next();
         expect(first.done).toBe(false);
-        expect([first.value, ...sequence]).toEqual(algorithm.noDecoLimits(squareDive));
+        expect([first.value, ...sequence]).toEqual(squareLimits());
     });
 
     it('Empty when profile can\'t be calculated', () => {

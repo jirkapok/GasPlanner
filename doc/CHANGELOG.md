@@ -1,3 +1,10 @@
+## [0.27.3](https://github.com/jirkapok/GasPlanner/compare/v0.27.2...v0.27.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* [#27](https://github.com/jirkapok/GasPlanner/issues/27) improve PWA support for iPhone and iPad ([#146](https://github.com/jirkapok/GasPlanner/issues/146)) ([028bd4c](https://github.com/jirkapok/GasPlanner/commit/028bd4c13e478339c239b134f2693bb8b490ca00))
+
 ## [0.27.2](https://github.com/jirkapok/GasPlanner/compare/v0.27.1...v0.27.2) (2026-12-22)
 
 

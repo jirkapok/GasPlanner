@@ -13,7 +13,7 @@ const requestKey = (name: TaskName, request: unknown): string =>
 
 /**
  * Calculation of a dive takes hundreds of milliseconds. Use it to prepare a dive needed by many tests,
- * each different dive is then calculated only once per spec file. Don't use it to test the calculation itself.
+ * each different dive is then calculated only once. Don't use it to test the calculation itself.
  * The tasks are replaced only during the action, so it doesn't affect spies of the tests.
  */
 export const withCachedPlanning = <T>(action: () => T): T => {

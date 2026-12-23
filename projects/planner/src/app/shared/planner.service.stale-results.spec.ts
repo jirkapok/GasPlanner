@@ -8,6 +8,7 @@ import { DiveSchedule, DiveSchedules } from './dive.schedules';
 import { ViewSwitchService } from './viewSwitchService';
 import { ConsumptionRequestDto, ConsumptionResultDto } from './serialization.model';
 import { IBackgroundTask } from '../workers/background-task';
+import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
 import { plannerTestProviders } from '../../testing/plan.testing';
 
 /** Holds back the consumption results, so they can arrive after the dive was changed, like from a busy web worker */
@@ -51,12 +52,15 @@ describe('PlannerService - stale consumption results', () => {
         TestBed.inject(ViewSwitchService).isComplex = true;
     });
 
+    // only the order of results matters, both tests calculate the same dives
+    const calculate = (): void => withCachedPlanning(() => planner.calculate(dive.id));
+
     it('ignores result calculated for fewer tanks', () => {
         factory.delay = true;
-        planner.calculate(dive.id);
+        calculate();
         dive.tanksService.addTank();
         factory.delay = false;
-        planner.calculate(dive.id);
+        calculate();
         const consumed = dive.tanksService.firstTank.tank.consumed;
 
         expect(() => factory.releaseDelayed()).not.toThrow();
@@ -67,10 +71,10 @@ describe('PlannerService - stale consumption results', () => {
     it('ignores result calculated for more tanks', () => {
         dive.tanksService.addTank();
         factory.delay = true;
-        planner.calculate(dive.id);
+        calculate();
         dive.tanksService.removeTank(dive.tanksService.tanks[1]);
         factory.delay = false;
-        planner.calculate(dive.id);
+        calculate();
         const consumed = dive.tanksService.firstTank.tank.consumed;
 
         factory.releaseDelayed();

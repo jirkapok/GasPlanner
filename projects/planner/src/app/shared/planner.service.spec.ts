@@ -313,9 +313,15 @@ describe('PlannerService', () => {
             expect(diveToCheck.profileCalculated).toBeTruthy();
         };
 
+        let noDecoSpy: MockInstance<(data: DiveInfoRequestDto) => DiveInfoResultDto>;
+        let consumptionSpy: MockInstance<(data: ConsumptionRequestDto) => ConsumptionResultDto>;
+
+        const spyOnFollowingTasks = (): void => {
+            noDecoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
+            consumptionSpy = vi.spyOn(PlanningTasks, 'calculateConsumption');
+        };
+
         describe('Profile calculated with errors', () => {
-            let noDecoSpy: MockInstance<(data: DiveInfoRequestDto) => DiveInfoResultDto>;
-            let consumptionSpy: MockInstance<(data: ConsumptionRequestDto) => ConsumptionResultDto>;
             let wayPointsFinished = false;
             let infoFinished = false;
 
@@ -325,8 +331,7 @@ describe('PlannerService', () => {
 
                 dispatcher.wayPointsCalculated$.subscribe(() => wayPointsFinished = true);
                 dispatcher.infoCalculated$.subscribe(() => infoFinished = true);
-                noDecoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
-                consumptionSpy = vi.spyOn(PlanningTasks, 'calculateConsumption');
+                spyOnFollowingTasks();
                 planner.calculate(1);
             });
 
@@ -360,8 +365,6 @@ describe('PlannerService', () => {
         });
 
         describe('Profile task failed', () => {
-            let noDecoSpy: MockInstance<(data: DiveInfoRequestDto) => DiveInfoResultDto>;
-            let consumptionSpy: MockInstance<(data: ConsumptionRequestDto) => ConsumptionResultDto>;
             let wayPointsFinished = false;
             // serial processing in tests results in wrong behavior, the task is still finished
             const infoFinished: (number | undefined)[] = [];
@@ -374,8 +377,7 @@ describe('PlannerService', () => {
 
                 dispatcher.wayPointsCalculated$.subscribe(() => wayPointsFinished = true);
                 dispatcher.infoCalculated$.subscribe((source) => infoFinished.push(source));
-                noDecoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
-                consumptionSpy = vi.spyOn(PlanningTasks, 'calculateConsumption');
+                spyOnFollowingTasks();
                 planner.calculate(1);
             });
 

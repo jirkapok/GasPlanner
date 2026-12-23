@@ -7,7 +7,7 @@ import { PlannerService } from '../../shared/planner.service';
 import { PreferencesStore } from '../../shared/preferencesStore';
 import { ViewSwitchService } from '../../shared/viewSwitchService';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
-import { DiveSchedules } from '../../shared/dive.schedules';
+import { DiveSchedule, DiveSchedules } from '../../shared/dive.schedules';
 import { CircuitType, Tank } from 'scuba-physics';
 import { ShareDiveService } from '../../shared/ShareDiveService';
 import { renderOnPush } from '../../../testing/onPush.testing';
@@ -30,6 +30,15 @@ describe('DiveInfoComponent OnPush', () => {
     const showConsumedTab = async (): Promise<void> => {
         fixture.componentInstance.tabs?.setActiveTab(1);
         await fixture.whenStable();
+    };
+
+    const prepareMccrDive = (): DiveSchedule => {
+        const dive = TestBed.inject(DiveSchedules).selected;
+        TestBed.inject(ViewSwitchService).isComplex = true;
+        dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
+        dive.optionsService.circuit = CircuitType.mccr;
+        TestBed.inject(ReloadDispatcher).sendOptionsChanged();
+        return dive;
     };
 
     beforeEach(async () => {
@@ -68,11 +77,7 @@ describe('DiveInfoComponent OnPush', () => {
     });
 
     it('closed circuit consumed tanks are grouped to rebreather and bailout', async () => {
-        const dive = TestBed.inject(DiveSchedules).selected;
-        TestBed.inject(ViewSwitchService).isComplex = true;
-        dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
-        dive.optionsService.circuit = CircuitType.mccr;
-        TestBed.inject(ReloadDispatcher).sendOptionsChanged();
+        const dive = prepareMccrDive();
         await showConsumedTab();
         TestBed.inject(PlannerService).calculate(dive.id);
         await fixture.whenStable();
@@ -86,12 +91,7 @@ describe('DiveInfoComponent OnPush', () => {
     });
 
     it('rebreather total dive time shows bailout runtime', async () => {
-        const dive = TestBed.inject(DiveSchedules).selected;
-        TestBed.inject(ViewSwitchService).isComplex = true;
-        dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
-        dive.optionsService.circuit = CircuitType.mccr;
-        TestBed.inject(ReloadDispatcher).sendOptionsChanged();
-        TestBed.inject(PlannerService).calculate(dive.id);
+        TestBed.inject(PlannerService).calculate(prepareMccrDive().id);
         await fixture.whenStable();
 
         const bailoutRuntime = element.querySelector('#bailout-dive-time-value');
@@ -100,12 +100,7 @@ describe('DiveInfoComponent OnPush', () => {
     });
 
     it('rebreather bailout runtime is labeled', async () => {
-        const dive = TestBed.inject(DiveSchedules).selected;
-        TestBed.inject(ViewSwitchService).isComplex = true;
-        dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
-        dive.optionsService.circuit = CircuitType.mccr;
-        TestBed.inject(ReloadDispatcher).sendOptionsChanged();
-        TestBed.inject(PlannerService).calculate(dive.id);
+        TestBed.inject(PlannerService).calculate(prepareMccrDive().id);
         await fixture.whenStable();
 
         expect(element.querySelector('#bailout-dive-time-label')?.textContent).toContain('diveInfo.bailoutRuntime');

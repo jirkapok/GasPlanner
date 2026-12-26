@@ -2,7 +2,7 @@ import { computed, Injectable, signal } from '@angular/core';
 import {
     DefaultOptions, Diver, OptionDefaults,
     Options, SafetyStop, Salinity, GasToxicity,
-    AirBreakOptions, CircuitType
+    AirBreakOptions, CircuitType, CnsLimits
 } from 'scuba-physics';
 import { StandardGradients } from './standard-gradients';
 import { UnitConversion } from './UnitConversion';
@@ -17,6 +17,8 @@ export class OptionsService {
     public readonly safetyOffName = 'options.safetyOff';
     public readonly safetyOnName = 'options.safetyOn';
     public readonly safetyAutoName = 'options.safetyAuto';
+    public readonly cnsNoaaName = 'diveOptions.cnsLimitsNoaa';
+    public readonly cnsRevisedName = 'diveOptions.cnsLimitsRevised2025';
     private options = new Options();
     private _diver: Diver = new Diver();
     // new instance after options changed, so views showing gas properties derived from it are refreshed
@@ -124,6 +126,10 @@ export class OptionsService {
             default:
                 return this.safetyAutoName;
         }
+    }
+
+    public get cnsLimitsKey(): string {
+        return this.tracked.cnsLimits === CnsLimits.revised2025 ? this.cnsRevisedName : this.cnsNoaaName;
     }
 
     public get safetyAutoParams(): Record<string, unknown> {
@@ -409,6 +415,16 @@ export class OptionsService {
 
     public useSafetyOn(): void {
         this.options.safetyStop = SafetyStop.always;
+        this.changed();
+    }
+
+    public useCnsNoaa(): void {
+        this.options.cnsLimits = CnsLimits.noaa;
+        this.changed();
+    }
+
+    public useCnsRevised2025(): void {
+        this.options.cnsLimits = CnsLimits.revised2025;
         this.changed();
     }
 

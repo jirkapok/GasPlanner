@@ -21,7 +21,7 @@ import { OptionsService } from '../../shared/options.service';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { planTestProviders } from '../../../testing/plan.testing';
-import { Diver, Options } from 'scuba-physics';
+import { CnsLimits, Diver, Options } from 'scuba-physics';
 import { LanguageService } from '../../shared/language.service';
 
 describe('Dive options component', () => {
@@ -135,6 +135,48 @@ describe('Dive options component', () => {
         expect(oxygenSpy).toHaveBeenCalledWith(12);
         expect(bottomGasSpy).toHaveBeenCalledWith(6);
     });
+
+    describe('CNS limits', () => {
+        it('should call useCnsRevised2025 on selectedOptions and fire recalculate trigger', () => {
+            const dispatcherSpy = vi.spyOn(reloadDispatcher, 'sendOptionsChanged').mockImplementation(() => {});
+
+            component.useCnsRevised2025();
+
+            expect(schedules.selectedOptions.getOptions().cnsLimits).toEqual(CnsLimits.revised2025);
+            expect(dispatcherSpy).toHaveBeenCalledWith();
+        });
+
+        it('should call useCnsNoaa on selectedOptions and fire recalculate trigger', () => {
+            schedules.selectedOptions.useCnsRevised2025();
+            const dispatcherSpy = vi.spyOn(reloadDispatcher, 'sendOptionsChanged').mockImplementation(() => {});
+
+            component.useCnsNoaa();
+
+            expect(schedules.selectedOptions.getOptions().cnsLimits).toEqual(CnsLimits.noaa);
+            expect(dispatcherSpy).toHaveBeenCalledWith();
+        });
+
+        it('shows selected CNS limits in complex view', inject([ViewSwitchService], (viewSwitch: ViewSwitchService) => {
+            fixture.destroy();
+            viewSwitch.isComplex = true;
+            schedules.selectedOptions.useCnsRevised2025();
+            const complexFixture = TestBed.createComponent(DiveOptionsComponent);
+            complexFixture.componentInstance.ngOnInit();
+            complexFixture.detectChanges();
+
+            const element = complexFixture.nativeElement as HTMLElement;
+            const input = element.querySelector<HTMLInputElement>('#cnsLimits');
+            expect(input?.value).toEqual('diveOptions.cnsLimitsRevised2025');
+        }));
+
+        it('hides CNS limits in simple view', inject([ViewSwitchService], (viewSwitch: ViewSwitchService) => {
+            viewSwitch.isComplex = false;
+            fixture.detectChanges();
+
+            const element = fixture.nativeElement as HTMLElement;
+            expect(element.querySelector('#cnsLimits')).toBeNull();
+        }));
+    });
 });
 
 
@@ -177,5 +219,21 @@ describe('DiveOptionsComponent OnPush', () => {
 
         expect(enabled()).toBe(true);
         expect(oxygen()).toBe('7');
+    });
+
+    it('renders CNS limits changed outside the component', async () => {
+        TestBed.configureTestingModule({
+            imports: [ReactiveFormsModule, DiveOptionsComponent],
+            providers: planTestProviders
+        });
+        TestBed.inject(ViewSwitchService).isComplex = true;
+        const fixture = await renderOnPush(DiveOptionsComponent);
+        const cnsLimits = (): string | undefined =>
+            (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('#cnsLimits')?.value;
+
+        TestBed.inject(DiveSchedules).selectedOptions.useCnsRevised2025();
+        await fixture.whenStable();
+
+        expect(cnsLimits()).toBe('diveOptions.cnsLimitsRevised2025');
     });
 });

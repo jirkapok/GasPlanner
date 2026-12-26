@@ -92,6 +92,13 @@ describe('Depths Complex Component', () => {
         complexPage = new ComplexDepthsPage(fixture);
     });
 
+    it('Offers only enabled tanks', () => {
+        const tanks = TestBed.inject(DiveSchedules).selected.tanksService;
+        tanks.addTank();
+        tanks.setEnabled(tanks.tanks[1], false);
+        expect(fixture.componentInstance.tanks.length).toBe(1);
+    });
+
     it('Switch to simple view', () => {
         fixture.detectChanges();
         complexPage.durationInput(1).value = '20';
@@ -256,5 +263,20 @@ describe('Depths Complex Component OnPush', () => {
         await fixture.whenStable();
 
         expect(rows()).toBeGreaterThan(before);
+    });
+
+    it('reuses rows of the same count after the selected dive switched', async () => {
+        const schedules = TestBed.inject(DiveSchedules);
+        const second = schedules.add();
+        while (second.depths.levels.length < schedules.dives[0].depths.levels.length) {
+            second.depths.addSegment();
+        }
+
+        const durationInput = (): Element | null => (fixture.nativeElement as HTMLElement).querySelector('#durationItem-0');
+        const firstRow = durationInput();
+        schedules.selected = second;
+        await fixture.whenStable();
+
+        expect(durationInput()).toBe(firstRow);
     });
 });

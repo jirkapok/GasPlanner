@@ -192,7 +192,8 @@ export class PlannerService extends Streamed {
 
         const tanks = dive.tanksService;
         // result of a plan with other tanks arrived after the tanks were changed, the following result will be applied
-        if (result.tanks.length !== tanks.tanks.length) {
+        // disabled tanks are not calculated, so they are not part of the result
+        if (result.tanks.length !== tanks.enabledTanks.length) {
             return;
         }
 

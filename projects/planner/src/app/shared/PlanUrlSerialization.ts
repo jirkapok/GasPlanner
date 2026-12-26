@@ -239,6 +239,8 @@ export class PlanUrlSerialization {
                     fO2: context.parseNumber(4),
                     fHe: context.parseNumber(5)
                 },
+                // optional, only disabled tanks are marked to keep the url short and old urls valid
+                enabled: context.paramValues.length > 6 ? context.parseBoolean(6) : true,
                 // consumption properties are calculated, so ignoring them
             };
             result.push(tank);
@@ -256,7 +258,8 @@ export class PlanUrlSerialization {
             const tank = t.tank;
             const gas = tank.gas;
             const workPressure = t.workingPressureBars;
-            const tParam = `${tank.id}-${tank.size}-${workPressure}-${tank.startPressure}-${gas.fO2}-${gas.fHe}`;
+            const enabledParam = t.enabled ? '' : `-${ParseContext.serializeBoolean(false)}`;
+            const tParam = `${tank.id}-${tank.size}-${workPressure}-${tank.startPressure}-${gas.fO2}-${gas.fHe}${enabledParam}`;
             result.push(tParam);
         });
         return result.join(',');

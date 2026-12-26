@@ -158,6 +158,7 @@ export class TankBound implements IGasContent, ITankSize {
     private readonly _version = signal(0);
 
     private readonly _tank: Tank;
+    private _enabled = true;
 
     constructor(tank: Tank, private units: UnitConversion) {
         this._tank = tank;
@@ -245,10 +246,21 @@ export class TankBound implements IGasContent, ITankSize {
         return this.tank.hasReserve;
     }
 
+    /** Included in the calculation. Disabled tank stays only in the planner list and is not sent to the calculation. */
+    public get enabled(): boolean {
+        this._version();
+        return this._enabled;
+    }
+
     public get label(): string {
+        return `${this.id}. ${this.description}`;
+    }
+
+    /** The label without the id */
+    public get description(): string {
         const volume = Precision.round(this.size, 1);
         const startPressure = Precision.round(this.startPressure, 1);
-        return `${this.id}. ${this.name}/${volume}/${startPressure}`;
+        return `${this.name}/${volume}/${startPressure}`;
     }
 
     public set id(newValue: number) {
@@ -304,6 +316,11 @@ export class TankBound implements IGasContent, ITankSize {
         }
 
         this._workingPressureBars = newValue;
+        this.changed();
+    }
+
+    public set enabled(newValue: boolean) {
+        this._enabled = newValue;
         this.changed();
     }
 

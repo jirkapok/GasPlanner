@@ -6,7 +6,8 @@ import { ITankBound, PlanRequestDto } from './serialization.model';
 /** Creates algorithm request of the dive, shared by planner and dive computer */
 export class PlanRequestFactory {
     public static create(dive: DiveSchedule, previousTissues: LoadedTissues): PlanRequestDto {
-        const serializableTanks = dive.tanksService.tanks as ITankBound[];
+        // disabled tanks stay only in the planner, the calculation never sees them
+        const serializableTanks = dive.tanksService.enabledTanks as ITankBound[];
         return {
             diveId: dive.id,
             tanks: DtoSerialization.fromTanks(serializableTanks),

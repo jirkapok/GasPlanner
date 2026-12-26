@@ -94,6 +94,24 @@ describe('DiveInfoComponent OnPush', () => {
         expect(element.querySelectorAll('app-tankchart').length).toEqual(3);
     });
 
+    it('reuses tank charts after the selected dive switched', async () => {
+        const schedules = TestBed.inject(DiveSchedules);
+        TestBed.inject(ViewSwitchService).isComplex = true;
+        const second = schedules.add();
+        schedules.dives.forEach(d => d.tanksService.addTank());
+        schedules.selected = schedules.dives[0];
+        await showConsumedTab();
+        schedules.dives.forEach(d => calculate(d.id));
+        await fixture.whenStable();
+        const firstChart = element.querySelector('app-tankchart');
+        expect(firstChart).not.toBeNull();
+
+        schedules.selected = second;
+        await fixture.whenStable();
+
+        expect(element.querySelector('app-tankchart')).toBe(firstChart);
+    });
+
     it('rebreather total dive time shows bailout runtime', async () => {
         calculate(prepareMccrDive().id);
         await fixture.whenStable();

@@ -1,3 +1,10 @@
+# [0.28.0](https://github.com/jirkapok/GasPlanner/compare/v0.27.3...v0.28.0) (2026-12-26)
+
+
+### Features
+
+* [#93](https://github.com/jirkapok/GasPlanner/issues/93) add option for revised 2025 CNS limits ([#145](https://github.com/jirkapok/GasPlanner/issues/145)) ([f9448ee](https://github.com/jirkapok/GasPlanner/commit/f9448ee2a06287a39274c725c3eac05bad82faf4))
+
 ## [0.27.3](https://github.com/jirkapok/GasPlanner/compare/v0.27.2...v0.27.3) (2026-12-23)
 
 

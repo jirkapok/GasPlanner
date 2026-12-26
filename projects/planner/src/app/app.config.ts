@@ -122,6 +122,9 @@ import { AppSettingsComponent } from './app-settings/app-settings.component';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { LanguageService } from './shared/language.service';
 import { LanguageDropdownComponent } from './language-dropdown/language-dropdown.component';
+import { ExportService } from './shared/export.service';
+import { ClipboardService } from './shared/clipboard.service';
+import { ToastService } from './shared/toast.service';
 
 const ANGULAR_MODULES = [
     CommonModule,
@@ -205,6 +208,10 @@ const SERVICES = [
         fallbackLang: 'en',
     }),
     provideAppInitializer(() => inject(LanguageService).ready()),
+    // listen for the install prompt from start, it may be fired before the dashboard is displayed
+    provideAppInitializer(() => {
+        inject(DashboardStartUp);
+    }),
     LanguageService,
     provideServiceWorker('ngsw-worker.js', {
         enabled: environment.production,
@@ -252,7 +259,10 @@ const SERVICES = [
     ApplicationSettingsService,
     IgnoredIssuesService,
     BlendPricingService,
-    ShareDiveService
+    ShareDiveService,
+    ExportService,
+    ClipboardService,
+    ToastService
 ];
 
 export const CONFIG = {

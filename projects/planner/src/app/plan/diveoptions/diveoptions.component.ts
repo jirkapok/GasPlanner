@@ -5,7 +5,7 @@ import { takeUntil } from 'rxjs';
 import { Salinity, Precision, AirBreakOptions } from 'scuba-physics';
 import { InputControls } from '../../shared/inputcontrols';
 import { OptionsService } from '../../shared/options.service';
-import { Gradients } from '../../shared/standard-gradients.service';
+import { Gradients } from '../../shared/standard-gradients';
 import { Streamed } from '../../shared/streamed';
 import { RangeConstants, UnitConversion } from '../../shared/UnitConversion';
 import { ValidatorGroups } from '../../shared/ValidatorGroups';
@@ -297,7 +297,7 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
 
     public updateGradients(gf: Gradients): void {
         this.options.gfLow = gf.gfLow;
-        this.options.gfHigh = gf.gfHeigh;
+        this.options.gfHigh = gf.gfHigh;
         this.applyOptions();
     }
 

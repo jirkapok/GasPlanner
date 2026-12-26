@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { faExclamationTriangle, faShareFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { takeUntil } from 'rxjs';
@@ -8,7 +8,6 @@ import { UnitConversion } from '../../shared/UnitConversion';
 import { DashboardStartUp } from '../../shared/startUp';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
 import { DiveSchedules } from '../../shared/dive.schedules';
-import { ShareDiveService } from '../../shared/ShareDiveService';
 import { NgClass } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { PlanTabsComponent } from '../plan.tabs/plan.tabs.component';
@@ -21,6 +20,7 @@ import { ProfileChartComponent } from '../profilechart/profilechart.component';
 import { WayPointsComponent } from '../waypoints/waypoints.component';
 import { DiveInfoComponent } from '../diveinfo/diveinfo.component';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ToastService } from '../../shared/toast.service';
 
 @Component({
     selector: 'app-dashboard',
@@ -36,7 +36,7 @@ export class DashboardComponent extends Streamed implements OnInit {
     public rootForm!: FormGroup;
 
     constructor(
-        private shareDive: ShareDiveService,
+        private toast: ToastService,
         private viewSwitch: ViewSwitchService,
         private units: UnitConversion,
         private dispatcher: ReloadDispatcher,
@@ -53,6 +53,14 @@ export class DashboardComponent extends Streamed implements OnInit {
 
     public get imperialUnits(): boolean {
         return this.units.imperialUnits;
+    }
+
+    public get toastVisible(): boolean {
+        return this.toast.isVisible;
+    }
+
+    public get toastMessage(): string {
+        return this.toast.textContent;
     }
 
     public ngOnInit(): void {
@@ -73,16 +81,7 @@ export class DashboardComponent extends Streamed implements OnInit {
             });
     }
 
-    public get toastVisible(): boolean {
-        return this.shareDive.toastVisible;
-    }
-
     public hideToast(): void {
-        this.shareDive.hideToast();
-    }
-
-    @HostListener('window:beforeinstallprompt', ['$event'])
-    public onbeforeinstallprompt(e: Event): void {
-        this.startup.onbeforeinstallprompt(e);
+        this.toast.hide();
     }
 }

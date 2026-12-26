@@ -4,7 +4,7 @@ import {
     Options, SafetyStop, Salinity, GasToxicity,
     AirBreakOptions, CircuitType, CnsLimits
 } from 'scuba-physics';
-import { StandardGradientsService } from './standard-gradients.service';
+import { StandardGradients } from './standard-gradients';
 import { UnitConversion } from './UnitConversion';
 import { DiverOptions } from './models';
 import { ReloadDispatcher } from './reloadDispatcher';
@@ -19,7 +19,6 @@ export class OptionsService {
     public readonly safetyAutoName = 'options.safetyAuto';
     public readonly cnsNoaaName = 'diveOptions.cnsLimitsNoaa';
     public readonly cnsRevisedName = 'diveOptions.cnsLimitsRevised2025';
-    private standardGradients = new StandardGradientsService();
     private options = new Options();
     private _diver: Diver = new Diver();
     // new instance after options changed, so views showing gas properties derived from it are refreshed
@@ -446,7 +445,7 @@ export class OptionsService {
         // rebreathers are available only in complex mode
         this.options.rebreather.circuit = CircuitType.oc;
         this.changed();
-        const foundGfLabel = this.standardGradients.labelFor(this.gfLow, this.gfHigh);
+        const foundGfLabel = StandardGradients.labelFor(this.gfLow, this.gfHigh);
         if(foundGfLabel === '') {
             OptionDefaults.setMediumConservatism(this.options);
             this.changed();

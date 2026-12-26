@@ -1,42 +1,31 @@
 import { MockInstance } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DatePipe } from '@angular/common';
 import { MdbTabComponent, MdbTabsComponent } from 'mdb-angular-ui-kit/tabs';
 
 import { DiveInfoComponent } from './diveinfo.component';
-import { UnitConversion } from '../../shared/UnitConversion';
 import { PlannerService } from '../../shared/planner.service';
-import { WorkersFactoryCommon } from '../../shared/serial.workers.factory';
-import { WayPointsService } from '../../shared/waypoints.service';
-import { SubViewStorage } from '../../shared/subViewStorage';
-import { ViewStates } from '../../shared/viewStates';
 import { PreferencesStore } from '../../shared/preferencesStore';
-import { Preferences } from '../../shared/preferences';
 import { ViewSwitchService } from '../../shared/viewSwitchService';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
-import { DiveSchedules } from '../../shared/dive.schedules';
+import { DiveSchedule, DiveSchedules } from '../../shared/dive.schedules';
 import { CircuitType, Tank } from 'scuba-physics';
 import { ShareDiveService } from '../../shared/ShareDiveService';
-import { MdbModalService } from 'mdb-angular-ui-kit/modal';
-import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
-import { LanguageService } from '../../shared/language.service';
-import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
 import { renderOnPush } from '../../../testing/onPush.testing';
+import { ResamplingService } from '../../shared/ResamplingService';
+import { StopsFilter } from '../../shared/stopsFilter.service';
+import { planTestProviders } from '../../../testing/plan.testing';
+import { withCachedPlanning } from '../../../testing/cachedPlanning.testing';
 
 const configureTestBed = (): void => {
     TestBed.configureTestingModule({
         imports: [DiveInfoComponent],
         declarations: [MdbTabComponent, MdbTabsComponent],
-        providers: [
-            UnitConversion, PlannerService, SubViewStorage,
-            WorkersFactoryCommon, WayPointsService,
-            ViewStates, PreferencesStore, Preferences,
-            ViewSwitchService, ReloadDispatcher,
-            DiveSchedules, ShareDiveService, ApplicationSettingsService, DatePipe,
-            MdbModalService, provideTestTranslate(), LanguageService
-        ]
+        providers: [...planTestProviders, ResamplingService, StopsFilter, ShareDiveService]
     });
 };
+
+const calculate = (diveId: number): void =>
+    withCachedPlanning(() => TestBed.inject(PlannerService).calculate(diveId));
 
 describe('DiveInfoComponent OnPush', () => {
     let fixture: ComponentFixture<DiveInfoComponent>;
@@ -45,6 +34,15 @@ describe('DiveInfoComponent OnPush', () => {
     const showConsumedTab = async (): Promise<void> => {
         fixture.componentInstance.tabs?.setActiveTab(1);
         await fixture.whenStable();
+    };
+
+    const prepareMccrDive = (): DiveSchedule => {
+        const dive = TestBed.inject(DiveSchedules).selected;
+        TestBed.inject(ViewSwitchService).isComplex = true;
+        dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
+        dive.optionsService.circuit = CircuitType.mccr;
+        TestBed.inject(ReloadDispatcher).sendOptionsChanged();
+        return dive;
     };
 
     beforeEach(async () => {
@@ -56,7 +54,7 @@ describe('DiveInfoComponent OnPush', () => {
     it('renders total dive time calculated outside Angular events', async () => {
         const before = element.querySelector('#total-dive-time-value')?.textContent;
 
-        TestBed.inject(PlannerService).calculate(1);
+        calculate(1);
         await fixture.whenStable();
 
         const after = element.querySelector('#total-dive-time-value')?.textContent;
@@ -67,7 +65,7 @@ describe('DiveInfoComponent OnPush', () => {
         await showConsumedTab();
         expect(element.querySelectorAll('app-tankchart').length).toEqual(0);
 
-        TestBed.inject(PlannerService).calculate(1);
+        calculate(1);
         await fixture.whenStable();
 
         expect(element.querySelectorAll('app-tankchart').length).toEqual(1);
@@ -75,7 +73,7 @@ describe('DiveInfoComponent OnPush', () => {
 
     it('open circuit consumed tanks are not grouped', async () => {
         await showConsumedTab();
-        TestBed.inject(PlannerService).calculate(1);
+        calculate(1);
         await fixture.whenStable();
 
         expect(element.querySelector('#rebreatherTanksTitle')).toBeNull();
@@ -83,13 +81,9 @@ describe('DiveInfoComponent OnPush', () => {
     });
 
     it('closed circuit consumed tanks are grouped to rebreather and bailout', async () => {
-        const dive = TestBed.inject(DiveSchedules).selected;
-        TestBed.inject(ViewSwitchService).isComplex = true;
-        dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
-        dive.optionsService.circuit = CircuitType.mccr;
-        TestBed.inject(ReloadDispatcher).sendOptionsChanged();
+        const dive = prepareMccrDive();
         await showConsumedTab();
-        TestBed.inject(PlannerService).calculate(dive.id);
+        calculate(dive.id);
         await fixture.whenStable();
 
         expect(element.querySelector('#rebreatherTanksTitle')?.textContent).toContain('diveInfo.rebreatherTanks');
@@ -101,12 +95,7 @@ describe('DiveInfoComponent OnPush', () => {
     });
 
     it('rebreather total dive time shows bailout runtime', async () => {
-        const dive = TestBed.inject(DiveSchedules).selected;
-        TestBed.inject(ViewSwitchService).isComplex = true;
-        dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
-        dive.optionsService.circuit = CircuitType.mccr;
-        TestBed.inject(ReloadDispatcher).sendOptionsChanged();
-        TestBed.inject(PlannerService).calculate(dive.id);
+        calculate(prepareMccrDive().id);
         await fixture.whenStable();
 
         const bailoutRuntime = element.querySelector('#bailout-dive-time-value');
@@ -115,12 +104,7 @@ describe('DiveInfoComponent OnPush', () => {
     });
 
     it('rebreather bailout runtime is labeled', async () => {
-        const dive = TestBed.inject(DiveSchedules).selected;
-        TestBed.inject(ViewSwitchService).isComplex = true;
-        dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
-        dive.optionsService.circuit = CircuitType.mccr;
-        TestBed.inject(ReloadDispatcher).sendOptionsChanged();
-        TestBed.inject(PlannerService).calculate(dive.id);
+        calculate(prepareMccrDive().id);
         await fixture.whenStable();
 
         expect(element.querySelector('#bailout-dive-time-label')?.textContent).toContain('diveInfo.bailoutRuntime');
@@ -139,7 +123,7 @@ describe('DiveInfoComponent OnPush', () => {
     });
 
     it('open circuit total dive time has no bailout runtime', async () => {
-        TestBed.inject(PlannerService).calculate(1);
+        calculate(1);
         await fixture.whenStable();
 
         expect(element.querySelector('#bailout-dive-time-value')).toBeNull();
@@ -149,7 +133,7 @@ describe('DiveInfoComponent OnPush', () => {
         TestBed.inject(ViewSwitchService).switchConsumption();
         await showConsumedTab();
 
-        TestBed.inject(PlannerService).calculate(1);
+        calculate(1);
         await fixture.whenStable();
 
         expect(element.querySelectorAll('app-gaschart').length).toEqual(1);
@@ -192,7 +176,7 @@ describe('DiveInfoComponent', () => {
             planner = TestBed.inject(PlannerService);
             viewSwitch = TestBed.inject(ViewSwitchService);
             saveSpy = vi.spyOn(TestBed.inject(PreferencesStore), 'save').mockImplementation(() => {});
-            planner.calculate(1);
+            calculate(1);
             consumedTab();
         });
 

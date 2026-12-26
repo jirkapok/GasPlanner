@@ -350,9 +350,7 @@
   "dashboard": {
     "installMessage": "To be able to use the application in offline mode, you need to add it (install) to your Home screen.",
     "installAppleMessage": "Tap \"Share\" button and than \"Add to home screen\".",
-    "addToHomeScreen": "Add to Home screen",
-    "sharePlanTitle": "Share plan",
-    "shareUrlCopied": "URL address of this dive plan was copied to the clipboard."
+    "addToHomeScreen": "Add to Home screen"
   },
   "depth": {
     "label": "Depth",
@@ -630,7 +628,23 @@
   },
   "qrCodeModal": {
     "title": "Dive plan QR code",
-    "close": "Close",
     "qrCode": "QR code with link to the dive plan"
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "export": {
+    "export": "Export",
+    "exportText": "Export as text",
+    "exportPdf": "Export as PDF",
+    "rockBottom": "Rock bottom",
+    "tanks": "Tanks",
+    "plan": "Plan",
+    "summary": "Summary",
+    "issues": "Issues",
+    "textExportSuccess": "Dive plan copied to clipboard"
+  },
+  "shareDive": {
+    "urlCopied": "URL address of this dive plan was copied to the clipboard."
   }
 }

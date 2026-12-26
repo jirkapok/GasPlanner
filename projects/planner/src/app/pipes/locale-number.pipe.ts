@@ -8,7 +8,15 @@ import { LanguageService } from '../shared/language.service';
 export class LocaleNumberPipe implements PipeTransform {
     constructor(private languages: LanguageService) {}
 
-    public transform(value: number | string | null | undefined, digitsInfo?: string): string | null {
+    public transform(value: number, digitsInfo?: string): string;
+    public transform(
+        value: number | string | null | undefined,
+        digitsInfo?: string
+    ): string | null;
+    public transform(
+        value: number | string | null | undefined,
+        digitsInfo?: string
+    ): string | null {
         if (value === null || value === undefined || value === '') {
             return null;
         }

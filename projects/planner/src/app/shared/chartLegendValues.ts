@@ -1,4 +1,4 @@
-import * as Plotly from 'plotly.js-dist';
+import type * as Plotly from 'plotly.js-dist';
 import { TraceKind } from './chartPlotter';
 import { DateFormats } from './formaters';
 

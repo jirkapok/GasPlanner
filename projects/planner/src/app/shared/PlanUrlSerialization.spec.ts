@@ -162,7 +162,7 @@ describe('Url Serialization', () => {
         it('Serializes disabled flag only for disabled tank', () => {
             complexSut.tanksService.tanks[1].enabled = false;
             const url = complexSut.urlSerialization.toUrl();
-            expect(url).toMatch(/t=1-[^-,&]+-[^-,&]+-[^-,&]+-[^-,&]+-[^-,&]+,2-[^-,&]+-[^-,&]+-[^-,&]+-[^-,&]+-[^-,&]+-0&/);
+            expect(url.split('&')[0]).toBe('t=1-15-0-200-0.209-0,2-11.1-0-200-0.209-0-0');
         });
 
         it('Round trips disabled tank', () => {

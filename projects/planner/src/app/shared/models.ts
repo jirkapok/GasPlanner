@@ -158,6 +158,7 @@ export class TankBound implements IGasContent, ITankSize {
     private readonly _version = signal(0);
 
     private readonly _tank: Tank;
+    private _enabled = true;
 
     constructor(tank: Tank, private units: UnitConversion) {
         this._tank = tank;
@@ -245,9 +246,10 @@ export class TankBound implements IGasContent, ITankSize {
         return this.tank.hasReserve;
     }
 
-    /** Included in the calculation, see Tank.enabled */
+    /** Included in the calculation. Disabled tank stays only in the planner list and is not sent to the calculation. */
     public get enabled(): boolean {
-        return this.tank.enabled;
+        this._version();
+        return this._enabled;
     }
 
     public get label(): string {
@@ -313,7 +315,7 @@ export class TankBound implements IGasContent, ITankSize {
     }
 
     public set enabled(newValue: boolean) {
-        this._tank.enabled = newValue;
+        this._enabled = newValue;
         this.changed();
     }
 

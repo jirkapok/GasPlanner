@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import {
     CalculatedProfile, Diver, Events, Event, Gas,
-    HighestDensity, Options, Segment, Tank, Tanks,
+    HighestDensity, Options, Segment, Tank,
     AirBreakOptions, LoadedTissues, CalculatedProfileStatistics, ConsumedGas,
     RebreatherOptions, Compartments, LoadedTissue, CnsLimits
 } from 'scuba-physics';
@@ -26,11 +26,9 @@ export class DtoSerialization {
             converted.gas.fHe = tank.gas.fHe;
             // design gap, changing content of the gas does not fix the volumes
             converted.startPressure = tank.startPressure;
-            converted.enabled = tank.enabled !== false;
             result.push(converted);
         });
 
-        Tanks.renumberIds(result);
         return result;
     }
 
@@ -44,7 +42,7 @@ export class DtoSerialization {
                 workPressure: t.workingPressureBars,
                 startPressure: tank.startPressure,
                 gas: DtoSerialization.fromGas(tank.gas),
-                enabled: tank.enabled
+                enabled: t.enabled
             };
             result.push(serialized);
         });
@@ -91,10 +89,8 @@ export class DtoSerialization {
             const gas = DtoSerialization.toGas(loaded.gas);
             const converted = new Segment(loaded.startDepth, loaded.endDepth, gas, loaded.duration);
 
-            if (loaded.tankId > 0 && loaded.tankId <= tanks.length) {
-                const tankIndex = loaded.tankId - 1;
-                converted.tank = tanks[tankIndex];
-            }
+            // tanks sent to the calculation can have gaps in ids, because disabled tanks are not sent
+            converted.tank = tanks.find(t => t.id === loaded.tankId);
 
             result.push(converted);
         }

@@ -60,6 +60,8 @@ export interface ITankBound {
     /** in bars to avoid conversions */
     workingPressureBars: number;
     tank: Readonly<Tank>;
+    /** Included in the calculation */
+    enabled: boolean;
 }
 
 export interface PlanRequestDto {

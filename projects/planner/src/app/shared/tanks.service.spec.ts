@@ -69,7 +69,7 @@ describe('TanksService', () => {
             let fired = false;
             dispatcher.tankChanged$.subscribe(() => fired = true);
             service.setEnabled(service.tanks[2], false);
-            expect(service.tanks[2].tank.enabled).toBe(false);
+            expect(service.tanks[2].enabled).toBe(false);
             expect(fired).toBe(true);
         });
 

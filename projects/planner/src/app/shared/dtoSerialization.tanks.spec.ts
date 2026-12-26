@@ -1,26 +1,34 @@
-import { Tank } from 'scuba-physics';
+import { Segment, StandardGases, Tank } from 'scuba-physics';
 import { DtoSerialization } from './dtoSerialization';
-import { TankDto } from './serialization.model';
 
 describe('DtoSerialization - Tanks', () => {
-    it('round trips disabled tank', () => {
+    const createTank = (id: number): Tank => {
         const tank = Tank.createDefault();
-        tank.id = 1;
-        tank.enabled = false;
-        const dto = DtoSerialization.fromTanks([{ id: 1, workingPressureBars: 200, tank }]);
+        tank.id = id;
+        return tank;
+    };
 
-        const loaded = DtoSerialization.toTanks(dto);
-
-        expect(loaded[0].enabled).toBe(false);
+    it('serializes enabled flag of the bound tank', () => {
+        const dto = DtoSerialization.fromTanks([{ id: 1, workingPressureBars: 200, tank: createTank(1), enabled: false }]);
+        expect(dto[0].enabled).toBe(false);
     });
 
-    it('legacy tank without enabled flag loads as enabled', () => {
-        const dto: TankDto = {
-            id: 1, size: 15, workPressure: 200, startPressure: 200, gas: { fO2: 0.21, fHe: 0 }
-        };
+    it('keeps ids of tanks with gaps', () => {
+        const loaded = DtoSerialization.toTanks(DtoSerialization.fromTanks([
+            { id: 1, workingPressureBars: 200, tank: createTank(1), enabled: true },
+            { id: 3, workingPressureBars: 200, tank: createTank(3), enabled: true }
+        ]));
+        expect(loaded.map(t => t.id)).toEqual([1, 3]);
+    });
 
-        const loaded = DtoSerialization.toTanks([dto]);
+    it('assigns segment tank by id, not by position', () => {
+        const tanks = [createTank(1), createTank(3)];
+        const segment = new Segment(0, 20, StandardGases.air, 60);
+        segment.tank = tanks[1];
+        const dto = DtoSerialization.fromSegments([segment]);
 
-        expect(loaded[0].enabled).toBe(true);
+        const loaded = DtoSerialization.toSegments(dto, tanks);
+
+        expect(loaded[0].tank).toBe(tanks[1]);
     });
 });

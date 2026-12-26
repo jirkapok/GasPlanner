@@ -170,13 +170,13 @@ describe('Url Serialization', () => {
             const url = complexSut.urlSerialization.toUrl();
             const current = createSimpleSut();
             current.urlSerialization.fromUrl(url);
-            expect(current.tanksService.tanks[1].tank.enabled).toBe(false);
-            expect(current.tanksService.tanks[0].tank.enabled).toBe(true);
+            expect(current.tanksService.tanks[1].enabled).toBe(false);
+            expect(current.tanksService.tanks[0].enabled).toBe(true);
         });
 
         it('Url without flag loads enabled tanks', () => {
             complexSut.urlSerialization.fromUrl(complexViewUrl);
-            expect(complexSut.tanksService.tanks[1].tank.enabled).toBe(true);
+            expect(complexSut.tanksService.tanks[1].enabled).toBe(true);
         });
     });
 

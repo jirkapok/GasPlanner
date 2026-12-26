@@ -61,7 +61,7 @@ export class TanksService {
 
     /** Algorithm tanks included in the calculation */
     public get enabledTankData(): Tank[] {
-        return Tanks.enabled(this.tankData);
+        return this.enabledTanks.map(t => t.algorithmTank);
     }
 
     public addTank(): void {
@@ -151,6 +151,9 @@ export class TanksService {
 
             if (source) {
                 target.assignConsumption(source.consumedVolume, source.reserveVolume);
+            } else if (!target.enabled) {
+                // disabled tank is not calculated, so it can't keep consumption of the previous calculation
+                target.assignConsumption(0, 0);
             }
         });
     }

@@ -159,7 +159,7 @@ describe('Tanks Complex component', () => {
         const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
         checkbox.click();
 
-        expect(component.tanks[1].tank.enabled).toBe(false);
+        expect(component.tanks[1].enabled).toBe(false);
     });
 
     it('First tank checkbox is disabled', () => {

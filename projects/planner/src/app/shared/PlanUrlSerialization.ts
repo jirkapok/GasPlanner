@@ -258,7 +258,7 @@ export class PlanUrlSerialization {
             const tank = t.tank;
             const gas = tank.gas;
             const workPressure = t.workingPressureBars;
-            const enabledParam = tank.enabled ? '' : `-${ParseContext.serializeBoolean(false)}`;
+            const enabledParam = t.enabled ? '' : `-${ParseContext.serializeBoolean(false)}`;
             const tParam = `${tank.id}-${tank.size}-${workPressure}-${tank.startPressure}-${gas.fO2}-${gas.fHe}${enabledParam}`;
             result.push(tParam);
         });

@@ -55,15 +55,18 @@
         <!-- The item is OnPush, so all changing header content needs to go through its header input.
           The rebreather role also changes, when the remove button is hidden. -->
         <mdb-accordion-item [formGroupName]="i"
-          [header]="tanks[i].label +
+          [header]="tanks[i].description +
             (isDiluent(i) ? ' ' + ('tanksComplex.diluent' | translate) : '') +
             (isOxygen(i) ? ' ' + ('tanksComplex.oxygen' | translate) : '') +
             (isEnabled(i) ? '' : ' ' + ('tanksComplex.excluded' | translate))">
           <ng-template mdbAccordionItemHeader>
-            <div class="ms-auto pe-1">
-              <input class="form-check-input me-2" type="checkbox" id="tankEnabledB-{{ i }}"
+            <!-- The header text is rendered before the template, so the id and checkbox are moved in front of it. -->
+            <div class="order-first d-flex align-items-center me-2">
+              {{ tanks[i].id }}.<input class="form-check-input ms-1 mt-0" type="checkbox" id="tankEnabledB-{{ i }}"
                 [checked]="isEnabled(i)" [disabled]="!canDisable(i)" (change)="toggleEnabled(i)"
                 (click)="$event.stopPropagation()" [title]="'tanksComplex.enabled' | translate" />
+            </div>
+            <div class="ms-auto pe-1">
               @if (canRemove(i)) {
                 <button class="m-0 p-1 btn btn-secondary" type="button"
                   (click)="removeTank(i)">

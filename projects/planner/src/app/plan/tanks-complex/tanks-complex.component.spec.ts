@@ -177,6 +177,32 @@ describe('Tanks Complex component', () => {
         expect(checkbox.previousSibling?.textContent?.trim()).toBe('1.');
     });
 
+    it('Mobile header is ordered as id, checkbox, label and buttons', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-0')).nativeElement as HTMLInputElement;
+        const idPart = checkbox.parentElement as HTMLElement;
+        const button = idPart.parentElement as HTMLElement;
+        expect(idPart.classList).toContain('order-first');
+        expect(idPart.textContent?.trim()).toBe('1.');
+        // the header text follows the id and does not repeat it
+        expect(button.firstChild?.textContent?.trim().startsWith('Air/')).toBe(true);
+    });
+
+    it('Mobile header id follows renumbering after a tank is removed', () => {
+        fixture.detectChanges();
+        component.addTank();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        component.removeTank(0);
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-1')).nativeElement as HTMLInputElement;
+        expect(checkbox.parentElement?.textContent?.trim()).toBe('2.');
+    });
+
     describe('Disabled tank', () => {
         beforeEach(() => {
             fixture.detectChanges();

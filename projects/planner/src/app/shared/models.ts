@@ -253,9 +253,14 @@ export class TankBound implements IGasContent, ITankSize {
     }
 
     public get label(): string {
+        return `${this.id}. ${this.description}`;
+    }
+
+    /** The label without the id */
+    public get description(): string {
         const volume = Precision.round(this.size, 1);
         const startPressure = Precision.round(this.startPressure, 1);
-        return `${this.id}. ${this.name}/${volume}/${startPressure}`;
+        return `${this.name}/${volume}/${startPressure}`;
     }
 
     public set id(newValue: number) {

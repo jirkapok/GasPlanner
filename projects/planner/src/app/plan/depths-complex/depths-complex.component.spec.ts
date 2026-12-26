@@ -264,4 +264,19 @@ describe('Depths Complex Component OnPush', () => {
 
         expect(rows()).toBeGreaterThan(before);
     });
+
+    it('reuses rows of the same count after the selected dive switched', async () => {
+        const schedules = TestBed.inject(DiveSchedules);
+        const second = schedules.add();
+        while (second.depths.levels.length < schedules.dives[0].depths.levels.length) {
+            second.depths.addSegment();
+        }
+
+        const durationInput = (): Element | null => (fixture.nativeElement as HTMLElement).querySelector('#durationItem-0');
+        const firstRow = durationInput();
+        schedules.selected = second;
+        await fixture.whenStable();
+
+        expect(durationInput()).toBe(firstRow);
+    });
 });

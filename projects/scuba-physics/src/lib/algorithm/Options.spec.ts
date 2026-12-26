@@ -2,6 +2,7 @@ import { Salinity } from '../physics/pressure-converter';
 import { Options, SafetyStop } from './Options';
 import { OptionExtensions } from './Options.testing';
 import { CnsLimits } from '../calculators/cnsCalculator';
+import { ReserveStrategy } from '../consumption/reserveStrategy';
 
 describe('Options', () => {
     describe('LoadFrom', () => {
@@ -54,6 +55,27 @@ describe('Options', () => {
 
         it('uses NOAA CNS limits by default', () => {
             expect(new Options().cnsLimits).toEqual(CnsLimits.noaa);
+        });
+
+        it('uses all usable reserve strategy by default', () => {
+            expect(new Options().reserveStrategy).toEqual(ReserveStrategy.all);
+        });
+
+        it('applies reserve strategy', () => {
+            const source = new Options();
+            source.reserveStrategy = ReserveStrategy.third;
+            const target = new Options();
+            target.loadFrom(source);
+            expect(target.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
+
+        it('unknown reserve strategy loads as all usable', () => {
+            const source = new Options();
+            source.reserveStrategy = 7 as ReserveStrategy;
+            const target = new Options();
+            target.reserveStrategy = ReserveStrategy.half;
+            target.loadFrom(source);
+            expect(target.reserveStrategy).toEqual(ReserveStrategy.all);
         });
     });
 });

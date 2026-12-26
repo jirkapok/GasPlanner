@@ -264,7 +264,7 @@ describe('PlannerService', () => {
 
     describe('Reserve strategy', () => {
         const calculateWith = (strategy: ReserveStrategy): void => {
-            TestBed.inject(ApplicationSettingsService).reserveStrategy = strategy;
+            optionsService.reserveStrategy = strategy;
             planner.calculate(1);
         };
 

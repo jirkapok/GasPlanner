@@ -27,6 +27,14 @@
                 [gfForm]="optionsForm" (inputChange)="updateGradients($event)"
               [simple]="true" [showTitle]="true"></app-gradients>
             </div>
+            <div class="mb-4 col col-12 col-sm-6 col-md-4 col-lg-12 col-xl-6">
+              <label for="reserveStrategy" class="form-label" mdbLabel>{{ 'diveOptions.reserveStrategyLabel' | translate }}:</label>
+              <select class="form-select" id="reserveStrategy" formControlName="reserveStrategy" (change)="applyOptions()">
+                <option [ngValue]="strategies.all">{{ 'diveOptions.allUsable' | translate }}</option>
+                <option [ngValue]="strategies.half">{{ 'diveOptions.halfUsable' | translate }}</option>
+                <option [ngValue]="strategies.third">{{ 'diveOptions.thirdUsable' | translate }}</option>
+              </select>
+            </div>
           </div>
         </div>
       }
@@ -93,6 +101,14 @@
                         </ul>
                       </div>
                     </div>
+                    <div class="mb-3 col col-12 col-sm-6">
+              <label for="reserveStrategy" class="form-label" mdbLabel>{{ 'diveOptions.reserveStrategyLabel' | translate }}:</label>
+              <select class="form-select" id="reserveStrategy" formControlName="reserveStrategy" (change)="applyOptions()">
+                <option [ngValue]="strategies.all">{{ 'diveOptions.allUsable' | translate }}</option>
+                <option [ngValue]="strategies.half">{{ 'diveOptions.halfUsable' | translate }}</option>
+                <option [ngValue]="strategies.third">{{ 'diveOptions.thirdUsable' | translate }}</option>
+              </select>
+            </div>
                   </div>
                 </mdb-tab>
                 <mdb-tab [title]="'diveOptions.airBreaksTab' | translate">

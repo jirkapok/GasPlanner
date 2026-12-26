@@ -1,6 +1,6 @@
 import { computed } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { CnsLimits, Options, Salinity, Tank } from 'scuba-physics';
+import { CnsLimits, Options, ReserveStrategy, Salinity, Tank } from 'scuba-physics';
 import { OptionsService } from './options.service';
 import { UnitConversion } from './UnitConversion';
 import { DiverOptions } from './models';
@@ -153,6 +153,24 @@ describe('Options Service', () => {
             service.useCnsNoaa();
             expect(service.getOptions().cnsLimits).toEqual(CnsLimits.noaa);
             expect(service.cnsLimitsKey).toEqual(service.cnsNoaaName);
+        });
+    });
+
+    describe('Reserve strategy', () => {
+        it('Uses all usable by default', () => {
+            expect(service.reserveStrategy).toEqual(ReserveStrategy.all);
+        });
+
+        it('Applies to options', () => {
+            service.reserveStrategy = ReserveStrategy.third;
+            expect(service.getOptions().reserveStrategy).toEqual(ReserveStrategy.third);
+            expect(service.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
+
+        it('Needs return only when not all usable', () => {
+            expect(service.needsReturn).toBe(false);
+            service.reserveStrategy = ReserveStrategy.half;
+            expect(service.needsReturn).toBe(true);
         });
     });
 

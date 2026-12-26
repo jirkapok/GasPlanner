@@ -45,8 +45,6 @@ export interface AppOptionsDto {
     maxDensity: number;
     primaryTankReserve: number;
     stageTankReserve: number;
-    /** Optional for backwards compatibility, missing means all usable */
-    reserveStrategy?: ReserveStrategy;
     icdIgnored: boolean;
     densityIgnored: boolean;
     noDecoIgnored: boolean;
@@ -274,6 +272,8 @@ export interface OptionsDto {
     airBreaks?: AirBreaksDto;
     /** optional because of upgrade, missing means NOAA */
     cnsLimits?: CnsLimits;
+    /** optional because of upgrade, missing means all usable */
+    reserveStrategy?: ReserveStrategy;
     /** optional because of upgrade, missing means open circuit */
     rebreather?: RebreatherDto;
 }

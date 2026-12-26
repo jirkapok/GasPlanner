@@ -152,13 +152,11 @@ describe('Url Serialization', () => {
         complexSut.appSettings.maxGasDensity = 6;
         complexSut.appSettings.primaryTankReserve = 21;
         complexSut.appSettings.stageTankReserve = 22;
-        complexSut.appSettings.reserveStrategy = ReserveStrategy.third;
         complexSut.urlSerialization.fromUrl(complexViewUrl);
 
         expect(complexSut.appSettings.maxGasDensity).toBeCloseTo(6, 1);
         expect(complexSut.appSettings.primaryTankReserve).toBeCloseTo(21, 1);
         expect(complexSut.appSettings.stageTankReserve).toBeCloseTo(22, 1);
-        expect(complexSut.appSettings.reserveStrategy).toEqual(ReserveStrategy.third);
     });
 
     describe('Disabled tank', () => {
@@ -201,7 +199,7 @@ describe('Url Serialization', () => {
 
     describe('Air break options', () => {
         it('Serialize air break options', () => {
-            expect(simpleViewUrl).toContain('o=0,9,3,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,0,20,5,1&');
+            expect(simpleViewUrl).toContain('o=0,9,3,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,0,20,5,1,1&');
         });
 
         it('Deserialize missing Air break options', () => {
@@ -488,6 +486,36 @@ describe('Url Serialization', () => {
             complexSut.urlSerialization.fromUrl(urlWithoutCnsLimits.replace('1,17,3&', '1,17,3,9&'));
             expect(complexSut.options.getOptions().cnsLimits).toEqual(CnsLimits.noaa);
             expect(complexSut.options.airBreaks).not.toEqual(new AirBreakOptions(true, 17, 3));
+        });
+    });
+
+    describe('Reserve strategy', () => {
+        const urlWithoutStrategy = 't=1-18-0-200-0.209-0&' +
+            'de=0-30-102-1,30-30-618-1&' +
+            'di=24&' +
+            'o=0,9,6,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,1,17,3,1&' +
+            'ao=0,0';
+
+        it('Serialize and deserialize strategy', () => {
+            complexSut.options.reserveStrategy = ReserveStrategy.third;
+            const url = complexSut.urlSerialization.toUrl();
+
+            const current = createSimpleSut();
+            current.urlSerialization.fromUrl(url);
+
+            expect(current.options.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
+
+        it('Deserialize missing strategy as all usable', () => {
+            complexSut.options.reserveStrategy = ReserveStrategy.third;
+            complexSut.urlSerialization.fromUrl(urlWithoutStrategy);
+            expect(complexSut.options.reserveStrategy).toEqual(ReserveStrategy.all);
+        });
+
+        it('Ignores url with unknown strategy', () => {
+            complexSut.options.reserveStrategy = ReserveStrategy.third;
+            complexSut.urlSerialization.fromUrl(urlWithoutStrategy.replace('1,17,3,1&', '1,17,3,1,9&'));
+            expect(complexSut.options.reserveStrategy).toEqual(ReserveStrategy.third);
         });
     });
 

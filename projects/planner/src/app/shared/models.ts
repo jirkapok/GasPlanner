@@ -2,7 +2,7 @@ import {
     Time, Segment, Tank,
     Precision, TankTemplate, Options,
     Diver, GasDensity, Consumption,
-    Event, EventType, GasNames, ReserveStrategy
+    Event, EventType, GasNames
 } from 'scuba-physics';
 import { signal } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
@@ -67,7 +67,6 @@ export class AppSettings {
     public maxGasDensity = GasDensity.recommendedMaximum;
     public primaryTankReserve = Consumption.defaultPrimaryReserve;
     public stageTankReserve = Consumption.defaultStageReserve;
-    public reserveStrategy = ReserveStrategy.all;
     public icdIgnored = false;
     public noDecoIgnored = false;
     public densityIgnored = false;

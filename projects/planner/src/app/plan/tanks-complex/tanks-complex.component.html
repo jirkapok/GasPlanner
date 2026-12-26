@@ -66,7 +66,8 @@
                 [checked]="isEnabled(i)" [disabled]="!canDisable(i)" (change)="toggleEnabled(i)"
                 (click)="$event.stopPropagation()" [title]="'tanksComplex.enabled' | translate" />
             </div>
-            <div class="ms-auto pe-1">
+            <!-- Grows instead of the auto margin, because the accordion arrow has its own auto margin sharing the free space. -->
+            <div class="flex-grow-1 d-flex justify-content-end pe-1">
               @if (canRemove(i)) {
                 <button class="m-0 p-1 btn btn-secondary" type="button"
                   (click)="removeTank(i)">

@@ -203,6 +203,20 @@ describe('Tanks Complex component', () => {
         expect(checkbox.parentElement?.textContent?.trim()).toBe('2.');
     });
 
+    it('Mobile remove button fills the rest of the header, so it stays at its end', () => {
+        fixture.detectChanges();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-1')).nativeElement as HTMLInputElement;
+        const button = (checkbox.parentElement as HTMLElement).parentElement as HTMLElement;
+        const buttons = Array.from(button.querySelectorAll('button')).filter(b => b.querySelector('fa-icon'));
+        const removeHolder = buttons[0].parentElement as HTMLElement;
+        expect(removeHolder.classList).toContain('flex-grow-1');
+        expect(removeHolder.classList).toContain('justify-content-end');
+    });
+
     describe('Disabled tank', () => {
         beforeEach(() => {
             fixture.detectChanges();

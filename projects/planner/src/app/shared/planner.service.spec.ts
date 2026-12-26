@@ -148,7 +148,7 @@ describe('PlannerService', () => {
             tanksService.tanks[0].o2 = 32;
         });
 
-        it('Revised 2025 limits lower the CNS and daily CNS', () => {
+        it('Revised 2025 limits change the CNS and daily CNS', () => {
             planner.calculate(1);
             const noaaCns = dive.cns;
             const noaaDailyCns = dive.dailyCns;
@@ -156,8 +156,10 @@ describe('PlannerService', () => {
             optionsService.useCnsRevised2025();
             planner.calculate(1);
 
-            expect(dive.cns).toBeLessThan(noaaCns);
-            expect(dive.dailyCns).toBeLessThan(noaaDailyCns);
+            expect(noaaCns).toBeCloseTo(6.532520, 6);
+            expect(noaaDailyCns).toBeCloseTo(5.750282, 6);
+            expect(dive.cns).toBeCloseTo(5.326348, 6);
+            expect(dive.dailyCns).toBeCloseTo(5.358978, 6);
         });
     });
 

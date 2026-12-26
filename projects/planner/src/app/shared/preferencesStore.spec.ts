@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { PreferencesStore } from './preferencesStore';
 import { PlannerService } from './planner.service';
 import {
-    Options, Tank, Salinity, SafetyStop, AirBreakOptions, CircuitType, CnsLimits, RebreatherDefaults
+    Options, Tank, Salinity, SafetyStop, AirBreakOptions, CircuitType, CnsLimits, RebreatherDefaults, ReserveStrategy
 } from 'scuba-physics';
 import { AppPreferences } from './serialization.model';
 import { OptionExtensions } from './Options.testing';
@@ -257,6 +257,7 @@ describe('PreferencesStore', () => {
                 expect(appSettings.maxGasDensity).toBeCloseTo(5.7, 1);
                 expect(appSettings.primaryTankReserve).toBeCloseTo(30, 1);
                 expect(appSettings.stageTankReserve).toBeCloseTo(20, 1);
+                expect(appSettings.reserveStrategy).toEqual(ReserveStrategy.all);
             }));
 
         it('AppSettings loads saved values', inject([ApplicationSettingsService],
@@ -264,16 +265,19 @@ describe('PreferencesStore', () => {
                 appSettings.maxGasDensity = 6;
                 appSettings.primaryTankReserve = 31;
                 appSettings.stageTankReserve = 21;
+                appSettings.reserveStrategy = ReserveStrategy.third;
 
                 sut.save();
                 appSettings.maxGasDensity = 5.3;
                 appSettings.primaryTankReserve = 32;
                 appSettings.stageTankReserve = 22;
+                appSettings.reserveStrategy = ReserveStrategy.half;
                 sut.load();
 
                 expect(appSettings.maxGasDensity).toBeCloseTo(6, 1);
                 expect(appSettings.primaryTankReserve).toBeCloseTo(31, 1);
                 expect(appSettings.stageTankReserve).toBeCloseTo(21, 1);
+                expect(appSettings.reserveStrategy as ReserveStrategy).toEqual(ReserveStrategy.third);
             }));
 
         it('Air breaks loads saved values', () => {

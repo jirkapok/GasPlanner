@@ -17,6 +17,11 @@ Here you can find default options used when you open the application and plan ne
 
 > In both cases the ppO2 value should never be higher than 1.6 for recreational divers.
 
+* `Reserve strategy`: Rule used to calculate the reserve of each tank (and of each gas in consumption grouped by gas). The reserve is never lower than the minimum primary or stage tank reserve.
+  * `All usable` (default): Reserve is the [rock bottom](./consumed.md), the gas needed for emergency ascent. All gas above it is available for the dive.
+  * `Half usable`: Reserve is the rock bottom, because the planned profile already contains the way back. Additionally the turn pressure and turn time are shown in dive results (single tank only).
+  * `Thirds usable`: Reserve is the rock bottom plus one third of the gas above it, e.g. for cave or overhead diving. Turn pressure and turn time are shown as for `Half usable`.
+
 
 ## Ignored issues
 

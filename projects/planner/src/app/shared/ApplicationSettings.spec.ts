@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { UnitConversion } from './UnitConversion';
+import { ReserveStrategy } from 'scuba-physics';
+import { AppOptionsDto } from './serialization.model';
 
 describe('ApplicationSettingsService', () => {
     let sut: ApplicationSettingsService;
@@ -20,6 +22,12 @@ describe('ApplicationSettingsService', () => {
     it('Applies gas density', () => {
         sut.maxGasDensity = 5.3;
         expect(sut.maxGasDensity).toBeCloseTo(5.3, 3);
+    });
+
+    it('Loads unknown reserve strategy as all usable', () => {
+        sut.loadFrom({ reserveStrategy: 7 } as unknown as AppOptionsDto);
+        expect(sut.reserveStrategy).toBe(ReserveStrategy.all);
+        expect(sut.needsReturn).toBe(false);
     });
 
     describe('Imperial units', () => {

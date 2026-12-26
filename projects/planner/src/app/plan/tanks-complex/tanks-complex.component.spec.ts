@@ -151,6 +151,112 @@ describe('Tanks Complex component', () => {
         expect(complexPage.removeButtons()).toBe(2);
     });
 
+    it('Checkbox disables unused tank', () => {
+        fixture.detectChanges();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+        checkbox.click();
+
+        expect(component.tanks[1].enabled).toBe(false);
+    });
+
+    it('First tank checkbox is disabled', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-0')).nativeElement as HTMLInputElement;
+        expect(checkbox.disabled).toBe(true);
+    });
+
+    it('Enabled checkbox is in the row right behind the tank id', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-0')).nativeElement as HTMLInputElement;
+        const idCell = checkbox.parentElement as HTMLElement;
+        expect(checkbox.closest('.form-check')).toBeNull();
+        expect(idCell.textContent?.trim()).toBe('1.');
+        expect(checkbox.previousSibling?.textContent?.trim()).toBe('1.');
+    });
+
+    it('Mobile header is ordered as id, checkbox, label and buttons', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-0')).nativeElement as HTMLInputElement;
+        const idPart = checkbox.parentElement as HTMLElement;
+        const button = idPart.parentElement as HTMLElement;
+        expect(idPart.classList).toContain('order-first');
+        expect(idPart.textContent?.trim()).toBe('1.');
+        // the header text follows the id and does not repeat it
+        expect(button.firstChild?.textContent?.trim().startsWith('Air/')).toBe(true);
+    });
+
+    it('Mobile header id follows renumbering after a tank is removed', () => {
+        fixture.detectChanges();
+        component.addTank();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        component.removeTank(0);
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-1')).nativeElement as HTMLInputElement;
+        expect(checkbox.parentElement?.textContent?.trim()).toBe('2.');
+    });
+
+    it('Mobile remove button fills the rest of the header, so it stays at its end', () => {
+        fixture.detectChanges();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-1')).nativeElement as HTMLInputElement;
+        const button = (checkbox.parentElement as HTMLElement).parentElement as HTMLElement;
+        const buttons = Array.from(button.querySelectorAll('button')).filter(b => b.querySelector('fa-icon'));
+        const removeHolder = buttons[0].parentElement as HTMLElement;
+        expect(removeHolder.classList).toContain('flex-grow-1');
+        expect(removeHolder.classList).toContain('justify-content-end');
+    });
+
+    describe('Disabled tank', () => {
+        beforeEach(() => {
+            fixture.detectChanges();
+            component.addTank();
+            fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+            fixture.detectChanges();
+            const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+            checkbox.click();
+            fixture.detectChanges();
+        });
+
+        it('Has disabled inputs', () => {
+            expect(complexPage.sizeInput(1).disabled).toBe(true);
+            expect(complexPage.pressureInput(1).disabled).toBe(true);
+            expect(complexPage.o2Input(1).disabled).toBe(true);
+            expect(complexPage.heInput(1).disabled).toBe(true);
+            const sizeMenu = fixture.debugElement.query(By.css('#sizeItemB-1 #sizeMenu')).nativeElement as HTMLButtonElement;
+            expect(sizeMenu.disabled).toBe(true);
+        });
+
+        it('Row is marked as excluded', () => {
+            const row = fixture.debugElement.query(By.css('#tankRow-1')).nativeElement as HTMLElement;
+            expect(row.classList).toContain('opacity-50');
+        });
+
+        it('Mobile header is marked as excluded', () => {
+            const items = fixture.debugElement.queryAll(By.css('mdb-accordion-item'));
+            const header = (items[1].nativeElement as HTMLElement).textContent;
+            expect(header).toContain('tanksComplex.excluded');
+        });
+
+        it('Enabled again has editable inputs', () => {
+            const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+            checkbox.click();
+            fixture.detectChanges();
+            expect(complexPage.pressureInput(1).disabled).toBe(false);
+            expect(complexPage.heInput(1).disabled).toBe(false);
+        });
+    });
+
     it('Invalid change in complex mode prevents calculate', () => {
         fixture.detectChanges();
         complexPage.sizeInput(0).value = 'aaa';

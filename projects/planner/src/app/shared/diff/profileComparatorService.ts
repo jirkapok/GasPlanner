@@ -66,7 +66,7 @@ export class ProfileComparatorService extends Streamed {
     }
 
     public get profileAConsumed(): IConsumedMix[] {
-        return ConsumptionByMix.combine(this.profileA.tanksService.tankData);
+        return ConsumptionByMix.combine(this.profileA.tanksService.enabledTankData);
     }
 
     /** In seconds */
@@ -91,7 +91,7 @@ export class ProfileComparatorService extends Streamed {
     }
 
     public get profileBConsumed(): IConsumedMix[] {
-        return ConsumptionByMix.combine(this.profileB.tanksService.tankData);
+        return ConsumptionByMix.combine(this.profileB.tanksService.enabledTankData);
     }
 
     /** In seconds */

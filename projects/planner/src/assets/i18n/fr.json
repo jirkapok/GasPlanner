@@ -114,8 +114,7 @@
   "weight": { "cardTitle": "Calculatrice de lestage", "tankSizeLabel": "Taille du bloc", "workingPressureLabel": "Pression de service", "consumedLabel": "Consommé", "lostWeightLabel": "Poids perdu" },
   "dashboard": {
     "installMessage": "Pour pouvoir utiliser l'application en mode hors ligne, vous devez l'ajouter (installer) sur votre écran d'accueil.",
-    "installAppleMessage": "Appuyez sur le bouton \"Partager\" puis sur \"Sur l'écran d'accueil\".", "addToHomeScreen": "Ajouter à l'écran d'accueil",
-    "sharePlanTitle": "Partager le plan", "shareUrlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
+    "installAppleMessage": "Appuyez sur le bouton \"Partager\" puis sur \"Sur l'écran d'accueil\".", "addToHomeScreen": "Ajouter à l'écran d'accueil"
   },
   "depth": { "label": "Profondeur", "bestMixLabel": "Le meilleur mélange est", "maxDepthTitle": "Définir la profondeur maximale selon la limite narcotique du gaz", "maxButton": "Max" },
   "depthsComplex": { "cardTitle": "Profondeurs", "modify": "Modifier", "from": "De", "to": "À", "duration": "Durée", "tank": "Bloc", "endDepthLabel": "Profondeur finale" },
@@ -155,7 +154,7 @@
   "diveOptions": {
     "cardTitle": "Options",
     "extendedTrimix": "Étendu (Trimix)", "environmentTab": "Environnement", "conservatismTab": "Conservatisme", "gasesTab": "Gaz",
-    "maxNarcoticDepth": "Profondeur narcotique maximale", "oxygenIsNarcotic": "L'oxygène est narcotique", "airBreaksTab": "Pauses O2",
+    "maxNarcoticDepth": "Profondeur narcotique maximale", "oxygenIsNarcotic": "L'oxygène est narcotique", "cnsLimits": "Limites CNS :", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Révisées 2025 (Hoyt et al.)", "airBreaksTab": "Pauses O2",
     "generateAirBreaks": "Générer les pauses O2", "maxOxygenStopDuration": "Durée maximale du palier à l'oxygène", "backGasDuration": "Durée du gaz de fond",
     "stopsTab": "Paliers", "solveProblem": "Résoudre le problème", "gasSwitch": "Changement de gaz", "lastStopDepth": "Profondeur du dernier palier",
     "decoStopDistance": "Distance entre les paliers de décompression", "roundDecoStops": "Arrondir les paliers de déco aux minutes", "speedsTab": "Vitesses",
@@ -167,7 +166,7 @@
   "restInterval": { "label": "Intervalle de repos", "zeroMinutes": "0 minute", "thirtyMinutes": "30 minutes", "oneHour": "1 heure", "twoHours": "2 heures", "invalidFormat": "Doit être un texte au format hh:mm" },
   "tankChart": { "gasRemaining": "Gaz restant :", "rockBottom": "Réserve :" },
   "gasChart": { "reserve": "Réserve :", "consumed": "Consommé :", "available": "Disponible :" },
-  "tanksComplex": { "cardTitle": "Blocs", "size": "Taille", "workPressure": "Press. serv.", "pressure": "Pression", "he": "He", "o2": "O2", "sac": "SAC :", "workingPressureLabel": "Pression de service", "startPressureLabel": "Pression de départ", "openCircuit": "Circuit ouvert", "pscr": "pSCR", "tanksTab": "Blocs", "rebreatherTab": "Recycleur", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Diluant", "oxygen": "Oxygène" },
+  "tanksComplex": { "cardTitle": "Blocs", "size": "Taille", "workPressure": "Press. serv.", "pressure": "Pression", "he": "He", "o2": "O2", "sac": "SAC :", "workingPressureLabel": "Pression de service", "startPressureLabel": "Pression de départ", "openCircuit": "Circuit ouvert", "pscr": "pSCR", "tanksTab": "Blocs", "rebreatherTab": "Recycleur", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Diluant", "oxygen": "Oxygène", "enabled": "Inclure dans le calcul", "excluded": "(exclu)" },
   "pscrOptions": { "injectionRatio": "Rapport d'injection", "metabolicO2": "O2 métabolique" },
   "mccrOptions": { "setpoint": "ppO2 cible", "o2Flow": "Débit d'O2", "loopVolume": "Volume de la boucle", "metabolicO2": "O2 métabolique" },
   "eccrOptions": { "descentSetpoint": "Setpoint de descente", "bottomSetpoint": "Setpoint au fond", "decoSetpoint": "Setpoint de déco", "setpointSwitchDepth": "Profondeur de changement de setpoint", "descentAboveBottom": "Le setpoint de descente ne peut pas dépasser le setpoint au fond", "loopVolume": "Volume de la boucle", "metabolicO2": "O2 métabolique" },
@@ -239,7 +238,23 @@
   },
   "qrCodeModal": {
     "title": "QR code du plan de plongée",
-    "close": "Fermer",
     "qrCode": "QR code avec lien vers le plan de plongée"
+  },
+  "modal": {
+    "close": "Fermer"
+  },
+  "export": {
+    "export": "Exporter",
+    "exportText": "Exporter en texte",
+    "exportPdf": "Exporter en PDF",
+    "rockBottom": "Réserve",
+    "tanks": "Blocs",
+    "plan": "Plan",
+    "summary": "Résumé",
+    "issues": "Problèmes",
+    "textExportSuccess": "Plan de plongée copié dans le presse-papiers"
+  },
+  "shareDive": {
+    "urlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
   }
 }

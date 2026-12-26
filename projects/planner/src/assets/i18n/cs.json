@@ -114,8 +114,7 @@
   "weight": { "cardTitle": "Kalkulačka zátěže", "tankSizeLabel": "Objem lahve", "workingPressureLabel": "Pracovní tlak", "consumedLabel": "Spotřebováno", "lostWeightLabel": "Ztracená zátěž" },
   "dashboard": {
     "installMessage": "Aby bylo možné aplikaci používat v offline režimu, je potřeba ji přidat (nainstalovat) na plochu.",
-    "installAppleMessage": "Klepněte na tlačítko \"Sdílet\" a poté na \"Přidat na plochu\".", "addToHomeScreen": "Přidat na plochu",
-    "sharePlanTitle": "Sdílet plán", "shareUrlCopied": "Adresa URL tohoto plánu ponoru byla zkopírována do schránky."
+    "installAppleMessage": "Klepněte na tlačítko \"Sdílet\" a poté na \"Přidat na plochu\".", "addToHomeScreen": "Přidat na plochu"
   },
   "depth": { "label": "Hloubka", "bestMixLabel": "Nejlepší směs je", "maxDepthTitle": "Nastavit maximální hloubku podle narkotického limitu plynu", "maxButton": "Max" },
   "depthsComplex": { "cardTitle": "Hloubky", "modify": "Upravit", "from": "Od", "to": "Do", "duration": "Doba", "tank": "Lahev", "endDepthLabel": "Koncová hloubka" },
@@ -155,7 +154,7 @@
   "diveOptions": {
     "cardTitle": "Možnosti",
     "extendedTrimix": "Rozšířený (Trimix)", "environmentTab": "Prostředí", "conservatismTab": "Konzervatismus", "gasesTab": "Plyny",
-    "maxNarcoticDepth": "Maximální narkotická hloubka", "oxygenIsNarcotic": "Kyslík je narkotický", "airBreaksTab": "Vzduchové přestávky",
+    "maxNarcoticDepth": "Maximální narkotická hloubka", "oxygenIsNarcotic": "Kyslík je narkotický", "cnsLimits": "Limity CNS:", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Revidované 2025 (Hoyt a kol.)", "airBreaksTab": "Vzduchové přestávky",
     "generateAirBreaks": "Generovat vzduchové přestávky", "maxOxygenStopDuration": "Maximální doba kyslíkové zastávky", "backGasDuration": "Doba na dnové směsi",
     "stopsTab": "Zastávky", "solveProblem": "Řešit problém", "gasSwitch": "Přepnutí plynu", "lastStopDepth": "Hloubka poslední zastávky",
     "decoStopDistance": "Vzdálenost mezi dekompresními zastávkami", "roundDecoStops": "Zaokrouhlit dekompresní zastávky na minuty", "speedsTab": "Rychlosti",
@@ -167,7 +166,7 @@
   "restInterval": { "label": "Doba odpočinku", "zeroMinutes": "0 minut", "thirtyMinutes": "30 minut", "oneHour": "1 hodina", "twoHours": "2 hodiny", "invalidFormat": "Musí být text ve formátu hh:mm" },
   "tankChart": { "gasRemaining": "Zbývající plyn:", "rockBottom": "Rock bottom:" },
   "gasChart": { "reserve": "Rezerva:", "consumed": "Spotřebováno:", "available": "K dispozici:" },
-  "tanksComplex": { "cardTitle": "Lahve", "size": "Objem", "workPressure": "Prac. tlak", "pressure": "Tlak", "he": "He", "o2": "O2", "sac": "SAC:", "workingPressureLabel": "Pracovní tlak", "startPressureLabel": "Počáteční tlak", "openCircuit": "Otevřený okruh", "pscr": "pSCR", "tanksTab": "Lahve", "rebreatherTab": "Rebreather", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Diluent", "oxygen": "Kyslík" },
+  "tanksComplex": { "cardTitle": "Lahve", "size": "Objem", "workPressure": "Prac. tlak", "pressure": "Tlak", "he": "He", "o2": "O2", "sac": "SAC:", "workingPressureLabel": "Pracovní tlak", "startPressureLabel": "Počáteční tlak", "openCircuit": "Otevřený okruh", "pscr": "pSCR", "tanksTab": "Lahve", "rebreatherTab": "Rebreather", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Diluent", "oxygen": "Kyslík", "enabled": "Zahrnout do výpočtu", "excluded": "(vyřazeno)" },
   "pscrOptions": { "injectionRatio": "Poměr výměny", "metabolicO2": "Spotřeba O2" },
   "mccrOptions": { "setpoint": "Cílový ppO2", "o2Flow": "Průtok O2", "loopVolume": "Objem smyčky", "metabolicO2": "Spotřeba O2" },
   "eccrOptions": { "descentSetpoint": "Setpoint pro sestup", "bottomSetpoint": "Setpoint na dně", "decoSetpoint": "Dekompresní setpoint", "setpointSwitchDepth": "Hloubka přepnutí setpointu", "descentAboveBottom": "Setpoint pro sestup nemůže být vyšší než setpoint na dně", "loopVolume": "Objem smyčky", "metabolicO2": "Spotřeba O2" },
@@ -239,7 +238,23 @@
   },
   "qrCodeModal": {
     "title": "QR kód plánu ponoru",
-    "close": "Zavřít",
     "qrCode": "QR kód s odkazem na plán ponoru"
+  },
+  "modal": {
+    "close": "Zavřít"
+  },
+  "export": {
+    "export": "Exportovat",
+    "exportText": "Exportovat jako text",
+    "exportPdf": "Exportovat jako PDF",
+    "rockBottom": "Rezerva",
+    "tanks": "Láhve",
+    "plan": "Plán",
+    "summary": "Souhrn",
+    "issues": "Problémy",
+    "textExportSuccess": "Plán ponoru zkopírován do schránky"
+  },
+  "shareDive": {
+    "urlCopied": "Adresa URL tohoto plánu ponoru byla zkopírována do schránky."
   }
 }

@@ -114,8 +114,7 @@
   "weight": { "cardTitle": "Калькулятор груза", "tankSizeLabel": "Объём баллона", "workingPressureLabel": "Рабочее давление", "consumedLabel": "Израсходовано", "lostWeightLabel": "Потеря веса" },
   "dashboard": {
     "installMessage": "Чтобы использовать приложение в автономном режиме, добавьте (установите) его на главный экран.",
-    "installAppleMessage": "Нажмите кнопку \"Поделиться\", а затем \"На экран «Домой»\".", "addToHomeScreen": "Добавить на главный экран",
-    "sharePlanTitle": "Поделиться планом", "shareUrlCopied": "Ссылка на этот план погружения скопирована в буфер обмена."
+    "installAppleMessage": "Нажмите кнопку \"Поделиться\", а затем \"На экран «Домой»\".", "addToHomeScreen": "Добавить на главный экран"
   },
   "depth": { "label": "Глубина", "bestMixLabel": "Оптимальная смесь —", "maxDepthTitle": "Установить максимальную глубину по наркотическому пределу газа", "maxButton": "Макс" },
   "depthsComplex": { "cardTitle": "Глубины", "modify": "Изменить", "from": "От", "to": "До", "duration": "Длительность", "tank": "Баллон", "endDepthLabel": "Конечная глубина" },
@@ -155,7 +154,7 @@
   "diveOptions": {
     "cardTitle": "Параметры",
     "extendedTrimix": "Расширенный (Тримикс)", "environmentTab": "Окружение", "conservatismTab": "Консерватизм", "gasesTab": "Газы",
-    "maxNarcoticDepth": "Максимальная наркотическая глубина", "oxygenIsNarcotic": "Кислород наркотически активен", "airBreaksTab": "Воздушные паузы",
+    "maxNarcoticDepth": "Максимальная наркотическая глубина", "oxygenIsNarcotic": "Кислород наркотически активен", "cnsLimits": "Лимиты ЦНС:", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Пересмотренные 2025 (Hoyt и др.)", "airBreaksTab": "Воздушные паузы",
     "generateAirBreaks": "Генерировать воздушные паузы", "maxOxygenStopDuration": "Максимальная длительность кислородной остановки", "backGasDuration": "Длительность на донном газе",
     "stopsTab": "Остановки", "solveProblem": "Решить проблему", "gasSwitch": "Смена газа", "lastStopDepth": "Глубина последней остановки",
     "decoStopDistance": "Расстояние между декостопами", "roundDecoStops": "Округлять декостопы до минут", "speedsTab": "Скорости",
@@ -167,7 +166,7 @@
   "restInterval": { "label": "Время отдыха", "zeroMinutes": "0 минут", "thirtyMinutes": "30 минут", "oneHour": "1 час", "twoHours": "2 часа", "invalidFormat": "Должно быть в формате чч:мм" },
   "tankChart": { "gasRemaining": "Остаток газа:", "rockBottom": "Резерв:" },
   "gasChart": { "reserve": "Резерв:", "consumed": "Израсходовано:", "available": "Доступно:" },
-  "tanksComplex": { "cardTitle": "Баллоны", "size": "Объём", "workPressure": "Раб. давл.", "pressure": "Давление", "he": "He", "o2": "O2", "sac": "SAC:", "workingPressureLabel": "Рабочее давление", "startPressureLabel": "Начальное давление", "openCircuit": "Открытый контур", "pscr": "pSCR", "tanksTab": "Баллоны", "rebreatherTab": "Ребризер", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Дилюент", "oxygen": "Кислород" },
+  "tanksComplex": { "cardTitle": "Баллоны", "size": "Объём", "workPressure": "Раб. давл.", "pressure": "Давление", "he": "He", "o2": "O2", "sac": "SAC:", "workingPressureLabel": "Рабочее давление", "startPressureLabel": "Начальное давление", "openCircuit": "Открытый контур", "pscr": "pSCR", "tanksTab": "Баллоны", "rebreatherTab": "Ребризер", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Дилюент", "oxygen": "Кислород", "enabled": "Включить в расчёт", "excluded": "(исключён)" },
   "pscrOptions": { "injectionRatio": "Коэффициент сброса", "metabolicO2": "Метаболический O2" },
   "mccrOptions": { "setpoint": "Целевое ppO2", "o2Flow": "Поток O2", "loopVolume": "Объём контура", "metabolicO2": "Метаболический O2" },
   "eccrOptions": { "descentSetpoint": "Сетпойнт спуска", "bottomSetpoint": "Донный сетпойнт", "decoSetpoint": "Деко сетпойнт", "setpointSwitchDepth": "Глубина переключения сетпойнта", "descentAboveBottom": "Сетпойнт спуска не может быть выше донного сетпойнта", "loopVolume": "Объём контура", "metabolicO2": "Метаболический O2" },
@@ -239,7 +238,23 @@
   },
   "qrCodeModal": {
     "title": "QR-код плана погружения",
-    "close": "Закрыть",
     "qrCode": "QR-код со ссылкой на план погружения"
+  },
+  "modal": {
+    "close": "Закрыть"
+  },
+  "export": {
+    "export": "Экспорт",
+    "exportText": "Экспорт в текст",
+    "exportPdf": "Экспорт в PDF",
+    "rockBottom": "Резерв",
+    "tanks": "Баллоны",
+    "plan": "План",
+    "summary": "Сводка",
+    "issues": "Проблемы",
+    "textExportSuccess": "План погружения скопирован в буфер обмена"
+  },
+  "shareDive": {
+    "urlCopied": "Ссылка на этот план погружения скопирована в буфер обмена."
   }
 }

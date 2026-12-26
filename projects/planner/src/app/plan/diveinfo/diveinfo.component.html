@@ -9,6 +9,9 @@
     <button class="btn btn-sm btn-secondary ms-2" type="button" (click)="sharePlanQrCode()" title="{{ 'diveInfo.shareTitle' | translate }}">
       <fa-icon [icon]="qrCodeIcon"></fa-icon>
     </button>
+    @if (dive.calculated) {
+      <app-export-dropdown buttonClass="btn btn-sm btn-secondary ms-2 dropdown-toggle" />
+    }
   </app-card-header>
 
   <div class="card-body card-minheight">
@@ -25,7 +28,7 @@
                     <strong id="total-dive-time-value">{{ dive.totalDuration | duration:dive.totalDuration
                     }} </strong>
                     @if (isRebreather && dive.emergencyAscentEnd > 0) {
-                      (<span id="bailout-dive-time-label">{{ 'diveInfo.bailoutRuntime' | translate }}</span>&ngsp;<strong id="bailout-dive-time-value">{{ dive.emergencyAscentEnd | duration:dive.emergencyAscentEnd }}</strong>)
+                      (<span id="bailout-dive-time-label">{{ 'diveInfo.bailoutRuntime' | translate }}</span>&nbsp;<strong id="bailout-dive-time-value">{{ dive.emergencyAscentEnd | duration:dive.emergencyAscentEnd }}</strong>)
                     }
                   }
                 </td>
@@ -192,20 +195,20 @@
             }
           } @else if (isRebreather) {
             <h6 id="rebreatherTanksTitle" class="mt-3 mb-0">{{ 'diveInfo.rebreatherTanks' | translate }}</h6>
-            @for (tank of rebreatherTanks; track tank; let i = $index) {
+            @for (tank of rebreatherTanks; track tank.id; let i = $index) {
               <app-tankchart [tank]="tank" [showId]="isComplex" [toxicity]="toxicity"
                 [roleLabel]="(isClosedCircuit ? (i === 0 ? 'tanksComplex.diluent' : 'tanksComplex.oxygen') : 'diveInfo.supply') | translate">
               </app-tankchart>
             }
             @if (bailoutTanks.length > 0) {
               <h6 id="bailoutTanksTitle" class="mt-3 mb-0">{{ 'diveInfo.bailoutTanks' | translate }}</h6>
-              @for (tank of bailoutTanks; track tank) {
+              @for (tank of bailoutTanks; track tank.id) {
                 <app-tankchart [tank]="tank" [showId]="isComplex" [toxicity]="toxicity">
                 </app-tankchart>
               }
             }
           } @else {
-            @for (tank of tanks; track tank) {
+            @for (tank of tanks; track tank.id) {
               <app-tankchart [tank]="tank" [showId]="isComplex" [toxicity]="toxicity">
               </app-tankchart>
             }

@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { beforeEach, describe, expect, it, Mocked } from 'vitest';
 import { MainMenuComponent } from './mainmenu.component';
 import { ManagedDiveSchedules } from '../shared/managedDiveSchedules';
 import { ShareDiveService } from '../shared/ShareDiveService';
@@ -12,7 +13,22 @@ import { provideTestTranslate } from '../../testing/translate-testing.helpers';
 import { LayoutService } from '../shared/layout.service';
 import { createSpyObj } from '../../testing/spy-testing.helpers';
 import { renderOnPush } from '../../testing/onPush.testing';
-import { Mocked } from 'vitest';
+
+function createSchedulesMock(): Mocked<ManagedDiveSchedules> {
+    const mock = createSpyObj<ManagedDiveSchedules>([
+        'cloneSelected',
+        'cloneSelectedDeeper',
+        'cloneSelectedLonger',
+        'cloneSelectedDeeperAndLonger'
+    ]);
+
+    Object.assign(mock, {
+        selected: { diveResult: { calculated: false } },
+        empty: false
+    });
+
+    return mock;
+}
 
 describe('Main menu component', () => {
     let fixture: ComponentFixture<MainMenuComponent>;
@@ -27,8 +43,7 @@ describe('Main menu component', () => {
     };
 
     beforeEach(async () => {
-        schedules = createSpyObj<ManagedDiveSchedules>(
-            ['cloneSelected', 'cloneSelectedDeeper', 'cloneSelectedLonger', 'cloneSelectedDeeperAndLonger']);
+        schedules = createSchedulesMock();
 
         await TestBed.configureTestingModule({
             imports: [MainMenuComponent],
@@ -83,7 +98,7 @@ describe('Main menu component OnPush', () => {
             providers: [
                 provideRouter([]), provideTestTranslate(), provideNoopAnimations(),
                 LanguageService, LayoutService, Urls,
-                { provide: ManagedDiveSchedules, useValue: createSpyObj<ManagedDiveSchedules>(['cloneSelected']) },
+                { provide: ManagedDiveSchedules, useValue: createSchedulesMock() },
                 { provide: ShareDiveService, useValue: createSpyObj<ShareDiveService>(['sharePlan']) },
                 { provide: PreferencesStore, useValue: createSpyObj<PreferencesStore>(['save']) }
             ]

@@ -8,7 +8,7 @@ import { DtoSerialization } from './dtoSerialization';
 import { UnitConversion } from './UnitConversion';
 import { ViewSwitchService } from './viewSwitchService';
 import { KnownViews, ViewStates } from './viewStates';
-import { DiveSetup } from './models';
+import { DiveSetup, TankBound } from './models';
 import { DiveSchedule, DiveSchedules } from './dive.schedules';
 import { DashBoardViewState } from './views.model';
 import { ApplicationSettingsService } from './ApplicationSettings';
@@ -35,6 +35,13 @@ export class Preferences {
             if(loadedWorkingPressure > 0) {
                 target[index].workingPressureBars = loadedWorkingPressure;
             }
+        }
+    }
+
+    /** Missing value means enabled, to keep older stored data compatible */
+    private static loadEnabled(source: TankDto[], target: TankBound[]): void {
+        for (let index = 0; index < target.length; index++) {
+            target[index].enabled = source[index].enabled !== false;
         }
     }
 
@@ -68,6 +75,7 @@ export class Preferences {
         diveSchedule.optionsService.loadFrom(setup.options, setup.diver);
         diveSchedule.tanksService.loadFrom(setup.tanks);
         Preferences.loadWorkingPressure(loadedDive.tanks, diveSchedule.tanksService.tanks);
+        Preferences.loadEnabled(loadedDive.tanks, diveSchedule.tanksService.tanks);
         diveSchedule.depths.loadFrom(setup.segments);
 
         if(loadedDive.surfaceInterval) {

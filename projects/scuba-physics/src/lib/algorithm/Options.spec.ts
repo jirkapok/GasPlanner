@@ -1,6 +1,7 @@
 import { Salinity } from '../physics/pressure-converter';
-import { SafetyStop } from './Options';
+import { Options, SafetyStop } from './Options';
 import { OptionExtensions } from './Options.testing';
+import { CnsLimits } from '../calculators/cnsCalculator';
 
 describe('Options', () => {
     describe('LoadFrom', () => {
@@ -33,6 +34,26 @@ describe('Options', () => {
             const modified = OptionExtensions.createOptions(1,1,1,1,Salinity.fresh);
             modified.loadFrom(sut);
             expect(sut).toEqual(modified);
+        });
+
+        it('applies CNS limits', () => {
+            const source = new Options();
+            source.cnsLimits = CnsLimits.revised2025;
+            const target = new Options();
+            target.loadFrom(source);
+            expect(target.cnsLimits).toEqual(CnsLimits.revised2025);
+        });
+
+        it('keeps NOAA CNS limits when source has none', () => {
+            const source = new Options();
+            delete (source as Partial<Options>).cnsLimits;
+            const target = new Options();
+            target.loadFrom(source);
+            expect(target.cnsLimits).toEqual(CnsLimits.noaa);
+        });
+
+        it('uses NOAA CNS limits by default', () => {
+            expect(new Options().cnsLimits).toEqual(CnsLimits.noaa);
         });
     });
 });

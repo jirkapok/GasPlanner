@@ -80,7 +80,7 @@
                               type="button" mdbDropdownToggle aria-expanded="false"
                             data-mdb-toggle="dropdown"></button>
                             <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
-                              @for (tank of tanks; track tank) {
+                              @for (tank of tanks; track tank.id) {
                                 <li (click)="assignTank(i, tank)">
                                   <a class="dropdown-item">{{ tank.label }}</a>
                                 </li>
@@ -138,7 +138,7 @@
                                 type="button" mdbDropdownToggle aria-expanded="false"
                               data-mdb-toggle="dropdown"></button>
                               <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
-                                @for (tank of tanks; track tank) {
+                                @for (tank of tanks; track tank.id) {
                                   <li (click)="assignTank(i, tank)">
                                     <a class="dropdown-item">{{ tank.label }}</a>
                                   </li>

@@ -7,7 +7,7 @@ import { DepthsService } from './depths.service';
 import { ReloadDispatcher } from './reloadDispatcher';
 import {
     CircuitType, GasToxicity, LoadedTissues, Precision,
-    ProfileTissues, RebreatherTanks, Time
+    ProfileTissues, RebreatherTanks, Tank, Time
 } from 'scuba-physics';
 import { TankBound } from './models';
 import { CircuitNames } from './circuit-names.service';
@@ -120,7 +120,7 @@ export class DiveSchedule {
         }
 
         const loop = this.rebreatherTanks;
-        return this.tanksService.tanks.filter(t => !loop.includes(t));
+        return this.tanksService.tanks.filter(t => !loop.includes(t) && t.enabled);
     }
 
     /** Translated on every read, so it follows the language and circuit switch */
@@ -142,6 +142,12 @@ export class DiveSchedule {
 
         this._surfaceInterval = newValue;
         this.dispatcher.sendDepthChanged();
+    }
+
+    /** Tank can be excluded from the calculation, see TanksService.canDisable */
+    public canDisableTank(tank: TankBound): boolean {
+        const usedTanks = this.depths.segments.map(s => s.tank).filter((t): t is Tank => !!t);
+        return this.tanksService.canDisable(tank, this.circuit, usedTanks);
     }
 
     public assignIndex(index: number): void {

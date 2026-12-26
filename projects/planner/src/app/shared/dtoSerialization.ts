@@ -1,9 +1,9 @@
 import _ from 'lodash';
 import {
     CalculatedProfile, Diver, Events, Event, Gas,
-    HighestDensity, Options, Segment, Tank, Tanks,
+    HighestDensity, Options, Segment, Tank,
     AirBreakOptions, LoadedTissues, CalculatedProfileStatistics, ConsumedGas,
-    RebreatherOptions, Compartments, LoadedTissue
+    RebreatherOptions, Compartments, LoadedTissue, CnsLimits
 } from 'scuba-physics';
 import {
     AirBreaksDto,
@@ -29,7 +29,6 @@ export class DtoSerialization {
             result.push(converted);
         });
 
-        Tanks.renumberIds(result);
         return result;
     }
 
@@ -42,7 +41,8 @@ export class DtoSerialization {
                 size: tank.size,
                 workPressure: t.workingPressureBars,
                 startPressure: tank.startPressure,
-                gas: DtoSerialization.fromGas(tank.gas)
+                gas: DtoSerialization.fromGas(tank.gas),
+                enabled: t.enabled
             };
             result.push(serialized);
         });
@@ -89,10 +89,8 @@ export class DtoSerialization {
             const gas = DtoSerialization.toGas(loaded.gas);
             const converted = new Segment(loaded.startDepth, loaded.endDepth, gas, loaded.duration);
 
-            if (loaded.tankId > 0 && loaded.tankId <= tanks.length) {
-                const tankIndex = loaded.tankId - 1;
-                converted.tank = tanks[tankIndex];
-            }
+            // tanks sent to the calculation can have gaps in ids, because disabled tanks are not sent
+            converted.tank = tanks.find(t => t.id === loaded.tankId);
 
             result.push(converted);
         }
@@ -264,7 +262,8 @@ export class DtoSerialization {
             descentSpeed: options.descentSpeed,
             problemSolvingDuration: options.problemSolvingDuration,
             airBreaks: DtoSerialization.fromAirBreaks(options.airBreaks),
-            rebreather: DtoSerialization.fromRebreather(options.rebreather)
+            rebreather: DtoSerialization.fromRebreather(options.rebreather),
+            cnsLimits: options.cnsLimits
         };
     }
 
@@ -284,6 +283,7 @@ export class DtoSerialization {
         options.ascentSpeed50perc = dto.ascentSpeed50perc;
         options.descentSpeed = dto.descentSpeed;
         options.problemSolvingDuration = dto.problemSolvingDuration;
+        options.cnsLimits = dto.cnsLimits || CnsLimits.noaa;
         DtoSerialization.toAirBreaks(options.airBreaks, dto.airBreaks);
         DtoSerialization.toRebreather(options.rebreather, dto.rebreather);
         return options;

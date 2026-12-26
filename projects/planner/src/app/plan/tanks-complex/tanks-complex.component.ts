@@ -162,12 +162,12 @@ export class TanksComplexComponent extends Streamed implements OnInit {
         this.dispatcher.optionsReloaded$.pipe(takeUntil(this.unsubscribe$))
             .subscribe((source: OptionsService) => {
                 if (this.schedules.selectedOptions === source) {
-                    this.lockOxygenGas();
+                    this.lockTankControls();
                 }
             });
 
         this.rootForm.addControl('tanksForm', this.tanksForm);
-        this.lockOxygenGas();
+        this.lockTankControls();
     }
 
     public useOpenCircuit(): void {
@@ -201,6 +201,19 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     public canRemove(index: number): boolean {
         const circuit = this.schedules.selectedOptions.circuit;
         return index !== 0 && this.tanksService.canRemove(this.tanks[index], circuit);
+    }
+
+    public isEnabled(index: number): boolean {
+        return this.tanks[index].enabled;
+    }
+
+    public canDisable(index: number): boolean {
+        return this.schedules.selected.canDisableTank(this.tanks[index]);
+    }
+
+    public toggleEnabled(index: number): void {
+        this.tanksService.setEnabled(this.tanks[index], !this.isEnabled(index));
+        this.lockTankControls();
     }
 
     public showTanksTab(): void {
@@ -309,7 +322,7 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     private applyCircuit(circuit: CircuitType): void {
         const options = this.schedules.selectedOptions;
         options.circuit = circuit;
-        this.lockOxygenGas();
+        this.lockTankControls();
 
         if (circuit === CircuitType.oc) {
             this.rebreatherTabSelected = false;
@@ -339,14 +352,23 @@ export class TanksComplexComponent extends Streamed implements OnInit {
             }
         });
 
-        this.lockOxygenGas();
+        this.lockTankControls();
         // reload comes from outside of this component (e.g. url, other dive or circuit switch)
         this.cdr.markForCheck();
     }
 
-    /** mCCR/eCCR oxygen tank gas is fixed, only its size and pressure are editable */
-    private lockOxygenGas(): void {
+    /**
+     * Excluded tank is not editable, its values are not validated.
+     * mCCR/eCCR oxygen tank gas is fixed, only its size and pressure are editable.
+     */
+    private lockTankControls(): void {
         this.tanksGroup.controls.forEach((tankControl, index) => {
+            if (!this.isEnabled(index)) {
+                tankControl.disable({ emitEvent: false });
+                return;
+            }
+
+            tankControl.enable({ emitEvent: false });
             const gasControls = [tankControl.controls.tankO2, tankControl.controls.tankHe];
             const locked = this.isOxygen(index);
             gasControls.forEach(c => locked ? c.disable({ emitEvent: false }) : c.enable({ emitEvent: false }));

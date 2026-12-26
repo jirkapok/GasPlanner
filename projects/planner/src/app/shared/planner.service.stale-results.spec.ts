@@ -2,16 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 import { PlannerService } from './planner.service';
 import { WorkersFactoryCommon } from './serial.workers.factory';
-import { UnitConversion } from './UnitConversion';
 import { SettingsNormalizationService } from './settings-normalization.service';
 import { ViewStates } from './viewStates';
-import { ReloadDispatcher } from './reloadDispatcher';
 import { DiveSchedule, DiveSchedules } from './dive.schedules';
 import { ViewSwitchService } from './viewSwitchService';
-import { ApplicationSettingsService } from './ApplicationSettings';
 import { ConsumptionRequestDto, ConsumptionResultDto } from './serialization.model';
 import { IBackgroundTask } from '../workers/background-task';
-import { provideTestTranslate } from '../../testing/translate-testing.helpers';
+import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
+import { plannerTestProviders } from '../../testing/plan.testing';
 
 /** Holds back the consumption results, so they can arrive after the dive was changed, like from a busy web worker */
 class DelayedConsumptionFactory extends WorkersFactoryCommon {
@@ -43,12 +41,8 @@ describe('PlannerService - stale consumption results', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             providers: [
-                provideTestTranslate(),
-                { provide: WorkersFactoryCommon, useClass: DelayedConsumptionFactory },
-                PlannerService, UnitConversion,
-                DiveSchedules, ReloadDispatcher,
-                SettingsNormalizationService, ViewStates,
-                ViewSwitchService, ApplicationSettingsService
+                ...plannerTestProviders, SettingsNormalizationService, ViewStates,
+                { provide: WorkersFactoryCommon, useClass: DelayedConsumptionFactory }
             ]
         }).compileComponents();
 
@@ -58,12 +52,15 @@ describe('PlannerService - stale consumption results', () => {
         TestBed.inject(ViewSwitchService).isComplex = true;
     });
 
+    // only the order of results matters, both tests calculate the same dives
+    const calculate = (): void => withCachedPlanning(() => planner.calculate(dive.id));
+
     it('ignores result calculated for fewer tanks', () => {
         factory.delay = true;
-        planner.calculate(dive.id);
+        calculate();
         dive.tanksService.addTank();
         factory.delay = false;
-        planner.calculate(dive.id);
+        calculate();
         const consumed = dive.tanksService.firstTank.tank.consumed;
 
         expect(() => factory.releaseDelayed()).not.toThrow();
@@ -74,10 +71,10 @@ describe('PlannerService - stale consumption results', () => {
     it('ignores result calculated for more tanks', () => {
         dive.tanksService.addTank();
         factory.delay = true;
-        planner.calculate(dive.id);
+        calculate();
         dive.tanksService.removeTank(dive.tanksService.tanks[1]);
         factory.delay = false;
-        planner.calculate(dive.id);
+        calculate();
         const consumed = dive.tanksService.firstTank.tank.consumed;
 
         factory.releaseDelayed();

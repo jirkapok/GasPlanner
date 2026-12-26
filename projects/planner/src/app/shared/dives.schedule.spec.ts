@@ -146,6 +146,37 @@ describe('Scheduled dives', () => {
             expect(dive.rebreatherTanks).toEqual([tanks[0], tanks[2]]);
             expect(dive.bailoutTanks).toEqual([tanks[1]]);
         });
+
+        it('disabled tank is not bailout', () => {
+            dive.optionsService.circuit = CircuitType.eccr;
+            const tanks = dive.tanksService.tanks;
+            tanks[2].enabled = false;
+            expect(dive.bailoutTanks).toEqual([]);
+        });
+    });
+
+    describe('Disable tank', () => {
+        let dive: DiveSchedule;
+
+        beforeEach(() => {
+            dive = sut.dives[0];
+            dive.tanksService.loadFrom([new Tank(12, 200, 21), new Tank(3, 200, 100), new Tank(11, 200, 50)]);
+        });
+
+        it('unused tank can be disabled', () => {
+            expect(dive.canDisableTank(dive.tanksService.tanks[2])).toBe(true);
+        });
+
+        it('tank used in depths can`t be disabled', () => {
+            const used = dive.tanksService.tanks[2];
+            dive.depths.assignTank(dive.depths.levels[1], used);
+            expect(dive.canDisableTank(used)).toBe(false);
+        });
+
+        it('closed circuit oxygen can`t be disabled', () => {
+            dive.optionsService.circuit = CircuitType.mccr;
+            expect(dive.canDisableTank(dive.tanksService.tanks[1])).toBe(false);
+        });
     });
 
     describe('Remove dive', () => {

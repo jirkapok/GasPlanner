@@ -33,6 +33,9 @@ describe('Buhlmann Algorithm - Repetitive dives', () => {
         return sut.decompression(parameters);
     };
 
+    // dive without previous tissues used by most of the tests, which only read its results
+    const firstDiveResult = _.once(() => diveOnTrimix());
+
     const depths: number[] =  Array.from(
         { length: 11 },
         (v, index) => 12 + index * 3
@@ -68,7 +71,7 @@ describe('Buhlmann Algorithm - Repetitive dives', () => {
 
     describe('Surface interval', () => {
         it('Isn\'t applied for 0 seconds surface interval duration', () => {
-            const diveResult = diveOnTrimix();
+            const diveResult = firstDiveResult();
             const restedTissues = applySurfaceInterval(diveResult.finalTissues, 0, 0);
             const r1 = toTissueResult(diveResult.finalTissues);
             const r2 = toTissueResult(restedTissues);
@@ -76,7 +79,7 @@ describe('Buhlmann Algorithm - Repetitive dives', () => {
         });
 
         it('Reset tissues to stable for infinite surface interval', () => {
-            const diveResult = diveOnTrimix();
+            const diveResult = firstDiveResult();
             const restedTissues = applySurfaceInterval(diveResult.finalTissues, 0, Number.POSITIVE_INFINITY);
             const r1 = toTissueResult(restedTissues);
             const r2 = toTissueResult(stableTissues);
@@ -110,7 +113,7 @@ describe('Buhlmann Algorithm - Repetitive dives', () => {
         });
 
         it('Adapts helium loading', () => {
-            const diveResult = diveOnTrimix();
+            const diveResult = firstDiveResult();
             const r1 = toTissueResult(diveResult.finalTissues);
             const result2 = applySurfaceInterval(diveResult.finalTissues, 0, Time.oneMinute * 10);
             const r2 = toTissueResult(result2);
@@ -120,7 +123,7 @@ describe('Buhlmann Algorithm - Repetitive dives', () => {
         });
 
         it('Tissue come back to original state after 1.5 days surface interval', () => {
-            const diveResult = diveOnTrimix();
+            const diveResult = firstDiveResult();
             const restedTissues = applySurfaceInterval(diveResult.finalTissues, 0, Time.oneHour * 36);
             const roundto = 2; // rounding to less than 1 % of error
             const r1 = toTissueResult(restedTissues, roundto);
@@ -138,7 +141,7 @@ describe('Buhlmann Algorithm - Repetitive dives', () => {
 
     describe('Following dive', () => {
         it('Deco calculation ends with different tissues loading', () => {
-            const firstDive = diveOnTrimix();
+            const firstDive = firstDiveResult();
             const restingParameters = new RestingParameters(firstDive.finalTissues, Time.oneMinute * 5);
             const secondDive = diveOnTrimix(restingParameters);
 
@@ -150,7 +153,7 @@ describe('Buhlmann Algorithm - Repetitive dives', () => {
         });
 
         it('Deco calculation generates reproducible results', () => {
-            const firstDive = diveOnTrimix();
+            const firstDive = firstDiveResult();
             const secondDive = diveOnTrimix();
             const firstTissues = toTissueResult(firstDive.finalTissues);
             const secondTissues = toTissueResult(secondDive.finalTissues);
@@ -158,7 +161,7 @@ describe('Buhlmann Algorithm - Repetitive dives', () => {
         });
 
         it('Nodeco limit are lower', () => {
-            const firstDive = diveOnTrimix();
+            const firstDive = firstDiveResult();
             const firstDiveNdl = noDecoLimits();
             const restingParameters = new RestingParameters(firstDive.finalTissues, Time.oneMinute * 10);
             const secondDiveNdl = noDecoLimits(restingParameters);

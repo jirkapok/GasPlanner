@@ -1,3 +1,10 @@
+# [0.29.0](https://github.com/jirkapok/GasPlanner/compare/v0.28.0...v0.29.0) (2026-12-26)
+
+
+### Features
+
+* [#115](https://github.com/jirkapok/GasPlanner/issues/115) enable or disable tanks in complex tanks view ([#147](https://github.com/jirkapok/GasPlanner/issues/147)) ([4a0d614](https://github.com/jirkapok/GasPlanner/commit/4a0d6146929f84d8f51ff80dfe5750f28439a13a))
+
 # [0.28.0](https://github.com/jirkapok/GasPlanner/compare/v0.27.3...v0.28.0) (2026-12-26)
 
 

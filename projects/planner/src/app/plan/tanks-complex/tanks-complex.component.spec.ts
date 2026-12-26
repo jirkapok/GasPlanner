@@ -168,6 +168,15 @@ describe('Tanks Complex component', () => {
         expect(checkbox.disabled).toBe(true);
     });
 
+    it('Enabled checkbox is in the row right behind the tank id', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-0')).nativeElement as HTMLInputElement;
+        const idCell = checkbox.parentElement as HTMLElement;
+        expect(checkbox.closest('.form-check')).toBeNull();
+        expect(idCell.textContent?.trim()).toBe('1.');
+        expect(checkbox.previousSibling?.textContent?.trim()).toBe('1.');
+    });
+
     describe('Disabled tank', () => {
         beforeEach(() => {
             fixture.detectChanges();

@@ -175,11 +175,10 @@
               <div class="row p-0">
                 <div class="col col-3 m-0 pb-0 px-1">
                   <div class="row">
-                    <div class="col col-1 p-0 m-0 form-check">
-                      <input class="form-check-input" type="checkbox" id="tankEnabled-{{ i }}"
+                    <div class="col col-auto p-0 m-0 d-flex align-items-center">
+                      {{ tanks[i].id }}.<input class="form-check-input ms-1 mt-0" type="checkbox" id="tankEnabled-{{ i }}"
                         [checked]="isEnabled(i)" [disabled]="!canDisable(i)" (change)="toggleEnabled(i)"
                         [title]="'tanksComplex.enabled' | translate" />
-                      {{ tanks[i].id }}.
                     </div>
                     <div class="col ps-0">
                       <app-tank-size [sizeForm]="bound" id="sizeItemB-{{ i }}" (sizeChange)="tankChanged(i)"

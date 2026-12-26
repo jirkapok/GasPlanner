@@ -320,6 +320,10 @@ describe('PlannerService', () => {
                 expect(tanksService.tanks[1].tank.consumed).toEqual(0);
             });
 
+            it('Finishes the calculation', () => {
+                expect(dive.running).toBe(false);
+            });
+
             it('Keeps consumption of enabled tank', () => {
                 expect(tanksService.tanks[0].tank.consumed).toBeGreaterThan(0);
             });

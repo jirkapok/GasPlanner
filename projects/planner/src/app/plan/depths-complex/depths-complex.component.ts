@@ -213,10 +213,17 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
     }
 
     private createLevelControl(level: Level): FormGroup<LevelRow> {
-        return this.fb.group({
+        const created = this.fb.group({
             duration: [Precision.round(level.duration, 1), this.validators.duration],
             endDepth: [Precision.round(level.endDepth, 1), this.validators.depthFromSurface]
         });
+
+        // loaded values (e.g. from url) may already be out of range, show the validation immediately
+        if (created.invalid) {
+            created.markAllAsTouched();
+        }
+
+        return created;
     }
 
     private levelAt(index: number): Level {

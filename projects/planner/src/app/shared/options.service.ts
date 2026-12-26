@@ -2,9 +2,9 @@ import { computed, Injectable, signal } from '@angular/core';
 import {
     DefaultOptions, Diver, OptionDefaults,
     Options, SafetyStop, Salinity, GasToxicity,
-    AirBreakOptions, CircuitType
+    AirBreakOptions, CircuitType, CnsLimits
 } from 'scuba-physics';
-import { StandardGradientsService } from './standard-gradients.service';
+import { StandardGradients } from './standard-gradients';
 import { UnitConversion } from './UnitConversion';
 import { DiverOptions } from './models';
 import { ReloadDispatcher } from './reloadDispatcher';
@@ -17,7 +17,8 @@ export class OptionsService {
     public readonly safetyOffName = 'options.safetyOff';
     public readonly safetyOnName = 'options.safetyOn';
     public readonly safetyAutoName = 'options.safetyAuto';
-    private standardGradients = new StandardGradientsService();
+    public readonly cnsNoaaName = 'diveOptions.cnsLimitsNoaa';
+    public readonly cnsRevisedName = 'diveOptions.cnsLimitsRevised2025';
     private options = new Options();
     private _diver: Diver = new Diver();
     // new instance after options changed, so views showing gas properties derived from it are refreshed
@@ -125,6 +126,10 @@ export class OptionsService {
             default:
                 return this.safetyAutoName;
         }
+    }
+
+    public get cnsLimitsKey(): string {
+        return this.tracked.cnsLimits === CnsLimits.revised2025 ? this.cnsRevisedName : this.cnsNoaaName;
     }
 
     public get safetyAutoParams(): Record<string, unknown> {
@@ -413,6 +418,16 @@ export class OptionsService {
         this.changed();
     }
 
+    public useCnsNoaa(): void {
+        this.options.cnsLimits = CnsLimits.noaa;
+        this.changed();
+    }
+
+    public useCnsRevised2025(): void {
+        this.options.cnsLimits = CnsLimits.revised2025;
+        this.changed();
+    }
+
     public loadFrom(newOptions: Options, diver: Diver): void {
         this.options.loadFrom(newOptions);
         this.changed();
@@ -430,7 +445,7 @@ export class OptionsService {
         // rebreathers are available only in complex mode
         this.options.rebreather.circuit = CircuitType.oc;
         this.changed();
-        const foundGfLabel = this.standardGradients.labelFor(this.gfLow, this.gfHigh);
+        const foundGfLabel = StandardGradients.labelFor(this.gfLow, this.gfHigh);
         if(foundGfLabel === '') {
             OptionDefaults.setMediumConservatism(this.options);
             this.changed();

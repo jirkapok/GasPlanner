@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "id": "aqualung-i770r",
+  "name": "i770R",
+  "manufacturer": "Aqualung",
+  "version": "1.0.0",
+  "thumbnail": "aqualung_i770r.png",
+  "defaultScreenId": "main",
+  "screens": [
+    {
+      "id": "main",
+      "name": "Main",
+      "canvas": { "width": 780, "height": 918 },
+      "background": { "image": "aqualung_i770r.png" },
+      "viewport": { "x": 88, "y": 310, "width": 554, "height": 364 },
+      "texts": [
+        {
+          "id": "depth", "source": "depth", "x": 302, "y": 90, "align": "end", "baseline": "middle", "color": "#ffffff",
+          "format": { "scale": 3.28084, "decimals": 0 }
+        },
+        {
+          "id": "ndl", "source": "ndl", "x": 439, "y": 100, "align": "middle", "baseline": "middle", "color": "#00c800",
+          "format": { "type": "duration", "durationPattern": "m" }
+        },
+        {
+          "id": "tankPressure", "source": "tankPressure", "x": 162, "y": 245, "align": "middle", "baseline": "middle",
+          "color": "#00c8e6", "format": { "scale": 14.5038, "decimals": 0 }
+        },
+        {
+          "id": "gtr", "source": "gtr", "x": 301, "y": 245, "align": "middle", "baseline": "middle", "color": "#00c800",
+          "format": { "type": "duration", "durationPattern": "m" }
+        },
+        {
+          "id": "diveTime", "source": "runTime", "x": 437, "y": 245, "align": "middle", "baseline": "middle", "color": "#ffffff",
+          "format": { "type": "duration", "durationPattern": "m" }
+        },
+        { "id": "gasName", "source": "activeGasName", "x": 288, "y": 332, "align": "start", "baseline": "middle", "color": "#ffffff" }
+      ],
+      "warnings": {
+        "zones": [
+          { "id": "bottomLine", "x": 62, "y": 308, "width": 480, "height": 52 }
+        ],
+        "rules": {
+          "brokenCeiling": { "zoneId": "bottomLine", "priority": 100, "message": "DOWN TO STOP" },
+          "highPpO2": {
+            "zoneId": "bottomLine", "priority": 90, "message": "ALARM",
+            "style": { "color": "#ffffff", "backgroundColor": "#d00000" }
+          },
+          "highAscentSpeed": {
+            "zoneId": "bottomLine", "priority": 80, "message": "TOO FAST",
+            "style": { "color": "#ffffff", "backgroundColor": "#d00000" }
+          },
+          "decoEntry": {
+            "zoneId": "bottomLine", "priority": 70, "message": "DECO ENTRY",
+            "style": { "color": "#ffffff", "backgroundColor": "#d00000" }
+          }
+        }
+      }
+    }
+  ]
+}

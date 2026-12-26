@@ -10,10 +10,11 @@ import {
 } from '../shared/serialization.model';
 import { ComputerTasks } from './computer.tasks';
 import { PlanningTasks } from './planning.tasks';
+import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
 
 describe('ComputerTasks', () => {
     /** Default dive of the planner, deepened to 40 m for 30 min to get deco stops, calculated the same way as by the planner */
-    const createRequest = (): ComputerRequestDto => {
+    const createRequest = (): ComputerRequestDto => withCachedPlanning(() => {
         const schedules = new DiveSchedules(new UnitConversion(), new ReloadDispatcher(), englishCircuitNames());
         const dive = schedules.selected;
         dive.depths.plannedDepth = 40;
@@ -37,7 +38,7 @@ describe('ComputerTasks', () => {
             tissues: diveInfo.tissues,
             events: diveInfo.events
         };
-    };
+    });
 
     const calculate = (request: ComputerRequestDto): ComputerResultDto[] => {
         const messages: ComputerResultDto[] = [];

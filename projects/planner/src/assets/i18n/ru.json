@@ -113,8 +113,7 @@
   "weight": { "cardTitle": "Калькулятор груза", "tankSizeLabel": "Объём баллона", "workingPressureLabel": "Рабочее давление", "consumedLabel": "Израсходовано", "lostWeightLabel": "Потеря веса" },
   "dashboard": {
     "installMessage": "Чтобы использовать приложение в автономном режиме, добавьте (установите) его на главный экран.",
-    "installAppleMessage": "Нажмите кнопку \"Поделиться\", а затем \"На экран «Домой»\".", "addToHomeScreen": "Добавить на главный экран",
-    "sharePlanTitle": "Поделиться планом", "shareUrlCopied": "Ссылка на этот план погружения скопирована в буфер обмена."
+    "installAppleMessage": "Нажмите кнопку \"Поделиться\", а затем \"На экран «Домой»\".", "addToHomeScreen": "Добавить на главный экран"
   },
   "depth": { "label": "Глубина", "bestMixLabel": "Оптимальная смесь —", "maxDepthTitle": "Установить максимальную глубину по наркотическому пределу газа", "maxButton": "Макс" },
   "depthsComplex": { "cardTitle": "Глубины", "modify": "Изменить", "from": "От", "to": "До", "duration": "Длительность", "tank": "Баллон", "endDepthLabel": "Конечная глубина" },
@@ -154,7 +153,7 @@
   "diveOptions": {
     "allUsable": "Полностью используемый", "halfUsable": "Наполовину используемый", "thirdUsable": "На треть используемый", "cardTitle": "Параметры",
     "extendedTrimix": "Расширенный (Тримикс)", "environmentTab": "Окружение", "conservatismTab": "Консерватизм", "gasesTab": "Газы",
-    "maxNarcoticDepth": "Максимальная наркотическая глубина", "oxygenIsNarcotic": "Кислород наркотически активен", "airBreaksTab": "Воздушные паузы",
+    "maxNarcoticDepth": "Максимальная наркотическая глубина", "oxygenIsNarcotic": "Кислород наркотически активен", "cnsLimits": "Лимиты ЦНС:", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Пересмотренные 2025 (Hoyt и др.)", "airBreaksTab": "Воздушные паузы",
     "generateAirBreaks": "Генерировать воздушные паузы", "maxOxygenStopDuration": "Максимальная длительность кислородной остановки", "backGasDuration": "Длительность на донном газе",
     "stopsTab": "Остановки", "solveProblem": "Решить проблему", "gasSwitch": "Смена газа", "lastStopDepth": "Глубина последней остановки",
     "decoStopDistance": "Расстояние между декостопами", "roundDecoStops": "Округлять декостопы до минут", "speedsTab": "Скорости",
@@ -238,7 +237,23 @@
   },
   "qrCodeModal": {
     "title": "QR-код плана погружения",
-    "close": "Закрыть",
     "qrCode": "QR-код со ссылкой на план погружения"
+  },
+  "modal": {
+    "close": "Закрыть"
+  },
+  "export": {
+    "export": "Экспорт",
+    "exportText": "Экспорт в текст",
+    "exportPdf": "Экспорт в PDF",
+    "rockBottom": "Резерв",
+    "tanks": "Баллоны",
+    "plan": "План",
+    "summary": "Сводка",
+    "issues": "Проблемы",
+    "textExportSuccess": "План погружения скопирован в буфер обмена"
+  },
+  "shareDive": {
+    "urlCopied": "Ссылка на этот план погружения скопирована в буфер обмена."
   }
 }

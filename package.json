@@ -1,10 +1,10 @@
 {
   "name": "planner",
-  "version": "0.26.1",
+  "version": "0.28.0",
   "license": "MIT",
   "scripts": {
     "start": "ng build scuba-physics && ng serve",
-    "start-pwa": "ng build --configuration production planner && npx http-server -p 9090 -c-1 dist/planner",
+    "start-pwa": "ng build --configuration production planner && pwsh -NoProfile -File build/ssl-cert.ps1 && npx http-server -p 9090 -c-1 -S -C ssl/cert.pem -K ssl/key.pem dist/planner",
     "build": "ng build --configuration production planner",
     "build-lib": "ng build --configuration production scuba-physics",
     "test": "ng test planner --no-headless",
@@ -47,10 +47,12 @@
     "mdb-angular-ui-kit": "^11.0.0",
     "ngx-clipboard": "^16.0.0",
     "ngx-markdown": "^22.1.1",
+    "pdfmake": "^0.3.16",
     "plotly.js-dist": "^4.1.2",
     "rxjs": "^7.8.2",
     "scuba-physics": "file:dist/scuba-physics",
-    "tslib": "^2.7.0"
+    "tslib": "^2.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@angular-eslint/builder": "^22.6.0",
@@ -70,6 +72,7 @@
     "@types/canvas-confetti": "^1.9.0",
     "@types/lodash": "^4.17.27",
     "@types/node": "^26.6.5",
+    "@types/pdfmake": "^0.3.6",
     "@typescript-eslint/eslint-plugin": "^8.72.0",
     "@typescript-eslint/parser": "^8.72.0",
     "@vitest/browser-playwright": "4.1.11",
@@ -81,7 +84,7 @@
     "eslint-plugin-import-x": "^4.17.1",
     "globals": "^17.13.0",
     "http-server": "^14.1.1",
-    "ng-packagr": "^22.2.5",
+    "ng-packagr": "^22.3.0",
     "playwright-ng-schematics": "^22.1.3",
     "semantic-release": "^25.0.9",
     "typescript": "^6.0.3",

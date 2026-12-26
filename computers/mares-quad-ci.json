@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mares-quad-ci",
+  "name": "Quad Ci",
+  "manufacturer": "Mares",
+  "version": "1.0.0",
+  "thumbnail": "mares_quadci.png",
+  "defaultScreenId": "full-display",
+  "screens": [
+    {
+      "id": "full-display",
+      "name": "Full Display",
+      "canvas": { "width": 480, "height": 434 },
+      "background": { "image": "mares_quadci.png" },
+      "viewport": { "x": 72, "y": 108, "width": 336, "height": 226 },
+      "texts": [
+        { "id": "depth", "source": "depth", "x": 156, "y": 67, "align": "end", "baseline": "alphabetic", "color": "#ffffff" },
+        { "id": "maxDepth", "source": "maxDepth", "x": 302, "y": 67, "align": "end", "baseline": "alphabetic", "color": "#ffffff" },
+        {
+          "id": "ndl", "source": "ndl", "x": 328, "y": 107, "align": "end", "baseline": "middle", "color": "#ffffff",
+          "format": { "type": "duration", "durationPattern": "m" }
+        },
+        {
+          "id": "diveTime", "source": "runTime", "x": 160, "y": 102, "align": "end", "baseline": "middle",
+          "format": { "type": "duration", "durationPattern": "m" }
+        },
+        { "id": "tankPressure", "source": "tankPressure", "x": 128, "y": 175, "align": "middle", "baseline": "middle" }
+      ],
+      "warnings": {
+        "zones": [
+          { "id": "bottomRight", "x": 168, "y": 168, "width": 166, "height": 54 }
+        ],
+        "rules": {
+          "brokenCeiling": { "zoneId": "bottomRight", "priority": 100, "message": "DECO STOP!" },
+          "highPpO2": {
+            "zoneId": "bottomRight", "priority": 90, "message": "MOD EXCEEDED!",
+            "style": { "color": "#ffffff", "backgroundColor": "#d00000" }
+          },
+          "highAscentSpeed": {
+            "zoneId": "bottomRight", "priority": 80, "message": "SLOW!",
+            "style": { "color": "#ffffff", "backgroundColor": "#d00000" }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -88,8 +88,6 @@ describe('Depths Complex Component', () => {
     beforeEach(() => {
         fixture = TestBed.createComponent(DepthsComplexComponent);
         depths = TestBed.inject(DiveSchedules).selected.depths;
-        const planner = TestBed.inject(PlannerService);
-        planner.calculate(1);
         fixture.detectChanges();
         complexPage = new ComplexDepthsPage(fixture);
     });
@@ -151,6 +149,23 @@ describe('Depths Complex Component', () => {
             complexPage.depthInput(1).value = 'aaa';
             complexPage.depthInput(1).dispatchEvent(new Event('input'));
             expect(durationSpy).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('Loaded plan with segment shorter than minimum duration', () => {
+        beforeEach(() => {
+            depths.segments[0].duration = 36; // seconds, e.g. descent to 15 m imported from simple dive url
+            TestBed.inject(ReloadDispatcher).sendDepthsReloaded(depths);
+            fixture.detectChanges();
+        });
+
+        it('marks the descent duration field invalid', () => {
+            expect(complexPage.durationInput(0).classList).toContain('is-invalid');
+        });
+
+        it('shows the duration validation message', () => {
+            const messages = fixture.debugElement.queryAll(By.css('small.text-danger'));
+            expect(messages.length).toBe(1);
         });
     });
 

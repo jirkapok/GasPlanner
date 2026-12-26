@@ -113,8 +113,7 @@
   "weight": { "cardTitle": "Calculadora de peso", "tankSizeLabel": "Tamaño de la botella", "workingPressureLabel": "Presión de trabajo", "consumedLabel": "Consumido", "lostWeightLabel": "Peso perdido" },
   "dashboard": {
     "installMessage": "Para poder usar la aplicación en modo sin conexión, debes añadirla (instalarla) a tu pantalla de inicio.",
-    "installAppleMessage": "Toca el botón \"Compartir\" y luego \"Añadir a pantalla de inicio\".", "addToHomeScreen": "Añadir a pantalla de inicio",
-    "sharePlanTitle": "Compartir plan", "shareUrlCopied": "La dirección URL de este plan de inmersión se copió al portapapeles."
+    "installAppleMessage": "Toca el botón \"Compartir\" y luego \"Añadir a pantalla de inicio\".", "addToHomeScreen": "Añadir a pantalla de inicio"
   },
   "depth": { "label": "Profundidad", "bestMixLabel": "La mejor mezcla es", "maxDepthTitle": "Establecer la profundidad máxima según el límite narcótico del gas", "maxButton": "Máx" },
   "depthsComplex": { "cardTitle": "Profundidades", "modify": "Modificar", "from": "Desde", "to": "Hasta", "duration": "Duración", "tank": "Botella", "endDepthLabel": "Profundidad final" },
@@ -154,7 +153,7 @@
   "diveOptions": {
     "allUsable": "Totalmente utilizable", "halfUsable": "Mitad utilizable", "thirdUsable": "Un tercio utilizable", "cardTitle": "Opciones",
     "extendedTrimix": "Extendido (Trimix)", "environmentTab": "Entorno", "conservatismTab": "Conservadurismo", "gasesTab": "Gases",
-    "maxNarcoticDepth": "Profundidad narcótica máxima", "oxygenIsNarcotic": "El oxígeno es narcótico", "airBreaksTab": "Pausas de aire",
+    "maxNarcoticDepth": "Profundidad narcótica máxima", "oxygenIsNarcotic": "El oxígeno es narcótico", "cnsLimits": "Límites CNS:", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Revisados 2025 (Hoyt et al.)", "airBreaksTab": "Pausas de aire",
     "generateAirBreaks": "Generar pausas de aire", "maxOxygenStopDuration": "Duración máxima de la parada de oxígeno", "backGasDuration": "Duración del gas de fondo",
     "stopsTab": "Paradas", "solveProblem": "Resolver problema", "gasSwitch": "Cambio de gas", "lastStopDepth": "Profundidad de la última parada",
     "decoStopDistance": "Distancia entre paradas de descompresión", "roundDecoStops": "Redondear paradas de descompresión a minutos", "speedsTab": "Velocidades",
@@ -238,7 +237,23 @@
   },
   "qrCodeModal": {
     "title": "Código QR del plan de inmersión",
-    "close": "Cerrar",
     "qrCode": "Código QR con enlace al plan de inmersión"
+  },
+  "modal": {
+    "close": "Cerrar"
+  },
+  "export": {
+    "export": "Exportar",
+    "exportText": "Exportar como texto",
+    "exportPdf": "Exportar como PDF",
+    "rockBottom": "Reserva",
+    "tanks": "Botellas",
+    "plan": "Plan",
+    "summary": "Resumen",
+    "issues": "Problemas",
+    "textExportSuccess": "Plan de inmersión copiado al portapapeles"
+  },
+  "shareDive": {
+    "urlCopied": "La dirección URL de este plan de inmersión se copió al portapapeles."
   }
 }

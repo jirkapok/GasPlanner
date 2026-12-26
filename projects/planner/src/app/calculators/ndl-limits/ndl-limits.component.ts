@@ -7,7 +7,7 @@ import {
     Options, Salinity, Tank, GasToxicity, Precision
 } from 'scuba-physics';
 import { NdlLimit, NdlService } from '../../shared/ndl.service';
-import { Gradients } from '../../shared/standard-gradients.service';
+import { Gradients } from '../../shared/standard-gradients';
 import { UnitConversion } from '../../shared/UnitConversion';
 import { TankBound } from '../../shared/models';
 import { NdlViewState } from '../../shared/views.model';
@@ -110,7 +110,7 @@ export class NdlLimitsComponent implements OnInit {
 
     public gradientsChanged(gf: Gradients): void {
         this.options.gfLow = gf.gfLow;
-        this.options.gfHigh = gf.gfHeigh;
+        this.options.gfHigh = gf.gfHigh;
         this.calculate();
     }
 

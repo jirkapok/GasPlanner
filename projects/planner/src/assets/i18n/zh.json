@@ -113,8 +113,7 @@
   "weight": { "cardTitle": "配重计算器", "tankSizeLabel": "气瓶容量", "workingPressureLabel": "工作压力", "consumedLabel": "已消耗", "lostWeightLabel": "减少的配重" },
   "dashboard": {
     "installMessage": "要在离线模式下使用本应用程序，您需要将其添加（安装）到主屏幕。",
-    "installAppleMessage": "点击“分享”按钮，然后选择“添加到主屏幕”。", "addToHomeScreen": "添加到主屏幕",
-    "sharePlanTitle": "分享计划", "shareUrlCopied": "此潜水计划的URL地址已复制到剪贴板。"
+    "installAppleMessage": "点击“分享”按钮，然后选择“添加到主屏幕”。", "addToHomeScreen": "添加到主屏幕"
   },
   "depth": { "label": "深度", "bestMixLabel": "最佳配比为", "maxDepthTitle": "根据气体氮醉极限设置最大深度", "maxButton": "最大" },
   "depthsComplex": { "cardTitle": "深度", "modify": "修改", "from": "从", "to": "到", "duration": "持续时间", "tank": "气瓶", "endDepthLabel": "结束深度" },
@@ -154,7 +153,7 @@
   "diveOptions": {
     "allUsable": "全部可用", "halfUsable": "一半可用", "thirdUsable": "三分之一可用", "cardTitle": "选项",
     "extendedTrimix": "扩展（三元气）", "environmentTab": "环境", "conservatismTab": "保守度", "gasesTab": "气体",
-    "maxNarcoticDepth": "最大氮醉深度", "oxygenIsNarcotic": "氧气具有麻醉性", "airBreaksTab": "纯氧间歇",
+    "maxNarcoticDepth": "最大氮醉深度", "oxygenIsNarcotic": "氧气具有麻醉性", "cnsLimits": "CNS 限值：", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "2025 修订版 (Hoyt 等)", "airBreaksTab": "纯氧间歇",
     "generateAirBreaks": "生成纯氧间歇", "maxOxygenStopDuration": "最大纯氧停留时长", "backGasDuration": "水底气体持续时间",
     "stopsTab": "停留点", "solveProblem": "解决问题", "gasSwitch": "气体切换", "lastStopDepth": "最后停留深度",
     "decoStopDistance": "减压停留点间距", "roundDecoStops": "将减压停留点四舍五入到整分钟", "speedsTab": "速度",
@@ -238,7 +237,23 @@
   },
   "qrCodeModal": {
     "title": "潜水计划二维码",
-    "close": "关闭",
     "qrCode": "包含潜水计划链接的二维码"
+  },
+  "modal": {
+    "close": "关闭"
+  },
+  "export": {
+    "export": "导出",
+    "exportText": "导出为文本",
+    "exportPdf": "导出为 PDF",
+    "rockBottom": "最低储备",
+    "tanks": "气瓶",
+    "plan": "计划",
+    "summary": "摘要",
+    "issues": "问题",
+    "textExportSuccess": "潜水计划已复制到剪贴板"
+  },
+  "shareDive": {
+    "urlCopied": "此潜水计划的URL地址已复制到剪贴板。"
   }
 }

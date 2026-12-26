@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "id": "shearwater-peregrine",
+  "name": "Peregrine",
+  "manufacturer": "Shearwater",
+  "version": "1.0.0",
+  "thumbnail": "shearwater_peregrine.png",
+  "defaultScreenId": "recreational",
+  "screens": [
+    {
+      "id": "recreational",
+      "name": "Recreational",
+      "canvas": { "width": 487, "height": 587 },
+      "background": { "image": "shearwater_peregrine.png" },
+      "viewport": { "x": 82, "y": 155, "width": 338, "height": 312 },
+      "texts": [
+        { "id": "depth", "source": "depth", "x": 86, "y": 80, "align": "end", "baseline": "alphabetic", "color": "#ffffff" },
+        {
+          "id": "diveTime", "source": "runTime", "x": 4, "y": 140, "align": "start", "baseline": "middle", "color": "#ffffff",
+          "format": { "type": "duration", "durationPattern": "m" }
+        },
+        {
+          "id": "safetyStop", "source": "nextStopRemaining", "x": 223, "y": 57, "align": "middle", "baseline": "middle",
+          "color": "#ffffff", "hideWhenEmpty": true
+        },
+        {
+          "id": "ndl", "source": "ndl", "x": 278, "y": 140, "align": "end", "baseline": "middle", "color": "#ffffff",
+          "format": { "type": "duration", "durationPattern": "m" }
+        },
+        { "id": "gasName", "source": "activeGasName", "x": 8, "y": 220, "align": "start", "baseline": "middle", "color": "#ffffff" },
+        { "id": "temperature", "source": "temperature", "x": 270, "y": 191, "align": "end", "baseline": "middle" },
+        { "id": "timeOfDay", "source": "timeOfDay", "x": 268, "y": 226, "align": "end", "baseline": "middle", "color": "#ffffff" }
+      ],
+      "warnings": {
+        "zones": [
+          { "id": "lastRow", "x": 0, "y": 173, "width": 306, "height": 62 }
+        ],
+        "rules": {
+          "brokenCeiling": {
+            "zoneId": "lastRow", "priority": 100, "message": "MISSED DECO STOP",
+            "style": { "color": "#ffff00", "backgroundColor": "#000000" }
+          },
+          "lowPpO2": {
+            "zoneId": "lastRow", "priority": 90, "message": "LOW PPO2",
+            "style": { "color": "#ffff00", "backgroundColor": "#000000" }
+          },
+          "highAscentSpeed": {
+            "zoneId": "lastRow", "priority": 80, "message": "FAST ASCENT",
+            "style": { "color": "#ffff00", "backgroundColor": "#000000" }
+          }
+        }
+      }
+    }
+  ]
+}

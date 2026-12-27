@@ -103,3 +103,40 @@ Sources of the limits of diving certifications used to check the dive plan (see 
   * <https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/TDI/complete_sections/Part%202-TDI%20Diver%20Standards.pdf>
 * GUE
   * <https://www.gue.com/files/Standards_and_Procedures/GUE-Standards-v10.2.pdf>
+* NAUI
+  * <https://assets.naui.org/media/standards/2026-s-and-p-v20.pdf>
+  * <https://naui.org/certifications/specialty/deep-diver>
+* BSAC
+  * <https://www.bsac.com/training/diver-grade-courses/ocean-diver/>
+  * <https://www.bsac.com/training/diver-grade-courses/advanced-ocean-diver/>
+  * <https://www.bsac.com/training/diver-grade-courses/sports-diver/>
+  * <https://bsac.com/news-and-blog/sports-diver-updated-with-40m-depth-progression>
+  * <https://bsac.com/training/skill-development-courses/club-diving-courses/accelerated-decompression-procedures-adp>
+  * <https://www.bsac.com/training/skill-development-courses/club-diving-courses/deeper-diver/>
+  * <https://www.bsac.com/training/technical-diving-courses/open-circuit-tech-courses/sports-mixed-gas-diver-50m/>
+  * <https://www.bsac.com/training/technical-diving-courses/open-circuit-tech-courses/advanced-mixed-gas-diver-80m>
+* CMAS
+  * <https://en.wikipedia.org/wiki/CMAS*_scuba_diver>
+  * <https://www.cmas.org/diving-programs/scuba-diving-air.html>
+  * <https://www.cmas.org/diving-programs/technical-scuba-diving-ccr.html>
+* IANTD
+  * <https://iantd.com/iantd-open-water-diver-program/>
+  * <https://iantd.com/iantd-advanced-open-water-diver-program/>
+  * <https://iantd.com/iantd-advanced-eanx-diver-program/>
+  * <https://iantd.com/iantd-technical-diver-program/>
+  * <https://iantd.com/iantd-normoxic-trimix-diver-program/>
+  * <https://iantd.com/iantd-normoxic-trimix-plus-diver-program/>
+  * <https://iantd.com/iantd-trimix-diver-program/>
+* RAID
+  * <https://diveraid.com/open-water/>
+  * <https://diveraid.com/advanced-35/>
+  * <https://diveraid.com/continue-diving/deep-40>
+  * <https://diveraid.com/decompression/>
+  * <https://diveraid.com/technical/trimix-decompression-diver>
+  * <https://diveraid.com/technical/extended-decompression>
+  * <https://diveraid.com/technical/normoxic-trimix-decompression>
+  * <https://diveraid.com/technical/hypoxic-trimix>
+  * <https://divernet.com/scuba-news/training/raid-course-guides-oc-divers-down-to-100m/>
+* UTD
+  * <https://utdscubadiving.com/recreational-certifications-explainer/>
+  * <https://utdscubadiving.com/rec-3/>

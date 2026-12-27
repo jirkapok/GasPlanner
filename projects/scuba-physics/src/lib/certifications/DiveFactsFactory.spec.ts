@@ -12,7 +12,7 @@ import { DiveFacts } from './CertificationLimitsChecker';
 
 interface Calculated { facts: DiveFacts; profile: Segment[]; userCount: number }
 
-const calculate = (plan: Segments, gases: Gases, options: Options): Calculated => {
+const calculate = (plan: Segments, gases: Gases, options: Options, isRebreather = false): Calculated => {
     const algorithm = new BuhlmannAlgorithm();
     const profile = algorithm.decompression(AlgorithmParams.forMultilevelDive(plan, gases, options,
         OptionExtensions.openCircuit(options))).segments;
@@ -20,12 +20,12 @@ const calculate = (plan: Segments, gases: Gases, options: Options): Calculated =
         AlgorithmParams.forMultilevelDive(Segments.fromCollection(profile), gases, options,
             OptionExtensions.openCircuit(options)));
     const userCount = plan.length;
-    return { facts: DiveFactsFactory.fromProfile(profile, userCount, statistics.ceilings, options), profile, userCount };
+    const facts = DiveFactsFactory.fromProfile(profile, userCount, statistics.ceilings, options, isRebreather);
+    return { facts, profile, userCount };
 };
 
-/** Flat stops in generated part, the definition from spec §5.2 before safety stop subtraction */
-const generatedStops = (c: Calculated): number => c.profile.slice(c.userCount)
-    .filter(s => s.startDepth === s.endDepth && s.endDepth > 0)
+/** Whole generated ascent: stops and ascent segments */
+const generatedTotal = (c: Calculated): number => c.profile.slice(c.userCount)
     .reduce((sum, s) => sum + s.duration, 0);
 
 const singleLevel = (depth: number, minutes: number, gas = StandardGases.air): Segments => {
@@ -53,7 +53,7 @@ describe('DiveFactsFactory', () => {
         expect(result.facts.maxDepth).toBe(18);
     });
 
-    it('no-deco dive with deco gas: decoTime 0 even with gas switch hover', () => {
+    it('no-deco dive with deco gas switch: not deco, decoTime 0', () => {
         const gases = new Gases();
         gases.add(StandardGases.air);
         gases.add(StandardGases.ean50);
@@ -71,52 +71,32 @@ describe('DiveFactsFactory', () => {
             expect(result.facts.decoTime).toBeGreaterThan(0);
         });
 
-        it('safety stop never: decoTime = all generated flat stops (ascent travel excluded)', () => {
+        it('safety stop never: decoTime is the whole ascent including ascent segments', () => {
             const result = calculate(plan(), airOnly, createOptions(SafetyStop.never));
-            expect(result.facts.decoTime).toBe(generatedStops(result));
+            expect(result.facts.decoTime).toBe(generatedTotal(result));
         });
 
-        it('safety stop always: 180 s subtracted', () => {
-            const result = calculate(plan(), airOnly, createOptions(SafetyStop.always));
-            expect(result.facts.decoTime).toBe(generatedStops(result) - Time.safetyStopDuration);
-        });
-
-        it('safety stop auto at 40 m subtracts 180 s', () => {
-            const result = calculate(plan(), airOnly, createOptions(SafetyStop.auto));
-            expect(result.facts.decoTime).toBe(generatedStops(result) - Time.safetyStopDuration);
+        it.each([SafetyStop.always, SafetyStop.auto])('safety stop %s: 180 s subtracted', (safetyStop) => {
+            const result = calculate(plan(), airOnly, createOptions(safetyStop));
+            expect(result.facts.decoTime).toBe(generatedTotal(result) - Time.safetyStopDuration);
         });
     });
 
-    it('gas switch time and air breaks are included in deco time', () => {
-        const gases = new Gases();
-        gases.add(StandardGases.air);
-        gases.add(StandardGases.oxygen);
-        const options = createOptions(SafetyStop.never);
-        options.lastStopDepth = 6;
-        options.airBreaks.enabled = true;
-        options.airBreaks.oxygenDuration = 20;
-        options.airBreaks.bottomGasDuration = 5;
-        const result = calculate(singleLevel(50, 30), gases, options);
-        expect(result.facts.decoTime).toBe(generatedStops(result));
-        expect(result.facts.decoGases).toEqual([{ fO2: 1, fHe: 0 }]);
-    });
-
-    it('shallow user-defined level is not counted as deco time', () => {
-        const segments = singleLevel(40, 20);
-        segments.add(3, StandardGases.air, Time.oneMinute * 4);
-        segments.addFlat(StandardGases.air, Time.oneMinute * 10);
-        const result = calculate(segments, airOnly, createOptions(SafetyStop.never));
-        // the 10 min user level at 3 m is not part of generated stops
-        expect(result.facts.decoTime).toBe(generatedStops(result));
-    });
-
-    it('bottom vs deco gas classification, same gas in both only counts as bottom', () => {
+    it('all gases breathed in the profile, each once in first breathed order', () => {
         const gases = new Gases();
         gases.add(StandardGases.air);
         gases.add(StandardGases.ean50);
-        gases.add(StandardGases.ean32); // also used as deco gas from its MOD
+        gases.add(StandardGases.ean32);
         const result = calculate(singleLevel(40, 25), gases, createOptions(SafetyStop.never));
-        expect(result.facts.bottomGases).toEqual([{ fO2: StandardGases.air.fO2, fHe: 0 }]);
-        expect(result.facts.decoGases).toEqual([{ fO2: 0.32, fHe: 0 }, { fO2: 0.5, fHe: 0 }]);
+        expect(result.facts.gases).toEqual([
+            { fO2: StandardGases.air.fO2, fHe: 0 },
+            { fO2: 0.32, fHe: 0 },
+            { fO2: 0.5, fHe: 0 }
+        ]);
+    });
+
+    it('rebreather flag is passed to facts', () => {
+        const result = calculate(singleLevel(18, 20), airOnly, createOptions(SafetyStop.always), true);
+        expect(result.facts.isRebreather).toBe(true);
     });
 });

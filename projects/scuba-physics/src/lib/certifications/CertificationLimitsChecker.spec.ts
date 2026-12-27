@@ -1,170 +1,82 @@
 import { CertificationLimitsChecker, DiveFacts } from './CertificationLimitsChecker';
-import { ViolationKind } from './Certification';
-import {
-    Fixtures, air, ean25, ean32, ean36, ean50, oxygen, trimix2135, triox3030, minutes
-} from './CertificationFixtures.testing';
+import { CertificationLimits, GasLimit, ViolationKind } from './Certification';
+import { air, ean50, trimix2135 } from './CertificationFixtures.testing';
 
-const facts = (overrides: Partial<DiveFacts>): DiveFacts => ({
-    maxDepth: 20, isDeco: false, decoTime: 0, bottomGases: [air], decoGases: [], ...overrides
-});
+describe('CertificationLimitsChecker', () => {
+    const facts = (overrides: Partial<DiveFacts> = {}): DiveFacts => ({
+        maxDepth: 18, isDeco: false, decoTime: 0, gases: [air], isRebreather: false, ...overrides
+    });
+    const check = (limits: CertificationLimits, dive: DiveFacts) => CertificationLimitsChecker.check(limits, dive);
 
-describe('CertificationLimitsChecker - covering cert', () => {
-    it('empty certs returns empty result', () => {
-        const result = CertificationLimitsChecker.check([], facts({ maxDepth: 100 }));
-        expect(result).toEqual({ violations: [] });
+    it('no limits checks nothing', () => {
+        const dive = facts({ maxDepth: 100, isDeco: true, decoTime: 6000, gases: [trimix2135], isRebreather: true });
+        expect(check({}, dive)).toEqual([]);
     });
 
-    it('E1: tdi.deco covers, deco gases pooled from tdi.advean', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.tdiAdvEan, Fixtures.tdiDeco], facts({
-            maxDepth: 42, isDeco: true, decoTime: minutes(25), bottomGases: [ean25], decoGases: [ean50, oxygen]
-        }));
-        expect(result.coveredBy).toBe(Fixtures.tdiDeco);
-        expect(result.violations).toEqual([]);
+    describe('max depth', () => {
+        it('rounded depth within limit', () => {
+            expect(check({ maxDepth: 30 }, facts({ maxDepth: 30.4 }))).toEqual([]);
+        });
+
+        it('deeper than limit', () => {
+            expect(check({ maxDepth: 30 }, facts({ maxDepth: 31 })))
+                .toEqual([{ kind: ViolationKind.maxDepth, limit: 30, actual: 31 }]);
+        });
     });
 
-    it('E5: gue.rec2 covers triox no-stop dive', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.gueRec2, Fixtures.tdiDeco], facts({
-            maxDepth: 28, bottomGases: [triox3030]
-        }));
-        expect(result.coveredBy).toBe(Fixtures.gueRec2);
+    describe('no deco allowed', () => {
+        it('no-deco dive passes', () => {
+            expect(check({ maxDecoTime: 0 }, facts())).toEqual([]);
+        });
+
+        it('deco dive is reported', () => {
+            expect(check({ maxDecoTime: 0 }, facts({ isDeco: true, decoTime: 60 })))
+                .toEqual([{ kind: ViolationKind.decoNotAllowed }]);
+        });
     });
 
-    it('E7: tec40 with deco gas uses 15 min limit', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.padiTec40], facts({
-            maxDepth: 39, isDeco: true, decoTime: minutes(12), decoGases: [ean50]
-        }));
-        expect(result.coveredBy).toBe(Fixtures.padiTec40);
+    describe('max deco time', () => {
+        it('deco time at limit passes', () => {
+            expect(check({ maxDecoTime: 900 }, facts({ isDeco: true, decoTime: 900 }))).toEqual([]);
+        });
+
+        it('longer deco time is reported', () => {
+            expect(check({ maxDecoTime: 900 }, facts({ isDeco: true, decoTime: 901 })))
+                .toEqual([{ kind: ViolationKind.maxDecoTime, limit: 900, actual: 901 }]);
+        });
+
+        it('no-deco dive passes', () => {
+            expect(check({ maxDecoTime: 900 }, facts())).toEqual([]);
+        });
     });
 
-    it('E9: bottom gas pooled from gas-only cert', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.ssiAow, Fixtures.ssiEan], facts({
-            maxDepth: 30, bottomGases: [ean32]
-        }));
-        expect(result.coveredBy).toBe(Fixtures.ssiAow);
-    });
-
-    it('depth equal to limit is covered, rounded imperial 100 ft (30.48 m) too', () => {
-        expect(CertificationLimitsChecker.check([Fixtures.ssiAow], facts({ maxDepth: 30 })).coveredBy)
-            .toBe(Fixtures.ssiAow);
-        expect(CertificationLimitsChecker.check([Fixtures.ssiAow], facts({ maxDepth: 30.48 })).coveredBy)
-            .toBe(Fixtures.ssiAow);
-    });
-
-    it('deco time equal to limit is covered', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.padiTec40], facts({
-            maxDepth: 39, isDeco: true, decoTime: minutes(10)
-        }));
-        expect(result.coveredBy).toBe(Fixtures.padiTec40);
-    });
-
-    it('undefined limit never violates', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.padiOw], facts({ maxDepth: 18, bottomGases: [ean50] }));
-        expect(result.coveredBy).toBe(Fixtures.padiOw);
-    });
-
-    it('not covered when depth exceeded', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.padiOw], facts({ maxDepth: 19 }));
-        expect(result.coveredBy).toBeUndefined();
-        expect(result.violations.length).toBeGreaterThan(0);
-    });
-});
-
-describe('CertificationLimitsChecker - reporting', () => {
-    const e1Plan = facts({
-        maxDepth: 42, isDeco: true, decoTime: minutes(25), bottomGases: [ean25], decoGases: [ean50, oxygen]
-    });
-
-    it('E2: deco gases allowed by no cert are reported, closest has no own violations', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.tdiDeco], e1Plan);
-        expect(result.coveredBy).toBeUndefined();
-        expect(result.closest).toBe(Fixtures.tdiDeco);
-        expect(result.violations).toEqual([
-            { kind: ViolationKind.decoGas, gas: ean50 },
-            { kind: ViolationKind.decoGas, gas: oxygen }
+    it('each gas beyond gas limit is reported in gases order', () => {
+        const result = check({ gasLimit: GasLimit.nitroxMax40 }, facts({ gases: [air, ean50, trimix2135] }));
+        expect(result).toEqual([
+            { kind: ViolationKind.gas, gas: ean50, gasLimit: GasLimit.nitroxMax40 },
+            { kind: ViolationKind.gas, gas: trimix2135, gasLimit: GasLimit.nitroxMax40 }
         ]);
     });
 
-    it('E3: depth and deco reported against tdi.advean', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.tdiAdvEan], e1Plan);
-        expect(result.closest).toBe(Fixtures.tdiAdvEan);
-        expect(result.violations).toEqual([
-            { kind: ViolationKind.maxDepth, limit: 40, actual: 42 },
-            { kind: ViolationKind.decoNotAllowed }
+    describe('rebreather', () => {
+        it('not allowed rebreather dive is reported', () => {
+            expect(check({ ccrAllowed: false }, facts({ isRebreather: true }))).toEqual([{ kind: ViolationKind.ccr }]);
+        });
+
+        it('open circuit dive passes', () => {
+            expect(check({ ccrAllowed: false }, facts())).toEqual([]);
+        });
+
+        it.each([true, undefined])('ccrAllowed %s allows rebreather dive', (ccrAllowed) => {
+            expect(check({ ccrAllowed }, facts({ isRebreather: true }))).toEqual([]);
+        });
+    });
+
+    it('all violations in fixed order', () => {
+        const limits: CertificationLimits = { maxDepth: 18, maxDecoTime: 0, gasLimit: GasLimit.airOnly, ccrAllowed: false };
+        const dive = facts({ maxDepth: 40, isDeco: true, decoTime: 600, gases: [ean50], isRebreather: true });
+        expect(check(limits, dive).map(v => v.kind)).toEqual([
+            ViolationKind.maxDepth, ViolationKind.decoNotAllowed, ViolationKind.gas, ViolationKind.ccr
         ]);
-    });
-
-    it('E4: helium from a non-covering dive cert is never borrowed', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.gueRec2, Fixtures.tdiAdvEan, Fixtures.tdiDeco], facts({
-            maxDepth: 45, isDeco: true, decoTime: minutes(20), bottomGases: [trimix2135], decoGases: [ean50]
-        }));
-        expect(result.closest).toBe(Fixtures.tdiDeco);
-        expect(result.violations).toEqual([{ kind: ViolationKind.helium, gas: trimix2135 }]);
-    });
-
-    it('E6: tec40 back gas only uses 10 min limit', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.padiTec40], facts({
-            maxDepth: 39, isDeco: true, decoTime: minutes(12)
-        }));
-        expect(result.violations).toEqual([{ kind: ViolationKind.maxDecoTime, limit: minutes(10), actual: minutes(12) }]);
-    });
-
-    it('E8: gas-only cert never covers and is never closest', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.padiOw, Fixtures.padiEan], facts({
-            maxDepth: 35, bottomGases: [ean32]
-        }));
-        expect(result.closest).toBe(Fixtures.padiOw);
-        expect(result.violations).toEqual([{ kind: ViolationKind.maxDepth, limit: 18, actual: 35 }]);
-    });
-
-    it('E10: only gas-only certs selected', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.padiEan], facts({ bottomGases: [ean32] }));
-        expect(result.closest).toBeUndefined();
-        expect(result.violations).toEqual([{ kind: ViolationKind.noDiveCert }]);
-    });
-
-    it('E10 + deco gas: noDiveCert followed by decoGas', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.padiEan], facts({ decoGases: [oxygen] }));
-        expect(result.violations).toEqual([
-            { kind: ViolationKind.noDiveCert },
-            { kind: ViolationKind.decoGas, gas: oxygen }
-        ]);
-    });
-
-    it('E11: bottom gas limit is the most permissive across C and gas-only certs', () => {
-        const result = CertificationLimitsChecker.check([Fixtures.ssiAow, Fixtures.ssiEan], facts({
-            maxDepth: 30, bottomGases: [ean36]
-        }));
-        expect(result.closest).toBe(Fixtures.ssiAow);
-        expect(result.violations).toEqual([{ kind: ViolationKind.maxO2, limit: 0.32, actual: 0.36, gas: ean36 }]);
-    });
-
-    it('closest: fewest violations wins over level', () => {
-        // padiOw: depth only (1). tdiAdvEan (higher level): depth + minO2 (2)
-        const result = CertificationLimitsChecker.check([Fixtures.padiOw, Fixtures.tdiAdvEan], facts({
-            maxDepth: 42, bottomGases: [{ fO2: 0.18, fHe: 0 }]
-        }));
-        expect(result.closest).toBe(Fixtures.padiOw);
-        expect(result.violations.length).toBe(1);
-    });
-
-    it('closest: tie broken by highest level', () => {
-        // both exceed depth only: padiOw level 1, ssiAow level 2
-        const result = CertificationLimitsChecker.check([Fixtures.padiOw, Fixtures.ssiAow], facts({ maxDepth: 35 }));
-        expect(result.closest).toBe(Fixtures.ssiAow);
-    });
-
-    it('closest: equal level tie broken by input order', () => {
-        const otherLevel2 = { ...Fixtures.gueRec2, id: 'x.rec2' };
-        const result = CertificationLimitsChecker.check([Fixtures.gueRec2, otherLevel2], facts({ maxDepth: 35 }));
-        expect(result.closest).toBe(Fixtures.gueRec2);
-    });
-
-    it('decoGas violations do not affect closest selection', () => {
-        // both exceed depth only and are level 2; oxygen is allowed by neither (maxO2 0.21 / 0.32)
-        const result = CertificationLimitsChecker.check([Fixtures.ssiAow, Fixtures.gueRec2], facts({
-            maxDepth: 35, decoGases: [oxygen]
-        }));
-        expect(result.closest).toBe(Fixtures.ssiAow);
-        expect(result.violations.map(v => v.kind)).toEqual([ViolationKind.maxDepth, ViolationKind.decoGas]);
     });
 });

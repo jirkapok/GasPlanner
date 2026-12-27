@@ -13,34 +13,33 @@ export class DiveFactsFactory {
      * @param userSegmentsCount number of user-defined segments at the start of the profile
      * @param ceilings ceilings of the calculated profile
      * @param options options the profile was calculated with
+     * @param isRebreather dive uses any circuit other than open circuit
      */
-    public static fromProfile(profile: Segment[], userSegmentsCount: number, ceilings: Ceiling[], options: Options): DiveFacts {
-        const userSegments = profile.slice(0, userSegmentsCount);
+    public static fromProfile(profile: Segment[], userSegmentsCount: number, ceilings: Ceiling[],
+        options: Options, isRebreather: boolean): DiveFacts {
         const generated = profile.slice(userSegmentsCount);
         const maxDepth = profile.reduce((max, s) => Math.max(max, s.endDepth), 0);
         const isDeco = Ceiling.isDecoDive(ceilings);
-        const bottomGases = DiveFactsFactory.distinctGases(userSegments, []);
-        const decoGases = DiveFactsFactory.distinctGases(generated, bottomGases);
+        const gases = DiveFactsFactory.distinctGases(profile);
         const decoTime = isDeco ? DiveFactsFactory.decoTime(generated, maxDepth, options) : 0;
-        return { maxDepth, isDeco, decoTime, bottomGases, decoGases };
+        return { maxDepth, isDeco, decoTime, gases, isRebreather };
     }
 
-    private static distinctGases(segments: Segment[], excluded: GasFraction[]): GasFraction[] {
+    private static distinctGases(segments: Segment[]): GasFraction[] {
         const result: GasFraction[] = [];
         const same = (a: GasFraction, b: GasFraction): boolean => a.fO2 === b.fO2 && a.fHe === b.fHe;
         segments.forEach(s => {
             const gas = { fO2: s.gas.fO2, fHe: s.gas.fHe };
-            if (!excluded.some(e => same(e, gas)) && !result.some(r => same(r, gas))) {
+            if (!result.some(r => same(r, gas))) {
                 result.push(gas);
             }
         });
         return result;
     }
 
-    /** Spec §5.2: flat generated stops, minus the safety stop part of the trailing stops at lastStopDepth. */
+    /** Whole generated ascent (stops and ascent segments), minus the safety stop part of the trailing stops at lastStopDepth. */
     private static decoTime(generated: Segment[], maxDepth: number, options: Options): number {
-        const isStop = (s: Segment): boolean => s.startDepth === s.endDepth && s.endDepth > 0;
-        let total = generated.filter(isStop).reduce((sum, s) => sum + s.duration, 0);
+        let total = generated.reduce((sum, s) => sum + s.duration, 0);
         const depthConverter = new DepthConverterFactory(options).create();
         const levels = new DepthLevels(depthConverter, options);
 

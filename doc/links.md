@@ -69,3 +69,37 @@ Following list of external sources was used to develop this application and can 
 * <https://diyrebreathers.com/data/uploads/documents/a-learners-guide-to-rebreathers-by-richard-pyle.pdf>
 * <https://www.apdiving.com/en/wp-content/uploads/Rebreather_Vision_-Instruction-Manual-Nov12.pdf>
 * <http://www.therebreathersite.nl/01_Informative/OrificesinRebreathers/OrificesinRebreathers.html>
+
+## Certification limits
+
+Sources of the limits of diving certifications used to check the dive plan (see [Settings](./settings.md)).
+
+* PADI
+  * <https://blog.padi.com/how-deep-can-open-water-vs-advanced-divers-go/>
+  * <https://blog.padi.com/whats-the-difference-between-the-padi-deep-diver-and-advanced-open-water-diver-courses/>
+  * <https://en.wikipedia.org/wiki/Nitrox>
+  * <https://blog.padi.com/tec-40-who-what-where-when-why/>
+  * <https://indepthmag.com/exploring-padis-new-tecrec-update-the-way-more-of-the-world-will-learn-to-tec/>
+  * <https://www.padi.com/education/technical-diving>
+  * <https://www.diverightinscuba.com/tec-50.html>
+  * <https://store.padi.com/en-us/ns/courses/tec-trimix-65/p/tec-trimix-65/>
+  * <https://www.rebreatherpro-training.com/padi-tec-65-ptf219>
+  * <https://store.padi.com/en-us/ns/courses/tec-trimix/p/tec-trimix/>
+* SSI
+  * <https://www.divessi.com/en/get-certified/scuba-diving/open-water-diver>
+  * <https://www.divessi.com/en/advanced-training/scuba-diving/advanced-open-water-diver>
+  * <https://www.divessi.com/en/advanced-training/scuba-diving/deep-diving>
+  * <https://www.divessi.com/en/advanced-training/scuba-diving/enriched-air-nitrox-40>
+  * <https://kmstc.org/wp-content/uploads/2018/09/STANDARDS_English-Imperial_IM.pdf>
+  * <https://training.divessi.com/course/scuba-training-standards-and-procedures-20241/continuing-education-programs/dedicated-equipment-specialties/decompression-diving>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-programs/open-circuit-programs/extended-range-nitrox-diving>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-programs/open-circuit-programs/extended-range>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-programs/open-circuit-programs/technical-extended-range>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-programs/open-circuit-programs/hypoxic-trimix>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-general-training-standards/equipment-definitions/breathing-gas-xr-programs>
+* SDI/TDI
+  * <https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/complete_sections/Part%202-SDI%20Diver%20Standards.pdf>
+  * <https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/complete_sections/Part%203-SDI%20Specialty%20Standards.pdf>
+  * <https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/TDI/complete_sections/Part%202-TDI%20Diver%20Standards.pdf>
+* GUE
+  * <https://www.gue.com/files/Standards_and_Procedures/GUE-Standards-v10.2.pdf>

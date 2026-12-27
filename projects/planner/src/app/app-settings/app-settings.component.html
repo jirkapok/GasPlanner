@@ -103,7 +103,7 @@
                         <label for="certificationName" class="form-label" mdbLabel>{{ 'settings.certificationLabel' | translate }}:</label>
                         <div class="d-flex">
                             <div class="input-group dropdown form-outline" mdbDropdown #certificationDropdown>
-                                <input id="certificationName" class="form-control placeholder-active certification-search"
+                                <input id="certificationName" class="form-control placeholder-active border"
                                        type="text" autocomplete="off" #certificationText
                                        [value]="certificationSearch" [placeholder]="'settings.selectCertification' | translate"
                                        (input)="searchCertification(certificationText.value); certificationDropdown.show()" />

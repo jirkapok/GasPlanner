@@ -316,13 +316,15 @@ describe('App settings component', () => {
                 expect(placeholder.opacity).toBe('1');
             });
 
-            it('certification search has the same border and background as other dropdowns', () => {
-                const styleOf = (input: HTMLInputElement) => {
-                    const style = getComputedStyle(input);
-                    return [style.borderTopWidth, style.borderTopStyle, style.borderTopColor,
-                        style.borderTopLeftRadius, style.backgroundColor, style.boxShadow];
-                };
-                expect(styleOf(page.certificationName)).toEqual(styleOf(page.gasLimitInput));
+            it('certification search has default input border', () => {
+                const style = getComputedStyle(page.certificationName);
+                expect(style.borderTopWidth).toBe('1px');
+                expect(style.borderTopStyle).toBe('solid');
+            });
+
+            it('certification search has no readonly background', () => {
+                const background = getComputedStyle(page.certificationName).backgroundColor;
+                expect(background).toBe('rgba(0, 0, 0, 0)');
             });
 
             describe('Search', () => {

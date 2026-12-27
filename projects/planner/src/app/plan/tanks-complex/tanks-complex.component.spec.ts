@@ -457,6 +457,10 @@ describe('Tanks Complex component', () => {
         fixture.detectChanges();
         expect(complexPage.sizeInput(0).value).toBe('30');
     });
+    it('header shows certification warning for tanks', () => {
+        const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
+        expect(header?.querySelector('app-certification-warning[area="tanks"]')).not.toBeNull();
+    });
 });
 
 describe('Tanks Complex component OnPush', () => {

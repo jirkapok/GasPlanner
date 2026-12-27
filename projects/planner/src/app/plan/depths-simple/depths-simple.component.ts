@@ -24,12 +24,14 @@ interface SimpleDepthsForm {
     planDuration: FormControl<number>;
     depth: FormControl<number>;
 }
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 @Component({
     selector: 'app-depths-simple',
     templateUrl: './depths-simple.component.html',
     styleUrls: ['./depths-simple.component.scss'],
     imports: [
+        CertificationWarningComponent,
         ReactiveFormsModule,
         CardHeaderComponent,
         MdbFormsModule,

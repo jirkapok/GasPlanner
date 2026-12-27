@@ -173,6 +173,10 @@ describe('Tanks Simple component', () => {
                 expect(sac).toBeCloseTo(19.33837, 5);
             }));
     });
+    it('header shows certification warning for tanks', () => {
+        const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
+        expect(header?.querySelector('app-certification-warning[area="tanks"]')).not.toBeNull();
+    });
 });
 
 describe('Tanks Simple component OnPush', () => {

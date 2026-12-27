@@ -118,6 +118,7 @@ import { IgnoredIssuesService } from './shared/IgnoredIssues.service';
 import { BlendPricingService } from './shared/blend-pricing.service';
 import { ShareDiveService } from './shared/ShareDiveService';
 import { CardHeaderComponent } from './card-header/card-header.component';
+import { CertificationWarningComponent } from './certification-warning/certification-warning.component';
 import { AppFooterComponent } from './footer/footer.component';
 import { AppSettingsComponent } from './app-settings/app-settings.component';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
@@ -186,6 +187,7 @@ const STANDALONE = [
     HelpSidebarComponent,
     HelpComponent,
     CardHeaderComponent,
+    CertificationWarningComponent,
     AppFooterComponent,
     AppSettingsComponent,
     MainMenuComponent,

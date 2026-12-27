@@ -38,12 +38,14 @@ interface TankRow {
 interface TanksForm {
     boundTanks: FormArray<FormGroup<TankRow>>;
 }
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 @Component({
     selector: 'app-tanks-complex',
     templateUrl: './tanks-complex.component.html',
     styleUrls: ['./tanks-complex.component.scss'],
     imports: [
+        CertificationWarningComponent,
         ReactiveFormsModule,
         CardHeaderComponent,
         MdbAccordionModule,

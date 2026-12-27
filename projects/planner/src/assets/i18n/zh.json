@@ -277,5 +277,9 @@
     "nitroxMax100": "Nitrox up to 100 %",
     "normoxicTrimix": "Normoxic trimix",
     "hypoxicTrimix": "Hypoxic trimix"
+  },
+  "certificationWarning": {
+    "tanks": "部分气瓶气体或气源超出了您的认证限制",
+    "depths": "部分深度或减压超出了您的认证限制"
   }
 }

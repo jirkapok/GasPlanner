@@ -4,7 +4,7 @@ import {
     OtuCalculator, ProfileTissues, CnsExposure,
     CnsCalculator, CnsDailyCalculator, ConsumedGas, ConsumptionByGas,
     Event, Segment, DiveFacts,
-    CertificationViolation
+    CertificationViolation, ViolationKind
 } from 'scuba-physics';
 import _ from 'lodash';
 import { Injectable, signal } from '@angular/core';
@@ -245,6 +245,17 @@ export class DiveResults {
 
     public get hasCertificationViolations(): boolean {
         return this.certificationViolations.length > 0;
+    }
+
+    /** Gas or rebreather violations, shown in the tanks box */
+    public get hasTanksCertificationViolations(): boolean {
+        return this.certificationViolations.some(v => v.kind === ViolationKind.gas || v.kind === ViolationKind.ccr);
+    }
+
+    /** Depth or decompression violations, shown in the depths box */
+    public get hasDepthsCertificationViolations(): boolean {
+        const depthKinds = [ViolationKind.maxDepth, ViolationKind.decoNotAllowed, ViolationKind.maxDecoTime];
+        return this.certificationViolations.some(v => depthKinds.includes(v.kind));
     }
 
     public get maxTime(): number {

@@ -26,12 +26,15 @@ interface TankForm {
     workPressure?: FormControl<number>;
     o2: FormControl<number>;
 }
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 @Component({
     selector: 'app-tanks-simple',
     templateUrl: './tanks-simple.component.html',
     styleUrls: ['./tanks-simple.component.scss'],
-    imports: [ReactiveFormsModule, CardHeaderComponent, MdbFormsModule, TankSizeComponent, OxygenComponent, LocaleNumberPipe, TranslatePipe]
+    imports: [
+        CertificationWarningComponent, ReactiveFormsModule, CardHeaderComponent, MdbFormsModule,
+        TankSizeComponent, OxygenComponent, LocaleNumberPipe, TranslatePipe]
 })
 export class TanksSimpleComponent extends Streamed implements OnInit {
     @Input() public rootForm!: FormGroup;

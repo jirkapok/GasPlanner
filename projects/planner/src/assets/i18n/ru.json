@@ -277,5 +277,9 @@
     "nitroxMax100": "Nitrox up to 100 %",
     "normoxicTrimix": "Normoxic trimix",
     "hypoxicTrimix": "Hypoxic trimix"
+  },
+  "certificationWarning": {
+    "tanks": "Некоторые газы в баллонах или источник газа выходят за пределы вашей сертификации",
+    "depths": "Некоторые глубины или декомпрессия выходят за пределы вашей сертификации"
   }
 }

@@ -191,6 +191,27 @@ describe('DiveResults', () => {
             expect(sut.hasWarningEvent).toBe(true);
         });
 
+        it('gas and rebreather violations belong to tanks', () => {
+            sut.updateCertificationViolations([{ kind: ViolationKind.ccr }]);
+            expect(sut.hasTanksCertificationViolations).toBe(true);
+            expect(sut.hasDepthsCertificationViolations).toBe(false);
+
+            sut.updateCertificationViolations([{ kind: ViolationKind.gas }]);
+            expect(sut.hasTanksCertificationViolations).toBe(true);
+        });
+
+        it('depth and deco violations belong to depths', () => {
+            sut.updateCertificationViolations([{ kind: ViolationKind.maxDepth }]);
+            expect(sut.hasDepthsCertificationViolations).toBe(true);
+            expect(sut.hasTanksCertificationViolations).toBe(false);
+
+            sut.updateCertificationViolations([{ kind: ViolationKind.decoNotAllowed }]);
+            expect(sut.hasDepthsCertificationViolations).toBe(true);
+
+            sut.updateCertificationViolations([{ kind: ViolationKind.maxDecoTime }]);
+            expect(sut.hasDepthsCertificationViolations).toBe(true);
+        });
+
         it('violations and facts are removed when the calculation fails', () => {
             sut.updateDiveFacts({ maxDepth: 20, isDeco: false, decoTime: 0, gases: [], isRebreather: false });
             sut.updateCertificationViolations([{ kind: ViolationKind.ccr }]);

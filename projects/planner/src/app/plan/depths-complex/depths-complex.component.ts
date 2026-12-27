@@ -29,12 +29,14 @@ interface DepthsForm {
     surfaceInterval: FormControl<string | null>;
     levels: FormArray<FormGroup<LevelRow>>;
 }
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 @Component({
     selector: 'app-depths-complex',
     templateUrl: './depths-complex.component.html',
     styleUrls: ['./depths-complex.component.scss'],
     imports: [
+        CertificationWarningComponent,
         CardHeaderComponent,
         ReactiveFormsModule,
         SurfaceIntervalComponent,

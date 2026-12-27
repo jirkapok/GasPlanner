@@ -7,7 +7,7 @@ describe('CertificationCatalog', () => {
     const limitsOf = (name: string): CertificationLimits | undefined => all.find(c => c.name === name)?.limits;
 
     it('contains all diving certifications', () => {
-        expect(all.length).toBe(69);
+        expect(all.length).toBe(71);
     });
 
     it('names are unique and not empty', () => {
@@ -31,7 +31,14 @@ describe('CertificationCatalog', () => {
 
     it('keeps the catalog order', () => {
         expect(all[0].name).toBe('PADI Open Water');
-        expect(all[all.length - 1].name).toBe('UTD Recreational Diver 3');
+        expect(all[all.length - 1].name).toBe('UTD Tech 2 Diver');
+    });
+
+    it.each([
+        ['UTD Tech 1 Diver', 'GUE Tech 1'],
+        ['UTD Tech 2 Diver', 'GUE Tech 2']
+    ])('%s uses limits of %s', (utd: string, gue: string) => {
+        expect(limitsOf(utd)).toEqual(limitsOf(gue));
     });
 
     it('gas only certifications are dropped', () => {

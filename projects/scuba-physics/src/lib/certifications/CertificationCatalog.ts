@@ -13,6 +13,10 @@ const cert = (name: string, limits: CertificationLimits): Certification => ({
 
 const noDeco = 0;
 
+/** UTD publishes no tech limits, its tech courses use the GUE ones */
+const gueTech1: CertificationLimits = { maxDepth: 51, maxDecoTime: minutes(30), gasLimit: GasLimit.hypoxicTrimix };
+const gueTech2: CertificationLimits = { maxDepth: 75, maxDecoTime: minutes(90), gasLimit: GasLimit.hypoxicTrimix };
+
 const entries: Certification[] = [
     // PADI
     cert('PADI Open Water', { maxDepth: 18, maxDecoTime: noDeco }),
@@ -47,8 +51,8 @@ const entries: Certification[] = [
     cert('GUE Open Water (Rec 1)', { maxDepth: 21, maxDecoTime: noDeco, gasLimit: GasLimit.nitroxMax100 }),
     cert('GUE Advanced Open Water (Rec 2)', { maxDepth: 30, maxDecoTime: noDeco, gasLimit: GasLimit.normoxicTrimix }),
     cert('GUE Master Diver (Rec 3)', { maxDepth: 40, maxDecoTime: minutes(15), gasLimit: GasLimit.normoxicTrimix }),
-    cert('GUE Tech 1', { maxDepth: 51, maxDecoTime: minutes(30), gasLimit: GasLimit.hypoxicTrimix }),
-    cert('GUE Tech 2', { maxDepth: 75, maxDecoTime: minutes(90), gasLimit: GasLimit.hypoxicTrimix }),
+    cert('GUE Tech 1', gueTech1),
+    cert('GUE Tech 2', gueTech2),
     // NAUI
     cert('NAUI Open Water Scuba Diver', { maxDepth: 18, maxDecoTime: noDeco }),
     cert('NAUI Advanced Open Water Scuba Diver', { maxDepth: 40, maxDecoTime: noDeco }),
@@ -92,7 +96,9 @@ const entries: Certification[] = [
     // UTD, nitrox 32 % is the closest gas limit nitroxMax40
     cert('UTD Recreational Diver 1', { maxDepth: 18, maxDecoTime: noDeco, gasLimit: GasLimit.nitroxMax40 }),
     cert('UTD Recreational Diver 2', { maxDepth: 30, gasLimit: GasLimit.nitroxMax40 }),
-    cert('UTD Recreational Diver 3', { maxDepth: 39, gasLimit: GasLimit.normoxicTrimix })
+    cert('UTD Recreational Diver 3', { maxDepth: 39, gasLimit: GasLimit.normoxicTrimix }),
+    cert('UTD Tech 1 Diver', gueTech1),
+    cert('UTD Tech 2 Diver', gueTech2)
 ];
 
 export class CertificationCatalog {

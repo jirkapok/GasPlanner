@@ -26,12 +26,12 @@ describe('CertificationCatalog', () => {
 
     it('contains all agencies in order', () => {
         const agencies = all.map(c => c.name.split(' ')[0]).filter((a, i, list) => list.indexOf(a) === i);
-        expect(agencies).toEqual(['PADI', 'SSI', 'SDI', 'TDI', 'GUE', 'NAUI', 'BSAC', 'CMAS', 'IANTD', 'RAID', 'UTD']);
+        expect(agencies).toEqual(['SSI', 'SDI', 'TDI', 'IANTD', 'NAUI', 'BSAC', 'CMAS', 'RAID', 'GUE', 'UTD', 'PADI']);
     });
 
     it('keeps the catalog order', () => {
-        expect(all[0].name).toBe('PADI Open Water');
-        expect(all[all.length - 1].name).toBe('UTD Tech 3 Diver');
+        expect(all[0].name).toBe('SSI Open Water');
+        expect(all[all.length - 1].name).toBe('PADI Tec Trimix');
     });
 
     it('gas only certifications are dropped', () => {

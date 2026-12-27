@@ -101,18 +101,20 @@
                     <p class="small">{{ 'settings.certificationsHint' | translate }}</p>
                     <div class="mb-4 col col-12">
                         <label for="certificationName" class="form-label" mdbLabel>{{ 'settings.certificationLabel' | translate }}:</label>
-                        <div class="input-group dropdown form-outline" mdbDropdown>
-                            <input id="certificationName" class="form-control" type="text" readonly
-                                   [value]="selectedCertification ? selectedCertification.name : (noLimitName | translate)" />
-                            <button class="btn btn-default dropdown-toggle dropdown-toggle-split" aria-expanded="false" id="certificationMenu"
-                                    type="button" data-mdb-toggle="dropdown" mdbDropdownToggle></button>
-                            <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
-                                <li id="certItemNone" (click)="selectCertification()"><a class="dropdown-item">{{ noLimitName | translate }}</a></li>
-                                @for (certification of certifications.certifications; track certification.name) {
-                                    <li [id]="'certItem' + $index" (click)="selectCertification(certification)"><a class="dropdown-item">{{ certification.name }}</a></li>
-                                }
-                            </ul>
-                            <button id="useCertification" type="button" class="btn btn-secondary"
+                        <div class="d-flex">
+                            <div class="input-group dropdown form-outline" mdbDropdown>
+                                <input id="certificationName" class="form-control" type="text" readonly
+                                       [value]="selectedCertification ? selectedCertification.name : (noLimitName | translate)" />
+                                <button class="btn btn-default dropdown-toggle dropdown-toggle-split" aria-expanded="false" id="certificationMenu"
+                                        type="button" data-mdb-toggle="dropdown" mdbDropdownToggle></button>
+                                <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
+                                    <li id="certItemNone" (click)="selectCertification()"><a class="dropdown-item">{{ noLimitName | translate }}</a></li>
+                                    @for (certification of certifications.certifications; track certification.name) {
+                                        <li [id]="'certItem' + $index" (click)="selectCertification(certification)"><a class="dropdown-item">{{ certification.name }}</a></li>
+                                    }
+                                </ul>
+                            </div>
+                            <button id="useCertification" type="button" class="btn btn-secondary ms-2 text-nowrap"
                                     (click)="useCertification()">{{ 'settings.useCertification' | translate }}</button>
                         </div>
                     </div>
@@ -151,7 +153,6 @@
                                formControlName="hideBeyondCertifications" mdbCheckbox />
                         <label class="custom-control-label" for="hideBeyondCertifications">{{ 'settings.hideBeyondCertificationsLabel' | translate }}</label>
                     </div>
-                    <p class="small text-muted mt-3 mb-0">{{ 'settings.certificationsDisclaimer' | translate }}</p>
                 </div>
             </div>
         </div>

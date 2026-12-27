@@ -69,7 +69,6 @@
     "icdLabel": "Contradifusión isobárica (ICD)", "densityExceededLabel": "Densidad máxima del gas superada",
     "noDecoReachedLabel": "Límite sin descompresión alcanzado", "missingAirBreakLabel": "Falta pausa de aire", "resetToDefault": "Restablecer valores predeterminados",
     "certificationsCardTitle": "Certifications", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
-    "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked.",
     "certificationsHint": "Select your certification and press Use certification, or enter your own limits. Empty fields are not checked, deco time 0 means no decompression stops.",
     "certificationLabel": "Certification",
     "useCertification": "Use certification",

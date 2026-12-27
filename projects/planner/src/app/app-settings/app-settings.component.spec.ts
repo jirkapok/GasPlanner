@@ -286,6 +286,18 @@ describe('App settings component', () => {
                 appSettings = TestBed.inject(ApplicationSettingsService);
             });
 
+            it('shows no disclaimer', () => {
+                const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+                expect(text).not.toContain('settings.certificationsDisclaimer');
+            });
+
+            it('use certification button is placed after the dropdown', () => {
+                const button = page.useCertification;
+                const dropdown = page.certificationName.closest('[mdbDropdown]');
+                expect(dropdown?.contains(button)).toBe(false);
+                expect(dropdown?.nextElementSibling).toBe(button);
+            });
+
             it('shows no limit certification by default', () => {
                 expect(page.certificationName.value).toBe('gasLimit.noLimit');
             });

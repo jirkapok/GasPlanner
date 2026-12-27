@@ -434,9 +434,6 @@
     "inLiters": "In liters"
   },
   "diveOptions": {
-    "allUsable": "All usable",
-    "halfUsable": "Half usable",
-    "thirdUsable": "Thirds usable",
     "cardTitle": "Options",
     "extendedTrimix": "Extended (Trimix)",
     "environmentTab": "Environment",
@@ -447,6 +444,10 @@
     "cnsLimits": "CNS limits:",
     "cnsLimitsNoaa": "NOAA",
     "cnsLimitsRevised2025": "Revised 2025 (Hoyt et al.)",
+    "reserveStrategyLabel": "Reserve strategy",
+    "allUsable": "All usable",
+    "halfUsable": "Half usable",
+    "thirdUsable": "Thirds usable",
     "airBreaksTab": "Air breaks",
     "generateAirBreaks": "Generate Air breaks",
     "maxOxygenStopDuration": "Maximum Oxygen stop duration",

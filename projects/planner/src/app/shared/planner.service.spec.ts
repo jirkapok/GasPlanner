@@ -1,7 +1,8 @@
 import { MockInstance } from 'vitest';
 import {
     CalculatedProfile, CalculatedProfileStatistics,
-    Event, EventType, StandardGases, Time
+    Event, EventType, StandardGases, Time,
+    ReserveStrategy
 } from 'scuba-physics';
 import _ from 'lodash';
 import { PlannerService } from './planner.service';
@@ -258,6 +259,62 @@ describe('PlannerService', () => {
             expect(air.total).toBeCloseTo(tank.volume, 6);
             expect(air.reserve).toBeGreaterThan(0);
             expect(dive.notEnoughGasByGas).toBe(false);
+        });
+    });
+
+    describe('Reserve strategy', () => {
+        const calculateWith = (strategy: ReserveStrategy): void => {
+            optionsService.reserveStrategy = strategy;
+            planner.calculate(1);
+        };
+
+        it('All usable hides turn pressure and turn time', () => {
+            calculateWith(ReserveStrategy.all);
+            expect(dive.needsTurnPressure).toBe(false);
+            expect(dive.needsTurnTime).toBe(false);
+            expect(tanksService.firstTank.tank.reserve).toEqual(77);
+        });
+
+        it('Half usable shows turn pressure and turn time with rock bottom reserve', () => {
+            calculateWith(ReserveStrategy.half);
+            expect(dive.needsTurnPressure).toBe(true);
+            expect(dive.needsTurnTime).toBe(true);
+            expect(tanksService.firstTank.tank.reserve).toEqual(77);
+        });
+
+        it('Thirds usable adds third of gas above rock bottom to reserve', () => {
+            calculateWith(ReserveStrategy.third);
+            expect(dive.needsTurnPressure).toBe(true);
+            // 77 + (200 - 77) / 3 = 118 bar in ideal gas, the rule is applied to real gas volumes
+            expect(tanksService.firstTank.tank.reserve).toEqual(116);
+            expect(dive.consumedGases[0].reserve).toBeGreaterThan(0);
+        });
+    });
+
+    describe('Turn values', () => {
+        beforeEach(() => {
+            optionsService.reserveStrategy = ReserveStrategy.half;
+        });
+
+        it('Turn pressure is hidden for more tanks, turn time stays', () => {
+            tanksService.addTank();
+            planner.calculate(1);
+            expect(dive.needsTurnPressure).toBe(false);
+            expect(dive.needsTurnTime).toBe(true);
+        });
+
+        it('Turn time is hidden for more than two segments, turn pressure stays', () => {
+            depthsService.addSegment();
+            planner.calculate(1);
+            expect(dive.needsTurnPressure).toBe(true);
+            expect(dive.needsTurnTime).toBe(false);
+        });
+
+        it('Turn time is hidden, when the second segment ends at the surface', () => {
+            depthsService.segments[1].endDepth = 0;
+            depthsService.levelChanged();
+            planner.calculate(1);
+            expect(dive.needsTurnTime).toBe(false);
         });
     });
 

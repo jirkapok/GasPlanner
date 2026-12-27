@@ -2,7 +2,7 @@ import { computed, Injectable, signal } from '@angular/core';
 import {
     DefaultOptions, Diver, OptionDefaults,
     Options, SafetyStop, Salinity, GasToxicity,
-    AirBreakOptions, CircuitType, CnsLimits
+    AirBreakOptions, CircuitType, CnsLimits, ReserveStrategy
 } from 'scuba-physics';
 import { StandardGradients } from './standard-gradients';
 import { UnitConversion } from './UnitConversion';
@@ -130,6 +130,26 @@ export class OptionsService {
 
     public get cnsLimitsKey(): string {
         return this.tracked.cnsLimits === CnsLimits.revised2025 ? this.cnsRevisedName : this.cnsNoaaName;
+    }
+
+    public get reserveStrategy(): ReserveStrategy {
+        return this.tracked.reserveStrategy;
+    }
+
+    public get reserveStrategyKey(): string {
+        switch (this.tracked.reserveStrategy) {
+            case ReserveStrategy.half:
+                return 'diveOptions.halfUsable';
+            case ReserveStrategy.third:
+                return 'diveOptions.thirdUsable';
+            default:
+                return 'diveOptions.allUsable';
+        }
+    }
+
+    /** Turn pressure and time are relevant only, if the diver needs to return */
+    public get needsReturn(): boolean {
+        return this.tracked.reserveStrategy !== ReserveStrategy.all;
     }
 
     public get safetyAutoParams(): Record<string, unknown> {
@@ -308,6 +328,11 @@ export class OptionsService {
 
     public set oxygenNarcotic(newValue: boolean) {
         this.options.oxygenNarcotic = newValue;
+        this.changed();
+    }
+
+    public set reserveStrategy(newValue: ReserveStrategy) {
+        this.options.reserveStrategy = newValue;
         this.changed();
     }
 

@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { PreferencesStore } from './preferencesStore';
 import { PlannerService } from './planner.service';
 import {
-    Options, Tank, Salinity, SafetyStop, AirBreakOptions, CircuitType, CnsLimits, RebreatherDefaults
+    Options, Tank, Salinity, SafetyStop, AirBreakOptions, CircuitType, CnsLimits, RebreatherDefaults, ReserveStrategy
 } from 'scuba-physics';
 import { AppPreferences } from './serialization.model';
 import { OptionExtensions } from './Options.testing';
@@ -275,6 +275,18 @@ describe('PreferencesStore', () => {
                 expect(appSettings.primaryTankReserve).toBeCloseTo(31, 1);
                 expect(appSettings.stageTankReserve).toBeCloseTo(21, 1);
             }));
+
+        it('Reserve strategy of dive loads saved value', () => {
+            localStorage.clear();
+
+            sut.ensureDefault();
+            options.reserveStrategy = ReserveStrategy.third;
+            sut.save();
+            options.reserveStrategy = ReserveStrategy.half;
+            sut.load();
+
+            expect(options.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
 
         it('Air breaks loads saved values', () => {
             localStorage.clear();

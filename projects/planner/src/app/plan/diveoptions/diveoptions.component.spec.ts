@@ -21,7 +21,7 @@ import { OptionsService } from '../../shared/options.service';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { planTestProviders } from '../../../testing/plan.testing';
-import { CnsLimits, Diver, Options } from 'scuba-physics';
+import { CnsLimits, Diver, Options, ReserveStrategy } from 'scuba-physics';
 import { LanguageService } from '../../shared/language.service';
 
 describe('Dive options component', () => {
@@ -134,6 +134,40 @@ describe('Dive options component', () => {
 
         expect(oxygenSpy).toHaveBeenCalledWith(12);
         expect(bottomGasSpy).toHaveBeenCalledWith(6);
+    });
+
+    describe('Reserve strategy', () => {
+        const strategyInput = (): HTMLInputElement | null =>
+            (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('#reserveStrategy');
+
+        it('Shows strategy in simple view', inject([ViewSwitchService], (viewSwitch: ViewSwitchService) => {
+            viewSwitch.isComplex = false;
+            fixture.detectChanges();
+            expect(strategyInput()).not.toBeNull();
+        }));
+
+        it('Shows strategy in complex view', inject([ViewSwitchService], (viewSwitch: ViewSwitchService) => {
+            viewSwitch.isComplex = true;
+            fixture.detectChanges();
+            expect(strategyInput()).not.toBeNull();
+        }));
+
+        it('Selected strategy is applied to selected dive options and fires recalculate trigger', () => {
+            const dispatcherSpy = vi.spyOn(reloadDispatcher, 'sendOptionsChanged').mockImplementation(() => {});
+
+            component.useReserveStrategy(ReserveStrategy.third);
+
+            expect(schedules.selectedOptions.getOptions().reserveStrategy).toEqual(ReserveStrategy.third);
+            expect(dispatcherSpy).toHaveBeenCalledWith();
+        });
+
+        it('Shows strategy of the selected dive', () => {
+            expect(strategyInput()?.value).toEqual('diveOptions.allUsable');
+            schedules.selectedOptions.reserveStrategy = ReserveStrategy.half;
+            fixture.detectChanges();
+
+            expect(strategyInput()?.value).toEqual('diveOptions.halfUsable');
+        });
     });
 
     describe('CNS limits', () => {

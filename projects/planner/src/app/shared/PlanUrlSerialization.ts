@@ -3,7 +3,7 @@ import _ from 'lodash';
 import {
     AirBreakOptions, OptionDefaults,
     Diver, Options, SafetyStop, Salinity, Segment,
-    CircuitType, CnsLimits, RebreatherDefaults, RebreatherOptions
+    CircuitType, CnsLimits, RebreatherDefaults, RebreatherOptions, ReserveStrategy
 } from 'scuba-physics';
 import { PlanValidation } from './PlanValidation';
 import { Preferences } from './preferences';
@@ -121,7 +121,8 @@ export class PlanUrlSerialization {
             safetyStop: context.parseEnum<SafetyStop>(17),
             salinity: context.parseEnum<Salinity>(18),
             airBreaks: PlanUrlSerialization.fromAirBreakParam(context),
-            cnsLimits: PlanUrlSerialization.fromCnsLimitsParam(context)
+            cnsLimits: PlanUrlSerialization.fromCnsLimitsParam(context),
+            reserveStrategy: PlanUrlSerialization.fromReserveStrategyParam(context)
         };
         return result;
     }
@@ -137,7 +138,7 @@ export class PlanUrlSerialization {
             `${o.gfHigh},${o.gfLow},${o.lastStopDepth},${o.maxDecoPpO2},${o.maxEND},` +
             `${o.maxPpO2},${o.minimumAutoStopDepth},${oxygenNarcotic},${o.problemSolvingDuration},` +
             `${roundStopsToMinutes},${o.safetyStop},${o.salinity},` +
-            `${airBreaks},${o.cnsLimits}`;
+            `${airBreaks},${o.cnsLimits},${o.reserveStrategy}`;
         return optionsParam;
     }
 
@@ -204,6 +205,15 @@ export class PlanUrlSerialization {
         }
 
         return CnsLimits.noaa;
+    }
+
+    /** Optional trailing value, urls created before the reserve strategy option use all usable */
+    private static fromReserveStrategyParam(context: ParseContext): ReserveStrategy {
+        if(context.paramValues.length > 23) {
+            return context.parseEnum<ReserveStrategy>(23);
+        }
+
+        return ReserveStrategy.all;
     }
 
     private static fromDiverParam(parseParam: string): DiverDto {

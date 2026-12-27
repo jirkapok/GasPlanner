@@ -3,7 +3,7 @@ import {
     CalculatedProfile, Diver, Events, Event, Gas,
     HighestDensity, Options, Segment, Tank,
     AirBreakOptions, LoadedTissues, CalculatedProfileStatistics, ConsumedGas,
-    RebreatherOptions, Compartments, LoadedTissue, CnsLimits
+    RebreatherOptions, Compartments, LoadedTissue, CnsLimits, ReserveRules
 } from 'scuba-physics';
 import {
     AirBreaksDto,
@@ -263,7 +263,8 @@ export class DtoSerialization {
             problemSolvingDuration: options.problemSolvingDuration,
             airBreaks: DtoSerialization.fromAirBreaks(options.airBreaks),
             rebreather: DtoSerialization.fromRebreather(options.rebreather),
-            cnsLimits: options.cnsLimits
+            cnsLimits: options.cnsLimits,
+            reserveStrategy: options.reserveStrategy
         };
     }
 
@@ -284,6 +285,7 @@ export class DtoSerialization {
         options.descentSpeed = dto.descentSpeed;
         options.problemSolvingDuration = dto.problemSolvingDuration;
         options.cnsLimits = dto.cnsLimits || CnsLimits.noaa;
+        options.reserveStrategy = ReserveRules.fit(dto.reserveStrategy);
         DtoSerialization.toAirBreaks(options.airBreaks, dto.airBreaks);
         DtoSerialization.toRebreather(options.rebreather, dto.rebreather);
         return options;

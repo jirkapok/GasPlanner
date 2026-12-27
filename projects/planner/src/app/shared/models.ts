@@ -7,12 +7,6 @@ import {
 import { signal } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
 
-export enum Strategies {
-    all = 1,
-    half = 2,
-    third = 3
-}
-
 export interface DiveSetup {
     tanks: Tank[];
     segments: Segment[];

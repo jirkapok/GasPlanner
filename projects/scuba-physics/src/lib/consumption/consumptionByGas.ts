@@ -3,7 +3,7 @@ import { Gas } from '../gases/Gases';
 import { Segment } from '../depths/Segments';
 import { Tank } from './Tanks';
 import { IConsumedMix } from './consumptionByMix';
-import { ConsumptionOptions, GasVolumes, RmvContext, SegmentsConsumption } from './consumptionCommon';
+import { ConsumptionOptions, GasVolumes, ReserveRules, RmvContext, SegmentsConsumption } from './consumptionCommon';
 import { BreathingModel } from '../ccr/BreathingModel';
 
 /**
@@ -122,7 +122,8 @@ export class ConsumptionByGas {
             const gas = gasTanks[0].gas;
             const gasCode = gas.contentCode;
             const total = gasTanks.reduce((sum, t) => sum + t.volume, 0);
-            return new ConsumedGas(gas.copy(), total, consumed.get(gasCode), reserves.get(gasCode));
+            const reserve = ReserveRules.apply(consumptionOptions.reserveStrategy, total, reserves.get(gasCode));
+            return new ConsumedGas(gas.copy(), total, consumed.get(gasCode), reserve);
         });
     }
 

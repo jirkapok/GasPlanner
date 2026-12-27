@@ -6,6 +6,7 @@ import { SpeedOptions } from '../depths/speeds';
 import { GasMixtures } from '../gases/GasMixtures';
 import { RebreatherOptions } from '../ccr/RebreatherOptions';
 import { CnsLimits } from '../calculators/cnsCalculator';
+import { ReserveRules, ReserveStrategy } from '../consumption/reserveStrategy';
 
 export enum SafetyStop {
     never = 1,
@@ -43,6 +44,7 @@ export class OptionDefaults {
     public static readonly airBreakOxygenDuration = 20;
     public static readonly airBreakBottomGasDuration = 5;
     public static readonly cnsLimits = CnsLimits.noaa;
+    public static readonly reserveStrategy = ReserveStrategy.all;
 
     public static setMediumConservatism(options: Options): void {
         options.gfLow = OptionDefaults.gfLow;
@@ -151,6 +153,9 @@ export class Options implements GasOptions, DepthOptions, DepthLevelOptions, Spe
     /** Source of the CNS oxygen toxicity limits, default NOAA */
     public cnsLimits = OptionDefaults.cnsLimits;
 
+    /** Which part of the gas above rock bottom is usable for the dive, default all */
+    public reserveStrategy = OptionDefaults.reserveStrategy;
+
     private readonly _airBreaks = new AirBreakOptions();
     private readonly _rebreather = new RebreatherOptions();
 
@@ -208,6 +213,7 @@ export class Options implements GasOptions, DepthOptions, DepthLevelOptions, Spe
         this.maxDecoPpO2 = other.maxDecoPpO2 || this.maxDecoPpO2;
         this.oxygenNarcotic = other.oxygenNarcotic;
         this.cnsLimits = other.cnsLimits || this.cnsLimits;
+        this.reserveStrategy = ReserveRules.fit(other.reserveStrategy);
 
         // environment
         this.salinity = other.salinity || this.salinity;

@@ -1,13 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Time, Segment, Segments, PlanFactory,
     Options, Tank } from 'scuba-physics';
-import { Strategies } from './models';
 
 @Injectable()
 export class Plan {
     private static readonly defaultDuration = Time.oneMinute * 10;
-    // TODO move strategy to Consumption algorithm selection
-    public strategy: Strategies = Strategies.all;
     private _segments: Segments = new Segments();
 
     constructor() {
@@ -45,14 +42,6 @@ export class Plan {
     public get duration(): number {
         const seconds = this._segments.duration;
         return Time.toMinutes(seconds);
-    }
-
-    public get availablePressureRatio(): number {
-        return this.strategy === Strategies.third ? 2 / 3 : 1;
-    }
-
-    public get needsReturn(): boolean {
-        return this.strategy !== Strategies.all;
     }
 
     public setSimple(depth: number, duration: number, tank: Tank, options: Options): void {
@@ -94,8 +83,6 @@ export class Plan {
             return;
         }
 
-        // TODO restore Strategy
-        // this.strategy = other.strategy;
         // cant use copy, since deserialized objects wouldn't have one.
         this._segments = Segments.fromCollection(other);
     }

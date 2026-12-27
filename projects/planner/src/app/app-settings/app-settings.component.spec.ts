@@ -155,13 +155,9 @@ describe('App settings component', () => {
     });
 
     describe('Metric units', () => {
-        let options: OptionsService;
-
         beforeEach(() => {
             page.metricRadio.click();
             component.use();
-            const schedules = TestBed.inject(DiveSchedules);
-            options = schedules.selected.optionsService;
         });
 
         it('Should set Max Gas density after switch to metric units', () => {

@@ -313,6 +313,15 @@ describe('App settings component', () => {
                 expect(names).toEqual(expected);
             });
 
+            it('opened certification menu scrolls to reach all certifications', () => {
+                page.certificationItems();
+                const menu = document.querySelector('#certItemNone')?.parentElement as HTMLElement;
+                const style = getComputedStyle(menu);
+                expect(style.overflowY).toBe('auto');
+                expect(style.maxHeight).not.toBe('none');
+                expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
+            });
+
             it('selected certification changes only the dropdown', () => {
                 page.selectCertification('PADI Tec 40');
                 expect(page.certificationName.value).toBe('PADI Tec 40');

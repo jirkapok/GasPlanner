@@ -107,7 +107,7 @@
                                        [value]="selectedCertification ? selectedCertification.name : (noLimitName | translate)" />
                                 <button class="btn btn-default dropdown-toggle dropdown-toggle-split" aria-expanded="false" id="certificationMenu"
                                         type="button" data-mdb-toggle="dropdown" mdbDropdownToggle></button>
-                                <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
+                                <ul class="dropdown-menu dropdown-menu-end overflow-auto certification-menu" mdbDropdownMenu>
                                     <li id="certItemNone" (click)="selectCertification()"><a class="dropdown-item">{{ noLimitName | translate }}</a></li>
                                     @for (certification of certifications.certifications; track certification.name) {
                                         <li [id]="'certItem' + $index" (click)="selectCertification(certification)"><a class="dropdown-item">{{ certification.name }}</a></li>

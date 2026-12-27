@@ -113,10 +113,12 @@ import { ResultsComparison } from './shared/diff/results-comparison.service';
 import { SelectedDiffWaypoint } from './shared/diff/selected-diff-waypoint.service';
 import { ResamplingService } from './shared/ResamplingService';
 import { ApplicationSettingsService } from './shared/ApplicationSettings';
+import { CertificationsService } from './shared/certifications.service';
 import { IgnoredIssuesService } from './shared/IgnoredIssues.service';
 import { BlendPricingService } from './shared/blend-pricing.service';
 import { ShareDiveService } from './shared/ShareDiveService';
 import { CardHeaderComponent } from './card-header/card-header.component';
+import { CertificationWarningComponent } from './certification-warning/certification-warning.component';
 import { AppFooterComponent } from './footer/footer.component';
 import { AppSettingsComponent } from './app-settings/app-settings.component';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
@@ -185,6 +187,7 @@ const STANDALONE = [
     HelpSidebarComponent,
     HelpComponent,
     CardHeaderComponent,
+    CertificationWarningComponent,
     AppFooterComponent,
     AppSettingsComponent,
     MainMenuComponent,
@@ -257,6 +260,7 @@ const SERVICES = [
     ResultsComparison,
     ResamplingService,
     ApplicationSettingsService,
+    CertificationsService,
     IgnoredIssuesService,
     BlendPricingService,
     ShareDiveService,

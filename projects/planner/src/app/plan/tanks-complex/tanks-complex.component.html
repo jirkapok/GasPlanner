@@ -3,6 +3,8 @@
     [cardTitle]="'tanksComplex.cardTitle' | translate"
     [helpDocument]="helpDocument"
     [headerIcon]="icon">
+    <app-certification-warning area="tanks" spaceAfter></app-certification-warning>
+    @if (circuitTypes.length > 0) {
     <div class="dropdown" mdbDropdown>
       <button id="circuitType" type="button" class="btn btn-sm btn-secondary dropdown-toggle"
         aria-expanded="false" mdbDropdownToggle>
@@ -17,12 +19,21 @@
         }
       </button>
       <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
-        <li id="circuitOc" (click)="useOpenCircuit()"><a class="dropdown-item">{{ 'tanksComplex.openCircuit' | translate }}</a></li>
-        <li id="circuitPscr" (click)="usePscr()"><a class="dropdown-item">{{ 'tanksComplex.pscr' | translate }}</a></li>
-        <li id="circuitMccr" (click)="useMccr()"><a class="dropdown-item">{{ 'tanksComplex.mccr' | translate }}</a></li>
-        <li id="circuitEccr" (click)="useEccr()"><a class="dropdown-item">{{ 'tanksComplex.eccr' | translate }}</a></li>
+        @if (circuitTypes.includes(circuits.oc)) {
+          <li id="circuitOc" (click)="useOpenCircuit()"><a class="dropdown-item">{{ 'tanksComplex.openCircuit' | translate }}</a></li>
+        }
+        @if (circuitTypes.includes(circuits.pscr)) {
+          <li id="circuitPscr" (click)="usePscr()"><a class="dropdown-item">{{ 'tanksComplex.pscr' | translate }}</a></li>
+        }
+        @if (circuitTypes.includes(circuits.mccr)) {
+          <li id="circuitMccr" (click)="useMccr()"><a class="dropdown-item">{{ 'tanksComplex.mccr' | translate }}</a></li>
+        }
+        @if (circuitTypes.includes(circuits.eccr)) {
+          <li id="circuitEccr" (click)="useEccr()"><a class="dropdown-item">{{ 'tanksComplex.eccr' | translate }}</a></li>
+        }
       </ul>
     </div>
+    }
   </app-card-header>
 
   @if (isRebreather) {
@@ -122,18 +133,20 @@
                     <app-oxygen-dropdown [tank]="tanks[i]" id="o2Item-{{ i }}" (gasChange)="tankChanged(i)"
                       (standardGasApplied)="standardGasApplied(i)" [nitroxForm]="bound"
                       controlName="tankO2" [showBestMix]="false" [disabled]="isOxygen(i) || !isEnabled(i)"
-                    [showTrimixGases]="true"></app-oxygen-dropdown>
+                    [showTrimixGases]="true" [gasNames]="standardGases"></app-oxygen-dropdown>
                   </div>
-                  <div class="col col-12 col-sm-6 m-0 pb-0 px-1 mt-2">
-                    <label for="heItemB-{{ i }}" class="form-label">{{ 'tanksComplex.he' | translate }} [%]:</label>
-                    <input formControlName="tankHe" class="form-control" type="number"
-                      (input)="tankChanged(i)" [min]="ranges.tankHe[0]" [max]="ranges.tankHe[1]" step="1"
-                      required [class.is-invalid]="gasHeInvalid(i)" id="heItemB-{{ i }}" />
+                  @if (heliumVisible) {
+                    <div class="col col-12 col-sm-6 m-0 pb-0 px-1 mt-2">
+                      <label for="heItemB-{{ i }}" class="form-label">{{ 'tanksComplex.he' | translate }} [%]:</label>
+                      <input formControlName="tankHe" class="form-control" type="number"
+                        (input)="tankChanged(i)" [min]="ranges.tankHe[0]" [max]="ranges.tankHe[1]" step="1"
+                        required [class.is-invalid]="gasHeInvalid(i)" id="heItemB-{{ i }}" />
                       @if (gasHeInvalid(i)) {
                         <div class="text-danger">{{ 'validation.needsNumber' | translate }}
                         {{ranges.tankHeLabel}}</div>
                       }
                     </div>
+                  }
                   </div>
                 </ng-template>
               </mdb-accordion-item>
@@ -165,8 +178,11 @@
               [{{units.pressure}}]</div>
             }
             <div class="col col-2 m-0 px-1">{{ 'tanksComplex.pressure' | translate }} [{{units.pressure}}]</div>
-            <div class="col col-2 m-0 px-1" [class.col-4]="!units.imperialUnits">{{ 'tanksComplex.o2' | translate }} [%]</div>
-            <div class="col col-2 m-0 px-1">{{ 'tanksComplex.he' | translate }} [%]</div>
+            <div class="col col-2 m-0 px-1" [class.col-4]="(!units.imperialUnits && heliumVisible) || (units.imperialUnits && !heliumVisible)"
+              [class.col-6]="!units.imperialUnits && !heliumVisible">{{ 'tanksComplex.o2' | translate }} [%]</div>
+            @if (heliumVisible) {
+              <div class="col col-2 m-0 px-1">{{ 'tanksComplex.he' | translate }} [%]</div>
+            }
             <div class="col col-1 m-0 px-1">
               <button id="addTank" class="p-1 btn btn-secondary" type="button" (click)="addTank()">
                 <fa-icon [icon]="plusIcon" class="fa-xl"></fa-icon>
@@ -204,17 +220,20 @@
                       [max]="ranges.tankPressure[1]" step="1" id="pressureItem-{{ i }}"
                       [class.is-invalid]="startPressureInvalid(i)" />
                     </div>
-                    <div class="col col-2 m-0 pb-0 px-1" [class.col-4]="!units.imperialUnits">
+                    <div class="col col-2 m-0 pb-0 px-1" [class.col-4]="(!units.imperialUnits && heliumVisible) || (units.imperialUnits && !heliumVisible)"
+              [class.col-6]="!units.imperialUnits && !heliumVisible">
                       <app-oxygen-dropdown [tank]="tanks[i]" id="o2Item-{{ i }}" (gasChange)="tankChanged(i)"
                         (standardGasApplied)="standardGasApplied(i)" [nitroxForm]="bound" controlName="tankO2"
-                      [showBestMix]="false" [showTitle]="false" [showTrimixGases]="true"
+                      [showBestMix]="false" [showTitle]="false" [showTrimixGases]="true" [gasNames]="standardGases"
                       [disabled]="isOxygen(i) || !isEnabled(i)"></app-oxygen-dropdown>
                     </div>
-                    <div class="col col-2 m-0 pb-0 px-1">
-                      <input formControlName="tankHe" class="form-control" type="number" (input)="tankChanged(i)"
-                        [min]="ranges.tankHe[0]" [max]="ranges.tankHe[1]" step="1" required
-                        [class.is-invalid]="gasHeInvalid(i)" id="heItem-{{ i }}" />
+                    @if (heliumVisible) {
+                      <div class="col col-2 m-0 pb-0 px-1">
+                        <input formControlName="tankHe" class="form-control" type="number" (input)="tankChanged(i)"
+                          [min]="ranges.tankHe[0]" [max]="ranges.tankHe[1]" step="1" required
+                          [class.is-invalid]="gasHeInvalid(i)" id="heItem-{{ i }}" />
                       </div>
+                    }
                       <div class="col col-1 m-0 pb-0 px-1 align-self-center">
                         @if (canRemove(i)) {
                           <button class="m-0 p-1 btn btn-secondary" type="button" (click)="removeTank(i)"
@@ -268,7 +287,7 @@
                               <small class="text-danger">
                               {{ 'tanksComplex.o2' | translate }} {{ 'validation.needsNumber' | translate }} {{ranges.trimixOxygenLabel}}. </small>
                             }
-                            @if (gasHeInvalid(i)) {
+                            @if (heliumVisible && gasHeInvalid(i)) {
                               <small class="text-danger">
                               {{ 'tanksComplex.he' | translate }} {{ 'validation.needsNumber' | translate }} {{ranges.tankHeLabel}}.</small>
                             }

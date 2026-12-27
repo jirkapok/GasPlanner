@@ -2,7 +2,7 @@ import {
     Time, Segment, Tank,
     Precision, TankTemplate, Options,
     Diver, GasDensity, Consumption,
-    Event, EventType, GasNames
+    Event, EventType, GasNames, CertificationLimits
 } from 'scuba-physics';
 import { signal } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
@@ -71,6 +71,9 @@ export class AppSettings {
     public noDecoIgnored = false;
     public densityIgnored = false;
     public missingAirBreakIgnored = false;
+    /** limits of the diver certification, empty = nothing is checked */
+    public certificationLimits: CertificationLimits = {};
+    public hideBeyondCertifications = true;
 }
 
 export class DiverOptions {

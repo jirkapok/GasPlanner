@@ -3,7 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { ComponentFixture, TestBed, inject } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { StandardGases, TankTemplate } from 'scuba-physics';
+import { GasLimit, StandardGases, TankTemplate } from 'scuba-physics';
 import { ChangeDetectorRef, DebugElement } from '@angular/core';
 import _ from 'lodash';
 import { OxygenDropDownComponent } from '../../controls/oxygen-dropdown/oxygen-dropdown.component';
@@ -28,6 +28,8 @@ import { LanguageService } from '../../shared/language.service';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { planTestProviders } from '../../../testing/plan.testing';
+import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
+import { CertificationsService } from '../../shared/certifications.service';
 
 export class ComplexTanksPage {
     constructor(private fixture: ComponentFixture<TanksComplexComponent>) { }
@@ -96,6 +98,7 @@ describe('Tanks Complex component', () => {
                 Preferences, PreferencesStore, DiveSchedules,
                 ReloadDispatcher, MdbModalService,
                 provideAnimations(), LanguageService, provideTestTranslate(),
+                ApplicationSettingsService, CertificationsService
             ],
             imports: [
                 ReactiveFormsModule, TanksComplexComponent,
@@ -360,6 +363,96 @@ describe('Tanks Complex component', () => {
         }));
     });
 
+    describe('Certifications hide helium', () => {
+        const heInputs = (): number => fixture.debugElement.queryAll(By.css('[id^="heItem-"]')).length;
+        /** desktop layout is rendered as the last one */
+        const o2Cell = (): HTMLElement => {
+            const dropDowns = fixture.debugElement.queryAll(By.css('#o2Item-0'));
+            return (dropDowns[dropDowns.length - 1].nativeElement as HTMLElement).parentElement as HTMLElement;
+        };
+
+        it('He inputs shown without gas limit', () => {
+            fixture.detectChanges();
+            expect(heInputs()).toBeGreaterThan(0);
+            expect(o2Cell().classList).toContain('col-4');
+        });
+
+        it('He inputs hidden for nitrox gas limit', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+                fixture.detectChanges();
+                expect(heInputs()).toBe(0);
+            }));
+
+        it('O2 column takes space of hidden He column', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+                fixture.detectChanges();
+                expect(o2Cell().classList).toContain('col-6');
+            }));
+
+        it('O2 below 21 % stays valid when He inputs are hidden', inject([ApplicationSettingsService, DiveSchedules],
+            (appSettings: ApplicationSettingsService, schedules: DiveSchedules) => {
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+                fixture.detectChanges();
+                complexPage.o2Input(0).value = '19';
+                complexPage.o2Input(0).dispatchEvent(new Event('input'));
+                expect(schedules.selectedTanks.firstTank.o2).toBe(19);
+            }));
+
+        it('He inputs stay visible when a tank already has helium', inject([ApplicationSettingsService, DiveSchedules],
+            (appSettings: ApplicationSettingsService, schedules: DiveSchedules) => {
+                schedules.selectedTanks.firstTank.he = 35;
+                appSettings.certificationLimits = { gasLimit: GasLimit.airOnly };
+                fixture.detectChanges();
+                expect(heInputs()).toBeGreaterThan(0);
+            }));
+    });
+
+    it('Standard gases follow certifications', inject([ApplicationSettingsService],
+        (appSettings: ApplicationSettingsService) => {
+            appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+            fixture.detectChanges();
+            (fixture.debugElement.query(By.css('#o2Menu')).nativeElement as HTMLButtonElement).click();
+            fixture.detectChanges();
+            const gasItems = fixture.debugElement.queryAll(By.css('.dropdown-item'))
+                .map(e => (e.nativeElement as HTMLElement).textContent?.trim());
+            expect(gasItems).toContain('EAN32');
+            expect(gasItems).not.toContain('EAN50');
+            expect(gasItems).not.toContain('Trimix 18/45');
+        }));
+
+    describe('Rebreather not allowed by certification limits', () => {
+        const dropdown = (): HTMLButtonElement | null => (fixture.nativeElement as HTMLElement).querySelector('#circuitType');
+        /** dropdown items are rendered only after the dropdown is opened */
+        const circuitItems = (): string[] => {
+            dropdown()?.click();
+            fixture.detectChanges();
+            return Array.from(document.querySelectorAll('[id^="circuit"]')).map(e => e.id).filter(id => id !== 'circuitType');
+        };
+
+        it('all circuit types without limits', () => {
+            fixture.detectChanges();
+            expect(circuitItems()).toEqual(['circuitOc', 'circuitPscr', 'circuitMccr', 'circuitEccr']);
+        });
+
+        it('circuit dropdown hidden for open circuit dive', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { ccrAllowed: false };
+                fixture.detectChanges();
+                expect(dropdown()).toBeNull();
+            }));
+
+        it('rebreather dive offers only its circuit and open circuit', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                fixture.detectChanges();
+                component.useMccr();
+                appSettings.certificationLimits = { ccrAllowed: false };
+                fixture.detectChanges();
+                expect(circuitItems()).toEqual(['circuitOc', 'circuitMccr']);
+            }));
+    });
+
     it('Assign tank template rebinds new size and working pressure', () => {
         fixture.detectChanges();
 
@@ -372,6 +465,10 @@ describe('Tanks Complex component', () => {
         fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
         fixture.detectChanges();
         expect(complexPage.sizeInput(0).value).toBe('30');
+    });
+    it('header shows certification warning for tanks', () => {
+        const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
+        expect(header?.querySelector('app-certification-warning[area="tanks"][spaceAfter]')).not.toBeNull();
     });
 });
 
@@ -410,6 +507,27 @@ describe('Tanks Complex component OnPush', () => {
         await fixture.whenStable();
 
         expect(label()).not.toEqual(before);
+    });
+
+    it('hides He inputs after certifications changed outside the component', async () => {
+        const heInputs = (): number => element().querySelectorAll('[id^="heItem-"]').length;
+        expect(heInputs()).toBeGreaterThan(0);
+
+        TestBed.inject(ApplicationSettingsService).certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+        await fixture.whenStable();
+
+        expect(heInputs()).toBe(0);
+    });
+
+    it('shows He inputs after a tank got helium outside the component', async () => {
+        const heInputs = (): number => element().querySelectorAll('[id^="heItem-"]').length;
+        TestBed.inject(ApplicationSettingsService).certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+        await fixture.whenStable();
+
+        TestBed.inject(DiveSchedules).selectedTanks.firstTank.he = 35;
+        await fixture.whenStable();
+
+        expect(heInputs()).toBeGreaterThan(0);
     });
 
     it('renders MOD after diver options changed outside Angular events', async () => {

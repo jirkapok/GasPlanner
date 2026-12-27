@@ -3,11 +3,15 @@ import {
     faExclamationCircle, faExclamationTriangle, faInfoCircle
 } from '@fortawesome/free-solid-svg-icons';
 import _ from 'lodash';
-import { GasMixtures, OtuCalculator } from 'scuba-physics';
+import {
+    GasFraction, GasLimit, GasMixtures, GasNames,
+    OtuCalculator, Precision, Time, ViolationKind
+} from 'scuba-physics';
 import { UnitConversion } from '../../shared/UnitConversion';
 import { DiveSchedules } from '../../shared/dive.schedules';
 import { DiveResults } from '../../shared/diveresults';
 import { BoundEvent } from '../../shared/models';
+import { TextConstants } from '../../shared/TextConstants';
 
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { DurationPipe } from '../../pipes/duration.pipe';
@@ -25,6 +29,7 @@ export class DiveIssuesComponent {
     public warning = faExclamationTriangle;
     public info = faInfoCircle;
     public otuLimit = OtuCalculator.dailyLimit;
+    public readonly kinds = ViolationKind;
 
     constructor(
         public units: UnitConversion,
@@ -61,6 +66,24 @@ export class DiveIssuesComponent {
 
     public get dive(): DiveResults {
         return this.schedules.selectedResult;
+    }
+
+    /** in current units */
+    public depth(meters?: number): number {
+        return this.units.fromMeters(meters ?? 0);
+    }
+
+    public minutes(seconds?: number): number {
+        return Precision.round(Time.toMinutes(seconds ?? 0));
+    }
+
+    public gasName(gas?: GasFraction): string {
+        return gas ? GasNames.nameFor(gas.fO2, gas.fHe) : '';
+    }
+
+    /** translation key */
+    public gasLimitName(limit?: GasLimit): string {
+        return TextConstants.gasLimitName(limit);
     }
 
     private severityDescending(event: BoundEvent): number {

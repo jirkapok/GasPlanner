@@ -15,6 +15,7 @@ import { TankBound } from '../../shared/models';
 import { TanksService } from '../../shared/tanks.service';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
 import { DiveSchedules } from '../../shared/dive.schedules';
+import { CertificationsService } from '../../shared/certifications.service';
 import { OptionsService } from '../../shared/options.service';
 import { CardHeaderComponent } from '../../card-header/card-header.component';
 import { MdbAccordionModule } from 'mdb-angular-ui-kit/accordion';
@@ -25,6 +26,7 @@ import { OxygenDropDownComponent } from '../../controls/oxygen-dropdown/oxygen-d
 import { GaslabelComponent } from '../../controls/gaslabel/gaslabel.component';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
 import { TranslatePipe } from '@ngx-translate/core';
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 interface TankRow {
     tankSize: FormControl<number>;
@@ -43,6 +45,7 @@ interface TanksForm {
     templateUrl: './tanks-complex.component.html',
     styleUrls: ['./tanks-complex.component.scss'],
     imports: [
+        CertificationWarningComponent,
         ReactiveFormsModule,
         CardHeaderComponent,
         MdbAccordionModule,
@@ -64,6 +67,7 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     public errorIcon = faExclamationTriangle;
     public plusIcon = faPlus;
     public minusIcon = faMinus;
+    public readonly circuits = CircuitType;
     public tanksForm!: FormGroup<TanksForm>;
     /** Only local state, the tab is not part of the saved preferences */
     private rebreatherTabSelected = false;
@@ -74,6 +78,7 @@ export class TanksComplexComponent extends Streamed implements OnInit {
         private validators: ValidatorGroups,
         private dispatcher: ReloadDispatcher,
         private schedules: DiveSchedules,
+        private certifications: CertificationsService,
         private cdr: ChangeDetectorRef) {
         super();
         this.rootForm = this.fb.group({});
@@ -114,6 +119,21 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     /** mCCR or eCCR with diluent and oxygen tanks */
     public get isClosedCircuit(): boolean {
         return this.schedules.selectedOptions.isClosedCircuit;
+    }
+
+    /** He inputs are hidden beyond certifications, unless any tank already contains helium */
+    public get heliumVisible(): boolean {
+        return this.certifications.showHelium(this.tanks);
+    }
+
+    /** Circuit types allowed by certification limits, empty when the dropdown is hidden */
+    public get circuitTypes(): CircuitType[] {
+        return this.certifications.circuitTypes(this.schedules.selectedOptions.circuit);
+    }
+
+    /** Standard gases allowed by certifications */
+    public get standardGases(): string[] {
+        return this.certifications.standardGases(this.heliumVisible);
     }
 
     /** Help of the currently shown tab */

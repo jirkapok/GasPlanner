@@ -3,7 +3,7 @@ import { takeUntil } from 'rxjs';
 import { WayPointsService } from './waypoints.service';
 import { WorkersFactoryCommon } from './serial.workers.factory';
 import {
-    CalculatedProfile, Precision
+    CalculatedProfile, DiveFactsFactory, Precision
 } from 'scuba-physics';
 import {
     ConsumptionResultDto, ConsumptionRequestDto, EventOptionsDto,
@@ -22,6 +22,7 @@ import { ViewSwitchService } from './viewSwitchService';
 import { WayPoint } from './wayPoint';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { IgnoredIssuesService } from './IgnoredIssues.service';
+import { CertificationLimitsService } from './certificationLimits.service';
 import { BoundEvent } from './models';
 
 
@@ -32,6 +33,7 @@ export class PlannerService extends Streamed {
     private diveInfoTask: IBackgroundTask<DiveInfoRequestDto, DiveInfoResultDto>;
     private waypoints: WayPointsService;
     private ignoredIssues: IgnoredIssuesService;
+    private certificationLimits: CertificationLimitsService;
 
     constructor(
         private schedules: DiveSchedules,
@@ -44,6 +46,7 @@ export class PlannerService extends Streamed {
 
         this.waypoints = new WayPointsService(units);
         this.ignoredIssues = new IgnoredIssuesService(this.appSettings);
+        this.certificationLimits = new CertificationLimitsService(this.appSettings);
         this.profileTask = workerFactory.createProfileWorker();
         this.profileTask.calculated$.pipe(takeUntil(this.unsubscribe$))
             .subscribe((data) => this.continueCalculation(data));
@@ -162,6 +165,10 @@ export class PlannerService extends Streamed {
         const filteredEvents = this.ignoredIssues.filterIgnored(events.items)
             .map(e => new BoundEvent(this.units, e));
         const density = DtoSerialization.toDensity(diveInfoResult.density);
+        // computed on the main thread, needs the profile already stored by the profile calculation
+        const facts = DiveFactsFactory.fromProfile(diveResult.profile, dive.depths.segments.length,
+            diveInfoResult.ceilings, dive.optionsService.getOptions(), dive.optionsService.isRebreather);
+        diveResult.updateCertificationViolations(this.certificationLimits.check(facts));
         diveResult.updateDiveInfo(
             diveInfoResult.noDeco,
             dive.depths.notEnoughTime,

@@ -18,6 +18,8 @@ export class OxygenComponent implements OnInit {
     @Input() public showBestMix = true;
     @Input() public nitroxForm!: FormGroup;
     @Input() public controlName = 'o2';
+    /** When set, replaces the default standard gas list of the dropdown */
+    @Input() public gasNames?: string[];
     @Output() public gasChange = new EventEmitter<number>();
     @Output() public standardGasApplied = new EventEmitter<string>();
     @Output() public assignBestMix = new EventEmitter();

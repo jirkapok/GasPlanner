@@ -67,7 +67,16 @@
     "limitsCardTitle": "Límites", "maxGasDensityLabel": "Densidad máxima del gas", "primaryTankReserveLabel": "Reserva mínima de la botella principal",
     "stageTankReserveLabel": "Reserva mínima de la botella de etapa", "ignoredIssuesCardTitle": "Problemas ignorados (avisos/errores)",
     "icdLabel": "Contradifusión isobárica (ICD)", "densityExceededLabel": "Densidad máxima del gas superada",
-    "noDecoReachedLabel": "Límite sin descompresión alcanzado", "missingAirBreakLabel": "Falta pausa de aire", "resetToDefault": "Restablecer valores predeterminados"
+    "noDecoReachedLabel": "Límite sin descompresión alcanzado", "missingAirBreakLabel": "Falta pausa de aire", "resetToDefault": "Restablecer valores predeterminados",
+    "certificationsCardTitle": "Certifications", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "certificationsHint": "Select your certification and press Use certification, or enter your own limits. Empty fields are not checked, deco time 0 means no decompression stops.",
+    "certificationLabel": "Certification",
+    "useCertification": "Use certification",
+    "certMaxDepthLabel": "Max. depth",
+    "certMaxDecoTimeLabel": "Max. deco time",
+    "certGasLimitLabel": "Gas limit",
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "Seleccione la certificación"
   },
   "altitudeCalc": { "cardTitle": "Calculadora de altitud", "pressureLabel": "Presión atmosférica", "actualDepthLabel": "Profundidad real", "theoreticalDepthLabel": "Profundidad teórica a nivel del mar" },
   "gasBlender": {
@@ -139,7 +148,12 @@
     "missingAirbreak": "Se recomienda no respirar oxígeno puro durante más de 20 minutos. Usa la opción de pausas de aire para generar los cambios de gas adecuados o añade manualmente un cambio al gas de fondo.",
     "noDecoPrefix": "Se ha superado el tiempo sin descompresión para la profundidad actual (para una inmersión sin descompresión, establece el tiempo máximo de inmersión en", "noDecoSuffix": "min)!",
     "otuExceededPrefix": "Se ha superado el 80 % de las unidades máximas de toxicidad de oxígeno por exposición única", "otuExceededSuffix": "Existe un alto riesgo de lesión pulmonar. Reduce la cantidad de oxígeno en tus gases, la duración de la inmersión o las profundidades objetivo.",
-    "cnsExceededPrefix": "Se ha superado el 80 % de la toxicidad máxima de oxígeno por exposición única", "cnsExceededSuffix": "Existe un alto riesgo de lesión del CNS. Reduce la cantidad de oxígeno en tus gases, la duración de la inmersión o las profundidades objetivo."
+    "cnsExceededPrefix": "Se ha superado el 80 % de la toxicidad máxima de oxígeno por exposición única", "cnsExceededSuffix": "Existe un alto riesgo de lesión del CNS. Reduce la cantidad de oxígeno en tus gases, la duración de la inmersión o las profundidades objetivo.",
+    "certExceeds": "Plan exceeds certification limits:",
+    "certMaxDepth": "Profundidad máx. cualificada", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time",
+    "certGasNotAllowed": "is not allowed by",
+    "certCcr": "Rebreather dives are not allowed"
   },
   "diveInfo": {
     "cardTitle": "Información de la inmersión", "resultsTab": "Resultados", "shareTitle": "Compartir la dirección de la inmersión", "share": "Compartir",
@@ -255,5 +269,17 @@
   },
   "shareDive": {
     "urlCopied": "La dirección URL de este plan de inmersión se copió al portapapeles."
+  },
+  "gasLimit": {
+    "noLimit": "Sin límite",
+    "airOnly": "Air only",
+    "nitroxMax40": "Nitrox up to 40 %",
+    "nitroxMax100": "Nitrox up to 100 %",
+    "normoxicTrimix": "Normoxic trimix",
+    "hypoxicTrimix": "Hypoxic trimix"
+  },
+  "certificationWarning": {
+    "tanks": "Algunos gases de las botellas o la fuente de gas están fuera de los límites de su certificación",
+    "depths": "Algunas profundidades o la descompresión están fuera de los límites de su certificación"
   }
 }

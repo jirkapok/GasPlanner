@@ -2,7 +2,7 @@ import { MockInstance } from 'vitest';
 import {
     CalculatedProfile, CalculatedProfileStatistics,
     Event, EventType, StandardGases, Time,
-    ReserveStrategy
+    ReserveStrategy, ViolationKind
 } from 'scuba-physics';
 import _ from 'lodash';
 import { PlannerService } from './planner.service';
@@ -709,5 +709,57 @@ describe('PlannerService', () => {
         it('Keeps algorithm events', () => {
             expect(dive.algorithmEvents.length).toBeGreaterThanOrEqual(dive.events.length);
         });
+    });
+
+    describe('Dive facts', () => {
+        beforeEach(calculateDefaultDive);
+
+        it('certification check uses max depth of calculated profile', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { maxDepth: 20 };
+                planner.calculate(1);
+                expect(dive.certificationViolations).toEqual([{ kind: ViolationKind.maxDepth, limit: 20, actual: 30 }]);
+            }));
+
+        it('are not calculated by the dive info worker', () => {
+            const diveInfoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
+            planner.calculate(1);
+            const lastResult = diveInfoSpy.mock.results[diveInfoSpy.mock.results.length - 1];
+            expect(lastResult.value).not.toHaveProperty('diveFacts');
+        });
+
+        it('certification check uses deco time of deco dive', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { maxDecoTime: 1 };
+                depthsService.plannedDepth = 40;
+                depthsService.planDuration = 30;
+                planner.calculate(1);
+                const violation = dive.certificationViolations[0];
+                expect(violation.kind).toBe(ViolationKind.maxDecoTime);
+                expect(violation.actual).toBeGreaterThan(1);
+            }));
+    });
+
+    describe('Certification check', () => {
+        it('warns when plan exceeds certification limits', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { maxDepth: 18 };
+                planner.calculate(1);
+                expect(dive.certificationViolations[0].kind).toBe(ViolationKind.maxDepth);
+            }));
+
+        it('no warning without certification limits', () => {
+            planner.calculate(1);
+            expect(dive.hasCertificationViolations).toBe(false);
+        });
+
+        it('warning is removed after limits are relaxed and dive recalculated', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { maxDepth: 18 };
+                planner.calculate(1);
+                appSettings.certificationLimits = {};
+                planner.calculate(1);
+                expect(dive.hasCertificationViolations).toBe(false);
+            }));
     });
 });

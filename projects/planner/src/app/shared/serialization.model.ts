@@ -1,7 +1,8 @@
 import {
     Tank, Ceiling, EventType,
     Salinity, SafetyStop, CircuitType, CnsLimits,
-    TissueOverPressures, ComputerData, RunTimePoint, ReserveStrategy
+    TissueOverPressures, ComputerData, RunTimePoint, ReserveStrategy,
+    CertificationLimits
 } from 'scuba-physics';
 import { ViewState } from './views.model';
 
@@ -49,6 +50,9 @@ export interface AppOptionsDto {
     densityIgnored: boolean;
     noDecoIgnored: boolean;
     missingAirBreakIgnored: boolean;
+    /** optional, missing in preferences stored before certifications existed */
+    certificationLimits?: CertificationLimits;
+    hideBeyondCertifications?: boolean;
 }
 
 /**

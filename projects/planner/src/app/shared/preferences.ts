@@ -150,7 +150,9 @@ export class Preferences {
             icdIgnored: settings.icdIgnored,
             densityIgnored: settings.densityIgnored,
             noDecoIgnored: settings.noDecoIgnored,
-            missingAirBreakIgnored: settings.missingAirBreakIgnored
+            missingAirBreakIgnored: settings.missingAirBreakIgnored,
+            certificationLimits: settings.certificationLimits,
+            hideBeyondCertifications: settings.hideBeyondCertifications
         };
     }
 

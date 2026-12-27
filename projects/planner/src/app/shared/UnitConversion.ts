@@ -198,6 +198,9 @@ export interface RangeConstants {
     /** Dive duration only, the other durations like gas switch, solve problem are defined directly in the UI */
     duration: [number, number];
     durationLabel: string;
+    /** Certification max. deco time in minutes, 0 = no deco */
+    decoTime: [number, number];
+    decoTimeLabel: string;
     altitude: [number, number];
     altitudeLevels: [number, number, number, number];
     altitudeLabel: string;
@@ -240,6 +243,8 @@ class MetricRanges implements RangeConstants {
     public readonly setpointSwitchDepthLabel: string = toLabel(this.setpointSwitchDepth, this.units.lengthShortcut);
     public readonly duration: [number, number] = [1, 1440];
     public readonly durationLabel: string = toLabel(this.duration, 'min');
+    public readonly decoTime: [number, number] = [0, 1440];
+    public readonly decoTimeLabel: string = toLabel(this.decoTime, 'min');
     public readonly maxDensity: [number, number] = [1, 10];
     public readonly maxDensityLabel: string = toLabel(this.maxDensity, this.units.densityShortcut);
     public readonly densityRounding: number = 1;
@@ -296,6 +301,8 @@ class ImperialRanges implements RangeConstants {
     public readonly setpointSwitchDepthLabel: string = toLabel(this.setpointSwitchDepth, this.units.lengthShortcut);
     public readonly duration: [number, number] = [1, 1440];
     public readonly durationLabel: string = toLabel(this.duration, 'min');
+    public readonly decoTime: [number, number] = [0, 1440];
+    public readonly decoTimeLabel: string = toLabel(this.decoTime, 'min');
     public readonly maxDensity: [number, number] = [0.0624, 0.624];
     public readonly maxDensityLabel: string = toLabel(this.maxDensity, this.units.densityShortcut);
     public readonly densityRounding: number = 4;

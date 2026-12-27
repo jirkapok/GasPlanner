@@ -69,3 +69,78 @@ Following list of external sources was used to develop this application and can 
 * <https://diyrebreathers.com/data/uploads/documents/a-learners-guide-to-rebreathers-by-richard-pyle.pdf>
 * <https://www.apdiving.com/en/wp-content/uploads/Rebreather_Vision_-Instruction-Manual-Nov12.pdf>
 * <http://www.therebreathersite.nl/01_Informative/OrificesinRebreathers/OrificesinRebreathers.html>
+
+## Certification limits
+
+Sources of the limits of diving certifications used to check the dive plan (see [Settings](./settings.md)).
+
+* PADI
+  * <https://blog.padi.com/how-deep-can-open-water-vs-advanced-divers-go/>
+  * <https://blog.padi.com/whats-the-difference-between-the-padi-deep-diver-and-advanced-open-water-diver-courses/>
+  * <https://en.wikipedia.org/wiki/Nitrox>
+  * <https://blog.padi.com/tec-40-who-what-where-when-why/>
+  * <https://indepthmag.com/exploring-padis-new-tecrec-update-the-way-more-of-the-world-will-learn-to-tec/>
+  * <https://www.padi.com/education/technical-diving>
+  * <https://www.diverightinscuba.com/tec-50.html>
+  * <https://store.padi.com/en-us/ns/courses/tec-trimix-65/p/tec-trimix-65/>
+  * <https://www.rebreatherpro-training.com/padi-tec-65-ptf219>
+  * <https://store.padi.com/en-us/ns/courses/tec-trimix/p/tec-trimix/>
+* SSI
+  * <https://www.divessi.com/en/get-certified/scuba-diving/open-water-diver>
+  * <https://www.divessi.com/en/advanced-training/scuba-diving/advanced-open-water-diver>
+  * <https://www.divessi.com/en/advanced-training/scuba-diving/deep-diving>
+  * <https://www.divessi.com/en/advanced-training/scuba-diving/enriched-air-nitrox-40>
+  * <https://kmstc.org/wp-content/uploads/2018/09/STANDARDS_English-Imperial_IM.pdf>
+  * <https://training.divessi.com/course/scuba-training-standards-and-procedures-20241/continuing-education-programs/dedicated-equipment-specialties/decompression-diving>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-programs/open-circuit-programs/extended-range-nitrox-diving>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-programs/open-circuit-programs/extended-range>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-programs/open-circuit-programs/technical-extended-range>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-programs/open-circuit-programs/hypoxic-trimix>
+  * <https://training.divessi.com/course/xr-training-standards-and-procedures-20241/xr-general-training-standards/equipment-definitions/breathing-gas-xr-programs>
+* SDI/TDI
+  * <https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/complete_sections/Part%202-SDI%20Diver%20Standards.pdf>
+  * <https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/complete_sections/Part%203-SDI%20Specialty%20Standards.pdf>
+  * <https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/TDI/complete_sections/Part%202-TDI%20Diver%20Standards.pdf>
+* GUE
+  * <https://www.gue.com/files/Standards_and_Procedures/GUE-Standards-v10.2.pdf>
+* NAUI
+  * <https://assets.naui.org/media/standards/2026-s-and-p-v20.pdf>
+  * <https://naui.org/certifications/specialty/deep-diver>
+* BSAC
+  * <https://www.bsac.com/training/diver-grade-courses/ocean-diver/>
+  * <https://www.bsac.com/training/diver-grade-courses/advanced-ocean-diver/>
+  * <https://www.bsac.com/training/diver-grade-courses/sports-diver/>
+  * <https://bsac.com/news-and-blog/sports-diver-updated-with-40m-depth-progression>
+  * <https://bsac.com/training/skill-development-courses/club-diving-courses/accelerated-decompression-procedures-adp>
+  * <https://www.bsac.com/training/skill-development-courses/club-diving-courses/deeper-diver/>
+  * <https://www.bsac.com/training/technical-diving-courses/open-circuit-tech-courses/sports-mixed-gas-diver-50m/>
+  * <https://www.bsac.com/training/technical-diving-courses/open-circuit-tech-courses/advanced-mixed-gas-diver-80m>
+* CMAS
+  * <https://en.wikipedia.org/wiki/CMAS*_scuba_diver>
+  * <https://www.cmas.org/diving-programs/scuba-diving-air.html>
+  * <https://www.cmas.org/diving-programs/technical-scuba-diving-ccr.html>
+* IANTD
+  * <https://iantd.com/iantd-open-water-diver-program/>
+  * <https://iantd.com/iantd-advanced-open-water-diver-program/>
+  * <https://iantd.com/iantd-advanced-eanx-diver-program/>
+  * <https://iantd.com/iantd-technical-diver-program/>
+  * <https://iantd.com/iantd-normoxic-trimix-diver-program/>
+  * <https://iantd.com/iantd-normoxic-trimix-plus-diver-program/>
+  * <https://iantd.com/iantd-trimix-diver-program/>
+* RAID
+  * <https://diveraid.com/open-water/>
+  * <https://diveraid.com/advanced-35/>
+  * <https://diveraid.com/continue-diving/deep-40>
+  * <https://diveraid.com/decompression/>
+  * <https://diveraid.com/technical/trimix-decompression-diver>
+  * <https://diveraid.com/technical/extended-decompression>
+  * <https://diveraid.com/technical/normoxic-trimix-decompression>
+  * <https://diveraid.com/technical/hypoxic-trimix>
+  * <https://divernet.com/scuba-news/training/raid-course-guides-oc-divers-down-to-100m/>
+* UTD
+  * <https://utdscubadiving.com/recreational-certifications-explainer/>
+  * <https://utdscubadiving.com/rec-3/>
+  * <https://utdscubadiving.com/product-category/technical-courses/>
+  * <https://utdscubadiving.com/product/technical-course-package/>
+  * <https://utdscubadiving.com/product/techreational-diver-130ft-39m/>
+  * <https://utdscubadiving.com/product/tech-1-diver-160ft-48m/>

@@ -19,6 +19,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MdbDropdownModule } from 'mdb-angular-ui-kit/dropdown';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 interface LevelRow {
     duration: FormControl<number>;
@@ -35,6 +36,7 @@ interface DepthsForm {
     templateUrl: './depths-complex.component.html',
     styleUrls: ['./depths-complex.component.scss'],
     imports: [
+        CertificationWarningComponent,
         CardHeaderComponent,
         ReactiveFormsModule,
         SurfaceIntervalComponent,

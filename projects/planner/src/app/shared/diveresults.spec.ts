@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ComponentFixture } from '@angular/core/testing';
-import { HighestDensity, ProfileTissues, Segment, StandardGases } from 'scuba-physics';
+import { HighestDensity, ProfileTissues, Segment, StandardGases, ViolationKind } from 'scuba-physics';
 import { DiveResults } from './diveresults';
 import { UnitConversion } from './UnitConversion';
 import { WayPoint } from './wayPoint';
@@ -176,6 +176,46 @@ describe('DiveResults', () => {
         it('Uses daily CNS when higher', () => {
             updateCns(30, 95);
             expect(sut.cnsWarningLevel).toBe(95);
+        });
+    });
+
+    describe('Certification check', () => {
+        it('no violations by default', () => {
+            expect(sut.hasCertificationViolations).toBe(false);
+            expect(sut.certificationViolations).toEqual([]);
+        });
+
+        it('violations raise the warning badge', () => {
+            sut.updateCertificationViolations([{ kind: ViolationKind.maxDepth, limit: 18, actual: 20 }]);
+            expect(sut.hasCertificationViolations).toBe(true);
+            expect(sut.hasWarningEvent).toBe(true);
+        });
+
+        it('gas and rebreather violations belong to tanks', () => {
+            sut.updateCertificationViolations([{ kind: ViolationKind.ccr }]);
+            expect(sut.hasTanksCertificationViolations).toBe(true);
+            expect(sut.hasDepthsCertificationViolations).toBe(false);
+
+            sut.updateCertificationViolations([{ kind: ViolationKind.gas }]);
+            expect(sut.hasTanksCertificationViolations).toBe(true);
+        });
+
+        it('depth and deco violations belong to depths', () => {
+            sut.updateCertificationViolations([{ kind: ViolationKind.maxDepth }]);
+            expect(sut.hasDepthsCertificationViolations).toBe(true);
+            expect(sut.hasTanksCertificationViolations).toBe(false);
+
+            sut.updateCertificationViolations([{ kind: ViolationKind.decoNotAllowed }]);
+            expect(sut.hasDepthsCertificationViolations).toBe(true);
+
+            sut.updateCertificationViolations([{ kind: ViolationKind.maxDecoTime }]);
+            expect(sut.hasDepthsCertificationViolations).toBe(true);
+        });
+
+        it('violations are removed when the calculation fails', () => {
+            sut.updateCertificationViolations([{ kind: ViolationKind.ccr }]);
+            sut.endFailed();
+            expect(sut.hasCertificationViolations).toBe(false);
         });
     });
 });

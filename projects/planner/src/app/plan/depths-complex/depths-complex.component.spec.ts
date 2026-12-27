@@ -213,6 +213,10 @@ describe('Depths Complex Component', () => {
             expect(complexPage.depthInput(1).value).toBe(String(originalDepth + 5));
         });
     });
+    it('header shows certification warning for depths', () => {
+        const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
+        expect(header?.querySelector('app-certification-warning[area="depths"][spaceAfter]')).not.toBeNull();
+    });
 });
 
 describe('Depths Complex Component OnPush', () => {

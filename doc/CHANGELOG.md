@@ -1,3 +1,10 @@
+# [0.30.0](https://github.com/jirkapok/GasPlanner/compare/v0.29.0...v0.30.0) (2026-12-27)
+
+
+### Features
+
+* [#25](https://github.com/jirkapok/GasPlanner/issues/25) restore half and thirds usable reserve strategies ([#148](https://github.com/jirkapok/GasPlanner/issues/148)) ([946fd21](https://github.com/jirkapok/GasPlanner/commit/946fd2101e77c61bd2884cffa1a45cd01a89b2a3))
+
 # [0.29.0](https://github.com/jirkapok/GasPlanner/compare/v0.28.0...v0.29.0) (2026-12-26)
 
 

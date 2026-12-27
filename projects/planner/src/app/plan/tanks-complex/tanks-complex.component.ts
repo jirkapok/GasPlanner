@@ -26,6 +26,7 @@ import { OxygenDropDownComponent } from '../../controls/oxygen-dropdown/oxygen-d
 import { GaslabelComponent } from '../../controls/gaslabel/gaslabel.component';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
 import { TranslatePipe } from '@ngx-translate/core';
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 interface TankRow {
     tankSize: FormControl<number>;
@@ -38,7 +39,6 @@ interface TankRow {
 interface TanksForm {
     boundTanks: FormArray<FormGroup<TankRow>>;
 }
-import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 @Component({
     selector: 'app-tanks-complex',

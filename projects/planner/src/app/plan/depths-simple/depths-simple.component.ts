@@ -18,13 +18,13 @@ import { DepthComponent } from '../depth/depth.component';
 import { SurfaceIntervalComponent } from '../surface-interval/surface-interval.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 interface SimpleDepthsForm {
     surfaceInterval: FormControl<string | null>;
     planDuration: FormControl<number>;
     depth: FormControl<number>;
 }
-import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 @Component({
     selector: 'app-depths-simple',

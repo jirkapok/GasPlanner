@@ -19,6 +19,7 @@ import { TankSizeComponent } from '../../controls/tank.size/tank.size.component'
 import { OxygenComponent } from '../../controls/oxygen/oxygen.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 interface TankForm {
     firstTankSize: FormControl<number>;
@@ -26,7 +27,6 @@ interface TankForm {
     workPressure?: FormControl<number>;
     o2: FormControl<number>;
 }
-import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 @Component({
     selector: 'app-tanks-simple',

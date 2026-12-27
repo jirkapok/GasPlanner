@@ -25,11 +25,11 @@ For CNS you can switch the limits in [Dive options](./plan_options.md#gases) (`C
 
 ## Certification limits
 
-If you select your diving certifications in [Settings](./settings.md), the calculated plan is checked against their limits and a warning is shown in the dive issues, when the plan exceeds them. The limits are only advisory: the plan is always calculated and never changed.
+If you define your certification limits in [Settings](./settings.md#certifications), each calculated plan is checked against them and a warning is shown in the dive issues, when the plan exceeds them. The limits are only advisory: the plan is always calculated and never changed. The warning is shown only for a successfully calculated dive.
 
-* One selected diving certification has to cover the whole dive: maximum depth, decompression stops, decompression time and all bottom gases. Bottom gases may also be allowed by a selected gas only certification (e.g. Enriched Air Nitrox).
-* Decompression gases may be allowed by any of the selected certifications.
-* If the plan isn't covered, the warning lists the limits of the closest certification the plan exceeds, followed by decompression gases not allowed by any selected certification.
-* Decompression time is the total time of mandatory decompression stops, excluding the safety stop and the ascent between the stops.
-* Only limits verified from the agency standards are checked. Limits without a verified value are not checked.
-* GUE decompression time limits are "unadjusted decompression" values from GUE DecoPlanner, so they don't compare 1:1 with your gradient factors.
+* `Max. depth`: The deepest point of the plan.
+* Decompression: A dive is a decompression dive, when it requires a mandatory stop during the ascent. With max. deco time `0` such dive isn't allowed.
+* `Max. deco time`: The duration of the whole ascent of a decompression dive, all mandatory stops including the ascent segments between them, but without the optional safety stop. It is 0 for a no decompression dive.
+* `Gas limit`: Every gas used in the plan (bottom and decompression gases) has to be allowed by the gas limit.
+* `Rebreather dives allowed`: Any rebreather dive (pSCR, mCCR or eCCR) is reported, when rebreather dives aren't allowed.
+* Each exceeded limit is listed on its own line of the warning.

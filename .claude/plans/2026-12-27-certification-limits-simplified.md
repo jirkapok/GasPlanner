@@ -273,22 +273,22 @@ Run: `npm run test-ci` → all pass; `npm run lint` → only the pre-existing ma
 
 ### Task 4: Help documents
 
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Modify: `doc/settings.md` (section "Certifications"), `doc/diveinfo.md` (section "Certification limits")
 
-- [ ] **Step 1: Rewrite both sections**
+- [x] **Step 1: Rewrite both sections**
 
 settings.md: the dropdown with "No limit" default, "Use certification" fills the fields only, the four fields (empty = not checked, deco 0 = no deco, gas limit values and what each allows, rebreather switch incl. pSCR), the hide switch (helium inputs, standard gases, circuit type dropdown, values in use stay visible), saved by **Use**, the disclaimer. diveinfo.md: the checks and the new deco time definition (whole ascent of a deco dive including ascent segments, without the safety stop), warning shown only for a calculated dive, link to settings.
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Re-read both sections against the design; no removed concept (agencies, multiple certifications, gas-only
 certifications, "Most permissive") is mentioned. Relative links `./settings.md` and `./diveinfo.md` keep their
 file names.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 `docs: #67 describe simplified certification limits`
 

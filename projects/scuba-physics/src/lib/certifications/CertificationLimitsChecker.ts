@@ -1,4 +1,3 @@
-import { Precision } from '../common/precision';
 import { CertificationLimits, CertificationViolation, GasFraction, ViolationKind } from './Certification';
 import { GasRules } from './GasRules';
 
@@ -17,11 +16,14 @@ export interface DiveFacts {
 }
 
 export class CertificationLimitsChecker {
+    /** m, only calculation noise, smaller than one foot, so limits entered in feet are also checked */
+    public static readonly depthTolerance = 0.1;
+
     /** Pure. Returns no violations for empty limits. */
     public static check(limits: CertificationLimits, facts: DiveFacts): CertificationViolation[] {
         const result: CertificationViolation[] = [];
 
-        if (limits.maxDepth !== undefined && Precision.round(facts.maxDepth) > limits.maxDepth) {
+        if (limits.maxDepth !== undefined && facts.maxDepth > limits.maxDepth + CertificationLimitsChecker.depthTolerance) {
             result.push({ kind: ViolationKind.maxDepth, limit: limits.maxDepth, actual: facts.maxDepth });
         }
 

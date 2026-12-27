@@ -296,7 +296,7 @@ file names.
 
 ### Task 5: Final branch review
 
-- [ ] Status
+- [x] Status
 
-- [ ] **Step 1:** Dispatch a fresh code-reviewer subagent on the most capable model over `git merge-base master HEAD..HEAD` restricted to the commits of this plan (from `b9668fd1`), passing this plan, its Review Focus and the design.
-- [ ] **Step 2:** Fix Critical and Important findings test-first, commit each fix, then stop for the user's review.
+- [x] **Step 1:** Dispatch a fresh code-reviewer subagent on the most capable model over `git merge-base master HEAD..HEAD` restricted to the commits of this plan (from `b9668fd1`), passing this plan, its Review Focus and the design.
+- [x] **Step 2:** Fix Critical and Important findings test-first, commit each fix, then stop for the user's review.

@@ -368,6 +368,22 @@ describe('App settings component', () => {
                 expect(appSettings.certificationLimits.maxDecoTime).toBe(0);
             });
 
+            it('use keeps unchanged limits not rounded', () => {
+                const stored = { maxDepth: 18.5, maxDecoTime: 24, ccrAllowed: true };
+                appSettings.certificationLimits = stored;
+                const reopened = reopen();
+                reopened.useButton.click();
+                expect(appSettings.certificationLimits).toEqual(stored);
+            });
+
+            it('changed limit field stores all limits from the form', () => {
+                appSettings.certificationLimits = { maxDepth: 18.5 };
+                const reopened = reopen();
+                reopened.setInputValue(reopened.maxDecoTimeInput, 10);
+                reopened.useButton.click();
+                expect(appSettings.certificationLimits).toEqual({ maxDepth: 19, maxDecoTime: 600, ccrAllowed: true });
+            });
+
             it('reset to default clears limits and certification', () => {
                 appSettings.certificationLimits = tec40;
                 const reopened = reopen();
@@ -398,6 +414,14 @@ describe('App settings component', () => {
                     expect(appSettings.certificationLimits.maxDepth).toBe(30);
                     expect(page.maxDepthInput.value).toBe('98');
                 });
+
+                it('use in feet keeps unchanged limits', inject([UnitConversion], (units: UnitConversion) => {
+                    appSettings.certificationLimits = { maxDepth: 30 };
+                    units.imperialUnits = true;
+                    const reopened = reopen();
+                    reopened.useButton.click();
+                    expect(appSettings.certificationLimits).toEqual({ maxDepth: 30 });
+                }));
 
                 it('validates max depth in feet', () => {
                     page.imperialRadio.click();

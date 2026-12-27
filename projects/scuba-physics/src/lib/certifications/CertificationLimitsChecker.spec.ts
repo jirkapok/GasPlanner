@@ -1,6 +1,7 @@
 import { CertificationLimitsChecker, DiveFacts } from './CertificationLimitsChecker';
 import { CertificationLimits, GasLimit, ViolationKind } from './Certification';
 import { air, ean50, trimix2135 } from './CertificationFixtures.testing';
+import { ImperialUnits } from '../physics/units';
 
 describe('CertificationLimitsChecker', () => {
     const facts = (overrides: Partial<DiveFacts> = {}): DiveFacts => ({
@@ -14,8 +15,20 @@ describe('CertificationLimitsChecker', () => {
     });
 
     describe('max depth', () => {
-        it('rounded depth within limit', () => {
-            expect(check({ maxDepth: 30 }, facts({ maxDepth: 30.4 }))).toEqual([]);
+        it('depth within rounding tolerance passes', () => {
+            expect(check({ maxDepth: 30 }, facts({ maxDepth: 30.05 }))).toEqual([]);
+        });
+
+        it('one foot deeper than limit in feet is reported', () => {
+            const units = new ImperialUnits();
+            const limit = units.toMeters(99);
+            const planned = units.toMeters(100);
+            expect(check({ maxDepth: limit }, facts({ maxDepth: planned })).map(v => v.kind)).toEqual([ViolationKind.maxDepth]);
+        });
+
+        it('same depth in feet passes', () => {
+            const depth = new ImperialUnits().toMeters(99);
+            expect(check({ maxDepth: depth }, facts({ maxDepth: depth }))).toEqual([]);
         });
 
         it('deeper than limit', () => {

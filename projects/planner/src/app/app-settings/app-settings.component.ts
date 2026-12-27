@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
-    NonNullableFormBuilder, FormGroup, FormControl, ReactiveFormsModule
+    AbstractControl, NonNullableFormBuilder, FormGroup, FormControl, ReactiveFormsModule
 } from '@angular/forms';
 import { Location } from '@angular/common';
 import { faFlag } from '@fortawesome/free-regular-svg-icons';
@@ -127,6 +127,12 @@ export class AppSettingsComponent implements OnInit {
         return Precision.round(this.appSettings.stageTankReserve);
     }
 
+    /** The form shows rounded values, so stored limits are replaced only when the user changed them */
+    private get limitControls(): AbstractControl[] {
+        const controls = this.settingsForm.controls;
+        return [controls.certMaxDepth, controls.certMaxDecoTime, controls.certGasLimit, controls.certCcrAllowed];
+    }
+
     private get limitsForm(): CertificationLimitsForm {
         const values = this.settingsForm.getRawValue();
         return {
@@ -174,6 +180,7 @@ export class AppSettingsComponent implements OnInit {
 
     public selectGasLimit(limit?: GasLimit): void {
         this.settingsForm.patchValue({ certGasLimit: limit ?? null });
+        this.settingsForm.controls.certGasLimit.markAsDirty();
     }
 
     /**
@@ -194,8 +201,11 @@ export class AppSettingsComponent implements OnInit {
         this.appSettings.primaryTankReserve = Number(newValues.primaryTankReserve);
         this.appSettings.stageTankReserve = Number(newValues.stageTankReserve);
         this.appSettings.hideBeyondCertifications = Boolean(newValues.hideBeyondCertifications);
-        // form values are still in the old units
-        this.appSettings.certificationLimits = this.certifications.fromForm(this.limitsForm);
+        if (this.limitControls.some(c => c.dirty)) {
+            // form values are still in the old units
+            this.appSettings.certificationLimits = this.certifications.fromForm(this.limitsForm);
+            this.limitControls.forEach(c => c.markAsPristine());
+        }
         // apply imperial last, to be able to apply in current units
         this.units.imperialUnits = Boolean(newValues.imperialUnits);
 
@@ -244,6 +254,7 @@ export class AppSettingsComponent implements OnInit {
             certGasLimit: values.gasLimit,
             certCcrAllowed: values.ccrAllowed
         });
+        this.limitControls.forEach(c => c.markAsDirty());
     }
 
     private loadState(): void {

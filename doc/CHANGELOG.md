@@ -1,3 +1,10 @@
+# [0.31.0](https://github.com/jirkapok/GasPlanner/compare/v0.30.0...v0.31.0) (2026-12-27)
+
+
+### Features
+
+* [#67](https://github.com/jirkapok/GasPlanner/issues/67) configurable certification limits ([#149](https://github.com/jirkapok/GasPlanner/issues/149)) ([58c1996](https://github.com/jirkapok/GasPlanner/commit/58c19963f6aca49327ad526e7ff8690e9c499441))
+
 # [0.30.0](https://github.com/jirkapok/GasPlanner/compare/v0.29.0...v0.30.0) (2026-12-27)
 
 

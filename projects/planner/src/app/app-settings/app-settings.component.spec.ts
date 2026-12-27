@@ -96,8 +96,10 @@ export class AppSettingsPage {
 
     /** the opened menu is moved to an overlay outside of the component */
     public certificationItems(): HTMLElement[] {
-        this.byId<HTMLButtonElement>('certificationMenu').click();
-        this.fixture.detectChanges();
+        if (!document.querySelector('[id^="certItem"]')) {
+            this.byId<HTMLButtonElement>('certificationMenu').click();
+            this.fixture.detectChanges();
+        }
         return Array.from(document.querySelectorAll<HTMLElement>('[id^="certItem"]'));
     }
 
@@ -304,7 +306,48 @@ describe('App settings component', () => {
             });
 
             it('shows no limit certification by default', () => {
-                expect(page.certificationName.value).toBe('gasLimit.noLimit');
+                expect(page.certificationName.value).toBe('');
+                expect(page.certificationName.placeholder).toBe('gasLimit.noLimit');
+                expect(page.certificationName.readOnly).toBe(false);
+            });
+
+            describe('Search', () => {
+                const shownNames = (): (string | undefined)[] => Array.from(document.querySelectorAll<HTMLElement>('[id^="certItem"]'))
+                    .map(i => i.textContent?.trim());
+
+                it('typing opens the menu with matching certifications only', () => {
+                    page.setInputValue(page.certificationName, 'tec 40');
+                    expect(shownNames()).toEqual(['PADI Tec 40']);
+                });
+
+                it('no matching certification shows no entries', () => {
+                    page.setInputValue(page.certificationName, 'xyz');
+                    expect(shownNames()).toEqual([]);
+                });
+
+                it('selected certification is shown in the search box and applied', () => {
+                    page.setInputValue(page.certificationName, 'tec 40');
+                    document.querySelector<HTMLElement>('[id^="certItem"]')?.click();
+                    page.detectChanges();
+                    page.useCertification.click();
+                    page.detectChanges();
+
+                    expect(page.certificationName.value).toBe('PADI Tec 40');
+                    expect(page.maxDepthInput.value).toBe('40');
+                });
+
+                it('typed text without selection can not be applied', () => {
+                    page.setInputValue(page.certificationName, 'tec');
+                    expect(page.useCertification.disabled).toBe(true);
+                });
+
+                it('selecting no limit clears the search box', () => {
+                    page.selectCertification('PADI Tec 40');
+                    page.setInputValue(page.certificationName, '');
+                    page.selectCertification('gasLimit.noLimit');
+                    expect(page.certificationName.value).toBe('');
+                    expect(page.useCertification.disabled).toBe(false);
+                });
             });
 
             it('lists no limit first, then all catalog certifications', () => {
@@ -432,7 +475,7 @@ describe('App settings component', () => {
                 reopened.resetToDefault.click();
                 reopened.detectChanges();
 
-                expect(reopened.certificationName.value).toBe('gasLimit.noLimit');
+                expect(reopened.certificationName.value).toBe('');
                 expect(reopened.maxDepthInput.value).toBe('');
                 expect(reopened.maxDecoTimeInput.value).toBe('');
                 expect(reopened.gasLimitInput.value).toBe('gasLimit.noLimit');

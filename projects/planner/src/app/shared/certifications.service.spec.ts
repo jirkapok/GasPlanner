@@ -18,6 +18,31 @@ describe('CertificationsService', () => {
         expect(sut.certifications).toBe(CertificationCatalog.all);
     });
 
+    describe('Search', () => {
+        const names = (text: string): string[] => sut.search(text).map(c => c.name);
+
+        it('empty text finds all certifications', () => {
+            expect(sut.search('  ')).toEqual(CertificationCatalog.all);
+        });
+
+        it('is case insensitive', () => {
+            expect(names('tec 40')).toEqual(['PADI Tec 40']);
+        });
+
+        it('finds text anywhere in the name', () => {
+            expect(names('open water')).toContain('PADI Open Water');
+            expect(names('open water')).toContain('PADI Advanced Open Water');
+        });
+
+        it('all words have to match in any order', () => {
+            expect(names('40 padi')).toEqual(['PADI Tec 40']);
+        });
+
+        it('finds nothing for unknown text', () => {
+            expect(sut.search('xyz')).toEqual([]);
+        });
+    });
+
     it('offers gas limits in enum order', () => {
         expect(sut.gasLimits).toEqual([
             GasLimit.airOnly, GasLimit.nitroxMax40, GasLimit.nitroxMax100, GasLimit.normoxicTrimix, GasLimit.hypoxicTrimix

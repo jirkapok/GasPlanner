@@ -102,19 +102,22 @@
                     <div class="mb-4 col col-12">
                         <label for="certificationName" class="form-label" mdbLabel>{{ 'settings.certificationLabel' | translate }}:</label>
                         <div class="d-flex">
-                            <div class="input-group dropdown form-outline" mdbDropdown>
-                                <input id="certificationName" class="form-control" type="text" readonly
-                                       [value]="selectedCertification ? selectedCertification.name : (noLimitName | translate)" />
+                            <div class="input-group dropdown form-outline" mdbDropdown #certificationDropdown>
+                                <input id="certificationName" class="form-control" type="text" autocomplete="off" #certificationText
+                                       [value]="certificationSearch" [placeholder]="noLimitName | translate"
+                                       (input)="searchCertification(certificationText.value); certificationDropdown.show()" />
                                 <button class="btn btn-default dropdown-toggle dropdown-toggle-split" aria-expanded="false" id="certificationMenu"
                                         type="button" data-mdb-toggle="dropdown" mdbDropdownToggle></button>
                                 <ul class="dropdown-menu dropdown-menu-end overflow-auto certification-menu" mdbDropdownMenu>
-                                    <li id="certItemNone" (click)="selectCertification()"><a class="dropdown-item">{{ noLimitName | translate }}</a></li>
-                                    @for (certification of certifications.certifications; track certification.name) {
+                                    @if (certificationSearch.trim() === '') {
+                                        <li id="certItemNone" (click)="selectCertification()"><a class="dropdown-item">{{ noLimitName | translate }}</a></li>
+                                    }
+                                    @for (certification of foundCertifications; track certification.name) {
                                         <li [id]="'certItem' + $index" (click)="selectCertification(certification)"><a class="dropdown-item">{{ certification.name }}</a></li>
                                     }
                                 </ul>
                             </div>
-                            <button id="useCertification" type="button" class="btn btn-secondary ms-2 text-nowrap"
+                            <button id="useCertification" type="button" class="btn btn-secondary ms-2 text-nowrap" [disabled]="!canUseCertification"
                                     (click)="useCertification()">{{ 'settings.useCertification' | translate }}</button>
                         </div>
                     </div>

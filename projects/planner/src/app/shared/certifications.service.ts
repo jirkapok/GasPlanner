@@ -68,6 +68,15 @@ export class CertificationsService {
         return current === CircuitType.oc ? [] : [CircuitType.oc, current];
     }
 
+    /** Case insensitive, every word of the text has to be part of the certification name. Empty text finds all. */
+    public search(text: string): Certification[] {
+        const words = text.toLowerCase().split(/\s+/).filter(w => w.length > 0);
+        return this.certifications.filter(c => {
+            const name = c.name.toLowerCase();
+            return words.every(w => name.includes(w));
+        });
+    }
+
     public toForm(limits: CertificationLimits): CertificationLimitsForm {
         return {
             maxDepth: limits.maxDepth === undefined ? null : Precision.round(this.units.fromMeters(limits.maxDepth)),

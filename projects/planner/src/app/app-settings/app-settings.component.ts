@@ -43,6 +43,8 @@ export class AppSettingsComponent implements OnInit {
     public readonly diverIcon = faUserCog;
     /** undefined means no limit */
     public selectedCertification?: Certification;
+    /** Text of the certification search box */
+    public certificationSearch = '';
 
     public settingsForm!: FormGroup<{
         imperialUnits: FormControl<boolean>;
@@ -101,6 +103,15 @@ export class AppSettingsComponent implements OnInit {
 
     public get certMaxDecoTimeInvalid(): boolean {
         return InputControls.isControlInvalid(this.settingsForm.controls.certMaxDecoTime);
+    }
+
+    public get foundCertifications(): Certification[] {
+        return this.certifications.search(this.certificationSearch);
+    }
+
+    /** Typed text has to be confirmed by selecting a certification, empty text means no limit */
+    public get canUseCertification(): boolean {
+        return this.selectedCertification !== undefined || this.certificationSearch.trim() === '';
     }
 
     public get noLimitName(): string {
@@ -169,8 +180,14 @@ export class AppSettingsComponent implements OnInit {
         return TextConstants.gasLimitName(limit);
     }
 
+    public searchCertification(text: string): void {
+        this.certificationSearch = text;
+        this.selectedCertification = undefined;
+    }
+
     public selectCertification(certification?: Certification): void {
         this.selectedCertification = certification;
+        this.certificationSearch = certification?.name ?? '';
     }
 
     /** Only fills the form, limits are stored by the use button */
@@ -232,7 +249,7 @@ export class AppSettingsComponent implements OnInit {
             missingAirBreak: false,
             hideBeyondCertifications: true
         });
-        this.selectedCertification = undefined;
+        this.selectCertification();
         this.patchLimits({});
     }
 

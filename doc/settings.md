@@ -26,7 +26,7 @@ Every switch is associated with one type of issue. Here you can disable issues w
 
 Here you define the limits of your diving certification. Each calculated dive is checked against them and dive results show a warning, when the plan exceeds any of them. See [Dive info](./diveinfo.md#certification-limits) for the warnings.
 
-* `Certification`: Select your certification from the list (PADI, SSI, SDI/TDI and GUE) and press `Use certification` to fill its limits into the fields below. This only fills the fields, you can still adjust them. The first option `No limit` (default) clears all fields, so nothing is checked.
+* `Certification`: Type any part of the certification name to search (case insensitive, all typed words have to match, e.g. `tec 40`), the list shows only the matching certifications. Select your certification from the list (PADI, SSI, SDI/TDI and GUE) and press `Use certification` to fill its limits into the fields below. This only fills the fields, you can still adjust them. The first option `No limit` (default) clears all fields, so nothing is checked.
 * `Max. depth`: Maximum depth of the dive. Empty field means not checked.
 * `Max. deco time` [minutes]: Maximum duration of the ascent of a decompression dive. Empty field means not checked, `0` means no decompression stops are allowed.
 * `Gas limit`: Which breathing gases you can use:

@@ -212,12 +212,10 @@ describe('DiveResults', () => {
             expect(sut.hasDepthsCertificationViolations).toBe(true);
         });
 
-        it('violations and facts are removed when the calculation fails', () => {
-            sut.updateDiveFacts({ maxDepth: 20, isDeco: false, decoTime: 0, gases: [], isRebreather: false });
+        it('violations are removed when the calculation fails', () => {
             sut.updateCertificationViolations([{ kind: ViolationKind.ccr }]);
             sut.endFailed();
             expect(sut.hasCertificationViolations).toBe(false);
-            expect(sut.diveFacts).toBeUndefined();
         });
     });
 });

@@ -168,7 +168,6 @@ export class PlannerService extends Streamed {
         // computed on the main thread, needs the profile already stored by the profile calculation
         const facts = DiveFactsFactory.fromProfile(diveResult.profile, dive.depths.segments.length,
             diveInfoResult.ceilings, dive.optionsService.getOptions(), dive.optionsService.isRebreather);
-        diveResult.updateDiveFacts(facts);
         diveResult.updateCertificationViolations(this.certificationLimits.check(facts));
         diveResult.updateDiveInfo(
             diveInfoResult.noDeco,

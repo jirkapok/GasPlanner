@@ -633,8 +633,7 @@ describe('PlannerService', () => {
                         offgasingStartDepth: 0,
                         ceilings: [],
                         tissues: new Float64Array(0),
-                        tissueOverPressures: [],
-                        diveFacts: { maxDepth: 0, isDeco: false, decoTime: 0, bottomGases: [], decoGases: [] }
+                        tissueOverPressures: []
                     }));
 
                 expect( () => planner.calculate(1)).not.toThrow();
@@ -715,13 +714,12 @@ describe('PlannerService', () => {
     describe('Dive facts', () => {
         beforeEach(calculateDefaultDive);
 
-        it('are calculated for certification checks', () => {
-            const facts = dive.diveFacts;
-            expect(facts).toBeDefined();
-            expect(facts?.maxDepth).toBe(30);
-            expect(facts?.gases).toEqual([{ fO2: StandardGases.air.fO2, fHe: 0 }]);
-            expect(facts?.isRebreather).toBe(false);
-        });
+        it('certification check uses max depth of calculated profile', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { maxDepth: 20 };
+                planner.calculate(1);
+                expect(dive.certificationViolations).toEqual([{ kind: ViolationKind.maxDepth, limit: 20, actual: 30 }]);
+            }));
 
         it('are not calculated by the dive info worker', () => {
             const diveInfoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
@@ -730,18 +728,16 @@ describe('PlannerService', () => {
             expect(lastResult.value).not.toHaveProperty('diveFacts');
         });
 
-        it('deco dive has deco time', () => {
-            depthsService.plannedDepth = 40;
-            depthsService.planDuration = 30;
-            planner.calculate(1);
-            expect(dive.diveFacts?.isDeco).toBe(true);
-            expect(dive.diveFacts?.decoTime).toBeGreaterThan(0);
-        });
-
-        it('are removed when the calculation fails', () => {
-            dive.endFailed();
-            expect(dive.diveFacts).toBeUndefined();
-        });
+        it('certification check uses deco time of deco dive', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { maxDecoTime: 1 };
+                depthsService.plannedDepth = 40;
+                depthsService.planDuration = 30;
+                planner.calculate(1);
+                const violation = dive.certificationViolations[0];
+                expect(violation.kind).toBe(ViolationKind.maxDecoTime);
+                expect(violation.actual).toBeGreaterThan(1);
+            }));
     });
 
     describe('Certification check', () => {

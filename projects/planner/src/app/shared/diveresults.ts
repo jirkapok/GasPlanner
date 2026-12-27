@@ -3,7 +3,7 @@ import {
     TissueOverPressures, LoadedTissues,
     OtuCalculator, ProfileTissues, CnsExposure,
     CnsCalculator, CnsDailyCalculator, ConsumedGas, ConsumptionByGas,
-    Event, Segment, DiveFacts,
+    Event, Segment,
     CertificationViolation, ViolationKind
 } from 'scuba-physics';
 import _ from 'lodash';
@@ -133,7 +133,6 @@ export class DiveResults {
     private consumptionCalculation = new CalculationState();
     private diveInfoCalculation = new CalculationState();
     private readonly _calculationFailed = signal(false);
-    private readonly _diveFacts = signal<DiveFacts | undefined>(undefined);
     private readonly _certificationViolations = signal<CertificationViolation[]>([]);
 
     public get wayPoints(): WayPoint[] {
@@ -232,11 +231,6 @@ export class DiveResults {
     /** All events calculated by the algorithm, not filtered by the ignored issues. Used by the dive computer. */
     public get algorithmEvents(): Event[] {
         return this._diveInfoState().algorithmEvents;
-    }
-
-    /** Undefined until dive info is calculated */
-    public get diveFacts(): DiveFacts | undefined {
-        return this._diveFacts();
     }
 
     public get certificationViolations(): CertificationViolation[] {
@@ -466,10 +460,6 @@ export class DiveResults {
     }
 
     /** Call before updateDiveInfo, which marks the dive info as calculated */
-    public updateDiveFacts(facts: DiveFacts): void {
-        this._diveFacts.set(facts);
-    }
-
     public updateCertificationViolations(violations: CertificationViolation[]): void {
         this._certificationViolations.set(violations);
     }
@@ -521,7 +511,6 @@ export class DiveResults {
     }
 
     private emptyCertificationState(): void {
-        this._diveFacts.set(undefined);
         this._certificationViolations.set([]);
     }
 }

@@ -151,9 +151,9 @@
     "otuToxicity": "Toxicita OTU", "cnsToxicity": "Toxicita CNS", "consumedTab": "Spotřeba", "rebreatherTanks": "Rebreather", "bailoutTanks": "Bailout", "bailoutRuntime": "bailout", "supply": "Zásobní", "issuesTab": "Problémy", "inLiters": "V litrech"
   },
   "diveOptions": {
-    "allUsable": "Celý objem využitelný", "halfUsable": "Polovina objemu využitelná", "thirdUsable": "Třetina objemu využitelná", "cardTitle": "Možnosti",
+    "cardTitle": "Možnosti",
     "extendedTrimix": "Rozšířený (Trimix)", "environmentTab": "Prostředí", "conservatismTab": "Konzervatismus", "gasesTab": "Plyny",
-    "maxNarcoticDepth": "Maximální narkotická hloubka", "oxygenIsNarcotic": "Kyslík je narkotický", "cnsLimits": "Limity CNS:", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Revidované 2025 (Hoyt a kol.)", "airBreaksTab": "Vzduchové přestávky",
+    "maxNarcoticDepth": "Maximální narkotická hloubka", "oxygenIsNarcotic": "Kyslík je narkotický", "cnsLimits": "Limity CNS:", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Revidované 2025 (Hoyt a kol.)", "reserveStrategyLabel": "Strategie rezervy", "allUsable": "Celý objem využitelný", "halfUsable": "Polovina objemu využitelná", "thirdUsable": "Třetina objemu využitelná", "airBreaksTab": "Vzduchové přestávky",
     "generateAirBreaks": "Generovat vzduchové přestávky", "maxOxygenStopDuration": "Maximální doba kyslíkové zastávky", "backGasDuration": "Doba na dnové směsi",
     "stopsTab": "Zastávky", "solveProblem": "Řešit problém", "gasSwitch": "Přepnutí plynu", "lastStopDepth": "Hloubka poslední zastávky",
     "decoStopDistance": "Vzdálenost mezi dekompresními zastávkami", "roundDecoStops": "Zaokrouhlit dekompresní zastávky na minuty", "speedsTab": "Rychlosti",

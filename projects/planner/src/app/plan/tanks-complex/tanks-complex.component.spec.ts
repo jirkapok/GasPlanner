@@ -391,6 +391,15 @@ describe('Tanks Complex component', () => {
                 expect(o2Cell().classList).toContain('col-6');
             }));
 
+        it('O2 below 21 % stays valid when He inputs are hidden', inject([ApplicationSettingsService, DiveSchedules],
+            (appSettings: ApplicationSettingsService, schedules: DiveSchedules) => {
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+                fixture.detectChanges();
+                complexPage.o2Input(0).value = '19';
+                complexPage.o2Input(0).dispatchEvent(new Event('input'));
+                expect(schedules.selectedTanks.firstTank.o2).toBe(19);
+            }));
+
         it('He inputs stay visible when a tank already has helium', inject([ApplicationSettingsService, DiveSchedules],
             (appSettings: ApplicationSettingsService, schedules: DiveSchedules) => {
                 schedules.selectedTanks.firstTank.he = 35;

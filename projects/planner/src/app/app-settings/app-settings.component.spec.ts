@@ -372,6 +372,21 @@ describe('App settings component', () => {
                 expect(page.maxDepthInput.classList).not.toContain('is-invalid');
             });
 
+            it('negative max depth is invalid', () => {
+                page.setInputValue(page.maxDepthInput, -1);
+                expect(page.maxDepthInput.classList).toContain('is-invalid');
+            });
+
+            it('max depth at range maximum is valid', () => {
+                page.setInputValue(page.maxDepthInput, 350);
+                expect(page.maxDepthInput.classList).not.toContain('is-invalid');
+            });
+
+            it('positive deco time is valid', () => {
+                page.setInputValue(page.maxDecoTimeInput, 15);
+                expect(page.maxDecoTimeInput.classList).not.toContain('is-invalid');
+            });
+
             it('negative deco time is invalid', () => {
                 page.setInputValue(page.maxDecoTimeInput, -1);
                 expect(page.maxDecoTimeInput.classList).toContain('is-invalid');
@@ -439,6 +454,13 @@ describe('App settings component', () => {
                     reopened.useButton.click();
                     expect(appSettings.certificationLimits).toEqual({ maxDepth: 30 });
                 }));
+
+                it('max depth above feet range is invalid', () => {
+                    page.imperialRadio.click();
+                    page.useButton.click();
+                    page.setInputValue(page.maxDepthInput, 1200);
+                    expect(page.maxDepthInput.classList).toContain('is-invalid');
+                });
 
                 it('validates max depth in feet', () => {
                     page.imperialRadio.click();

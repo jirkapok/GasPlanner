@@ -18,7 +18,7 @@ For faster customization or to be able reset options to default values, you can 
 
 * `Reserve strategy`: Rule used to calculate the reserve of each tank (and of each gas in consumption grouped by gas) of this dive. The reserve is never lower than the minimum primary or stage tank reserve from [Settings](./settings.md).
   * `All usable` (default): Reserve is the [rock bottom](./consumed.md), the gas needed for emergency ascent. All gas above it is available for the dive.
-  * `Half usable`: Reserve is the rock bottom, because the planned profile already contains the way back. Additionally the turn pressure and turn time are shown in dive results (single tank only).
+  * `Half usable`: Reserve is the rock bottom, because the planned profile already contains the way back. Additionally the turn pressure (single tank only) and turn time (plan with two segments, where the second does not end at the surface) are shown in dive results.
   * `Thirds usable`: Reserve is the rock bottom plus one third of the gas above it, e.g. for cave or overhead diving. Turn pressure and turn time are shown as for `Half usable`.
 
 > How this switches affect gas, see also [Gas properties](./gas_properties.md).

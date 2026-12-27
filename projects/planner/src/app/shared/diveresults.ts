@@ -74,7 +74,8 @@ interface ConsumptionState {
     emergencyAscent: WayPoint[];
     turnPressure: number;
     turnTime: number;
-    needsReturn: boolean;
+    needsTurnPressure: boolean;
+    needsTurnTime: boolean;
     notEnoughGas: boolean;
     consumedGases: ConsumedGas[];
 }
@@ -112,7 +113,8 @@ const emptyConsumption = (): ConsumptionState => ({
     emergencyAscent: [],
     turnPressure: 0,
     turnTime: 0,
-    needsReturn: false,
+    needsTurnPressure: false,
+    needsTurnTime: false,
     notEnoughGas: false,
     consumedGases: []
 });
@@ -255,8 +257,12 @@ export class DiveResults {
         return this._consumptionState().turnTime;
     }
 
-    public get needsReturn(): boolean {
-        return this._consumptionState().needsReturn;
+    public get needsTurnPressure(): boolean {
+        return this._consumptionState().needsTurnPressure;
+    }
+
+    public get needsTurnTime(): boolean {
+        return this._consumptionState().needsTurnTime;
     }
 
     public get notEnoughGas(): boolean {
@@ -437,10 +443,11 @@ export class DiveResults {
         emergencyAscentStart: number,
         turnPressure: number,
         turnTime: number,
-        needsReturn: boolean,
+        needsTurnPressure: boolean,
         notEnoughGas: boolean,
         emergencyAscent: WayPoint[],
-        consumedGases: ConsumedGas[] = []): void {
+        consumedGases: ConsumedGas[] = [],
+        needsTurnTime = false): void {
         this._consumptionState.set({
             maxTime,
             timeToSurface,
@@ -448,7 +455,8 @@ export class DiveResults {
             emergencyAscent,
             turnPressure,
             turnTime,
-            needsReturn,
+            needsTurnPressure,
+            needsTurnTime,
             notEnoughGas,
             consumedGases
         });

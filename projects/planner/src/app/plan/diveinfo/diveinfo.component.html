@@ -135,7 +135,7 @@
                   </td>
                 </tr>
               }
-              @if (dive.needsReturn) {
+              @if (dive.needsTurnTime) {
                 <tr>
                   <td>{{ 'diveInfo.turnTime' | translate }} [min]:</td>
                   <td class="table-active">
@@ -145,7 +145,7 @@
                   </td>
                 </tr>
               }
-              @if (dive.needsReturn) {
+              @if (dive.needsTurnPressure) {
                 <tr>
                   <td>{{ 'diveInfo.turnPressure' | translate }} [{{units.pressure}}]:</td>
                   <td class="table-active">

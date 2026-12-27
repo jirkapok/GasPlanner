@@ -202,7 +202,9 @@ export class PlannerService extends Streamed {
         const diveResult = dive.diveResult;
         const turnPressure = tanks.calculateTurnPressure();
         // this needs to be moved to each gas or do we have other option?
-        const needsReturn = dive.optionsService.needsReturn && tanks.singleTank;
+        const needsReturn = dive.optionsService.needsReturn;
+        const needsTurnPressure = needsReturn && tanks.singleTank;
+        const needsTurnTime = needsReturn && dive.depths.turnTimeApplicable;
         const turnTime = Precision.floor(dive.depths.planDuration / 2);
         const emergencyAscentSegments = DtoSerialization.toSegments(result.emergencyAscent, tanks.tankData);
         const ascentStart = dive.depths.startAscentTime;
@@ -215,10 +217,11 @@ export class PlannerService extends Streamed {
             ascentStart,
             turnPressure,
             turnTime,
-            needsReturn,
+            needsTurnPressure,
             !tanks.enoughGas,
             emergencyAscent,
-            consumedGases
+            consumedGases,
+            needsTurnTime
         );
 
         this.fireFinishedEvents(dive);

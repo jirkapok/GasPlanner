@@ -81,6 +81,12 @@ export class DepthsService extends Streamed {
         return this.trackedPlan.startAscentIndex;
     }
 
+    /** Turn time is the half of the plan duration only for plan going down and staying there (two segments not ending at surface) */
+    public get turnTimeApplicable(): boolean {
+        const segments = this.segments;
+        return segments.length === 2 && segments[1].endDepth > 0;
+    }
+
     public get minimumSegments(): boolean {
         return this.trackedPlan.minimumSegments;
     }

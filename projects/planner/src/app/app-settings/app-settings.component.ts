@@ -11,7 +11,7 @@ import { SubViewStorage } from '../shared/subViewStorage';
 import { ApplicationSettingsService } from '../shared/ApplicationSettings';
 import { InputControls } from '../shared/inputcontrols';
 import { ValidatorGroups } from '../shared/ValidatorGroups';
-import { Precision } from 'scuba-physics';
+import { Certification, CertificationLimits, GasLimit, Precision } from 'scuba-physics';
 import { ReloadDispatcher } from '../shared/reloadDispatcher';
 import { ViewState } from '../shared/views.model';
 import { KnownViews } from '../shared/viewStates';
@@ -20,6 +20,9 @@ import { MdbCheckboxModule } from 'mdb-angular-ui-kit/checkbox';
 import { MdbFormsModule } from 'mdb-angular-ui-kit/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageDropdownComponent } from '../language-dropdown/language-dropdown.component';
+import { MdbDropdownModule } from 'mdb-angular-ui-kit/dropdown';
+import { CertificationLimitsForm, CertificationsService } from '../shared/certifications.service';
+import { TextConstants } from '../shared/TextConstants';
 
 @Component({
     selector: 'app-app-settings',
@@ -31,12 +34,15 @@ import { LanguageDropdownComponent } from '../language-dropdown/language-dropdow
         MdbCheckboxModule,
         MdbFormsModule,
         TranslatePipe,
-        LanguageDropdownComponent
+        LanguageDropdownComponent,
+        MdbDropdownModule
     ]
 })
 export class AppSettingsComponent implements OnInit {
     public readonly flagIcon = faFlag;
     public readonly diverIcon = faUserCog;
+    /** undefined means no limit */
+    public selectedCertification?: Certification;
 
     public settingsForm!: FormGroup<{
         imperialUnits: FormControl<boolean>;
@@ -48,6 +54,10 @@ export class AppSettingsComponent implements OnInit {
         noDecoIgnored: FormControl<boolean>;
         missingAirBreak: FormControl<boolean>;
         hideBeyondCertifications: FormControl<boolean>;
+        certMaxDepth: FormControl<number | null>;
+        certMaxDecoTime: FormControl<number | null>;
+        certGasLimit: FormControl<GasLimit | null>;
+        certCcrAllowed: FormControl<boolean>;
     }>;
 
     constructor(
@@ -60,6 +70,7 @@ export class AppSettingsComponent implements OnInit {
         private formBuilder: NonNullableFormBuilder,
         private cd: ChangeDetectorRef,
         private validators: ValidatorGroups,
+        public certifications: CertificationsService,
         public location: Location) {
         this.loadState();
         this.saveState();
@@ -84,6 +95,22 @@ export class AppSettingsComponent implements OnInit {
         return InputControls.isControlInvalid(control);
     }
 
+    public get certMaxDepthInvalid(): boolean {
+        return InputControls.isControlInvalid(this.settingsForm.controls.certMaxDepth);
+    }
+
+    public get certMaxDecoTimeInvalid(): boolean {
+        return InputControls.isControlInvalid(this.settingsForm.controls.certMaxDecoTime);
+    }
+
+    public get noLimitName(): string {
+        return TextConstants.gasLimitName();
+    }
+
+    public get selectedGasLimitName(): string {
+        return this.gasLimitName(this.settingsForm.controls.certGasLimit.value ?? undefined);
+    }
+
     public get densityStep(): number {
         return Math.pow(0.1, this.ranges.densityRounding);
     }
@@ -100,9 +127,20 @@ export class AppSettingsComponent implements OnInit {
         return Precision.round(this.appSettings.stageTankReserve);
     }
 
+    private get limitsForm(): CertificationLimitsForm {
+        const values = this.settingsForm.getRawValue();
+        return {
+            maxDepth: values.certMaxDepth,
+            maxDecoTime: values.certMaxDecoTime,
+            gasLimit: values.certGasLimit,
+            ccrAllowed: values.certCcrAllowed
+        };
+    }
+
     public ngOnInit(): void {
         // we can't use view state here, because wouldn't be able to see the current state
         // see also use method
+        const limits = this.certifications.toForm(this.appSettings.certificationLimits);
 
         this.settingsForm = this.formBuilder.group({
             imperialUnits: [this.units.imperialUnits, this.validators.required],
@@ -113,8 +151,29 @@ export class AppSettingsComponent implements OnInit {
             icdIgnored: [this.appSettings.icdIgnored, this.validators.required],
             noDecoIgnored: [this.appSettings.noDecoIgnored, this.validators.required],
             missingAirBreak: [this.appSettings.missingAirBreakIgnored, this.validators.required],
-            hideBeyondCertifications: [this.appSettings.hideBeyondCertifications, this.validators.required]
+            hideBeyondCertifications: [this.appSettings.hideBeyondCertifications, this.validators.required],
+            certMaxDepth: this.formBuilder.control<number | null>(limits.maxDepth, this.validators.certificationDepth),
+            certMaxDecoTime: this.formBuilder.control<number | null>(limits.maxDecoTime, this.validators.certificationDecoTime),
+            certGasLimit: this.formBuilder.control<GasLimit | null>(limits.gasLimit),
+            certCcrAllowed: [limits.ccrAllowed]
         });
+    }
+
+    public gasLimitName(limit?: GasLimit): string {
+        return TextConstants.gasLimitName(limit);
+    }
+
+    public selectCertification(certification?: Certification): void {
+        this.selectedCertification = certification;
+    }
+
+    /** Only fills the form, limits are stored by the use button */
+    public useCertification(): void {
+        this.patchLimits(this.selectedCertification?.limits ?? {});
+    }
+
+    public selectGasLimit(limit?: GasLimit): void {
+        this.settingsForm.patchValue({ certGasLimit: limit ?? null });
     }
 
     /**
@@ -135,6 +194,8 @@ export class AppSettingsComponent implements OnInit {
         this.appSettings.primaryTankReserve = Number(newValues.primaryTankReserve);
         this.appSettings.stageTankReserve = Number(newValues.stageTankReserve);
         this.appSettings.hideBeyondCertifications = Boolean(newValues.hideBeyondCertifications);
+        // form values are still in the old units
+        this.appSettings.certificationLimits = this.certifications.fromForm(this.limitsForm);
         // apply imperial last, to be able to apply in current units
         this.units.imperialUnits = Boolean(newValues.imperialUnits);
 
@@ -161,6 +222,8 @@ export class AppSettingsComponent implements OnInit {
             missingAirBreak: false,
             hideBeyondCertifications: true
         });
+        this.selectedCertification = undefined;
+        this.patchLimits({});
     }
 
     private reLoad(): void {
@@ -169,6 +232,17 @@ export class AppSettingsComponent implements OnInit {
             maxDensity: this.maxDensity,
             primaryTankReserve: this.primaryTankReserve,
             stageTankReserve: this.stageTankReserve,
+            certMaxDepth: this.certifications.toForm(this.appSettings.certificationLimits).maxDepth
+        });
+    }
+
+    private patchLimits(limits: CertificationLimits): void {
+        const values = this.certifications.toForm(limits);
+        this.settingsForm.patchValue({
+            certMaxDepth: values.maxDepth,
+            certMaxDecoTime: values.maxDecoTime,
+            certGasLimit: values.gasLimit,
+            certCcrAllowed: values.ccrAllowed
         });
     }
 

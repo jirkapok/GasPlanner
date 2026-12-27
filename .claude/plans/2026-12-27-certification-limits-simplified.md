@@ -218,7 +218,7 @@ Run: `npm run test-ci` → all pass. `npm run lint` → only the 9 pre-existing 
 
 ### Task 3: Settings certifications card
 
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Modify: `projects/planner/src/app/app-settings/app-settings.component.{ts,html,spec.ts}`
@@ -234,11 +234,11 @@ Run: `npm run test-ci` → all pass. `npm run lint` → only the 9 pre-existing 
   - `RangeConstants.decoTime: [number, number] = [0, 1440]`, `decoTimeLabel`.
   - `ValidatorGroups.optionalRangeFor(range: [number, number]): ValidatorFn[]` (min/max without required), getters `certificationDepth` (`ranges.depth`) and `certificationDecoTime` (`ranges.decoTime`).
 
-- [ ] **Step 1: Write the failing service tests**
+- [x] **Step 1: Write the failing service tests**
 
 `certifications.service.spec.ts`: `toForm({})` → `{ maxDepth: null, maxDecoTime: null, gasLimit: null, ccrAllowed: true }`; `toForm({ maxDepth: 30, maxDecoTime: 900, gasLimit: nitroxMax40, ccrAllowed: false })` metric → `{ 30, 15, nitroxMax40, false }`; imperial maxDepth 30 m → 98 ft; `fromForm` of the metric example → the original limits; `fromForm({ null, null, null, true })` → `{ ccrAllowed: true }`; imperial `fromForm` maxDepth 98 ft → ≈ 29.87 m (`toBeCloseTo(29.87, 2)`).
 
-- [ ] **Step 2: Write the failing component tests**
+- [x] **Step 2: Write the failing component tests**
 
 `app-settings.component.spec.ts`:
 - the certification dropdown `#certificationName` shows "No limit" initially; its menu lists "No limit" first, then the 31 catalog names.
@@ -250,22 +250,22 @@ Run: `npm run test-ci` → all pass. `npm run lint` → only the 9 pre-existing 
 - imperial: stored `maxDepth: 30` shows 98; after switching units and Use, the field shows the converted value (Review Focus 1).
 - reset to default clears the four limit fields and resets the dropdown to "No limit".
 
-- [ ] **Step 3: Run them to verify they fail**
+- [x] **Step 3: Run them to verify they fail**
 
 Run: `ng test planner --no-watch --include='**/{app-settings.component,certifications.service}.spec.ts'` → FAIL.
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 - Form controls `certMaxDepth`, `certMaxDecoTime`, `certGasLimit`, `certCcrAllowed` initialized from `certifications.toForm(appSettings.certificationLimits)`; `use()` writes `appSettings.certificationLimits = certifications.fromForm(...)`; `reLoad()` re-patches `certMaxDepth`; `resetToDefault()` patches `toForm({})` and clears the dropdown selection.
 - Component field `selectedCertification?: Certification` (undefined = No limit), thin handlers `selectCertification(cert?)`, `useCertification()`, `selectGasLimit(limit?)`.
 - Template, top to bottom: hint, the certification dropdown (`#certificationName`, salinity-style input-group with readonly input + split toggle + menu) with the `#useCertification` button (`btn btn-secondary`) in the same input group, the max depth input [units.length], the max deco time input [min], the gas limit dropdown `#certGasLimit` (same style, "No limit" first, then `gasLimits`), the `#certCcrAllowed` form switch, the hide switch, the disclaimer. Each input with `[class.is-invalid]` and a `text-danger` message below using `validation.needsNumber` + range label. Layout in `col-12` rows like the limits card.
 - Translations (all seven locales, English fallback): `settings.certificationsHint` "Select your certification and press Use certification, or enter your own limits. Empty fields are not checked, deco time 0 means no decompression stops.", `settings.certificationLabel` "Certification", `settings.useCertification` "Use certification", `settings.certMaxDepthLabel` "Max. depth", `settings.certMaxDecoTimeLabel` "Max. deco time", `settings.certGasLimitLabel` "Gas limit", `settings.certCcrAllowedLabel` "Rebreather dives allowed".
 
-- [ ] **Step 5: Run tests and lint**
+- [x] **Step 5: Run tests and lint**
 
 Run: `npm run test-ci` → all pass; `npm run lint` → only the pre-existing master errors.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 `feat: #67 certification preset dropdown and editable limits in settings`
 

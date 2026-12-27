@@ -68,9 +68,15 @@
     "stageTankReserveLabel": "Minimální rezerva stage lahve", "ignoredIssuesCardTitle": "Ignorované problémy (varování/chyby)",
     "icdLabel": "Izobarická kontradifúze (ICD)", "densityExceededLabel": "Překročena maximální hustota plynu",
     "noDecoReachedLabel": "Dosažen bezdekompresní limit", "missingAirBreakLabel": "Chybějící vzduchová přestávka", "resetToDefault": "Obnovit výchozí nastavení",
-    "certificationsCardTitle": "Certifications", "certificationsHint": "Select all your certifications. Calculated plans are checked against them.",
-    "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
-    "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked."
+    "certificationsCardTitle": "Certifications", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked.",
+    "certificationsHint": "Select your certification and press Use certification, or enter your own limits. Empty fields are not checked, deco time 0 means no decompression stops.",
+    "certificationLabel": "Certification",
+    "useCertification": "Use certification",
+    "certMaxDepthLabel": "Max. depth",
+    "certMaxDecoTimeLabel": "Max. deco time",
+    "certGasLimitLabel": "Gas limit",
+    "certCcrAllowedLabel": "Rebreather dives allowed"
   },
   "altitudeCalc": { "cardTitle": "Kalkulačka nadmořské výšky", "pressureLabel": "Atmosférický tlak", "actualDepthLabel": "Skutečná hloubka", "theoreticalDepthLabel": "Teoretická hloubka na úrovni moře" },
   "gasBlender": {

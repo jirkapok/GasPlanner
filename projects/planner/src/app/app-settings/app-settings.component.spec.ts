@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { ComponentFixture, inject, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
 import { InputControls } from '../shared/inputcontrols';
 import { OptionsService } from '../shared/options.service';
@@ -24,6 +25,7 @@ import { CertificationsService } from '../shared/certifications.service';
 import { PlannerService } from '../shared/planner.service';
 import { WorkersFactoryCommon } from '../shared/serial.workers.factory';
 import { DelayedScheduleService } from '../shared/delayedSchedule.service';
+import { CertificationCatalog, GasLimit } from 'scuba-physics';
 
 export class AppSettingsPage {
     constructor(private fixture: ComponentFixture<AppSettingsComponent>) { }
@@ -62,10 +64,59 @@ export class AppSettingsPage {
         return this.fixture.debugElement.query(By.css('#hideBeyondCertifications')).nativeElement as HTMLInputElement;
     }
 
+    public get certificationName(): HTMLInputElement {
+        return this.byId<HTMLInputElement>('certificationName');
+    }
+
+    public get useCertification(): HTMLButtonElement {
+        return this.byId<HTMLButtonElement>('useCertification');
+    }
+
+    public get maxDepthInput(): HTMLInputElement {
+        return this.byId<HTMLInputElement>('certMaxDepth');
+    }
+
+    public get maxDecoTimeInput(): HTMLInputElement {
+        return this.byId<HTMLInputElement>('certMaxDecoTime');
+    }
+
+    public get gasLimitInput(): HTMLInputElement {
+        return this.byId<HTMLInputElement>('certGasLimit');
+    }
+
+    public get ccrAllowedSwitch(): HTMLInputElement {
+        return this.byId<HTMLInputElement>('certCcrAllowed');
+    }
+
     public setInputValue(input: HTMLInputElement, value: number | string): void {
         input.value = String(value);
         input.dispatchEvent(new Event('input'));
         this.fixture.detectChanges();
+    }
+
+    /** the opened menu is moved to an overlay outside of the component */
+    public certificationItems(): HTMLElement[] {
+        this.byId<HTMLButtonElement>('certificationMenu').click();
+        this.fixture.detectChanges();
+        return Array.from(document.querySelectorAll<HTMLElement>('[id^="certItem"]'));
+    }
+
+    public selectCertification(name: string): void {
+        const item = this.certificationItems().find(i => i.textContent?.trim() === name);
+        item?.click();
+        this.fixture.detectChanges();
+    }
+
+    public detectChanges(): void {
+        this.fixture.detectChanges();
+    }
+
+    public messageOf(input: HTMLInputElement): string {
+        return input.nextElementSibling?.textContent ?? '';
+    }
+
+    private byId<T extends HTMLElement>(id: string): T {
+        return this.fixture.debugElement.query(By.css('#' + id)).nativeElement as T;
     }
 }
 
@@ -91,7 +142,7 @@ describe('App settings component', () => {
                 PreferencesStore, Preferences,
                 ViewSwitchService, CertificationsService,
                 PlannerService, WorkersFactoryCommon,
-                DelayedScheduleService
+                DelayedScheduleService, provideNoopAnimations()
             ]
         }).compileComponents();
     });
@@ -226,6 +277,136 @@ describe('App settings component', () => {
                 reopened.useButton.click();
                 expect(appSettings.hideBeyondCertifications).toBe(true);
             }));
+
+        describe('Limits', () => {
+            const tec40 = { maxDepth: 40, maxDecoTime: 900, gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false };
+            let appSettings: ApplicationSettingsService;
+
+            beforeEach(() => {
+                appSettings = TestBed.inject(ApplicationSettingsService);
+            });
+
+            it('shows no limit certification by default', () => {
+                expect(page.certificationName.value).toBe('gasLimit.noLimit');
+            });
+
+            it('lists no limit first, then all catalog certifications', () => {
+                const names = page.certificationItems().map(i => i.textContent?.trim());
+                const expected = ['gasLimit.noLimit', ...CertificationCatalog.all.map(c => c.name)];
+                expect(names).toEqual(expected);
+            });
+
+            it('selected certification changes only the dropdown', () => {
+                page.selectCertification('PADI Tec 40');
+                expect(page.certificationName.value).toBe('PADI Tec 40');
+                expect(page.maxDepthInput.value).toBe('');
+                expect(appSettings.certificationLimits).toEqual({});
+            });
+
+            it('use certification fills the limits fields only', () => {
+                page.selectCertification('PADI Tec 40');
+                page.useCertification.click();
+                fixture.detectChanges();
+
+                expect(page.maxDepthInput.value).toBe('40');
+                expect(page.maxDecoTimeInput.value).toBe('15');
+                expect(page.gasLimitInput.value).toBe('gasLimit.normoxicTrimix');
+                expect(page.ccrAllowedSwitch.checked).toBe(false);
+                expect(appSettings.certificationLimits).toEqual({});
+            });
+
+            it('use button stores the certification limits', () => {
+                page.selectCertification('PADI Tec 40');
+                page.useCertification.click();
+                page.useButton.click();
+                expect(appSettings.certificationLimits).toEqual(tec40);
+            });
+
+            it('no limit certification clears the limits', () => {
+                appSettings.certificationLimits = tec40;
+                const reopened = reopen();
+                reopened.selectCertification('gasLimit.noLimit');
+                reopened.useCertification.click();
+                reopened.useButton.click();
+
+                expect(reopened.maxDepthInput.value).toBe('');
+                expect(reopened.ccrAllowedSwitch.checked).toBe(true);
+                expect(appSettings.certificationLimits).toEqual({ ccrAllowed: true });
+            });
+
+            it('loads the stored limits', () => {
+                appSettings.certificationLimits = tec40;
+                const reopened = reopen();
+                expect(reopened.maxDepthInput.value).toBe('40');
+                expect(reopened.maxDecoTimeInput.value).toBe('15');
+                expect(reopened.gasLimitInput.value).toBe('gasLimit.normoxicTrimix');
+                expect(reopened.ccrAllowedSwitch.checked).toBe(false);
+            });
+
+            it('max depth out of range is invalid', () => {
+                page.setInputValue(page.maxDepthInput, 400);
+                expect(page.maxDepthInput.classList).toContain('is-invalid');
+                expect(page.messageOf(page.maxDepthInput)).toContain('validation.needsNumber');
+            });
+
+            it('empty max depth is valid', () => {
+                page.setInputValue(page.maxDepthInput, 400);
+                page.setInputValue(page.maxDepthInput, '');
+                expect(page.maxDepthInput.classList).not.toContain('is-invalid');
+            });
+
+            it('negative deco time is invalid', () => {
+                page.setInputValue(page.maxDecoTimeInput, -1);
+                expect(page.maxDecoTimeInput.classList).toContain('is-invalid');
+                expect(page.messageOf(page.maxDecoTimeInput)).toContain('validation.needsNumber');
+            });
+
+            it('zero deco time is valid and stored', () => {
+                page.setInputValue(page.maxDecoTimeInput, 0);
+                page.useButton.click();
+                expect(page.maxDecoTimeInput.classList).not.toContain('is-invalid');
+                expect(appSettings.certificationLimits.maxDecoTime).toBe(0);
+            });
+
+            it('reset to default clears limits and certification', () => {
+                appSettings.certificationLimits = tec40;
+                const reopened = reopen();
+                reopened.selectCertification('PADI Tec 40');
+                reopened.resetToDefault.click();
+                reopened.detectChanges();
+
+                expect(reopened.certificationName.value).toBe('gasLimit.noLimit');
+                expect(reopened.maxDepthInput.value).toBe('');
+                expect(reopened.maxDecoTimeInput.value).toBe('');
+                expect(reopened.gasLimitInput.value).toBe('gasLimit.noLimit');
+                expect(reopened.ccrAllowedSwitch.checked).toBe(true);
+            });
+
+            describe('Imperial units', () => {
+                it('shows stored max depth in feet', inject([UnitConversion], (units: UnitConversion) => {
+                    appSettings.certificationLimits = { maxDepth: 30 };
+                    units.imperialUnits = true;
+                    expect(reopen().maxDepthInput.value).toBe('98');
+                }));
+
+                it('switching units converts the max depth', () => {
+                    page.setInputValue(page.maxDepthInput, 30);
+                    page.imperialRadio.click();
+                    page.useButton.click();
+                    fixture.detectChanges();
+
+                    expect(appSettings.certificationLimits.maxDepth).toBe(30);
+                    expect(page.maxDepthInput.value).toBe('98');
+                });
+
+                it('validates max depth in feet', () => {
+                    page.imperialRadio.click();
+                    page.useButton.click();
+                    page.setInputValue(page.maxDepthInput, 400);
+                    expect(page.maxDepthInput.classList).not.toContain('is-invalid');
+                });
+            });
+        });
 
         describe('Recalculation', () => {
             beforeEach(() => {

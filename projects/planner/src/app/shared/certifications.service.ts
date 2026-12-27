@@ -1,9 +1,20 @@
 import { computed, Injectable } from '@angular/core';
 import {
     Certification, CertificationCatalog, CertificationLimits, CircuitType,
-    GasLimit, GasNames, GasRules, StandardGases
+    GasLimit, GasNames, GasRules, Precision, StandardGases, Time
 } from 'scuba-physics';
 import { ApplicationSettingsService } from './ApplicationSettings';
+import { UnitConversion } from './UnitConversion';
+
+/** Certification limits as edited in the settings form, empty field means not checked */
+export interface CertificationLimitsForm {
+    /** in current length units */
+    maxDepth: number | null;
+    /** in minutes */
+    maxDecoTime: number | null;
+    gasLimit: GasLimit | null;
+    ccrAllowed: boolean;
+}
 
 /** UI side of certifications: catalog for the settings and hiding of plan features beyond the limits. */
 @Injectable()
@@ -20,7 +31,7 @@ export class CertificationsService {
     private readonly _allGases = computed(() => this.allowedGases(StandardGases.allNames()));
     private readonly _nitroxGases = computed(() => this.allowedGases(StandardGases.nitroxNames()));
 
-    constructor(private appSettings: ApplicationSettingsService) {
+    constructor(private appSettings: ApplicationSettingsService, private units: UnitConversion) {
     }
 
     private get limits(): CertificationLimits {
@@ -55,6 +66,30 @@ export class CertificationsService {
         }
 
         return current === CircuitType.oc ? [] : [CircuitType.oc, current];
+    }
+
+    public toForm(limits: CertificationLimits): CertificationLimitsForm {
+        return {
+            maxDepth: limits.maxDepth === undefined ? null : Precision.round(this.units.fromMeters(limits.maxDepth)),
+            maxDecoTime: limits.maxDecoTime === undefined ? null : Precision.round(Time.toMinutes(limits.maxDecoTime)),
+            gasLimit: limits.gasLimit ?? null,
+            ccrAllowed: limits.ccrAllowed !== false
+        };
+    }
+
+    public fromForm(values: CertificationLimitsForm): CertificationLimits {
+        const result: CertificationLimits = {};
+        if (values.maxDepth !== null) {
+            result.maxDepth = this.units.toMeters(values.maxDepth);
+        }
+        if (values.maxDecoTime !== null) {
+            result.maxDecoTime = Time.toSeconds(values.maxDecoTime);
+        }
+        if (values.gasLimit !== null) {
+            result.gasLimit = values.gasLimit;
+        }
+        result.ccrAllowed = values.ccrAllowed;
+        return result;
     }
 
     private allowedGases(names: string[]): string[] {

@@ -111,4 +111,36 @@ describe('CertificationsService', () => {
             expect(sut.circuitTypes(CircuitType.oc)).toEqual(all);
         });
     });
+
+    describe('Limits form', () => {
+        const limits = { maxDepth: 30, maxDecoTime: 900, gasLimit: GasLimit.nitroxMax40, ccrAllowed: false };
+        const form = { maxDepth: 30, maxDecoTime: 15, gasLimit: GasLimit.nitroxMax40, ccrAllowed: false };
+
+        it('empty limits are empty fields and allowed rebreather', () => {
+            expect(sut.toForm({})).toEqual({ maxDepth: null, maxDecoTime: null, gasLimit: null, ccrAllowed: true });
+        });
+
+        it('converts limits to metric form values', () => {
+            expect(sut.toForm(limits)).toEqual(form);
+        });
+
+        it('converts max depth to feet', () => {
+            TestBed.inject(UnitConversion).imperialUnits = true;
+            expect(sut.toForm(limits).maxDepth).toBe(98);
+        });
+
+        it('converts metric form values back to limits', () => {
+            expect(sut.fromForm(form)).toEqual(limits);
+        });
+
+        it('empty fields are not checked', () => {
+            expect(sut.fromForm({ maxDepth: null, maxDecoTime: null, gasLimit: null, ccrAllowed: true }))
+                .toEqual({ ccrAllowed: true });
+        });
+
+        it('converts max depth in feet to meters', () => {
+            TestBed.inject(UnitConversion).imperialUnits = true;
+            expect(sut.fromForm({ ...form, maxDepth: 98 }).maxDepth).toBeCloseTo(29.87, 2);
+        });
+    });
 });

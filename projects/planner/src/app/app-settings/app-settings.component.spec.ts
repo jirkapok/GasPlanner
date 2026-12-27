@@ -311,6 +311,20 @@ describe('App settings component', () => {
                 expect(page.certificationName.readOnly).toBe(false);
             });
 
+            it('shows certification placeholder without focus', () => {
+                const placeholder = getComputedStyle(page.certificationName, '::placeholder');
+                expect(placeholder.opacity).toBe('1');
+            });
+
+            it('certification search has the same border and background as other dropdowns', () => {
+                const styleOf = (input: HTMLInputElement) => {
+                    const style = getComputedStyle(input);
+                    return [style.borderTopWidth, style.borderTopStyle, style.borderTopColor,
+                        style.borderTopLeftRadius, style.backgroundColor, style.boxShadow];
+                };
+                expect(styleOf(page.certificationName)).toEqual(styleOf(page.gasLimitInput));
+            });
+
             describe('Search', () => {
                 const shownNames = (): (string | undefined)[] => Array.from(document.querySelectorAll<HTMLElement>('[id^="certItem"]'))
                     .map(i => i.textContent?.trim());

@@ -2,3 +2,7 @@
 .certification-menu {
     max-height: 50vh;
 }
+
+.form-outline .certification-search {
+    background-color: var(--mdb-form-control-disabled-bg);
+}

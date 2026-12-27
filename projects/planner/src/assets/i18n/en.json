@@ -413,7 +413,7 @@
     "cnsExceededPrefix": "Exceeded 80 % of maximum single exposure oxygen toxicity",
     "cnsExceededSuffix": "There is a high risk of CNS injury. Reduce amount of oxygen in your gases, dive duration or target depths.",
     "certExceeds": "Plan exceeds certification limits:",
-    "certMaxDepth": "Max. depth",
+    "certMaxDepth": "Max. qualified depth",
     "certPlanned": "planned",
     "certDecoNotAllowed": "Decompression stops are not allowed",
     "certMaxDecoTime": "Max. deco time",

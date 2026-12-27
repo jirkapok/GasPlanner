@@ -150,7 +150,7 @@
     "otuExceededPrefix": "80 % der maximalen Sauerstofftoxizitätseinheiten (OTU) für eine Einzelexposition wurden überschritten", "otuExceededSuffix": "Es besteht ein hohes Risiko einer Lungenschädigung. Verringere den Sauerstoffanteil in deinen Gasen, die Tauchzeit oder die Zieltiefen.",
     "cnsExceededPrefix": "80 % der maximalen Sauerstofftoxizität (CNS) für eine Einzelexposition wurden überschritten", "cnsExceededSuffix": "Es besteht ein hohes Risiko einer CNS-Schädigung (Zentralnervensystem). Verringere den Sauerstoffanteil in deinen Gasen, die Tauchzeit oder die Zieltiefen.",
     "certExceeds": "Plan exceeds certification limits:",
-    "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDepth": "Max. qualifizierte Tiefe", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
     "certMaxDecoTime": "Max. deco time",
     "certGasNotAllowed": "is not allowed by",
     "certCcr": "Rebreather dives are not allowed"

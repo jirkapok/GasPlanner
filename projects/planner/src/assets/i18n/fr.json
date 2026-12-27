@@ -150,7 +150,7 @@
     "otuExceededPrefix": "Dépassement de 80 % des unités de toxicité à l'oxygène pour une exposition unique maximale", "otuExceededSuffix": "Il existe un risque élevé de lésion pulmonaire. Réduisez la quantité d'oxygène dans vos gaz, la durée de plongée ou les profondeurs visées.",
     "cnsExceededPrefix": "Dépassement de 80 % de la toxicité à l'oxygène pour une exposition unique maximale", "cnsExceededSuffix": "Il existe un risque élevé de lésion du SNC. Réduisez la quantité d'oxygène dans vos gaz, la durée de plongée ou les profondeurs visées.",
     "certExceeds": "Plan exceeds certification limits:",
-    "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDepth": "Profondeur max. qualifiée", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
     "certMaxDecoTime": "Max. deco time",
     "certGasNotAllowed": "is not allowed by",
     "certCcr": "Rebreather dives are not allowed"

@@ -150,7 +150,7 @@
     "otuExceededPrefix": "Превышено 80 % от максимальных единиц токсичности кислорода при однократном воздействии", "otuExceededSuffix": "Существует высокий риск повреждения лёгких. Уменьшите содержание кислорода в газах, длительность погружения или целевые глубины.",
     "cnsExceededPrefix": "Превышено 80 % от максимальной токсичности кислорода при однократном воздействии", "cnsExceededSuffix": "Существует высокий риск поражения ЦНС. Уменьшите содержание кислорода в газах, длительность погружения или целевые глубины.",
     "certExceeds": "Plan exceeds certification limits:",
-    "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDepth": "Макс. квалификационная глубина", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
     "certMaxDecoTime": "Max. deco time",
     "certGasNotAllowed": "is not allowed by",
     "certCcr": "Rebreather dives are not allowed"

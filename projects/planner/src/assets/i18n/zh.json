@@ -150,7 +150,7 @@
     "otuExceededPrefix": "已超过单次暴露氧气毒性单位最大值的80%", "otuExceededSuffix": "存在肺部损伤的高风险。请减少气体中的氧气含量、缩短潜水时间或减小目标深度。",
     "cnsExceededPrefix": "已超过单次暴露氧气毒性最大值的80%", "cnsExceededSuffix": "存在中枢神经系统（CNS）损伤的高风险。请减少气体中的氧气含量、缩短潜水时间或减小目标深度。",
     "certExceeds": "Plan exceeds certification limits:",
-    "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDepth": "最大资质深度", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
     "certMaxDecoTime": "Max. deco time",
     "certGasNotAllowed": "is not allowed by",
     "certCcr": "Rebreather dives are not allowed"

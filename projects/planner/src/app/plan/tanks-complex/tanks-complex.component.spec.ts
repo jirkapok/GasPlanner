@@ -459,7 +459,7 @@ describe('Tanks Complex component', () => {
     });
     it('header shows certification warning for tanks', () => {
         const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
-        expect(header?.querySelector('app-certification-warning[area="tanks"]')).not.toBeNull();
+        expect(header?.querySelector('app-certification-warning[area="tanks"][spaceAfter]')).not.toBeNull();
     });
 });
 

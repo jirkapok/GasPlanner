@@ -215,7 +215,7 @@ describe('Depths Complex Component', () => {
     });
     it('header shows certification warning for depths', () => {
         const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
-        expect(header?.querySelector('app-certification-warning[area="depths"]')).not.toBeNull();
+        expect(header?.querySelector('app-certification-warning[area="depths"][spaceAfter]')).not.toBeNull();
     });
 });
 

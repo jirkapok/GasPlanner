@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { booleanAttribute, Component, Input } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faCreditCard } from '@fortawesome/free-solid-svg-icons';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -12,6 +12,8 @@ import { DiveSchedules } from '../shared/dive.schedules';
 })
 export class CertificationWarningComponent {
     @Input() public area: 'tanks' | 'depths' = 'tanks';
+    /** Same space as between header controls and the help button, when followed by another header control */
+    @Input({ transform: booleanAttribute }) public spaceAfter = false;
     public readonly icon = faCreditCard;
 
     constructor(private schedules: DiveSchedules) {

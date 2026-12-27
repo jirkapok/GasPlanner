@@ -13,8 +13,8 @@ describe('CertificationWarningComponent', () => {
         });
     });
 
-    const render = async (area: 'tanks' | 'depths') => {
-        const fixture = await renderOnPush(CertificationWarningComponent, { area });
+    const render = async (area: 'tanks' | 'depths', spaceAfter = false) => {
+        const fixture = await renderOnPush(CertificationWarningComponent, { area, spaceAfter });
         const icon = (): HTMLElement | null => (fixture.nativeElement as HTMLElement).querySelector('#certificationWarningIcon');
         return { fixture, icon };
     };
@@ -43,6 +43,22 @@ describe('CertificationWarningComponent', () => {
         await fixture.whenStable();
 
         expect(icon()?.getAttribute('title')).toBe('certificationWarning.depths');
+    });
+
+    it('no space after icon followed by help button', async () => {
+        const { fixture, icon } = await render('tanks');
+        violate(ViolationKind.gas);
+        await fixture.whenStable();
+
+        expect(icon()?.classList).not.toContain('me-2');
+    });
+
+    it('space after icon followed by dropdown', async () => {
+        const { fixture, icon } = await render('tanks', true);
+        violate(ViolationKind.gas);
+        await fixture.whenStable();
+
+        expect(icon()?.classList).toContain('me-2');
     });
 
     it('depths icon hidden for gas violation', async () => {

@@ -47,7 +47,8 @@ const entries: Certification[] = [
     cert('GUE Open Water (Rec 1)', { maxDepth: 21, maxDecoTime: noDeco, gasLimit: GasLimit.nitroxMax100 }),
     cert('GUE Advanced Open Water (Rec 2)', { maxDepth: 30, maxDecoTime: noDeco, gasLimit: GasLimit.normoxicTrimix }),
     cert('GUE Master Diver (Rec 3)', { maxDepth: 40, maxDecoTime: minutes(15), gasLimit: GasLimit.normoxicTrimix }),
-    cert('GUE Tech 1', { maxDepth: 51, maxDecoTime: minutes(30), gasLimit: GasLimit.hypoxicTrimix }),
+    cert('GUE Fundamentals', { maxDepth: 30, gasLimit: GasLimit.nitroxMax40 }),
+    cert('GUE Tech 1', { maxDepth: 51, maxDecoTime: minutes(30), gasLimit: GasLimit.normoxicTrimix }),
     cert('GUE Tech 2', { maxDepth: 75, maxDecoTime: minutes(90), gasLimit: GasLimit.hypoxicTrimix }),
     // NAUI
     cert('NAUI Open Water Scuba Diver', { maxDepth: 18, maxDecoTime: noDeco }),
@@ -93,11 +94,11 @@ const entries: Certification[] = [
     cert('UTD Recreational Diver 1', { maxDepth: 18, maxDecoTime: noDeco, gasLimit: GasLimit.nitroxMax40 }),
     cert('UTD Recreational Diver 2', { maxDepth: 30, gasLimit: GasLimit.nitroxMax40 }),
     cert('UTD Recreational Diver 3', { maxDepth: 39, gasLimit: GasLimit.normoxicTrimix }),
-    // UTD tech, bottom mixes down to Trimix 18/45 are normoxic
+    cert('UTD Essentials of Rec/Tec', { maxDepth: 30, gasLimit: GasLimit.nitroxMax40 }),
     cert('UTD Techreational Diver', { maxDepth: 39, maxDecoTime: minutes(30), gasLimit: GasLimit.normoxicTrimix }),
     cert('UTD Tech 1 Diver', { maxDepth: 48, maxDecoTime: minutes(30), gasLimit: GasLimit.normoxicTrimix }),
     cert('UTD Tech 2 Diver', { maxDepth: 60, maxDecoTime: minutes(60), gasLimit: GasLimit.normoxicTrimix }),
-    cert('UTD Tech 3 Diver', { maxDepth: 75, gasLimit: GasLimit.normoxicTrimix })
+    cert('UTD Tech 3 Diver', { maxDepth: 75, gasLimit: GasLimit.hypoxicTrimix }),
 ];
 
 export class CertificationCatalog {

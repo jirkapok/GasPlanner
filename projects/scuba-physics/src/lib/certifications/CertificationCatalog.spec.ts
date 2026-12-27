@@ -7,7 +7,7 @@ describe('CertificationCatalog', () => {
     const limitsOf = (name: string): CertificationLimits | undefined => all.find(c => c.name === name)?.limits;
 
     it('contains all diving certifications', () => {
-        expect(all.length).toBe(73);
+        expect(all.length).toBe(75);
     });
 
     it('names are unique and not empty', () => {
@@ -60,7 +60,10 @@ describe('CertificationCatalog', () => {
         ['UTD Techreational Diver', { maxDepth: 39, maxDecoTime: minutes(30), gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }],
         ['UTD Tech 1 Diver', { maxDepth: 48, maxDecoTime: minutes(30), gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }],
         ['UTD Tech 2 Diver', { maxDepth: 60, maxDecoTime: minutes(60), gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }],
-        ['UTD Tech 3 Diver', { maxDepth: 75, gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }]
+        ['UTD Tech 3 Diver', { maxDepth: 75, gasLimit: GasLimit.hypoxicTrimix, ccrAllowed: false }],
+        ['GUE Fundamentals', { maxDepth: 30, gasLimit: GasLimit.nitroxMax40, ccrAllowed: false }],
+        ['GUE Tech 1', { maxDepth: 51, maxDecoTime: minutes(30), gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }],
+        ['UTD Essentials of Rec/Tec', { maxDepth: 30, gasLimit: GasLimit.nitroxMax40, ccrAllowed: false }]
     ])('%s limits', (name: string, expected: CertificationLimits) => {
         expect(limitsOf(name)).toEqual(expected);
     });

@@ -96,15 +96,18 @@ deco time, gas limit, CCR allowed.
   generated segments, both the mandatory stops and the ascent segments between them and to the surface, minus
   the optional safety stop. The safety stop part is the existing rule: up to 3 minutes of the trailing stop at
   the last stop depth, when the safety stop option adds one for this dive (`DepthLevels.addSafetyStop`).
-- **Deco dive** (my call): the calculated ascent contains a mandatory stop, i.e. a flat generated stop that
-  is left after the safety stop part is removed. A no-deco dive has deco time 0, even though it also has
-  ascent segments, so `maxDecoTime: 0` warns only for real deco dives. The profile result on the main thread
-  doesn't contain ceilings, so `isDeco` can't use them any more.
-- **Where the check runs.** `PlannerService.continueCalculation`, when the profile ends on the surface. It
-  builds `DiveFacts` from the calculated segments, the count of user segments
-  (`dive.depths.segments.length`) and the dive options. It stores facts and result in `DiveResults`. The
-  `diveFacts` field is removed from `DiveInfoResultDto` and from `planning.tasks.ts`. The check result is
-  cleared when the calculation fails, as now.
+- **Deco dive** (my call): any ceiling below the surface (`Ceiling.isDecoDive`), as today. A no-deco dive has
+  deco time 0, even though it also has ascent segments, so `maxDecoTime: 0` warns only for real deco dives.
+  Flat generated stops can't decide it: gas switch stops are flat stops in no-deco dives too.
+- **Where the check runs** (my call, revised while planning). `PlannerService.finishDiveInfo`, on the main
+  thread, when the dive info result of a calculated profile arrives. It runs only after the profile ended on the
+  surface, so a failed calculation shows no certification warning. The ceilings needed for the deco dive
+  decision exist only from that point, the profile result doesn't carry them. `finishDiveInfo` builds
+  `DiveFacts` from the calculated profile already stored in `DiveResults.profile`, the ceilings of the dive info
+  result, the count of user segments (`dive.depths.segments.length`), the dive options and its circuit type. It
+  stores facts and check result in `DiveResults`. The `diveFacts` field is removed from `DiveInfoResultDto`
+  and from `planning.tasks.ts`, so no worker computes them. The check result is cleared when the calculation
+  fails, as now.
 - **Warning in Dive issues.** One alert, "Plan exceeds certification limits:", with one line per violation:
   - max depth: the limit and the planned depth, in the current units;
   - no deco allowed;

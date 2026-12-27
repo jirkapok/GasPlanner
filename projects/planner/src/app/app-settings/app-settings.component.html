@@ -104,7 +104,7 @@
                         <div class="d-flex">
                             <div class="input-group dropdown form-outline" mdbDropdown #certificationDropdown>
                                 <input id="certificationName" class="form-control" type="text" autocomplete="off" #certificationText
-                                       [value]="certificationSearch" [placeholder]="noLimitName | translate"
+                                       [value]="certificationSearch" [placeholder]="'settings.selectCertification' | translate"
                                        (input)="searchCertification(certificationText.value); certificationDropdown.show()" />
                                 <button class="btn btn-default dropdown-toggle dropdown-toggle-split" aria-expanded="false" id="certificationMenu"
                                         type="button" data-mdb-toggle="dropdown" mdbDropdownToggle></button>

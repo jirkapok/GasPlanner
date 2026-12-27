@@ -235,7 +235,8 @@
     "certMaxDepthLabel": "Max. depth",
     "certMaxDecoTimeLabel": "Max. deco time",
     "certGasLimitLabel": "Gas limit",
-    "certCcrAllowedLabel": "Rebreather dives allowed"
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "Select certification"
   },
   "altitudeCalc": {
     "cardTitle": "Altitude calculator",

@@ -307,7 +307,7 @@ describe('App settings component', () => {
 
             it('shows no limit certification by default', () => {
                 expect(page.certificationName.value).toBe('');
-                expect(page.certificationName.placeholder).toBe('gasLimit.noLimit');
+                expect(page.certificationName.placeholder).toBe('settings.selectCertification');
                 expect(page.certificationName.readOnly).toBe(false);
             });
 

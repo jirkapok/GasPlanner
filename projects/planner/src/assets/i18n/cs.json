@@ -75,7 +75,8 @@
     "certMaxDepthLabel": "Max. depth",
     "certMaxDecoTimeLabel": "Max. deco time",
     "certGasLimitLabel": "Gas limit",
-    "certCcrAllowedLabel": "Rebreather dives allowed"
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "Vyberte certifikaci"
   },
   "altitudeCalc": { "cardTitle": "Kalkulačka nadmořské výšky", "pressureLabel": "Atmosférický tlak", "actualDepthLabel": "Skutečná hloubka", "theoreticalDepthLabel": "Teoretická hloubka na úrovni moře" },
   "gasBlender": {

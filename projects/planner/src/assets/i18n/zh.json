@@ -75,7 +75,8 @@
     "certMaxDepthLabel": "Max. depth",
     "certMaxDecoTimeLabel": "Max. deco time",
     "certGasLimitLabel": "Gas limit",
-    "certCcrAllowedLabel": "Rebreather dives allowed"
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "选择认证"
   },
   "altitudeCalc": { "cardTitle": "海拔计算器", "pressureLabel": "大气压力", "actualDepthLabel": "实际深度", "theoreticalDepthLabel": "理论海平面深度" },
   "gasBlender": {

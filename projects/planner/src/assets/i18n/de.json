@@ -75,7 +75,8 @@
     "certMaxDepthLabel": "Max. depth",
     "certMaxDecoTimeLabel": "Max. deco time",
     "certGasLimitLabel": "Gas limit",
-    "certCcrAllowedLabel": "Rebreather dives allowed"
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "Zertifizierung auswählen"
   },
   "altitudeCalc": { "cardTitle": "Höhenrechner", "pressureLabel": "Atmosphärischer Druck", "actualDepthLabel": "Tatsächliche Tiefe", "theoreticalDepthLabel": "Theoretische Tiefe auf Meereshöhe" },
   "gasBlender": {

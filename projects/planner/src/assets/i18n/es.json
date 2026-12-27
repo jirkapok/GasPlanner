@@ -270,7 +270,7 @@
     "urlCopied": "La dirección URL de este plan de inmersión se copió al portapapeles."
   },
   "gasLimit": {
-    "noLimit": "No limit",
+    "noLimit": "Sin límite",
     "airOnly": "Air only",
     "nitroxMax40": "Nitrox up to 40 %",
     "nitroxMax100": "Nitrox up to 100 %",

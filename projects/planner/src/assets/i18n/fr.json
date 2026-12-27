@@ -270,7 +270,7 @@
     "urlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
   },
   "gasLimit": {
-    "noLimit": "No limit",
+    "noLimit": "Aucune limite",
     "airOnly": "Air only",
     "nitroxMax40": "Nitrox up to 40 %",
     "nitroxMax100": "Nitrox up to 100 %",

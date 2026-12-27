@@ -270,7 +270,7 @@
     "urlCopied": "Adresa URL tohoto plánu ponoru byla zkopírována do schránky."
   },
   "gasLimit": {
-    "noLimit": "No limit",
+    "noLimit": "Bez omezení",
     "airOnly": "Air only",
     "nitroxMax40": "Nitrox up to 40 %",
     "nitroxMax100": "Nitrox up to 100 %",

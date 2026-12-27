@@ -298,6 +298,11 @@ describe('App settings component', () => {
                 expect(dropdown?.nextElementSibling).toBe(button);
             });
 
+            it('empty max depth and deco time show no limit placeholder', () => {
+                expect(page.maxDepthInput.placeholder).toBe('gasLimit.noLimit');
+                expect(page.maxDecoTimeInput.placeholder).toBe('gasLimit.noLimit');
+            });
+
             it('shows no limit certification by default', () => {
                 expect(page.certificationName.value).toBe('gasLimit.noLimit');
             });

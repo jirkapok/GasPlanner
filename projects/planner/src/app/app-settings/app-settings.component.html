@@ -121,12 +121,14 @@
                     <div class="mb-4 col col-12">
                         <label for="certMaxDepth" class="form-label" mdbLabel>{{ 'settings.certMaxDepthLabel' | translate }} [{{units.length}}]:</label>
                         <input class="form-control" type="number" id="certMaxDepth" formControlName="certMaxDepth"
+                               [placeholder]="noLimitName | translate"
                                [min]="ranges.depth[0]" [max]="ranges.depth[1]" step="1" [class.is-invalid]="certMaxDepthInvalid" />
                         <div class="invalid-feedback position-absolute">{{ 'validation.needsNumber' | translate }} {{ranges.depthLabel}}</div>
                     </div>
                     <div class="mb-4 col col-12">
                         <label for="certMaxDecoTime" class="form-label" mdbLabel>{{ 'settings.certMaxDecoTimeLabel' | translate }} [min]:</label>
                         <input class="form-control" type="number" id="certMaxDecoTime" formControlName="certMaxDecoTime"
+                               [placeholder]="noLimitName | translate"
                                [min]="ranges.decoTime[0]" [max]="ranges.decoTime[1]" step="1" [class.is-invalid]="certMaxDecoTimeInvalid" />
                         <div class="invalid-feedback position-absolute">{{ 'validation.needsNumber' | translate }} {{ranges.decoTimeLabel}}</div>
                     </div>

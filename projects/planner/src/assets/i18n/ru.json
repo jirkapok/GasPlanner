@@ -270,7 +270,7 @@
     "urlCopied": "Ссылка на этот план погружения скопирована в буфер обмена."
   },
   "gasLimit": {
-    "noLimit": "No limit",
+    "noLimit": "Без ограничений",
     "airOnly": "Air only",
     "nitroxMax40": "Nitrox up to 40 %",
     "nitroxMax100": "Nitrox up to 100 %",

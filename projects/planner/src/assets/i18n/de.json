@@ -270,7 +270,7 @@
     "urlCopied": "Die URL-Adresse dieses Tauchplans wurde in die Zwischenablage kopiert."
   },
   "gasLimit": {
-    "noLimit": "No limit",
+    "noLimit": "Keine Begrenzung",
     "airOnly": "Air only",
     "nitroxMax40": "Nitrox up to 40 %",
     "nitroxMax100": "Nitrox up to 100 %",

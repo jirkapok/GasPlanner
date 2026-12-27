@@ -270,7 +270,7 @@
     "urlCopied": "此潜水计划的URL地址已复制到剪贴板。"
   },
   "gasLimit": {
-    "noLimit": "No limit",
+    "noLimit": "无限制",
     "airOnly": "Air only",
     "nitroxMax40": "Nitrox up to 40 %",
     "nitroxMax100": "Nitrox up to 100 %",

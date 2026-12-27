@@ -57,7 +57,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
         maxOxygenDuration: FormControl<number>;
         backGasDuration: FormControl<number>;
         decoStopDistance: FormControl<number>;
-        reserveStrategy: FormControl<ReserveStrategy>;
     }>;
 
     constructor(public units: UnitConversion,
@@ -174,8 +173,7 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
             maxDecoPO2: [Precision.round(this.options.diverOptions.maxDecoPpO2, 2), this.validators.ppO2],
             maxOxygenDuration: [Precision.round(this.airBreaks.oxygenDuration, 0), this.validators.duration100],
             backGasDuration: [Precision.round(this.airBreaks.bottomGasDuration, 0), this.validators.duration100],
-            decoStopDistance: [Precision.round(this.options.decoStopDistance, 0), this.validators.decoStopDistance],
-            reserveStrategy: [this.options.reserveStrategy, this.validators.required]
+            decoStopDistance: [Precision.round(this.options.decoStopDistance, 0), this.validators.decoStopDistance]
         });
 
         this.dispatcher.optionsReloaded$.pipe(takeUntil(this.unsubscribe$))
@@ -227,6 +225,11 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
     }
     public useSafetyOn(): void {
         this.options.useSafetyOn();
+        this.applyOptions();
+    }
+
+    public useReserveStrategy(strategy: ReserveStrategy): void {
+        this.options.reserveStrategy = strategy;
         this.applyOptions();
     }
 
@@ -282,7 +285,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
         this.options.ascentSpeed50percTo6m = Number(values.ascentSpeed50percTo6m);
         this.options.ascentSpeed50perc = Number(values.ascentSpeed50perc);
         this.options.decoStopDistance = Number(values.decoStopDistance);
-        this.options.reserveStrategy = Number(values.reserveStrategy);
 
         this.options.airBreakOxygenDuration = Number(values.maxOxygenDuration);
         this.options.airBreakBottomGasDuration = Number(values.backGasDuration);
@@ -313,8 +315,7 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
             maxDecoPO2: diver.maxDecoPpO2,
             maxOxygenDuration: Precision.round(this.airBreaks.oxygenDuration),
             backGasDuration: Precision.round(this.airBreaks.bottomGasDuration),
-            decoStopDistance: Precision.round(this.options.decoStopDistance, 0),
-            reserveStrategy: this.options.reserveStrategy
+            decoStopDistance: Precision.round(this.options.decoStopDistance, 0)
         });
     }
 }

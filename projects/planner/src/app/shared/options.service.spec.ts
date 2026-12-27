@@ -167,6 +167,14 @@ describe('Options Service', () => {
             expect(service.reserveStrategy).toEqual(ReserveStrategy.third);
         });
 
+        it('Uses translation key of the strategy', () => {
+            expect(service.reserveStrategyKey).toEqual('diveOptions.allUsable');
+            service.reserveStrategy = ReserveStrategy.half;
+            expect(service.reserveStrategyKey).toEqual('diveOptions.halfUsable');
+            service.reserveStrategy = ReserveStrategy.third;
+            expect(service.reserveStrategyKey).toEqual('diveOptions.thirdUsable');
+        });
+
         it('Needs return only when not all usable', () => {
             expect(service.needsReturn).toBe(false);
             service.reserveStrategy = ReserveStrategy.half;

@@ -136,6 +136,17 @@ export class OptionsService {
         return this.tracked.reserveStrategy;
     }
 
+    public get reserveStrategyKey(): string {
+        switch (this.tracked.reserveStrategy) {
+            case ReserveStrategy.half:
+                return 'diveOptions.halfUsable';
+            case ReserveStrategy.third:
+                return 'diveOptions.thirdUsable';
+            default:
+                return 'diveOptions.allUsable';
+        }
+    }
+
     /** Turn pressure and time are relevant only, if the diver needs to return */
     public get needsReturn(): boolean {
         return this.tracked.reserveStrategy !== ReserveStrategy.all;

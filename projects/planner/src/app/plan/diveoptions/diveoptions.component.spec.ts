@@ -137,44 +137,36 @@ describe('Dive options component', () => {
     });
 
     describe('Reserve strategy', () => {
-        const strategySelect = (): HTMLSelectElement =>
-            (fixture.nativeElement as HTMLElement).querySelector<HTMLSelectElement>('#reserveStrategy') as HTMLSelectElement;
+        const strategyInput = (): HTMLInputElement | null =>
+            (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('#reserveStrategy');
 
-        const select = (strategy: ReserveStrategy): void => {
-            const element = strategySelect();
-            element.value = element.options[strategy - 1].value;
-            element.dispatchEvent(new Event('change'));
+        it('Shows strategy in simple view', inject([ViewSwitchService], (viewSwitch: ViewSwitchService) => {
+            viewSwitch.isComplex = false;
             fixture.detectChanges();
-        };
+            expect(strategyInput()).not.toBeNull();
+        }));
 
-        it('Offers all usable, half and thirds in simple view', inject([ViewSwitchService],
-            (viewSwitch: ViewSwitchService) => {
-                viewSwitch.isComplex = false;
-                fixture.detectChanges();
-                expect(strategySelect().options.length).toBe(3);
-            }));
-
-        it('Offers the strategies in complex view', inject([ViewSwitchService], (viewSwitch: ViewSwitchService) => {
+        it('Shows strategy in complex view', inject([ViewSwitchService], (viewSwitch: ViewSwitchService) => {
             viewSwitch.isComplex = true;
             fixture.detectChanges();
-            expect(strategySelect().options.length).toBe(3);
+            expect(strategyInput()).not.toBeNull();
         }));
 
         it('Selected strategy is applied to selected dive options and fires recalculate trigger', () => {
             const dispatcherSpy = vi.spyOn(reloadDispatcher, 'sendOptionsChanged').mockImplementation(() => {});
 
-            select(ReserveStrategy.third);
+            component.useReserveStrategy(ReserveStrategy.third);
 
             expect(schedules.selectedOptions.getOptions().reserveStrategy).toEqual(ReserveStrategy.third);
             expect(dispatcherSpy).toHaveBeenCalledWith();
         });
 
-        it('Shows strategy of other selected dive', () => {
-            schedules.selectedOptions.reserveStrategy = ReserveStrategy.third;
-            reloadDispatcher.sendOptionsReloaded(schedules.selectedOptions);
+        it('Shows strategy of the selected dive', () => {
+            expect(strategyInput()?.value).toEqual('diveOptions.allUsable');
+            schedules.selectedOptions.reserveStrategy = ReserveStrategy.half;
             fixture.detectChanges();
 
-            expect(component.optionsForm.getRawValue().reserveStrategy).toEqual(ReserveStrategy.third);
+            expect(strategyInput()?.value).toEqual('diveOptions.halfUsable');
         });
     });
 

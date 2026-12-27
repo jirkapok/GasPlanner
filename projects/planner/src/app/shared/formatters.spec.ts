@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { DateFormats } from './formaters';
 
 describe('Date formatters', () => {
@@ -22,6 +23,33 @@ describe('Date formatters', () => {
         it('Shows also hours as one number for 3600 seconds', () => {
             const result = DateFormats.selectTimeFormat(3600);
             expect(result).toEqual('mm:ss');
+        });
+    });
+
+    describe('Duration', () => {
+        it('Formats minutes and seconds', () => {
+            const result = DateFormats.formatDuration(300, 300, 'en-US');
+            expect(result).toEqual('5:00');
+        });
+
+        it('Adds hours when the duration reaches one hour', () => {
+            const result = DateFormats.formatDuration(3600, 3600, 'en-US');
+            expect(result).toEqual('1:00:00');
+        });
+
+        it('Formats negative durations as positive values', () => {
+            const result = DateFormats.formatDuration(-300, 300, 'en-US');
+            expect(result).toEqual('5:00');
+        });
+
+        it('Returns an empty string for zero', () => {
+            const result = DateFormats.formatDuration(0, 3600, 'en-US');
+            expect(result).toEqual('');
+        });
+
+        it('Returns an empty string for missing durations', () => {
+            const result = DateFormats.formatDuration(undefined, 3600, 'en-US');
+            expect(result).toEqual('');
         });
     });
 

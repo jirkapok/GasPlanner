@@ -123,7 +123,8 @@ export class PlannerService extends Streamed {
             consumptionOptions: {
                 diver: DtoSerialization.fromDiver(dive.optionsService.getDiver()),
                 primaryTankReserve: this.appSettings.primaryTankReserve,
-                stageTankReserve: this.appSettings.stageTankReserve
+                stageTankReserve: this.appSettings.stageTankReserve,
+                reserveStrategy: dive.optionsService.reserveStrategy
             },
             tanks: infoRequest.tanks,
             previousTissues: previousTissues,
@@ -197,7 +198,8 @@ export class PlannerService extends Streamed {
 
         const tanks = dive.tanksService;
         // result of a plan with other tanks arrived after the tanks were changed, the following result will be applied
-        if (result.tanks.length !== tanks.tanks.length) {
+        // disabled tanks are not calculated, so they are not part of the result
+        if (result.tanks.length !== tanks.enabledTanks.length) {
             return;
         }
 
@@ -205,7 +207,9 @@ export class PlannerService extends Streamed {
         const diveResult = dive.diveResult;
         const turnPressure = tanks.calculateTurnPressure();
         // this needs to be moved to each gas or do we have other option?
-        const needsReturn = dive.depths.needsReturn && tanks.singleTank;
+        const needsReturn = dive.optionsService.needsReturn;
+        const needsTurnPressure = needsReturn && tanks.singleTank;
+        const needsTurnTime = needsReturn && dive.depths.turnTimeApplicable;
         const turnTime = Precision.floor(dive.depths.planDuration / 2);
         const emergencyAscentSegments = DtoSerialization.toSegments(result.emergencyAscent, tanks.tankData);
         const ascentStart = dive.depths.startAscentTime;
@@ -218,10 +222,11 @@ export class PlannerService extends Streamed {
             ascentStart,
             turnPressure,
             turnTime,
-            needsReturn,
+            needsTurnPressure,
             !tanks.enoughGas,
             emergencyAscent,
-            consumedGases
+            consumedGases,
+            needsTurnTime
         );
 
         this.fireFinishedEvents(dive);

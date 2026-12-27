@@ -1,6 +1,8 @@
 import { Salinity } from '../physics/pressure-converter';
-import { SafetyStop } from './Options';
+import { Options, SafetyStop } from './Options';
 import { OptionExtensions } from './Options.testing';
+import { CnsLimits } from '../calculators/cnsCalculator';
+import { ReserveStrategy } from '../consumption/reserveStrategy';
 
 describe('Options', () => {
     describe('LoadFrom', () => {
@@ -33,6 +35,47 @@ describe('Options', () => {
             const modified = OptionExtensions.createOptions(1,1,1,1,Salinity.fresh);
             modified.loadFrom(sut);
             expect(sut).toEqual(modified);
+        });
+
+        it('applies CNS limits', () => {
+            const source = new Options();
+            source.cnsLimits = CnsLimits.revised2025;
+            const target = new Options();
+            target.loadFrom(source);
+            expect(target.cnsLimits).toEqual(CnsLimits.revised2025);
+        });
+
+        it('keeps NOAA CNS limits when source has none', () => {
+            const source = new Options();
+            delete (source as Partial<Options>).cnsLimits;
+            const target = new Options();
+            target.loadFrom(source);
+            expect(target.cnsLimits).toEqual(CnsLimits.noaa);
+        });
+
+        it('uses NOAA CNS limits by default', () => {
+            expect(new Options().cnsLimits).toEqual(CnsLimits.noaa);
+        });
+
+        it('uses all usable reserve strategy by default', () => {
+            expect(new Options().reserveStrategy).toEqual(ReserveStrategy.all);
+        });
+
+        it('applies reserve strategy', () => {
+            const source = new Options();
+            source.reserveStrategy = ReserveStrategy.third;
+            const target = new Options();
+            target.loadFrom(source);
+            expect(target.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
+
+        it('unknown reserve strategy loads as all usable', () => {
+            const source = new Options();
+            source.reserveStrategy = 7 as ReserveStrategy;
+            const target = new Options();
+            target.reserveStrategy = ReserveStrategy.half;
+            target.loadFrom(source);
+            expect(target.reserveStrategy).toEqual(ReserveStrategy.all);
         });
     });
 });

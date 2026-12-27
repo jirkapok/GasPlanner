@@ -1,7 +1,7 @@
 import {
     Tank, Ceiling, EventType,
-    Salinity, SafetyStop, CircuitType,
-    TissueOverPressures, ComputerData, RunTimePoint,
+    Salinity, SafetyStop, CircuitType, CnsLimits,
+    TissueOverPressures, ComputerData, RunTimePoint, ReserveStrategy,
     DiveFacts
 } from 'scuba-physics';
 import { ViewState } from './views.model';
@@ -64,6 +64,8 @@ export interface ITankBound {
     /** in bars to avoid conversions */
     workingPressureBars: number;
     tank: Readonly<Tank>;
+    /** Included in the calculation */
+    enabled: boolean;
 }
 
 export interface PlanRequestDto {
@@ -188,6 +190,8 @@ export interface ConsumptionOptionsDto {
     diver: DiverDto;
     primaryTankReserve: number;
     stageTankReserve: number;
+    /** Optional for backwards compatibility, missing means all usable */
+    reserveStrategy?: ReserveStrategy;
 }
 
 export interface ConsumedDto {
@@ -225,6 +229,8 @@ export interface TankDto {
     workPressure: number;
     startPressure: number;
     gas: GasDto;
+    /** Missing value means enabled, to keep older stored data compatible */
+    enabled?: boolean;
 }
 
 export interface SegmentDto {
@@ -273,6 +279,10 @@ export interface OptionsDto {
     problemSolvingDuration: number;
     /** optional because of upgrade */
     airBreaks?: AirBreaksDto;
+    /** optional because of upgrade, missing means NOAA */
+    cnsLimits?: CnsLimits;
+    /** optional because of upgrade, missing means all usable */
+    reserveStrategy?: ReserveStrategy;
     /** optional because of upgrade, missing means open circuit */
     rebreather?: RebreatherDto;
 }

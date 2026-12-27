@@ -1,13 +1,13 @@
 import { MockInstance } from 'vitest';
 import {
     CalculatedProfile, CalculatedProfileStatistics,
-    Event, EventType, StandardGases, Time
+    Event, EventType, StandardGases, Time,
+    ReserveStrategy
 } from 'scuba-physics';
 import _ from 'lodash';
 import { PlannerService } from './planner.service';
 import { OptionExtensions } from './Options.testing';
 import { inject, TestBed } from '@angular/core/testing';
-import { WorkersFactoryCommon } from './serial.workers.factory';
 import { PlanningTasks } from '../workers/planning.tasks';
 import {
     ConsumptionRequestDto,
@@ -25,9 +25,9 @@ import { ViewStates } from './viewStates';
 import { DiveResults } from './diveresults';
 import { ReloadDispatcher } from './reloadDispatcher';
 import { DiveSchedules } from './dive.schedules';
-import { ViewSwitchService } from './viewSwitchService';
 import { ApplicationSettingsService } from './ApplicationSettings';
-import { provideTestTranslate } from '../../testing/translate-testing.helpers';
+import { plannerTestProviders } from '../../testing/plan.testing';
+import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
 
 describe('PlannerService', () => {
     let planner: PlannerService;
@@ -41,12 +41,7 @@ describe('PlannerService', () => {
         await TestBed.configureTestingModule({
             declarations: [],
             providers: [
-                provideTestTranslate(),
-                WorkersFactoryCommon,
-                PlannerService, UnitConversion,
-                DiveSchedules, ReloadDispatcher,
-                SettingsNormalizationService, ViewStates,
-                ViewSwitchService, ApplicationSettingsService
+                ...plannerTestProviders, SettingsNormalizationService, ViewStates
             ],
             imports: []
         }).compileComponents();
@@ -62,8 +57,9 @@ describe('PlannerService', () => {
         optionsService.useSafetyOn();
         depthsService.plannedDepth = 30;
         dispatcher = TestBed.inject(ReloadDispatcher);
-        planner.calculate(1);
     });
+
+    const calculateDefaultDive = (): void => withCachedPlanning(() => planner.calculate(1));
 
     describe('Still running', () => {
         afterEach(() => {
@@ -103,7 +99,17 @@ describe('PlannerService', () => {
         });
     });
 
+    it('Tissues history is kept as received from the worker without copying', () => {
+        const diveInfoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
+        planner.calculate(1);
+        const lastResult = diveInfoSpy.mock.results[diveInfoSpy.mock.results.length - 1];
+        const received = (lastResult.value as DiveInfoResultDto).tissues;
+        expect(dive.tissues).toBe(received);
+    });
+
     describe('Dive info calculated', () => {
+        beforeEach(calculateDefaultDive);
+
         it('No deco limit is calculated', () => {
             const noDecoLimit = dive.noDecoTime;
             expect(noDecoLimit).toEqual(13);
@@ -112,14 +118,6 @@ describe('PlannerService', () => {
         it('Tissues history is calculated for every second', () => {
             expect(DtoSerialization.tissuesHistorySamples(dive.tissues)).toEqual(dive.ceilings.length);
             expect(dive.tissues.length).toBeGreaterThan(0);
-        });
-
-        it('Tissues history is kept as received from the worker without copying', () => {
-            const diveInfoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
-            planner.calculate(1);
-            const lastResult = diveInfoSpy.mock.results[diveInfoSpy.mock.results.length - 1];
-            const received = (lastResult.value as DiveInfoResultDto).tissues;
-            expect(dive.tissues).toBe(received);
         });
 
         it('OTU limit is calculated', () => {
@@ -142,6 +140,27 @@ describe('PlannerService', () => {
             expect(highestDensity.gas).toEqual(StandardGases.air);
             expect(highestDensity.depth).toEqual(30);
             expect(highestDensity.density).toBeCloseTo(5.094, 3);
+        });
+    });
+
+    describe('CNS limits', () => {
+        // EAN32 at 30 m is ppO2 1.28 bar, where the revised limits are longer than NOAA limits
+        beforeEach(() => {
+            tanksService.tanks[0].o2 = 32;
+        });
+
+        it('Revised 2025 limits change the CNS and daily CNS', () => {
+            planner.calculate(1);
+            const noaaCns = dive.cns;
+            const noaaDailyCns = dive.dailyCns;
+
+            optionsService.useCnsRevised2025();
+            planner.calculate(1);
+
+            expect(noaaCns).toBeCloseTo(6.532520, 6);
+            expect(noaaDailyCns).toBeCloseTo(5.750282, 6);
+            expect(dive.cns).toBeCloseTo(5.326348, 6);
+            expect(dive.dailyCns).toBeCloseTo(5.358978, 6);
         });
     });
 
@@ -174,7 +193,6 @@ describe('PlannerService', () => {
         });
 
         it('Adds residual CNS of previous dive', () => {
-            calculateAll();
             schedules.dives[1].surfaceInterval = surfaceInterval;
             schedules.dives[2].surfaceInterval = surfaceInterval;
             calculateAll();
@@ -185,7 +203,6 @@ describe('PlannerService', () => {
         });
 
         it('Sums daily CNS of 3 dives within 24 hours', () => {
-            calculateAll();
             schedules.dives[1].surfaceInterval = surfaceInterval;
             schedules.dives[2].surfaceInterval = surfaceInterval;
             calculateAll();
@@ -216,6 +233,8 @@ describe('PlannerService', () => {
 
 
     describe('Successfully calculates 30m for 15 minutes (defaults)', () => {
+        beforeEach(calculateDefaultDive);
+
         it('8 minutes time to surface', () => {
             expect(dive.timeToSurface).toEqual(8);
         });
@@ -243,6 +262,62 @@ describe('PlannerService', () => {
         });
     });
 
+    describe('Reserve strategy', () => {
+        const calculateWith = (strategy: ReserveStrategy): void => {
+            optionsService.reserveStrategy = strategy;
+            planner.calculate(1);
+        };
+
+        it('All usable hides turn pressure and turn time', () => {
+            calculateWith(ReserveStrategy.all);
+            expect(dive.needsTurnPressure).toBe(false);
+            expect(dive.needsTurnTime).toBe(false);
+            expect(tanksService.firstTank.tank.reserve).toEqual(77);
+        });
+
+        it('Half usable shows turn pressure and turn time with rock bottom reserve', () => {
+            calculateWith(ReserveStrategy.half);
+            expect(dive.needsTurnPressure).toBe(true);
+            expect(dive.needsTurnTime).toBe(true);
+            expect(tanksService.firstTank.tank.reserve).toEqual(77);
+        });
+
+        it('Thirds usable adds third of gas above rock bottom to reserve', () => {
+            calculateWith(ReserveStrategy.third);
+            expect(dive.needsTurnPressure).toBe(true);
+            // 77 + (200 - 77) / 3 = 118 bar in ideal gas, the rule is applied to real gas volumes
+            expect(tanksService.firstTank.tank.reserve).toEqual(116);
+            expect(dive.consumedGases[0].reserve).toBeGreaterThan(0);
+        });
+    });
+
+    describe('Turn values', () => {
+        beforeEach(() => {
+            optionsService.reserveStrategy = ReserveStrategy.half;
+        });
+
+        it('Turn pressure is hidden for more tanks, turn time stays', () => {
+            tanksService.addTank();
+            planner.calculate(1);
+            expect(dive.needsTurnPressure).toBe(false);
+            expect(dive.needsTurnTime).toBe(true);
+        });
+
+        it('Turn time is hidden for more than two segments, turn pressure stays', () => {
+            depthsService.addSegment();
+            planner.calculate(1);
+            expect(dive.needsTurnPressure).toBe(true);
+            expect(dive.needsTurnTime).toBe(false);
+        });
+
+        it('Turn time is hidden, when the second segment ends at the surface', () => {
+            depthsService.segments[1].endDepth = 0;
+            depthsService.levelChanged();
+            planner.calculate(1);
+            expect(dive.needsTurnTime).toBe(false);
+        });
+    });
+
     describe('Shows Warnings', () => {
         it('60m for 50 minutes maximum depth exceeded', () => {
             depthsService.plannedDepth =60;
@@ -259,6 +334,8 @@ describe('PlannerService', () => {
     });
 
     describe('Updates dive', () => {
+        beforeEach(calculateDefaultDive);
+
         it('Average depth is calculated', () => {
             expect(dive.averageDepth).toBeCloseTo(21.75, 6);
         });
@@ -283,6 +360,32 @@ describe('PlannerService', () => {
             expect(dive.wayPoints[3].endDepth).toEqual(21);
         });
 
+        describe('Disabled tank', () => {
+            beforeEach(() => {
+                tanksService.addTank();
+                tanksService.tanks[1].o2 = 50;
+                tanksService.tanks[1].enabled = false;
+                planner.calculate(1);
+            });
+
+            it('Is not used as deco gas', () => {
+                const usesEan50 = _(dive.wayPoints).some(w => w.gasName === 'EAN50');
+                expect(usesEan50).toBe(false);
+            });
+
+            it('Has no consumption', () => {
+                expect(tanksService.tanks[1].tank.consumed).toEqual(0);
+            });
+
+            it('Finishes the calculation', () => {
+                expect(dive.running).toBe(false);
+            });
+
+            it('Keeps consumption of enabled tank', () => {
+                expect(tanksService.tanks[0].tank.consumed).toBeGreaterThan(0);
+            });
+        });
+
         it('Max bottom time uses previous dive surface interval',  inject([DiveSchedules],
             (schedules: DiveSchedules) => {
                 const firstDive = schedules.dives[0];
@@ -297,6 +400,8 @@ describe('PlannerService', () => {
     });
 
     describe('Errors', () => {
+        beforeEach(calculateDefaultDive);
+
         const createProfileResultDto = (): ProfileResultDto => {
             const events: Event[] = [ Event.createError('') ];
             const profile = CalculatedProfileStatistics.fromStatisticsErrors(depthsService.segments, events);
@@ -313,9 +418,15 @@ describe('PlannerService', () => {
             expect(diveToCheck.profileCalculated).toBeTruthy();
         };
 
+        let noDecoSpy: MockInstance<(data: DiveInfoRequestDto) => DiveInfoResultDto>;
+        let consumptionSpy: MockInstance<(data: ConsumptionRequestDto) => ConsumptionResultDto>;
+
+        const spyOnFollowingTasks = (): void => {
+            noDecoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
+            consumptionSpy = vi.spyOn(PlanningTasks, 'calculateConsumption');
+        };
+
         describe('Profile calculated with errors', () => {
-            let noDecoSpy: MockInstance<(data: DiveInfoRequestDto) => DiveInfoResultDto>;
-            let consumptionSpy: MockInstance<(data: ConsumptionRequestDto) => ConsumptionResultDto>;
             let wayPointsFinished = false;
             let infoFinished = false;
 
@@ -325,8 +436,7 @@ describe('PlannerService', () => {
 
                 dispatcher.wayPointsCalculated$.subscribe(() => wayPointsFinished = true);
                 dispatcher.infoCalculated$.subscribe(() => infoFinished = true);
-                noDecoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
-                consumptionSpy = vi.spyOn(PlanningTasks, 'calculateConsumption');
+                spyOnFollowingTasks();
                 planner.calculate(1);
             });
 
@@ -360,8 +470,6 @@ describe('PlannerService', () => {
         });
 
         describe('Profile task failed', () => {
-            let noDecoSpy: MockInstance<(data: DiveInfoRequestDto) => DiveInfoResultDto>;
-            let consumptionSpy: MockInstance<(data: ConsumptionRequestDto) => ConsumptionResultDto>;
             let wayPointsFinished = false;
             // serial processing in tests results in wrong behavior, the task is still finished
             const infoFinished: (number | undefined)[] = [];
@@ -374,8 +482,7 @@ describe('PlannerService', () => {
 
                 dispatcher.wayPointsCalculated$.subscribe(() => wayPointsFinished = true);
                 dispatcher.infoCalculated$.subscribe((source) => infoFinished.push(source));
-                noDecoSpy = vi.spyOn(PlanningTasks, 'diveInfo');
-                consumptionSpy = vi.spyOn(PlanningTasks, 'calculateConsumption');
+                spyOnFollowingTasks();
                 planner.calculate(1);
             });
 
@@ -593,6 +700,8 @@ describe('PlannerService', () => {
     });
 
     describe('Calculated dive for the dive computer', () => {
+        beforeEach(calculateDefaultDive);
+
         it('Keeps calculated profile in meters', () => {
             expect(dive.profile.length).toEqual(dive.wayPoints.length);
             expect(dive.profile[0].endDepth).toEqual(30);
@@ -604,6 +713,8 @@ describe('PlannerService', () => {
     });
 
     describe('Dive facts', () => {
+        beforeEach(calculateDefaultDive);
+
         it('are calculated for certification checks', () => {
             const facts = dive.diveFacts;
             expect(facts).toBeDefined();

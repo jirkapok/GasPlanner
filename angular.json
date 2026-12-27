@@ -56,7 +56,9 @@
             "webWorkerTsConfig": "projects/planner/tsconfig.worker.json",
             "allowedCommonJsDependencies": [
               "lodash",
-              "plotly.js-dist"
+              "plotly.js-dist",
+              "pdfmake",
+              "qrcode"
             ],
             "browser": "projects/planner/src/main.ts"
           },
@@ -116,6 +118,7 @@
             "buildTarget": "planner:build:development",
             "tsConfig": "projects/planner/tsconfig.spec.json",
             "runnerConfig": "projects/planner/vitest-base.config.mts",
+            "setupFiles": ["projects/planner/src/testing/plotlyPreload.testing.ts"],
             "coverageExclude": ["**/*.spec.ts", "**/*.testing.ts", "**/testing/**", "projects/scuba-physics/**"],
             "coverageReporters": ["html", "text-summary", ["cobertura", { "file": "cobertura.xml" }]],
             "browsers": ["ChromiumHeadless"]

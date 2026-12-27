@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ChangeDetectorRef, WritableSignal, effect, signal, untracked } from '@angular/core';
 import { takeUntil } from 'rxjs';
-import * as Plotly from 'plotly.js-dist';
+import type * as Plotly from 'plotly.js-dist';
 import { faChartArea, faFire, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import { CircuitType, TissueOverPressures } from 'scuba-physics';
 import { DiveResults } from '../../shared/diveresults';
@@ -87,7 +87,7 @@ export class ProfileChartComponent extends Streamed implements OnInit, OnDestroy
         this.dispatcher.infoCalculated$.pipe(takeUntil(this.unsubscribe$))
             .subscribe((diveId?: number) => {
                 if (this.schedules.selected.id === diveId) {
-                    this.plotAllCharts();
+                    void this.plotAllCharts();
                     this.plotlyHoverLeave();
                 }
             });
@@ -95,14 +95,14 @@ export class ProfileChartComponent extends Streamed implements OnInit, OnDestroy
         // touch devices don't always send unhover, so hovered values would be stale
         this.dispatcher.selectedChanged$.pipe(takeUntil(this.unsubscribe$))
             .subscribe(() => {
-                this.plotAllCharts();
+                void this.plotAllCharts();
                 this.plotlyHoverLeave();
             });
         this.selectedWaypoint.selectedChanged.pipe(takeUntil(this.unsubscribe$))
             .subscribe((wayPoint) => this.selectWayPoint(wayPoint));
         this.translate.onLangChange.pipe(takeUntil(this.unsubscribe$))
             .subscribe(() => {
-                this.plotAllCharts();
+                void this.plotAllCharts();
                 this.plotlyHoverLeave();
             });
 
@@ -141,8 +141,8 @@ export class ProfileChartComponent extends Streamed implements OnInit, OnDestroy
 
     public ngOnInit(): void {
         this.initialized = true;
-        this.plotAllCharts();
-        this.hookChartEvents();
+        // the chart element receives events only after Plotly was loaded and plotted it
+        void this.plotAllCharts().then(() => this.hookChartEvents());
     }
 
     public override ngOnDestroy(): void {
@@ -162,12 +162,12 @@ export class ProfileChartComponent extends Streamed implements OnInit, OnDestroy
         this.showHeatMap = !this.showHeatMap;
         // applies pending template changes first, because Plotly can't size hidden plot elements
         this.cd.detectChanges();
-        this.plotAllCharts();
+        void this.plotAllCharts();
     }
 
     public switchEmergencyAscent(): void {
         this.profileTraces.showEmergencyAscent = !this.profileTraces.showEmergencyAscent;
-        this.plotAllCharts();
+        void this.plotAllCharts();
         this.plotlyHoverLeave();
     }
 
@@ -185,27 +185,29 @@ export class ProfileChartComponent extends Streamed implements OnInit, OnDestroy
         }
 
         this.viewStore.restInterval = restInterval;
-        this.plotAllCharts();
+        void this.plotAllCharts();
     }
 
     private selectWayPoint(wayPoint: WayPoint | undefined) {
-        this.plotter.plotCursors(wayPoint);
+        void this.plotter.plotCursors(wayPoint);
     }
 
     private plotProfile(): void {
-        this.plotter.plotProfileChartsOnly();
+        void this.plotter.plotProfileChartsOnly();
         // drops running calculation of the previous profile, its heat map is shown until the new one is calculated
         this.heatMapTissues.cancel();
     }
 
-    private plotAllCharts(): void {
-        this.plotter.plotAllCharts();
+    private plotAllCharts(): Promise<void> {
+        const plotted = this.plotter.plotAllCharts();
 
         // calculating the rest interval tissues is expensive, so only when shown
         if (this.showHeatMap) {
             const altitude = this.schedules.selected.optionsService.altitude;
             this.heatMapTissues.calculate(this.dive, altitude, this.restInterval());
         }
+
+        return plotted;
     }
 
     private plotHeatMap(tissueOverPressures: TissueOverPressures[]): void {

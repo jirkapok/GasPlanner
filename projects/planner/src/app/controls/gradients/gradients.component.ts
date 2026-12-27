@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NonNullableFormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { OptionDefaults, Precision } from 'scuba-physics';
 import { InputControls } from '../../shared/inputcontrols';
-import { Gradients, StandardGradientsService } from '../../shared/standard-gradients.service';
+import { Gradients, StandardGradients } from '../../shared/standard-gradients';
 import { ValidatorGroups } from '../../shared/ValidatorGroups';
 import { NgClass } from '@angular/common';
 import { MdbFormsModule } from 'mdb-angular-ui-kit/forms';
@@ -24,23 +24,34 @@ export class GradientsComponent implements OnInit {
     @Output() public inputChange = new EventEmitter<Gradients>();
     public readonly minGradient = ValidatorGroups.minGradient;
     public readonly maxGradient = ValidatorGroups.maxGradient;
-    public standards = new StandardGradientsService();
 
     constructor(private fb: NonNullableFormBuilder,
         private validators: ValidatorGroups) { }
 
-    public get conservatism(): string {
-        return this.standards.labelFor(this.gfLow, this.gfHigh);
+    protected get conservatism(): string {
+        return StandardGradients.labelFor(this.gfLow, this.gfHigh);
     }
 
-    public get gfLowInvalid(): boolean {
+    protected get gfLowInvalid(): boolean {
         const gfLowField = this.gfForm.controls.gfLow;
         return InputControls.isControlInvalid(gfLowField);
     }
 
-    public get gfHighInvalid(): boolean {
+    protected get gfHighInvalid(): boolean {
         const gfHighField = this.gfForm.controls.gfHigh;
         return InputControls.isControlInvalid(gfHighField);
+    }
+
+    protected get lowName(): string {
+        return StandardGradients.lowName;
+    }
+
+    protected get mediumName(): string {
+        return StandardGradients.mediumName;
+    }
+
+    protected get highName(): string {
+        return StandardGradients.highName;
     }
 
     public gfHighChanged(): void {
@@ -73,21 +84,21 @@ export class GradientsComponent implements OnInit {
     }
 
     public lowConservatism(): void {
-        this.applyStandards(this.standards.lowName);
+        this.applyStandards(StandardGradients.lowName);
     }
 
     public mediumConservatism(): void {
-        this.applyStandards(this.standards.mediumName);
+        this.applyStandards(StandardGradients.mediumName);
     }
 
     public highConservatism(): void {
-        this.applyStandards(this.standards.highName);
+        this.applyStandards(StandardGradients.highName);
     }
 
     private applyStandards(label: string): void {
-        const toApply = this.standards.get(label);
+        const toApply = StandardGradients.get(label);
         this.gfLow = toApply.gfLow;
-        this.gfHigh = toApply.gfHeigh;
+        this.gfHigh = toApply.gfHigh;
         this.gfForm.patchValue({
             gfLow: Precision.round(this.gfLow * 100, 1),
             gfHigh: Precision.round(this.gfHigh * 100, 1),

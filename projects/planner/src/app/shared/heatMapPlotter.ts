@@ -1,4 +1,5 @@
-import * as Plotly from 'plotly.js-dist';
+import type * as Plotly from 'plotly.js-dist';
+import { PlotlyLoader } from './plotly.loader';
 import * as _ from 'lodash';
 
 /**
@@ -103,14 +104,15 @@ export class HeatMapPlotter {
             }
         ];
 
-        await Plotly.newPlot(this.elementName, data, this.layout, this.config);
-        await Plotly.relayout(this.elementName, this.layout);
+        const plotly = await PlotlyLoader.load();
+        await plotly.newPlot(this.elementName, data, this.layout, this.config);
+        await plotly.relayout(this.elementName, this.layout);
         // fixes initial sizing issues when the plot is hidden on init,
         // but Plotly can resize only displayed elements
         const element = document.getElementById(this.elementName);
         if (element?.offsetParent) {
             // typings declare void, but Plotly returns a promise resolved after the delayed redraw
-            await (Plotly.Plots.resize(element) as unknown as Promise<void>);
+            await (plotly.Plots.resize(element) as unknown as Promise<void>);
         }
     }
 }

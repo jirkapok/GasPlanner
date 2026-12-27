@@ -108,10 +108,6 @@ export class ValidatorGroups {
         return this.rangeFor(this.ranges.narcoticDepth);
     }
 
-    public get required(): ValidatorFn[] {
-        return [required];
-    }
-
     // dynamic validation
     public get diverRmv(): ValidatorFn[] {
         return [required, this.validateMinRmv(), this.validateMaxRmv()];
@@ -123,6 +119,10 @@ export class ValidatorGroups {
     }
 
     // dynamic validation
+    public get required(): ValidatorFn[] {
+        return [required];
+    }
+
     public get tankPressure(): ValidatorFn[] {
         return [required, this.validateMinPressure(), this.validateMaxPressure()];
     }

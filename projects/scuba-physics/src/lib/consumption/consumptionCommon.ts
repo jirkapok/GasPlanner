@@ -4,6 +4,9 @@ import { Tank } from './Tanks';
 import { Time } from '../physics/Time';
 import { BreathingModel, OpenCircuitBreathing } from '../ccr/BreathingModel';
 import { DepthConverter } from '../physics/depth-converter';
+import { ReserveRules, ReserveStrategy } from './reserveStrategy';
+
+export { ReserveStrategy, ReserveRules };
 
 export interface ConsumptionOptions {
     diver: Diver;
@@ -11,6 +14,8 @@ export interface ConsumptionOptions {
     primaryTankReserve: number;
     /** Minimum tank reserve for all other stage/deco tanks in bars */
     stageTankReserve: number;
+    /** Which part of gas above rock bottom is usable, default all */
+    reserveStrategy?: ReserveStrategy;
 }
 
 /** Liters of gas grouped by gas content code */
@@ -74,11 +79,8 @@ export class RmvContext {
         const minimalReserve = isBottomTank ? this.options.primaryTankReserve : this.options.stageTankReserve;
         const minimalReserveVolume = Tank.realVolume2(tank.size, minimalReserve, tank.gas);
 
-        if(reserveVolume < minimalReserveVolume) {
-            return minimalReserveVolume;
-        }
-
-        return reserveVolume;
+        const rockBottom = reserveVolume < minimalReserveVolume ? minimalReserveVolume : reserveVolume;
+        return ReserveRules.apply(this.options.reserveStrategy, tank.volume, rockBottom);
     }
 }
 

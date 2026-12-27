@@ -22,6 +22,8 @@ export class TankSizeComponent implements OnInit {
     @Input() public sizeForm!: FormGroup;
     @Input() public controlName = 'tankSize';
     @Input() public tank: ITankSize;
+    /** Disables the standard tanks menu, the input is disabled by its form control */
+    @Input() public disabled = false;
     @Output() public sizeChange = new EventEmitter<number>();
     @Output() public applyTemplate = new EventEmitter<TankTemplate>();
 

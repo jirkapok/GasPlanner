@@ -3,7 +3,9 @@ import {
     OptionsDto, RebreatherDto, SegmentDto, TankDto, DiveDto
 } from './serialization.model';
 import _ from 'lodash';
-import { CircuitType, Precision, RebreatherDefaults, RebreatherTanks, SafetyStop, Salinity, Time, Units } from 'scuba-physics';
+import {
+    CircuitType, CnsLimits, Precision, ReserveRules, RebreatherDefaults, RebreatherTanks, SafetyStop, Salinity, Time, Units
+} from 'scuba-physics';
 import { RangeConstants, UnitConversion } from './UnitConversion';
 
 export class PlanValidation {
@@ -136,6 +138,8 @@ export class PlanValidation {
         this.isInRange(options.problemSolvingDuration, [1, 100]) &&
         options.safetyStop in SafetyStop &&
         options.salinity in Salinity &&
+        (options.cnsLimits === undefined || options.cnsLimits in CnsLimits) &&
+        (options.reserveStrategy === undefined || options.reserveStrategy === ReserveRules.fit(options.reserveStrategy)) &&
         this.rebreatherValid(options.rebreather);
     }
 

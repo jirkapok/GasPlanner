@@ -22,6 +22,7 @@ import { MdbDropdownModule } from 'mdb-angular-ui-kit/dropdown';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageDropdownComponent } from '../language-dropdown/language-dropdown.component';
 import { LayoutService } from '../shared/layout.service';
+import { ExportDropdownComponent } from '../plan/export-dropdown/export-dropdown.component';
 
 @Component({
     selector: 'app-mainmenu',
@@ -33,7 +34,8 @@ import { LayoutService } from '../shared/layout.service';
         MdbCollapseModule,
         MdbDropdownModule,
         TranslatePipe,
-        LanguageDropdownComponent
+        LanguageDropdownComponent,
+        ExportDropdownComponent
     ]
 })
 export class MainMenuComponent extends Streamed implements AfterViewInit {
@@ -76,6 +78,10 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
 
     public get inPlanner(): boolean {
         return this._inPlanner();
+    }
+
+    public get diveIsCalculated(): boolean {
+        return this.schedules.selected.diveResult.calculated;
     }
 
     // Register component's height with LayoutService

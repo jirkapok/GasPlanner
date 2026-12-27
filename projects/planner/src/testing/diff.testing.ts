@@ -1,26 +1,21 @@
 import { Provider, EnvironmentProviders } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { DatePipe } from '@angular/common';
-import { UnitConversion } from '../app/shared/UnitConversion';
-import { ReloadDispatcher } from '../app/shared/reloadDispatcher';
 import { DiveSchedules } from '../app/shared/dive.schedules';
 import { PlannerService } from '../app/shared/planner.service';
-import { ViewSwitchService } from '../app/shared/viewSwitchService';
-import { ApplicationSettingsService } from '../app/shared/ApplicationSettings';
-import { WorkersFactoryCommon } from '../app/shared/serial.workers.factory';
 import { ProfileComparatorService } from '../app/shared/diff/profileComparatorService';
 import { SelectedDiffWaypoint } from '../app/shared/diff/selected-diff-waypoint.service';
 import { GasesComparisonService } from '../app/shared/diff/gases-comparison.service';
 import { ResultsComparison } from '../app/shared/diff/results-comparison.service';
 import { LanguageService } from '../app/shared/language.service';
-import { provideTestTranslate } from './translate-testing.helpers';
+import { plannerTestProviders } from './plan.testing';
+import { withCachedPlanning } from './cachedPlanning.testing';
 
 /** Services needed to calculate and compare dives by the diff components */
 export const diffTestProviders: (Provider | EnvironmentProviders)[] = [
-    UnitConversion, ReloadDispatcher, DiveSchedules,
-    PlannerService, ViewSwitchService, ApplicationSettingsService, WorkersFactoryCommon,
+    ...plannerTestProviders,
     ProfileComparatorService, SelectedDiffWaypoint, GasesComparisonService, ResultsComparison,
-    DatePipe, provideTestTranslate(), LanguageService
+    DatePipe, LanguageService
 ];
 
 /**
@@ -32,8 +27,10 @@ export const compareTwoCalculatedDives = (): void => {
     const second = schedules.add();
     second.depths.plannedDepth = 40;
     const planner = TestBed.inject(PlannerService);
-    planner.calculate(schedules.dives[0].id);
-    planner.calculate(second.id);
+    withCachedPlanning(() => {
+        planner.calculate(schedules.dives[0].id);
+        planner.calculate(second.id);
+    });
     TestBed.inject(ProfileComparatorService).selectProfile(1);
 };
 

@@ -25,14 +25,20 @@ import { OptionsService } from '../app/shared/options.service';
 import { LanguageService } from '../app/shared/language.service';
 import { provideTestTranslate } from './translate-testing.helpers';
 
+/** Services needed to calculate a dive */
+export const plannerTestProviders: (Provider | EnvironmentProviders)[] = [
+    WorkersFactoryCommon, PlannerService, UnitConversion,
+    DiveSchedules, ReloadDispatcher, ViewSwitchService,
+    ApplicationSettingsService, provideTestTranslate()
+];
+
 /** Services needed by the plan (dashboard) components, which edit the selected dive */
 export const planTestProviders: (Provider | EnvironmentProviders)[] = [
-    WorkersFactoryCommon, PlannerService, UnitConversion,
+    ...plannerTestProviders,
     InputControls, ValidatorGroups, DecimalPipe, DatePipe,
-    ViewSwitchService, WayPointsService, SubViewStorage, ViewStates,
-    DiveSchedules, ManagedDiveSchedules, DelayedScheduleService,
-    PreferencesStore, Preferences, ReloadDispatcher,
-    ApplicationSettingsService, CertificationsService, OptionsService, MdbModalService,
-    LanguageService, provideTestTranslate(), provideNoopAnimations(),
+    WayPointsService, SubViewStorage, ViewStates,
+    ManagedDiveSchedules, DelayedScheduleService,
+    PreferencesStore, Preferences, CertificationsService, OptionsService, MdbModalService,
+    LanguageService, provideNoopAnimations(),
     provideHttpClient(withXhr()), provideHttpClientTesting()
 ];

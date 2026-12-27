@@ -1,8 +1,6 @@
 import { OptionsService } from './options.service';
-import { PlannerService } from './planner.service';
 import { PlanUrlSerialization } from './PlanUrlSerialization';
 import { Preferences } from './preferences';
-import { WorkersFactoryCommon } from './serial.workers.factory';
 import { TanksService } from './tanks.service';
 import { UnitConversion } from './UnitConversion';
 import { ViewStates } from './viewStates';
@@ -13,8 +11,9 @@ import { DiveSchedules } from './dive.schedules';
 import { englishCircuitNames } from './circuit-names.testing';
 import { SettingsNormalizationService } from './settings-normalization.service';
 import {
-    AirBreakOptions, CircuitType, Diver,
-    RebreatherDefaults, RebreatherOptions
+    AirBreakOptions, CircuitType, CnsLimits, Diver,
+    RebreatherDefaults, RebreatherOptions,
+    ReserveStrategy
 } from 'scuba-physics';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { QuizService } from './learn/quiz.service';
@@ -23,7 +22,6 @@ import { LanguageService } from './language.service';
 class TestSut {
     constructor(
         public schedules: DiveSchedules,
-        public planner: PlannerService,
         public viewSwitch: ViewSwitchService,
         public units: UnitConversion,
         public urlSerialization: PlanUrlSerialization,
@@ -44,9 +42,6 @@ class TestSut {
 }
 
 describe('Url Serialization', () => {
-    const irrelevantFactory = new WorkersFactoryCommon();
-
-
     // because we need custom instances to compare
     const createSimpleSut = (imperial = false): TestSut => {
         const units = new UnitConversion();
@@ -55,7 +50,6 @@ describe('Url Serialization', () => {
         const schedules = new DiveSchedules(units, dispatcher, englishCircuitNames());
         const viewSwitch = new ViewSwitchService(schedules);
         const appSettings = new ApplicationSettingsService(units);
-        const planner = new PlannerService(schedules, dispatcher, viewSwitch, appSettings, irrelevantFactory, units);
         const language = { currentLanguage: 'en', setLanguage: () => { /* noop */ } } as unknown as LanguageService;
         const preferences = new Preferences(viewSwitch, units, schedules, appSettings, new ViewStates(), new QuizService(), language);
         const normalization = new SettingsNormalizationService(units, appSettings, schedules);
@@ -63,13 +57,12 @@ describe('Url Serialization', () => {
             schedules, appSettings, preferences);
         const firstDive = schedules.dives[0];
         firstDive.depths.setSimple();
-        return new TestSut(schedules, planner, viewSwitch, units,  urlSerialization, appSettings);
+        return new TestSut(schedules, viewSwitch, units, urlSerialization, appSettings);
     };
 
     const createSimplePlan = () => {
         const simpleSut = createSimpleSut();
         simpleSut.tanksService.tanks[0].size = 18;
-        simpleSut.planner.calculate(1);
         return simpleSut;
     };
 
@@ -78,7 +71,6 @@ describe('Url Serialization', () => {
         created.viewSwitch.isComplex = true;
         created.tanksService.addTank();
         created.depths.addSegment();
-        created.planner.calculate(1);
         return created;
     };
 
@@ -138,7 +130,6 @@ describe('Url Serialization', () => {
         const current = createSimpleSut();
         current.urlSerialization.fromUrl(encodedParams);
         current.schedules.remove(current.schedules.dives[0]); // because the dive was added
-        current.planner.calculate(1);
         expectSelectedEquals(current, complexSut);
     });
 
@@ -168,6 +159,28 @@ describe('Url Serialization', () => {
         expect(complexSut.appSettings.stageTankReserve).toBeCloseTo(22, 1);
     });
 
+    describe('Disabled tank', () => {
+        it('Serializes disabled flag only for disabled tank', () => {
+            complexSut.tanksService.tanks[1].enabled = false;
+            const url = complexSut.urlSerialization.toUrl();
+            expect(url.split('&')[0]).toBe('t=1-15-0-200-0.209-0,2-11.1-0-200-0.209-0-0');
+        });
+
+        it('Round trips disabled tank', () => {
+            complexSut.tanksService.tanks[1].enabled = false;
+            const url = complexSut.urlSerialization.toUrl();
+            const current = createSimpleSut();
+            current.urlSerialization.fromUrl(url);
+            expect(current.tanksService.tanks[1].enabled).toBe(false);
+            expect(current.tanksService.tanks[0].enabled).toBe(true);
+        });
+
+        it('Url without flag loads enabled tanks', () => {
+            complexSut.urlSerialization.fromUrl(complexViewUrl);
+            expect(complexSut.tanksService.tanks[1].enabled).toBe(true);
+        });
+    });
+
     describe('Diver options', () => {
         it('Serialize both Rmv and stressRmv', () => {
             expect(simpleViewUrl).toContain('di=20,30');
@@ -186,7 +199,7 @@ describe('Url Serialization', () => {
 
     describe('Air break options', () => {
         it('Serialize air break options', () => {
-            expect(simpleViewUrl).toContain('o=0,9,3,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,0,20,5&');
+            expect(simpleViewUrl).toContain('o=0,9,3,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,0,20,5,1,1&');
         });
 
         it('Deserialize missing Air break options', () => {
@@ -446,11 +459,70 @@ describe('Url Serialization', () => {
         });
     });
 
+    describe('CNS limits', () => {
+        const urlWithoutCnsLimits = 't=1-18-0-200-0.209-0&' +
+            'de=0-30-102-1,30-30-618-1&' +
+            'di=24&' +
+            'o=0,9,6,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,1,17,3&' +
+            'ao=0,0';
+
+        it('Serialize and deserialize revised CNS limits', () => {
+            complexSut.options.getOptions().cnsLimits = CnsLimits.revised2025;
+            const url = complexSut.urlSerialization.toUrl();
+
+            const current = createSimpleSut();
+            current.urlSerialization.fromUrl(url);
+
+            expect(current.options.getOptions().cnsLimits).toEqual(CnsLimits.revised2025);
+        });
+
+        it('Deserialize missing CNS limits as NOAA', () => {
+            complexSut.options.getOptions().cnsLimits = CnsLimits.revised2025;
+            complexSut.urlSerialization.fromUrl(urlWithoutCnsLimits);
+            expect(complexSut.options.getOptions().cnsLimits).toEqual(CnsLimits.noaa);
+        });
+
+        it('Ignores url with unknown CNS limits', () => {
+            complexSut.urlSerialization.fromUrl(urlWithoutCnsLimits.replace('1,17,3&', '1,17,3,9&'));
+            expect(complexSut.options.getOptions().cnsLimits).toEqual(CnsLimits.noaa);
+            expect(complexSut.options.airBreaks).not.toEqual(new AirBreakOptions(true, 17, 3));
+        });
+    });
+
+    describe('Reserve strategy', () => {
+        const urlWithoutStrategy = 't=1-18-0-200-0.209-0&' +
+            'de=0-30-102-1,30-30-618-1&' +
+            'di=24&' +
+            'o=0,9,6,3,3,18,2,0.85,0.4,3,1.6,30,1.4,10,1,1,0,2,1,1,17,3,1&' +
+            'ao=0,0';
+
+        it('Serialize and deserialize strategy', () => {
+            complexSut.options.reserveStrategy = ReserveStrategy.third;
+            const url = complexSut.urlSerialization.toUrl();
+
+            const current = createSimpleSut();
+            current.urlSerialization.fromUrl(url);
+
+            expect(current.options.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
+
+        it('Deserialize missing strategy as all usable', () => {
+            complexSut.options.reserveStrategy = ReserveStrategy.third;
+            complexSut.urlSerialization.fromUrl(urlWithoutStrategy);
+            expect(complexSut.options.reserveStrategy).toEqual(ReserveStrategy.all);
+        });
+
+        it('Ignores url with unknown strategy', () => {
+            complexSut.options.reserveStrategy = ReserveStrategy.third;
+            complexSut.urlSerialization.fromUrl(urlWithoutStrategy.replace('1,17,3,1&', '1,17,3,1,9&'));
+            expect(complexSut.options.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
+    });
+
     describe('Complex vs. Simple view', () => {
         it('Load complex plan to simple view',() => {
             const current = createSimpleSut();
             current.urlSerialization.fromUrl(complexViewUrl);
-            current.planner.calculate(2);
             expectSelectedEquals(current, complexSut);
             expect(current.viewSwitch.isComplex).toBeTruthy();
         });
@@ -458,7 +530,6 @@ describe('Url Serialization', () => {
         it('Load simple plan to simple view', () => {
             const current = createSimpleSut();
             current.urlSerialization.fromUrl(simpleViewUrl);
-            current.planner.calculate(2);
             const simpleSut = createSimplePlan();
             expectSelectedEquals(current, simpleSut);
             expect(current.viewSwitch.isComplex).toBeFalsy();
@@ -468,7 +539,6 @@ describe('Url Serialization', () => {
             const simpleSut = createSimplePlan();
             const urlParams = simpleSut.urlSerialization.toUrl();
             complexSut.urlSerialization.fromUrl(urlParams);
-            complexSut.planner.calculate(2);
             expectSelectedEquals(simpleSut, complexSut);
             expect(complexSut.viewSwitch.isComplex).toBeTruthy();
         });
@@ -477,7 +547,6 @@ describe('Url Serialization', () => {
             const currentComplex = createSimpleSut();
             currentComplex.viewSwitch.isComplex = true;
             currentComplex.urlSerialization.fromUrl(complexViewUrl);
-            currentComplex.planner.calculate(2);
             expectSelectedEquals(currentComplex, complexSut);
             expect(currentComplex.viewSwitch.isComplex).toBeTruthy();
         });

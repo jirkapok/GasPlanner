@@ -364,9 +364,7 @@
   "dashboard": {
     "installMessage": "To be able to use the application in offline mode, you need to add it (install) to your Home screen.",
     "installAppleMessage": "Tap \"Share\" button and than \"Add to home screen\".",
-    "addToHomeScreen": "Add to Home screen",
-    "sharePlanTitle": "Share plan",
-    "shareUrlCopied": "URL address of this dive plan was copied to the clipboard."
+    "addToHomeScreen": "Add to Home screen"
   },
   "depth": {
     "label": "Depth",
@@ -462,9 +460,6 @@
     "inLiters": "In liters"
   },
   "diveOptions": {
-    "allUsable": "All usable",
-    "halfUsable": "Half usable",
-    "thirdUsable": "Thirds usable",
     "cardTitle": "Options",
     "extendedTrimix": "Extended (Trimix)",
     "environmentTab": "Environment",
@@ -472,6 +467,13 @@
     "gasesTab": "Gases",
     "maxNarcoticDepth": "Max narcotic depth",
     "oxygenIsNarcotic": "Oxygen is narcotic",
+    "cnsLimits": "CNS limits:",
+    "cnsLimitsNoaa": "NOAA",
+    "cnsLimitsRevised2025": "Revised 2025 (Hoyt et al.)",
+    "reserveStrategyLabel": "Reserve strategy",
+    "allUsable": "All usable",
+    "halfUsable": "Half usable",
+    "thirdUsable": "Thirds usable",
     "airBreaksTab": "Air breaks",
     "generateAirBreaks": "Generate Air breaks",
     "maxOxygenStopDuration": "Maximum Oxygen stop duration",
@@ -548,7 +550,9 @@
     "mccr": "mCCR",
     "eccr": "eCCR",
     "diluent": "Diluent",
-    "oxygen": "Oxygen"
+    "oxygen": "Oxygen",
+    "enabled": "Include in calculation",
+    "excluded": "(excluded)"
   },
   "pscrOptions": {
     "injectionRatio": "Injection ratio",
@@ -653,7 +657,23 @@
   },
   "qrCodeModal": {
     "title": "Dive plan QR code",
-    "close": "Close",
     "qrCode": "QR code with link to the dive plan"
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "export": {
+    "export": "Export",
+    "exportText": "Export as text",
+    "exportPdf": "Export as PDF",
+    "rockBottom": "Rock bottom",
+    "tanks": "Tanks",
+    "plan": "Plan",
+    "summary": "Summary",
+    "issues": "Issues",
+    "textExportSuccess": "Dive plan copied to clipboard"
+  },
+  "shareDive": {
+    "urlCopied": "URL address of this dive plan was copied to the clipboard."
   }
 }

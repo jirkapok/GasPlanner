@@ -29,6 +29,7 @@ import { LanguageService } from '../../shared/language.service';
 import { PreferencesStore } from '../../shared/preferencesStore';
 import { MdbFormsModule } from 'mdb-angular-ui-kit/forms';
 import { GasChartComponent } from '../gas-chart/gas-chart.component';
+import { ExportDropdownComponent } from '../export-dropdown/export-dropdown.component';
 
 @Component({
     selector: 'app-diveinfo',
@@ -43,6 +44,7 @@ import { GasChartComponent } from '../gas-chart/gas-chart.component';
         TankChartComponent,
         GasChartComponent,
         DiveIssuesComponent,
+        ExportDropdownComponent,
         LocaleNumberPipe,
         DurationPipe,
         TranslatePipe
@@ -86,7 +88,7 @@ export class DiveInfoComponent extends Streamed implements AfterViewInit {
     }
 
     public get tanks(): TankBound[] {
-        return this.schedules.selectedTanks.tanks;
+        return this.schedules.selectedTanks.enabledTanks;
     }
 
     /** Rebreather dives show the consumed tanks grouped to rebreather and bailout tanks */

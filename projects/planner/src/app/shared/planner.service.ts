@@ -3,7 +3,7 @@ import { takeUntil } from 'rxjs';
 import { WayPointsService } from './waypoints.service';
 import { WorkersFactoryCommon } from './serial.workers.factory';
 import {
-    CalculatedProfile, Precision
+    CalculatedProfile, DiveFactsFactory, Precision
 } from 'scuba-physics';
 import {
     ConsumptionResultDto, ConsumptionRequestDto, EventOptionsDto,
@@ -165,8 +165,11 @@ export class PlannerService extends Streamed {
         const filteredEvents = this.ignoredIssues.filterIgnored(events.items)
             .map(e => new BoundEvent(this.units, e));
         const density = DtoSerialization.toDensity(diveInfoResult.density);
-        diveResult.updateDiveFacts(diveInfoResult.diveFacts);
-        diveResult.updateCertificationCheck(this.certificationLimits.check(diveInfoResult.diveFacts));
+        // computed on the main thread, needs the profile already stored by the profile calculation
+        const facts = DiveFactsFactory.fromProfile(diveResult.profile, dive.depths.segments.length,
+            diveInfoResult.ceilings, dive.optionsService.getOptions(), dive.optionsService.isRebreather);
+        diveResult.updateDiveFacts(facts);
+        diveResult.updateCertificationViolations(this.certificationLimits.check(facts));
         diveResult.updateDiveInfo(
             diveInfoResult.noDeco,
             dive.depths.notEnoughTime,

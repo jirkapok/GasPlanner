@@ -69,9 +69,7 @@
     "icdLabel": "Isobare Gegendiffusion (ICD)", "densityExceededLabel": "Maximale Gasdichte überschritten",
     "noDecoReachedLabel": "Nullzeitgrenze erreicht", "missingAirBreakLabel": "Fehlende Luftpause", "resetToDefault": "Auf Standard zurücksetzen",
     "certificationsCardTitle": "Certifications", "certificationsHint": "Select all your certifications. Calculated plans are checked against them.",
-    "gasOnlyHint": "nitrox only, combine with a diving certification", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
-    "mostPermissive": "Most permissive:", "maxDepth": "max.", "noDepthLimit": "no depth limit", "decoAllowed": "deco", "noDeco": "no deco",
-    "o2UpTo": "O2 up to", "anyO2": "any O2", "helium": "helium", "noHelium": "no helium",
+    "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
     "certificationsDisclaimer": "Values come from published agency material and may be out of date. Your instructor's and agency's standards always win. Limits that could not be verified are not checked."
   },
   "altitudeCalc": { "cardTitle": "Höhenrechner", "pressureLabel": "Atmosphärischer Druck", "actualDepthLabel": "Tatsächliche Tiefe", "theoreticalDepthLabel": "Theoretische Tiefe auf Meereshöhe" },
@@ -145,11 +143,11 @@
     "noDecoPrefix": "Die Nullzeit für die aktuelle Tiefe wurde überschritten (für einen Nullzeit-Tauchgang setze die Tauchzeit maximal auf", "noDecoSuffix": "min)!",
     "otuExceededPrefix": "80 % der maximalen Sauerstofftoxizitätseinheiten (OTU) für eine Einzelexposition wurden überschritten", "otuExceededSuffix": "Es besteht ein hohes Risiko einer Lungenschädigung. Verringere den Sauerstoffanteil in deinen Gasen, die Tauchzeit oder die Zieltiefen.",
     "cnsExceededPrefix": "80 % der maximalen Sauerstofftoxizität (CNS) für eine Einzelexposition wurden überschritten", "cnsExceededSuffix": "Es besteht ein hohes Risiko einer CNS-Schädigung (Zentralnervensystem). Verringere den Sauerstoffanteil in deinen Gasen, die Tauchzeit oder die Zieltiefen.",
-    "certExceedsClosest": "Plan exceeds your certification. Closest certification:", "certExceeds": "Plan exceeds your certifications:",
-    "certNoDiveCert": "Selected certifications cover only breathing gases. Select your diving certification in settings.",
+    "certExceeds": "Plan exceeds certification limits:",
     "certMaxDepth": "Max. depth", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
-    "certMaxDecoTime": "Max. deco time", "certMaxO2": "Max. O2", "certMinO2": "Min. O2", "certHelium": "Helium is not allowed", "certMaxHe": "Max. He",
-    "certDecoGas": "Deco gas not allowed by any selected certification:"
+    "certMaxDecoTime": "Max. deco time",
+    "certGasNotAllowed": "is not allowed by",
+    "certCcr": "Rebreather dives are not allowed"
   },
   "diveInfo": {
     "cardTitle": "Tauchinfo", "resultsTab": "Ergebnisse", "shareTitle": "Tauchgang-Adresse teilen", "share": "Teilen",
@@ -265,5 +263,13 @@
   },
   "shareDive": {
     "urlCopied": "Die URL-Adresse dieses Tauchplans wurde in die Zwischenablage kopiert."
+  },
+  "gasLimit": {
+    "noLimit": "No limit",
+    "airOnly": "Air only",
+    "nitroxMax40": "Nitrox up to 40 %",
+    "nitroxMax100": "Nitrox up to 100 %",
+    "normoxicTrimix": "Normoxic trimix",
+    "hypoxicTrimix": "Hypoxic trimix"
   }
 }

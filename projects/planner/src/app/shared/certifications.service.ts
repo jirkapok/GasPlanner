@@ -1,67 +1,75 @@
 import { computed, Injectable } from '@angular/core';
 import {
-    Capabilities, CertificationCatalog, EffectiveCapabilities, GasNames, StandardGases
+    Certification, CertificationCatalog, CertificationLimits, CircuitType,
+    GasLimit, GasNames, GasRules, StandardGases
 } from 'scuba-physics';
 import { ApplicationSettingsService } from './ApplicationSettings';
 
-/** UI side of certifications: selection helpers and capabilities for hiding. */
+/** UI side of certifications: catalog for the settings and hiding of plan features beyond the limits. */
 @Injectable()
 export class CertificationsService {
-    /** Same list instance until certifications change, because it is bound to the gas dropdown input */
+    private static readonly allCircuits = [CircuitType.oc, CircuitType.pscr, CircuitType.mccr, CircuitType.eccr];
+    private static readonly heliumLimits = [GasLimit.normoxicTrimix, GasLimit.hypoxicTrimix];
+
+    public readonly certifications: Certification[] = CertificationCatalog.all;
+    public readonly gasLimits: GasLimit[] = [
+        GasLimit.airOnly, GasLimit.nitroxMax40, GasLimit.nitroxMax100, GasLimit.normoxicTrimix, GasLimit.hypoxicTrimix
+    ];
+
+    /** Same list instance until limits change, because it is bound to the gas dropdown input */
     private readonly _allGases = computed(() => this.allowedGases(StandardGases.allNames()));
     private readonly _nitroxGases = computed(() => this.allowedGases(StandardGases.nitroxNames()));
 
     constructor(private appSettings: ApplicationSettingsService) {
     }
 
-    /** Hiding applies only when certifications are selected and the hide switch is on */
-    public get hidingActive(): boolean {
-        return this.appSettings.hideBeyondCertifications && this.appSettings.certifications.length > 0;
+    private get limits(): CertificationLimits {
+        return this.appSettings.certificationLimits;
     }
 
-    private get capabilities(): Capabilities {
-        return this.capabilitiesFor(this.appSettings.certifications);
-    }
-
-    public capabilitiesFor(ids: string[]): Capabilities {
-        return EffectiveCapabilities.fromCerts(CertificationCatalog.byIds(ids));
-    }
-
-    /** New selection in catalog order without duplicates */
-    public toggled(ids: string[], id: string, selected: boolean): string[] {
-        const withoutId = ids.filter(i => i !== id);
-        const next = selected ? [...withoutId, id] : withoutId;
-        return CertificationCatalog.byIds(next).map(c => c.id);
+    /** Gas limit is applied to the plan only when the hide switch is on */
+    private get hiddenGasLimit(): GasLimit | undefined {
+        return this.appSettings.hideBeyondCertifications ? this.limits.gasLimit : undefined;
     }
 
     /** Never hides helium already used by a tank */
     public showHelium(tanks: { he: number }[]): boolean {
-        if (!this.hidingActive || tanks.some(t => t.he > 0)) {
+        const gasLimit = this.hiddenGasLimit;
+        if (gasLimit === undefined || tanks.some(t => t.he > 0)) {
             return true;
         }
 
-        return this.capabilities.heliumAllowed;
+        return CertificationsService.heliumLimits.includes(gasLimit);
     }
 
-    /** Standard gas names allowed by at least one selected certification */
+    /** Standard gas names allowed by the gas limit, air is always kept */
     public standardGases(showTrimix: boolean): string[] {
         return showTrimix ? this._allGases() : this._nitroxGases();
     }
 
+    /** Circuit types offered for the dive, empty if only open circuit is allowed and already used */
+    public circuitTypes(current: CircuitType): CircuitType[] {
+        const enforced = this.appSettings.hideBeyondCertifications && this.limits.ccrAllowed === false;
+        if (!enforced) {
+            return CertificationsService.allCircuits;
+        }
+
+        return current === CircuitType.oc ? [] : [CircuitType.oc, current];
+    }
+
     private allowedGases(names: string[]): string[] {
-        if (!this.hidingActive) {
+        const gasLimit = this.hiddenGasLimit;
+        if (gasLimit === undefined) {
             return names;
         }
 
-        const capabilities = this.capabilities;
-        // air is the default gas of every diver, gas-only certs like TDI Nitrox start at 22 % O2
         return names.filter(name => {
             if (name === GasNames.airName) {
                 return true;
             }
 
             const gas = StandardGases.byName(name);
-            return gas !== null && EffectiveCapabilities.allowsGas(capabilities, gas);
+            return gas !== null && GasRules.allowed(gasLimit, gas);
         });
     }
 }

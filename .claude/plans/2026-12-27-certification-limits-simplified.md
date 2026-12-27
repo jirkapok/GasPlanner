@@ -41,7 +41,7 @@ violations in `PlannerService.finishDiveInfo` (main thread), shows them in Dive 
 
 ### Task 1: Library model, gas rules, catalog, checker and dive facts
 
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Modify: `projects/scuba-physics/src/lib/certifications/Certification.ts`
@@ -69,7 +69,7 @@ violations in `PlannerService.finishDiveInfo` (main thread), shows them in Dive 
   - `DiveFactsFactory.fromProfile(profile: Segment[], userSegmentsCount: number, ceilings: Ceiling[], options: Options, isRebreather: boolean): DiveFacts`
 - Removed: `Agency`, `CertificationSources`, `CertificationCheckResult`, `GasRules.firstViolation`, `GasRules.mostPermissive`, `CertificationCatalog.byId/byIds/byAgency/agencies/agencyName`, `EffectiveCapabilities`, `Capabilities`.
 
-- [ ] **Step 1: Rewrite `GasRules.spec.ts` (failing)**
+- [x] **Step 1: Rewrite `GasRules.spec.ts` (failing)**
 
 `it.each` over `[gasLimit, gas, expected]`, using the fixtures `air` (0.209/0), `ean32`, `oxygen`, `trimix2135`, plus `ean40 = {0.4, 0}`, `hypoxicNitrox = {0.1, 0}`, `trimix1555 = {0.15, 0.55}`, `trimix1845 = {0.18, 0.45}`:
 - `undefined` allows `trimix1555` → true
@@ -79,7 +79,7 @@ violations in `PlannerService.finishDiveInfo` (main thread), shows them in Dive 
 - `normoxicTrimix`: `hypoxicNitrox` true, `trimix1845` true, `{0.176, 0.45}` true (tolerance), `trimix1555` false
 - `hypoxicTrimix`: `trimix1555` true
 
-- [ ] **Step 2: Rewrite `CertificationCatalog.spec.ts` (failing)**
+- [x] **Step 2: Rewrite `CertificationCatalog.spec.ts` (failing)**
 
 - `all` has 31 entries, names unique and non-empty.
 - every entry has `ccrAllowed: false`.
@@ -87,7 +87,7 @@ violations in `PlannerService.finishDiveInfo` (main thread), shows them in Dive 
 - first name is `PADI Open Water`, last is `GUE Tech 2` (catalog order).
 - no name contains `Enriched Air`, `Nitrox 40` or equals `TDI Nitrox` (gas-only entries dropped).
 
-- [ ] **Step 3: Rewrite `CertificationLimitsChecker.spec.ts` (failing)**
+- [x] **Step 3: Rewrite `CertificationLimitsChecker.spec.ts` (failing)**
 
 Helper `facts(overrides: Partial<DiveFacts>): DiveFacts` with defaults `{ maxDepth: 18, isDeco: false, decoTime: 0, gases: [air], isRebreather: false }`.
 - empty limits → `[]` for a 100 m deco trimix rebreather dive.
@@ -98,7 +98,7 @@ Helper `facts(overrides: Partial<DiveFacts>): DiveFacts` with defaults `{ maxDep
 - `ccrAllowed: false`: `isRebreather: true` → `[{ kind: ccr }]`; `isRebreather: false` → `[]`. `ccrAllowed: true` or undefined with `isRebreather: true` → `[]`.
 - all violated at once → order `maxDepth, decoNotAllowed|maxDecoTime, gas…, ccr`.
 
-- [ ] **Step 4: Rewrite `DiveFactsFactory.spec.ts` (failing)**
+- [x] **Step 4: Rewrite `DiveFactsFactory.spec.ts` (failing)**
 
 Keep the `calculate` helper, now also passing `isRebreather = false` and returning `ceilings`; `generatedTotal(c)` = sum of `c.profile.slice(c.userCount)` durations.
 - no-deco 18 m / 20 min, safety stop always: `isDeco` false, `decoTime` 0, `maxDepth` 18.
@@ -108,12 +108,12 @@ Keep the `calculate` helper, now also passing `isRebreather = false` and returni
 - gases: 40 m / 25 min with air, EAN32, EAN50 → `gases` equals `[air, ean32, ean50]` compositions in first-breathed order, each once.
 - `isRebreather` argument `true` → `facts.isRebreather` true.
 
-- [ ] **Step 5: Run the library tests to verify they fail**
+- [x] **Step 5: Run the library tests to verify they fail**
 
 Run: `ng test scuba-physics --no-watch --include='**/certifications/*.spec.ts'`
 Expected: FAIL (compile errors on the removed/renamed members).
 
-- [ ] **Step 6: Implement the model and the rules**
+- [x] **Step 6: Implement the model and the rules**
 
 - `Certification.ts`: the interfaces and enums listed in Interfaces; delete `Agency`, `CertificationSources`.
 - `GasRules.ts`: `allowed(gasLimit, gas)`; helium present means `gas.fHe > 0`. Ranges per design table: `airOnly` O2 within 0.21 ± tolerance; `nitroxMax40` O2 0.21-0.40 ± tolerance; `nitroxMax100` any O2; `normoxicTrimix` helium mixes need O2 ≥ 0.18 - tolerance, mixes without helium always pass; `hypoxicTrimix` and `undefined` always pass.
@@ -122,17 +122,17 @@ Expected: FAIL (compile errors on the removed/renamed members).
 - `CertificationFixtures.testing.ts`: drop the `Fixtures` class, keep the gas constants, add `ean40`, `hypoxicNitrox`, `trimix1555`, `trimix1845`.
 - Delete `EffectiveCapabilities.ts` and its spec, remove its `public-api.ts` export.
 
-- [ ] **Step 7: Implement `CertificationLimitsChecker.check` and `DiveFactsFactory.fromProfile`**
+- [x] **Step 7: Implement `CertificationLimitsChecker.check` and `DiveFactsFactory.fromProfile`**
 
 Checker: depth compared as `Precision.round(facts.maxDepth) > limits.maxDepth`; `maxDecoTime === 0` gives `decoNotAllowed`, a positive value gives `maxDecoTime` when `decoTime > maxDecoTime`, both only when `facts.isDeco`; one `gas` violation per gas with `!GasRules.allowed`; `ccr` when `ccrAllowed === false && facts.isRebreather`.
 Facts: `gases` = distinct compositions of the whole profile in order; `decoTime` = `isDeco ? sum(generated durations) - min(trailingStopsAtLastStop, safetyStopDuration) (only when addSafetyStop) : 0`. Keep the existing `trailingStopsAtLastStop` helper.
 
-- [ ] **Step 8: Run the library tests to verify they pass**
+- [x] **Step 8: Run the library tests to verify they pass**
 
 Run: `npm run test-lib-ci`
 Expected: all pass.
 
-- [ ] **Step 9: Lint and commit**
+- [x] **Step 9: Lint and commit**
 
 Run: `npx eslint projects/scuba-physics/src/lib/certifications projects/scuba-physics/src/public-api.ts` → no errors.
 Commit: `feat: #67 simplify certification limits model to depth, deco time, gas limit and CCR`
@@ -141,7 +141,7 @@ Commit: `feat: #67 simplify certification limits model to depth, deco time, gas 
 
 ### Task 2: Planner storage, main-thread check, Dive issues warning and tank hiding
 
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Modify: `projects/planner/src/app/shared/models.ts` (AppSettings), `ApplicationSettings.ts` (+spec), `serialization.model.ts`, `preferences.ts`, `preferencesStore.spec.ts`, `PlanUrlSerialization.ts`
@@ -163,7 +163,7 @@ Commit: `feat: #67 simplify certification limits model to depth, deco time, gas 
   - `CertificationsService`: `readonly certifications: Certification[]` (= `CertificationCatalog.all`), `readonly gasLimits: GasLimit[]` (enum order), `showHelium(tanks: { he: number }[]): boolean`, `standardGases(showTrimix: boolean): string[]`, `circuitTypes(current: CircuitType): CircuitType[]`. `capabilitiesFor` and `toggled` removed.
   - `TextConstants.gasLimitName(limit?: GasLimit): string` returning `gasLimit.noLimit` or `gasLimit.<enum value>`.
 
-- [ ] **Step 1: Write the failing service and storage tests**
+- [x] **Step 1: Write the failing service and storage tests**
 
 - `ApplicationSettings.spec.ts`: `loadFrom` with `certificationLimits: { maxDepth: 30, gasLimit: GasLimit.nitroxMax40 }` → getter returns it; without the field → `{}`; old `certifications: ['padi.ow']` field is ignored.
 - `preferencesStore.spec.ts`: "Certification limits are loaded after save" (`{ maxDepth: 40, maxDecoTime: 900, gasLimit: normoxicTrimix, ccrAllowed: false }`, `hideBeyondCertifications: false`) replaces the ids test.
@@ -175,42 +175,42 @@ Commit: `feat: #67 simplify certification limits model to depth, deco time, gas 
 - `diveresults.spec.ts`: `updateCertificationViolations([...])` sets `hasCertificationViolations`, which makes `hasWarningEvent` true; `endFailed()` clears violations and facts.
 - `planner.service.spec.ts`: in `Dive facts` (`beforeEach(calculateDefaultDive)`): `dive.diveFacts?.gases` equals `[air]`, `isRebreather` false; a 40 m / 30 min dive has `isDeco` true and `decoTime > 0`. `Certification check`: limits `{ maxDepth: 18 }` then `planner.calculate(1)` → `dive.certificationViolations[0].kind === ViolationKind.maxDepth`; default settings → no violations; a spy on `PlanningTasks.diveInfo` result has no `diveFacts` property.
 
-- [ ] **Step 2: Write the failing component tests**
+- [x] **Step 2: Write the failing component tests**
 
 - `dive-issues.component.spec.ts` (renderOnPush, set violations through `dive.updateCertificationViolations` and `await fixture.whenStable()`): `#certificationWarning` shows "Plan exceeds certification limits:" and lines `Max. depth 18 m, planned 30 m`, `Decompression stops are not allowed`, `Max. deco time 15 min, planned 20 min`, `EAN50 is not allowed by Nitrox up to 40 %`, `Rebreather dives are not allowed`; no violations → no `#certificationWarning`; imperial units show the depth in ft.
 - `tanks-complex.component.spec.ts`: with `ccrAllowed: false` + hide on and an OC dive, `#circuitType` is absent; with an mCCR dive the menu holds only `#circuitOc` and `#circuitMccr`; without limits all four entries exist. Helium column tests switch from certification ids to `gasLimit`.
 
-- [ ] **Step 3: Run the planner tests to verify they fail**
+- [x] **Step 3: Run the planner tests to verify they fail**
 
 Run: `npm run build-lib`, then `ng test planner --no-watch --include='**/{ApplicationSettings,preferencesStore,certificationLimits.service,certifications.service,diveresults,planner.service,dive-issues.component,tanks-complex.component}.spec.ts'`
 Expected: FAIL (compile errors / assertions).
 
-- [ ] **Step 4: Implement storage and services**
+- [x] **Step 4: Implement storage and services**
 
 `AppSettings`, `ApplicationSettingsService` (`loadFrom` copies only the four known fields of `source.certificationLimits`), `Preferences` save, `PlanUrlSerialization.fromAppSettingsParam` (receiver's current `certificationLimits`), DTOs, `CertificationLimitsService`, `CertificationsService` (hiding active for gases when the switch is on and `gasLimit !== undefined`; for the circuit when the switch is on and `ccrAllowed === false`; air is always kept in gas lists; `circuitTypes` returns OC first), `TextConstants.gasLimitName`.
 
-- [ ] **Step 5: Implement the main-thread check**
+- [x] **Step 5: Implement the main-thread check**
 
 `planning.tasks.ts`: remove `DiveFactsFactory` and the `diveFacts` field. `PlannerService.finishDiveInfo`: build facts with `DiveFactsFactory.fromProfile(diveResult.profile, dive.depths.segments.length, diveInfoResult.ceilings, dive.optionsService.getOptions(), dive.optionsService.isRebreather)`, then `updateDiveFacts` and `updateCertificationViolations(this.certificationLimits.check(facts))` before `updateDiveInfo`. `DiveResults`: the violations signal replaces the check result signal, cleared where the check result was cleared.
 
-- [ ] **Step 6: Implement the Dive issues warning and the circuit hiding**
+- [x] **Step 6: Implement the Dive issues warning and the circuit hiding**
 
 - Dive issues: one alert `#certificationWarning`, heading `diveIssues.certExceeds`, one `<li>` per violation kind as in Step 2; helpers `depth(meters?)`, `minutes(seconds?)`, `gasName(gas?)`, `gasLimitName(limit?)` (delegates to `TextConstants`).
 - Tanks complex: getter `circuitTypes` delegating to `certifications.circuitTypes(this.schedules.selectedOptions.circuit)`, `readonly circuits = CircuitType`; wrap the `#circuitType` dropdown in `@if (circuitTypes.length > 0)` and each `<li>` in `@if (circuitTypes.includes(...))`.
 
-- [ ] **Step 7: Strip the old settings multi-select so the app compiles**
+- [x] **Step 7: Strip the old settings multi-select so the app compiles**
 
 Remove from `app-settings`: the agency/checkbox loop, the "Most permissive" summary, the `certifications` form control and the members `agencies`, `selectedCertifications`, `capabilities`, `certificationsOf`, `agencyName`, `isCertificationSelected`, `certificationToggled`, `maxDepthDisplay`, `o2Percent`, plus their spec cases. Keep the card with the hint, the hide switch and the disclaimer (Task 3 adds the new controls).
 
-- [ ] **Step 8: Translations**
+- [x] **Step 8: Translations**
 
 en: `gasLimit.noLimit` "No limit", `gasLimit.airOnly` "Air only", `gasLimit.nitroxMax40` "Nitrox up to 40 %", `gasLimit.nitroxMax100` "Nitrox up to 100 %", `gasLimit.normoxicTrimix` "Normoxic trimix", `gasLimit.hypoxicTrimix` "Hypoxic trimix"; `diveIssues.certExceeds` "Plan exceeds certification limits:", `diveIssues.certGasNotAllowed` "is not allowed by", `diveIssues.certCcr` "Rebreather dives are not allowed". Remove `diveIssues.certExceedsClosest`, `certNoDiveCert`, `certMaxO2`, `certMinO2`, `certHelium`, `certMaxHe`, `certDecoGas` and `settings.gasOnlyHint`, `mostPermissive`, `maxDepth`, `noDepthLimit`, `decoAllowed`, `noDeco`, `o2UpTo`, `anyO2`, `helium`, `noHelium` from all seven locales; add the new keys to all seven (English fallback, existing translations kept where the meaning stays).
 
-- [ ] **Step 9: Run all planner tests and lint**
+- [x] **Step 9: Run all planner tests and lint**
 
 Run: `npm run test-ci` → all pass. `npm run lint` → only the 9 pre-existing master errors.
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 `feat: #67 check simplified certification limits on the main thread`
 

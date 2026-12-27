@@ -4,13 +4,14 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import _ from 'lodash';
 import {
-    CertificationCatalog, GasFraction, GasMixtures, GasNames,
+    GasFraction, GasLimit, GasMixtures, GasNames,
     OtuCalculator, Precision, Time, ViolationKind
 } from 'scuba-physics';
 import { UnitConversion } from '../../shared/UnitConversion';
 import { DiveSchedules } from '../../shared/dive.schedules';
 import { DiveResults } from '../../shared/diveresults';
 import { BoundEvent } from '../../shared/models';
+import { TextConstants } from '../../shared/TextConstants';
 
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { DurationPipe } from '../../pipes/duration.pipe';
@@ -67,11 +68,6 @@ export class DiveIssuesComponent {
         return this.schedules.selectedResult;
     }
 
-    public get closestName(): string {
-        const closest = this.dive.certificationCheck.closest;
-        return closest ? `${CertificationCatalog.agencyName(closest.agency)} ${closest.name}` : '';
-    }
-
     /** in current units */
     public depth(meters?: number): number {
         return this.units.fromMeters(meters ?? 0);
@@ -81,12 +77,13 @@ export class DiveIssuesComponent {
         return Precision.round(Time.toMinutes(seconds ?? 0));
     }
 
-    public percent(fraction?: number): number {
-        return Precision.round((fraction ?? 0) * 100);
-    }
-
     public gasName(gas?: GasFraction): string {
         return gas ? GasNames.nameFor(gas.fO2, gas.fHe) : '';
+    }
+
+    /** translation key */
+    public gasLimitName(limit?: GasLimit): string {
+        return TextConstants.gasLimitName(limit);
     }
 
     private severityDescending(event: BoundEvent): number {

@@ -3,6 +3,7 @@
     [cardTitle]="'tanksComplex.cardTitle' | translate"
     [helpDocument]="helpDocument"
     [headerIcon]="icon">
+    @if (circuitTypes.length > 0) {
     <div class="dropdown" mdbDropdown>
       <button id="circuitType" type="button" class="btn btn-sm btn-secondary dropdown-toggle"
         aria-expanded="false" mdbDropdownToggle>
@@ -17,12 +18,21 @@
         }
       </button>
       <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
-        <li id="circuitOc" (click)="useOpenCircuit()"><a class="dropdown-item">{{ 'tanksComplex.openCircuit' | translate }}</a></li>
-        <li id="circuitPscr" (click)="usePscr()"><a class="dropdown-item">{{ 'tanksComplex.pscr' | translate }}</a></li>
-        <li id="circuitMccr" (click)="useMccr()"><a class="dropdown-item">{{ 'tanksComplex.mccr' | translate }}</a></li>
-        <li id="circuitEccr" (click)="useEccr()"><a class="dropdown-item">{{ 'tanksComplex.eccr' | translate }}</a></li>
+        @if (circuitTypes.includes(circuits.oc)) {
+          <li id="circuitOc" (click)="useOpenCircuit()"><a class="dropdown-item">{{ 'tanksComplex.openCircuit' | translate }}</a></li>
+        }
+        @if (circuitTypes.includes(circuits.pscr)) {
+          <li id="circuitPscr" (click)="usePscr()"><a class="dropdown-item">{{ 'tanksComplex.pscr' | translate }}</a></li>
+        }
+        @if (circuitTypes.includes(circuits.mccr)) {
+          <li id="circuitMccr" (click)="useMccr()"><a class="dropdown-item">{{ 'tanksComplex.mccr' | translate }}</a></li>
+        }
+        @if (circuitTypes.includes(circuits.eccr)) {
+          <li id="circuitEccr" (click)="useEccr()"><a class="dropdown-item">{{ 'tanksComplex.eccr' | translate }}</a></li>
+        }
       </ul>
     </div>
+    }
   </app-card-header>
 
   @if (isRebreather) {

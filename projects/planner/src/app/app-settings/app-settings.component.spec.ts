@@ -24,7 +24,6 @@ import { CertificationsService } from '../shared/certifications.service';
 import { PlannerService } from '../shared/planner.service';
 import { WorkersFactoryCommon } from '../shared/serial.workers.factory';
 import { DelayedScheduleService } from '../shared/delayedSchedule.service';
-import { CertificationCatalog } from 'scuba-physics';
 
 export class AppSettingsPage {
     constructor(private fixture: ComponentFixture<AppSettingsComponent>) { }
@@ -61,14 +60,6 @@ export class AppSettingsPage {
 
     public get hideBeyondSwitch(): HTMLInputElement {
         return this.fixture.debugElement.query(By.css('#hideBeyondCertifications')).nativeElement as HTMLInputElement;
-    }
-
-    public get certificationsSummary(): string {
-        return (this.fixture.nativeElement as HTMLElement).querySelector('#certificationsSummary')?.textContent ?? '';
-    }
-
-    public certCheckbox(id: string): HTMLInputElement {
-        return this.fixture.debugElement.query(By.css(`[id="cert-${id}"]`)).nativeElement as HTMLInputElement;
     }
 
     public setInputValue(input: HTMLInputElement, value: number | string): void {
@@ -220,53 +211,21 @@ describe('App settings component', () => {
             return new AppSettingsPage(reopened);
         };
 
-        it('lists every catalog certification', () => {
-            CertificationCatalog.all.forEach(c => expect(page.certCheckbox(c.id)).toBeTruthy());
-        });
-
-        it('use applies selected certifications and hide switch', inject([ApplicationSettingsService],
+        it('use applies hide switch', inject([ApplicationSettingsService],
             (appSettings: ApplicationSettingsService) => {
-                page.certCheckbox('padi.aow').click();
-                page.certCheckbox('padi.ean').click();
                 page.hideBeyondSwitch.click();
                 page.useButton.click();
-                expect(appSettings.certifications).toEqual(['padi.aow', 'padi.ean']);
                 expect(appSettings.hideBeyondCertifications).toBe(false);
             }));
 
-        it('reset to default clears selection after use', inject([ApplicationSettingsService],
+        it('reset to default enables hide switch', inject([ApplicationSettingsService],
             (appSettings: ApplicationSettingsService) => {
-                appSettings.certifications = ['padi.ow'];
                 appSettings.hideBeyondCertifications = false;
                 const reopened = reopen();
-                expect(reopened.certCheckbox('padi.ow').checked).toBe(true);
                 reopened.resetToDefault.click();
                 reopened.useButton.click();
-                expect(appSettings.certifications).toEqual([]);
                 expect(appSettings.hideBeyondCertifications).toBe(true);
             }));
-
-        it('restores selected certifications when returning to the page', inject([ApplicationSettingsService],
-            (appSettings: ApplicationSettingsService) => {
-                appSettings.certifications = ['ssi.ow'];
-                const reopened = reopen();
-                expect(reopened.certCheckbox('ssi.ow').checked).toBe(true);
-                expect(reopened.certCheckbox('padi.ow').checked).toBe(false);
-            }));
-
-        it('shows most permissive summary for current form selection', () => {
-            page.certCheckbox('ssi.ow').click();
-            fixture.detectChanges();
-            const text = page.certificationsSummary;
-            expect(text).toContain('settings.mostPermissive');
-            expect(text).toContain('18');
-            expect(text).toContain('settings.noDeco');
-            expect(text).toContain('settings.noHelium');
-        });
-
-        it('no summary without selection', () => {
-            expect(page.certificationsSummary).toBe('');
-        });
 
         describe('Recalculation', () => {
             beforeEach(() => {
@@ -277,17 +236,17 @@ describe('App settings component', () => {
                 vi.useRealTimers();
             });
 
-            it('clearing certifications removes the warning after use', inject(
+            it('use recalculates the warning of all dives', inject(
                 [ApplicationSettingsService, DelayedScheduleService, DiveSchedules],
                 (appSettings: ApplicationSettingsService, scheduler: DelayedScheduleService, schedules: DiveSchedules) => {
                     const dive = schedules.selected.diveResult;
-                    appSettings.certifications = ['padi.ow'];
+                    appSettings.certificationLimits = { maxDepth: 18 };
                     scheduler.startScheduling();
                     vi.runAllTimers();
                     expect(dive.hasCertificationViolations).toBe(true);
 
+                    appSettings.certificationLimits = {};
                     const reopened = reopen();
-                    reopened.certCheckbox('padi.ow').click();
                     reopened.useButton.click();
                     vi.runAllTimers();
 

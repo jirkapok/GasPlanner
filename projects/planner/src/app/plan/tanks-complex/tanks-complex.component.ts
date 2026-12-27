@@ -65,6 +65,7 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     public errorIcon = faExclamationTriangle;
     public plusIcon = faPlus;
     public minusIcon = faMinus;
+    public readonly circuits = CircuitType;
     public tanksForm!: FormGroup<TanksForm>;
     /** Only local state, the tab is not part of the saved preferences */
     private rebreatherTabSelected = false;
@@ -121,6 +122,11 @@ export class TanksComplexComponent extends Streamed implements OnInit {
     /** He inputs are hidden beyond certifications, unless any tank already contains helium */
     public get heliumVisible(): boolean {
         return this.certifications.showHelium(this.tanks);
+    }
+
+    /** Circuit types allowed by certification limits, empty when the dropdown is hidden */
+    public get circuitTypes(): CircuitType[] {
+        return this.certifications.circuitTypes(this.schedules.selectedOptions.circuit);
     }
 
     /** Standard gases allowed by certifications */

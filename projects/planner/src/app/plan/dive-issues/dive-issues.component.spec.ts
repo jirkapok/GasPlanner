@@ -9,7 +9,7 @@ import { provideTestTranslate } from '../../../testing/translate-testing.helpers
 import { LanguageService } from '../../shared/language.service';
 import { BoundEvent } from '../../shared/models';
 import {
-    CertificationCatalog, CertificationCheckResult, EventsFactory,
+    CertificationViolation, EventsFactory, GasLimit,
     HighestDensity, StandardGases, Time, ViolationKind
 } from 'scuba-physics';
 import { renderOnPush } from '../../../testing/onPush.testing';
@@ -80,9 +80,9 @@ describe('DiveIssuesComponent', () => {
     });
 
     describe('Certification warnings', () => {
-        const render = (check: CertificationCheckResult): string | undefined => {
+        const render = (violations: CertificationViolation[]): string | undefined => {
             const dive = component.dive;
-            dive.updateCertificationCheck(check);
+            dive.updateCertificationViolations(violations);
             // marks the dive info as calculated
             dive.updateDiveInfo(0, false, 0, 0, 0, 0, 0, 0, 0, HighestDensity.createDefault(), [], [], [], 0, [], []);
             fixture.detectChanges();
@@ -91,60 +91,28 @@ describe('DiveIssuesComponent', () => {
         };
 
         it('nothing rendered without violations', () => {
-            expect(render({ violations: [] })).toBeUndefined();
+            expect(render([])).toBeUndefined();
         });
 
-        it('renders closest cert header and violation lines', () => {
-            const text = render({
-                closest: CertificationCatalog.byId('tdi.deco'),
-                violations: [
-                    { kind: ViolationKind.maxDepth, limit: 45, actual: 52 },
-                    { kind: ViolationKind.helium, gas: { fO2: 0.21, fHe: 0.35 } },
-                    { kind: ViolationKind.decoGas, gas: { fO2: 0.5, fHe: 0 } }
-                ]
-            });
-            expect(text).toContain('diveIssues.certExceedsClosest SDI/TDI TDI Decompression Procedures');
-            expect(text).toContain('diveIssues.certMaxDepth 45 m, diveIssues.certPlanned 52 m');
-            expect(text).toContain('diveIssues.certHelium (Helitrox 21/35)');
-            expect(text).toContain('diveIssues.certDecoGas EAN50');
-        });
-
-        it('deco gas only uses generic header', () => {
-            const text = render({
-                closest: CertificationCatalog.byId('tdi.deco'),
-                violations: [{ kind: ViolationKind.decoGas, gas: { fO2: 1, fHe: 0 } }]
-            });
+        it('renders header and all violation lines', () => {
+            const text = render([
+                { kind: ViolationKind.maxDepth, limit: 18, actual: 30 },
+                { kind: ViolationKind.decoNotAllowed },
+                { kind: ViolationKind.maxDecoTime, limit: 900, actual: 1200 },
+                { kind: ViolationKind.gas, gas: { fO2: 0.5, fHe: 0 }, gasLimit: GasLimit.nitroxMax40 },
+                { kind: ViolationKind.ccr }
+            ]);
             expect(text).toContain('diveIssues.certExceeds');
-            expect(text).not.toContain('diveIssues.certExceedsClosest');
-        });
-
-        it('no dive cert message', () => {
-            const text = render({ violations: [{ kind: ViolationKind.noDiveCert }] });
-            expect(text).toContain('diveIssues.certNoDiveCert');
-        });
-
-        it('deco time in minutes', () => {
-            const text = render({
-                closest: CertificationCatalog.byId('padi.tec40'),
-                violations: [{ kind: ViolationKind.maxDecoTime, limit: 600, actual: 720 }]
-            });
-            expect(text).toContain('diveIssues.certMaxDecoTime 10 min, diveIssues.certPlanned 12 min');
-        });
-
-        it('gas fractions in percent', () => {
-            const text = render({
-                closest: CertificationCatalog.byId('padi.ean'),
-                violations: [{ kind: ViolationKind.maxO2, limit: 0.4, actual: 0.5, gas: { fO2: 0.5, fHe: 0 } }]
-            });
-            expect(text).toContain('diveIssues.certMaxO2 40 %, diveIssues.certPlanned 50 % (EAN50)');
+            expect(text).toContain('diveIssues.certMaxDepth 18 m, diveIssues.certPlanned 30 m');
+            expect(text).toContain('diveIssues.certDecoNotAllowed');
+            expect(text).toContain('diveIssues.certMaxDecoTime 15 min, diveIssues.certPlanned 20 min');
+            expect(text).toContain('EAN50 diveIssues.certGasNotAllowed gasLimit.nitroxMax40');
+            expect(text).toContain('diveIssues.certCcr');
         });
 
         it('depth in imperial units', () => {
             TestBed.inject(UnitConversion).imperialUnits = true;
-            const text = render({
-                closest: CertificationCatalog.byId('padi.ow'),
-                violations: [{ kind: ViolationKind.maxDepth, limit: 18, actual: 30 }]
-            });
+            const text = render([{ kind: ViolationKind.maxDepth, limit: 18, actual: 30 }]);
             expect(text).toContain('diveIssues.certMaxDepth 59 ft, diveIssues.certPlanned 98 ft');
         });
     });
@@ -181,10 +149,10 @@ describe('DiveIssuesComponent OnPush', () => {
         dive.updateDiveInfo(0, false, 0, 0, 0, 0, 0, 0, 0, HighestDensity.createDefault(), [], [], [], 0, [], []);
         await fixture.whenStable();
 
-        dive.updateCertificationCheck({ violations: [{ kind: ViolationKind.noDiveCert }] });
+        dive.updateCertificationViolations([{ kind: ViolationKind.ccr }]);
         await fixture.whenStable();
 
         const element = fixture.nativeElement as HTMLElement;
-        expect(element.querySelector('#certificationWarning')?.textContent).toContain('diveIssues.certNoDiveCert');
+        expect(element.querySelector('#certificationWarning')?.textContent).toContain('diveIssues.certCcr');
     });
 });

@@ -8,7 +8,7 @@ describe('CertificationLimitsService', () => {
     let appSettings: ApplicationSettingsService;
     let sut: CertificationLimitsService;
     const facts: DiveFacts = {
-        maxDepth: 35, isDeco: false, decoTime: 0, bottomGases: [{ fO2: 0.209, fHe: 0 }], decoGases: []
+        maxDepth: 30, isDeco: false, decoTime: 0, gases: [{ fO2: 0.209, fHe: 0 }], isRebreather: false
     };
 
     beforeEach(() => {
@@ -17,19 +17,12 @@ describe('CertificationLimitsService', () => {
         sut = new CertificationLimitsService(appSettings);
     });
 
-    it('no certifications selected: no violations', () => {
-        expect(sut.check(facts)).toEqual({ violations: [] });
+    it('default settings: no violations', () => {
+        expect(sut.check(facts)).toEqual([]);
     });
 
-    it('checks against selected catalog certifications', () => {
-        appSettings.certifications = ['padi.aow'];
-        const result = sut.check(facts);
-        expect(result.closest?.id).toBe('padi.aow');
-        expect(result.violations).toEqual([{ kind: ViolationKind.maxDepth, limit: 30, actual: 35 }]);
-    });
-
-    it('covered dive returns coveredBy', () => {
-        appSettings.certifications = ['padi.aow', 'padi.deep'];
-        expect(sut.check(facts).coveredBy?.id).toBe('padi.deep');
+    it('checks against stored certification limits', () => {
+        appSettings.certificationLimits = { maxDepth: 18 };
+        expect(sut.check(facts)).toEqual([{ kind: ViolationKind.maxDepth, limit: 18, actual: 30 }]);
     });
 });

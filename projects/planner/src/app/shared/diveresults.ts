@@ -4,7 +4,7 @@ import {
     OtuCalculator, ProfileTissues, CnsExposure,
     CnsCalculator, CnsDailyCalculator, ConsumedGas, ConsumptionByGas,
     Event, Segment, DiveFacts,
-    CertificationCheckResult, ViolationKind
+    CertificationViolation
 } from 'scuba-physics';
 import _ from 'lodash';
 import { Injectable, signal } from '@angular/core';
@@ -134,7 +134,7 @@ export class DiveResults {
     private diveInfoCalculation = new CalculationState();
     private readonly _calculationFailed = signal(false);
     private readonly _diveFacts = signal<DiveFacts | undefined>(undefined);
-    private readonly _certificationCheck = signal<CertificationCheckResult>({ violations: [] });
+    private readonly _certificationViolations = signal<CertificationViolation[]>([]);
 
     public get wayPoints(): WayPoint[] {
         return this._profileState().wayPoints;
@@ -239,22 +239,12 @@ export class DiveResults {
         return this._diveFacts();
     }
 
-    public get certificationCheck(): CertificationCheckResult {
-        return this._certificationCheck();
+    public get certificationViolations(): CertificationViolation[] {
+        return this._certificationViolations();
     }
 
     public get hasCertificationViolations(): boolean {
-        return this.certificationCheck.violations.length > 0;
-    }
-
-    /** The closest certification has own violations (not only deco gases) */
-    public get certificationClosestExceeded(): boolean {
-        return this.certificationCheck.violations
-            .some(v => v.kind !== ViolationKind.decoGas && v.kind !== ViolationKind.noDiveCert);
-    }
-
-    public get certificationNoDiveCert(): boolean {
-        return this.certificationCheck.violations.some(v => v.kind === ViolationKind.noDiveCert);
+        return this.certificationViolations.length > 0;
     }
 
     public get maxTime(): number {
@@ -469,8 +459,8 @@ export class DiveResults {
         this._diveFacts.set(facts);
     }
 
-    public updateCertificationCheck(check: CertificationCheckResult): void {
-        this._certificationCheck.set(check);
+    public updateCertificationViolations(violations: CertificationViolation[]): void {
+        this._certificationViolations.set(violations);
     }
 
     public updateConsumption(
@@ -521,6 +511,6 @@ export class DiveResults {
 
     private emptyCertificationState(): void {
         this._diveFacts.set(undefined);
-        this._certificationCheck.set({ violations: [] });
+        this._certificationViolations.set([]);
     }
 }

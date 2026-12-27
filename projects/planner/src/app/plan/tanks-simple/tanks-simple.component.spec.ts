@@ -30,7 +30,7 @@ import { planTestProviders } from '../../../testing/plan.testing';
 import { SettingsNormalizationService } from '../../shared/settings-normalization.service';
 import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
 import { CertificationsService } from '../../shared/certifications.service';
-import { GasNames } from 'scuba-physics';
+import { GasLimit, GasNames } from 'scuba-physics';
 
 export class SimpleTanksPage {
     constructor(private fixture: ComponentFixture<TanksSimpleComponent>) { }
@@ -161,7 +161,7 @@ describe('Tanks Simple component', () => {
 
     it('standard gas list follows certifications', inject([ApplicationSettingsService],
         (appSettings: ApplicationSettingsService) => {
-            appSettings.certifications = ['ssi.ow'];
+            appSettings.certificationLimits = { gasLimit: GasLimit.airOnly };
             expect(component.standardGases).toEqual([GasNames.airName]);
         }));
 
@@ -190,7 +190,7 @@ describe('Tanks Simple component OnPush', () => {
         await fixture.whenStable();
         expect(gasItems()).toContain('EAN32');
 
-        TestBed.inject(ApplicationSettingsService).certifications = ['ssi.ow'];
+        TestBed.inject(ApplicationSettingsService).certificationLimits = { gasLimit: GasLimit.airOnly };
         await fixture.whenStable();
 
         expect(gasItems()).toContain(GasNames.airName);

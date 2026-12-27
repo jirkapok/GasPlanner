@@ -182,32 +182,21 @@ describe('DiveResults', () => {
     describe('Certification check', () => {
         it('no violations by default', () => {
             expect(sut.hasCertificationViolations).toBe(false);
-            expect(sut.certificationCheck.violations).toEqual([]);
+            expect(sut.certificationViolations).toEqual([]);
         });
 
         it('violations raise the warning badge', () => {
-            sut.updateCertificationCheck({ violations: [{ kind: ViolationKind.maxDepth, limit: 18, actual: 20 }] });
+            sut.updateCertificationViolations([{ kind: ViolationKind.maxDepth, limit: 18, actual: 20 }]);
             expect(sut.hasCertificationViolations).toBe(true);
-            expect(sut.certificationClosestExceeded).toBe(true);
             expect(sut.hasWarningEvent).toBe(true);
         });
 
-        it('deco gas only violations are not closest exceeded', () => {
-            sut.updateCertificationCheck({ violations: [{ kind: ViolationKind.decoGas, gas: { fO2: 1, fHe: 0 } }] });
-            expect(sut.certificationClosestExceeded).toBe(false);
-            expect(sut.certificationNoDiveCert).toBe(false);
-        });
-
-        it('no dive cert', () => {
-            sut.updateCertificationCheck({ violations: [{ kind: ViolationKind.noDiveCert }] });
-            expect(sut.certificationNoDiveCert).toBe(true);
-            expect(sut.certificationClosestExceeded).toBe(false);
-        });
-
-        it('is removed when the calculation fails', () => {
-            sut.updateCertificationCheck({ violations: [{ kind: ViolationKind.noDiveCert }] });
+        it('violations and facts are removed when the calculation fails', () => {
+            sut.updateDiveFacts({ maxDepth: 20, isDeco: false, decoTime: 0, gases: [], isRebreather: false });
+            sut.updateCertificationViolations([{ kind: ViolationKind.ccr }]);
             sut.endFailed();
             expect(sut.hasCertificationViolations).toBe(false);
+            expect(sut.diveFacts).toBeUndefined();
         });
     });
 });

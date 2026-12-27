@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { PreferencesStore } from './preferencesStore';
 import { PlannerService } from './planner.service';
 import {
-    Options, Tank, Salinity, SafetyStop, AirBreakOptions, CircuitType, CnsLimits, RebreatherDefaults, ReserveStrategy
+    Options, Tank, Salinity, SafetyStop, AirBreakOptions, CircuitType, CnsLimits, RebreatherDefaults, ReserveStrategy, GasLimit
 } from 'scuba-physics';
 import { AppPreferences } from './serialization.model';
 import { OptionExtensions } from './Options.testing';
@@ -276,17 +276,18 @@ describe('PreferencesStore', () => {
                 expect(appSettings.stageTankReserve).toBeCloseTo(21, 1);
             }));
 
-        it('Certifications are loaded after save', inject([ApplicationSettingsService],
+        it('Certification limits are loaded after save', inject([ApplicationSettingsService],
             (appSettings: ApplicationSettingsService) => {
-                appSettings.certifications = ['tdi.deco', 'tdi.advean'];
+                const limits = { maxDepth: 40, maxDecoTime: 900, gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false };
+                appSettings.certificationLimits = limits;
                 appSettings.hideBeyondCertifications = false;
 
                 sut.save();
-                appSettings.certifications = [];
+                appSettings.certificationLimits = {};
                 appSettings.hideBeyondCertifications = true;
                 sut.load();
 
-                expect(appSettings.certifications).toEqual(['tdi.deco', 'tdi.advean']);
+                expect(appSettings.certificationLimits).toEqual(limits);
                 expect(appSettings.hideBeyondCertifications).toBe(false);
             }));
 

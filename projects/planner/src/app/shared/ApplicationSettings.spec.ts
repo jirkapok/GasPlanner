@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { UnitConversion } from './UnitConversion';
 import { AppOptionsDto } from './serialization.model';
+import { GasLimit } from 'scuba-physics';
 
 describe('ApplicationSettingsService', () => {
     let sut: ApplicationSettingsService;
@@ -41,23 +42,28 @@ describe('ApplicationSettingsService', () => {
             icdIgnored: false, densityIgnored: false, noDecoIgnored: false, missingAirBreakIgnored: false
         });
 
-        it('defaults to no certifications and hiding enabled', () => {
-            expect(sut.certifications).toEqual([]);
+        it('defaults to no certification limits and hiding enabled', () => {
+            expect(sut.certificationLimits).toEqual({});
             expect(sut.hideBeyondCertifications).toBe(true);
+        });
+
+        it('loads stored certification limits', () => {
+            sut.loadFrom({ ...baseDto(), certificationLimits: { maxDepth: 30, gasLimit: GasLimit.nitroxMax40 } });
+            expect(sut.certificationLimits).toEqual({ maxDepth: 30, gasLimit: GasLimit.nitroxMax40 });
         });
 
         it('loads old preferences without certification fields', () => {
-            sut.certifications = ['padi.ow'];
+            sut.certificationLimits = { maxDepth: 18 };
             sut.hideBeyondCertifications = false;
             sut.loadFrom(baseDto());
-            expect(sut.certifications).toEqual([]);
+            expect(sut.certificationLimits).toEqual({});
             expect(sut.hideBeyondCertifications).toBe(true);
         });
 
-        it('drops unknown certification ids on load', () => {
-            sut.loadFrom({ ...baseDto(), certifications: ['padi.ow', 'removed.cert'], hideBeyondCertifications: false });
-            expect(sut.certifications).toEqual(['padi.ow']);
-            expect(sut.hideBeyondCertifications).toBe(false);
+        it('ignores the old certification ids', () => {
+            const old = { ...baseDto(), certifications: ['padi.ow'] } as AppOptionsDto;
+            sut.loadFrom(old);
+            expect(sut.certificationLimits).toEqual({});
         });
     });
 });

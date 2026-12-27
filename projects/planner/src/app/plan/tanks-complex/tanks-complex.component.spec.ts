@@ -3,7 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { ComponentFixture, TestBed, inject } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { StandardGases, TankTemplate } from 'scuba-physics';
+import { GasLimit, StandardGases, TankTemplate } from 'scuba-physics';
 import { ChangeDetectorRef, DebugElement } from '@angular/core';
 import _ from 'lodash';
 import { OxygenDropDownComponent } from '../../controls/oxygen-dropdown/oxygen-dropdown.component';
@@ -371,22 +371,22 @@ describe('Tanks Complex component', () => {
             return (dropDowns[dropDowns.length - 1].nativeElement as HTMLElement).parentElement as HTMLElement;
         };
 
-        it('He inputs shown without certifications', () => {
+        it('He inputs shown without gas limit', () => {
             fixture.detectChanges();
             expect(heInputs()).toBeGreaterThan(0);
             expect(o2Cell().classList).toContain('col-4');
         });
 
-        it('He inputs hidden for nitrox only certifications', inject([ApplicationSettingsService],
+        it('He inputs hidden for nitrox gas limit', inject([ApplicationSettingsService],
             (appSettings: ApplicationSettingsService) => {
-                appSettings.certifications = ['ssi.aow', 'ssi.ean'];
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
                 fixture.detectChanges();
                 expect(heInputs()).toBe(0);
             }));
 
         it('O2 column takes space of hidden He column', inject([ApplicationSettingsService],
             (appSettings: ApplicationSettingsService) => {
-                appSettings.certifications = ['ssi.aow', 'ssi.ean'];
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
                 fixture.detectChanges();
                 expect(o2Cell().classList).toContain('col-6');
             }));
@@ -394,7 +394,7 @@ describe('Tanks Complex component', () => {
         it('He inputs stay visible when a tank already has helium', inject([ApplicationSettingsService, DiveSchedules],
             (appSettings: ApplicationSettingsService, schedules: DiveSchedules) => {
                 schedules.selectedTanks.firstTank.he = 35;
-                appSettings.certifications = ['ssi.aow'];
+                appSettings.certificationLimits = { gasLimit: GasLimit.airOnly };
                 fixture.detectChanges();
                 expect(heInputs()).toBeGreaterThan(0);
             }));
@@ -402,7 +402,7 @@ describe('Tanks Complex component', () => {
 
     it('Standard gases follow certifications', inject([ApplicationSettingsService],
         (appSettings: ApplicationSettingsService) => {
-            appSettings.certifications = ['ssi.aow', 'ssi.ean40'];
+            appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
             fixture.detectChanges();
             (fixture.debugElement.query(By.css('#o2Menu')).nativeElement as HTMLButtonElement).click();
             fixture.detectChanges();
@@ -412,6 +412,37 @@ describe('Tanks Complex component', () => {
             expect(gasItems).not.toContain('EAN50');
             expect(gasItems).not.toContain('Trimix 18/45');
         }));
+
+    describe('Rebreather not allowed by certification limits', () => {
+        const dropdown = (): HTMLButtonElement | null => (fixture.nativeElement as HTMLElement).querySelector('#circuitType');
+        /** dropdown items are rendered only after the dropdown is opened */
+        const circuitItems = (): string[] => {
+            dropdown()?.click();
+            fixture.detectChanges();
+            return Array.from(document.querySelectorAll('[id^="circuit"]')).map(e => e.id).filter(id => id !== 'circuitType');
+        };
+
+        it('all circuit types without limits', () => {
+            fixture.detectChanges();
+            expect(circuitItems()).toEqual(['circuitOc', 'circuitPscr', 'circuitMccr', 'circuitEccr']);
+        });
+
+        it('circuit dropdown hidden for open circuit dive', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { ccrAllowed: false };
+                fixture.detectChanges();
+                expect(dropdown()).toBeNull();
+            }));
+
+        it('rebreather dive offers only its circuit and open circuit', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                fixture.detectChanges();
+                component.useMccr();
+                appSettings.certificationLimits = { ccrAllowed: false };
+                fixture.detectChanges();
+                expect(circuitItems()).toEqual(['circuitOc', 'circuitMccr']);
+            }));
+    });
 
     it('Assign tank template rebinds new size and working pressure', () => {
         fixture.detectChanges();
@@ -469,7 +500,7 @@ describe('Tanks Complex component OnPush', () => {
         const heInputs = (): number => element().querySelectorAll('[id^="heItem-"]').length;
         expect(heInputs()).toBeGreaterThan(0);
 
-        TestBed.inject(ApplicationSettingsService).certifications = ['ssi.aow', 'ssi.ean'];
+        TestBed.inject(ApplicationSettingsService).certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
         await fixture.whenStable();
 
         expect(heInputs()).toBe(0);
@@ -477,7 +508,7 @@ describe('Tanks Complex component OnPush', () => {
 
     it('shows He inputs after a tank got helium outside the component', async () => {
         const heInputs = (): number => element().querySelectorAll('[id^="heItem-"]').length;
-        TestBed.inject(ApplicationSettingsService).certifications = ['ssi.aow', 'ssi.ean'];
+        TestBed.inject(ApplicationSettingsService).certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
         await fixture.whenStable();
 
         TestBed.inject(DiveSchedules).selectedTanks.firstTank.he = 35;

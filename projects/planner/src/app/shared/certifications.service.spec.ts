@@ -1,125 +1,114 @@
 import { TestBed } from '@angular/core/testing';
-import { GasNames, StandardGases } from 'scuba-physics';
+import { CertificationCatalog, CircuitType, GasLimit, GasNames, StandardGases } from 'scuba-physics';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { UnitConversion } from './UnitConversion';
 import { CertificationsService } from './certifications.service';
 
 describe('CertificationsService', () => {
     let sut: CertificationsService;
+    let appSettings: ApplicationSettingsService;
 
     beforeEach(() => {
         TestBed.configureTestingModule({ providers: [CertificationsService, ApplicationSettingsService, UnitConversion] });
         sut = TestBed.inject(CertificationsService);
+        appSettings = TestBed.inject(ApplicationSettingsService);
     });
 
-    it('capabilities of selection', () => {
-        expect(sut.capabilitiesFor(['ssi.ow']).maxDepth).toBe(18);
+    it('offers the catalog certifications', () => {
+        expect(sut.certifications).toBe(CertificationCatalog.all);
     });
 
-    it('toggle on keeps catalog order', () => {
-        expect(sut.toggled(['tdi.deco'], 'padi.ow', true)).toEqual(['padi.ow', 'tdi.deco']);
-    });
-
-    it('toggle on twice does not duplicate', () => {
-        expect(sut.toggled(['padi.ow'], 'padi.ow', true)).toEqual(['padi.ow']);
-    });
-
-    it('toggle off removes', () => {
-        expect(sut.toggled(['padi.ow', 'tdi.deco'], 'padi.ow', false)).toEqual(['tdi.deco']);
+    it('offers gas limits in enum order', () => {
+        expect(sut.gasLimits).toEqual([
+            GasLimit.airOnly, GasLimit.nitroxMax40, GasLimit.nitroxMax100, GasLimit.normoxicTrimix, GasLimit.hypoxicTrimix
+        ]);
     });
 
     describe('Helium visibility', () => {
-        let appSettings: ApplicationSettingsService;
         const noHe = [{ he: 0 }];
 
-        beforeEach(() => {
-            appSettings = TestBed.inject(ApplicationSettingsService);
-        });
-
-        it('visible without certifications', () => {
+        it('visible without gas limit', () => {
             expect(sut.showHelium(noHe)).toBe(true);
         });
 
-        it('hidden when no selected cert allows helium', () => {
-            appSettings.certifications = ['ssi.aow', 'ssi.ean'];
+        it('hidden for nitrox gas limit', () => {
+            appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax100 };
             expect(sut.showHelium(noHe)).toBe(false);
         });
 
-        it('visible when hide switch is off', () => {
-            appSettings.certifications = ['ssi.aow'];
-            appSettings.hideBeyondCertifications = false;
+        it('visible for trimix gas limit', () => {
+            appSettings.certificationLimits = { gasLimit: GasLimit.normoxicTrimix };
             expect(sut.showHelium(noHe)).toBe(true);
         });
 
         it('visible when a tank already contains helium', () => {
-            appSettings.certifications = ['ssi.aow'];
-            expect(sut.showHelium([{ he: 0 }, { he: 35 }])).toBe(true);
+            appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+            expect(sut.showHelium([{ he: 0 }, { he: 20 }])).toBe(true);
         });
 
-        it('visible when any cert allows helium', () => {
-            appSettings.certifications = ['ssi.aow', 'tdi.trimix'];
-            expect(sut.showHelium(noHe)).toBe(true);
-        });
-
-        it('hiding is active only with selected certifications and hide switch on', () => {
-            expect(sut.hidingActive).toBe(false);
-            appSettings.certifications = ['ssi.aow'];
-            expect(sut.hidingActive).toBe(true);
+        it('visible when hide switch is off', () => {
+            appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax100 };
             appSettings.hideBeyondCertifications = false;
-            expect(sut.hidingActive).toBe(false);
+            expect(sut.showHelium(noHe)).toBe(true);
         });
     });
 
     describe('Standard gases', () => {
-        let appSettings: ApplicationSettingsService;
-
-        beforeEach(() => {
-            appSettings = TestBed.inject(ApplicationSettingsService);
-        });
-
-        it('all names without certifications', () => {
+        it('all names without gas limit', () => {
             expect(sut.standardGases(true)).toEqual(StandardGases.allNames());
             expect(sut.standardGases(false)).toEqual(StandardGases.nitroxNames());
         });
 
-        it('air only certification keeps only air', () => {
-            appSettings.certifications = ['ssi.ow'];
+        it('nitrox up to 40 % keeps nitrox gases up to EAN40', () => {
+            appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+            const names = sut.standardGases(true);
+            expect(names).toContain(GasNames.airName);
+            expect(names).toContain('EAN32');
+            expect(names).toContain('EAN36');
+            expect(names).not.toContain(GasNames.oxygenName);
+            expect(names.some(n => n.startsWith('Trimix') || n.startsWith('Helitrox'))).toBe(false);
+        });
+
+        it('air only keeps only air', () => {
+            appSettings.certificationLimits = { gasLimit: GasLimit.airOnly };
             expect(sut.standardGases(false)).toEqual([GasNames.airName]);
         });
 
-        it('gas-only certification keeps the default air', () => {
-            appSettings.certifications = ['tdi.ean'];
-            const names = sut.standardGases(false);
-            expect(names).toContain(GasNames.airName);
-            expect(names).toContain('EAN32');
-        });
-
-        it('max O2 40 % drops EAN50 and oxygen', () => {
-            appSettings.certifications = ['ssi.aow', 'ssi.ean40'];
-            const names = sut.standardGases(false);
-            expect(names).toContain('EAN32');
-            expect(names).not.toContain('EAN50');
-            expect(names).not.toContain(GasNames.oxygenName);
-        });
-
-        it('normoxic trimix cert drops hypoxic mixes', () => {
-            appSettings.certifications = ['tdi.trimix'];
-            const names = sut.standardGases(true);
-            expect(names).toContain('Trimix 18/45');
-            expect(names).not.toContain('Trimix 15/55');
-        });
-
         it('hide switch off keeps all names', () => {
-            appSettings.certifications = ['ssi.ow'];
+            appSettings.certificationLimits = { gasLimit: GasLimit.airOnly };
             appSettings.hideBeyondCertifications = false;
             expect(sut.standardGases(true)).toEqual(StandardGases.allNames());
         });
 
-        it('returns the same list until certifications change', () => {
+        it('returns the same list until limits change', () => {
             const first = sut.standardGases(false);
             expect(sut.standardGases(false)).toBe(first);
-            appSettings.certifications = ['ssi.ow'];
+            appSettings.certificationLimits = { gasLimit: GasLimit.airOnly };
             expect(sut.standardGases(false)).not.toBe(first);
+        });
+    });
+
+    describe('Circuit types', () => {
+        const all = [CircuitType.oc, CircuitType.pscr, CircuitType.mccr, CircuitType.eccr];
+
+        it('all circuits without CCR limit', () => {
+            expect(sut.circuitTypes(CircuitType.oc)).toEqual(all);
+        });
+
+        it('hidden for open circuit dive, when rebreather is not allowed', () => {
+            appSettings.certificationLimits = { ccrAllowed: false };
+            expect(sut.circuitTypes(CircuitType.oc)).toEqual([]);
+        });
+
+        it('only open circuit and current rebreather, when rebreather already used', () => {
+            appSettings.certificationLimits = { ccrAllowed: false };
+            expect(sut.circuitTypes(CircuitType.mccr)).toEqual([CircuitType.oc, CircuitType.mccr]);
+        });
+
+        it('all circuits when hide switch is off', () => {
+            appSettings.certificationLimits = { ccrAllowed: false };
+            appSettings.hideBeyondCertifications = false;
+            expect(sut.circuitTypes(CircuitType.oc)).toEqual(all);
         });
     });
 });

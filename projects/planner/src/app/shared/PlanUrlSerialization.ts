@@ -469,7 +469,7 @@ export class PlanUrlSerialization {
             noDecoIgnored: this.appSettings.settings.noDecoIgnored,
             missingAirBreakIgnored: this.appSettings.settings.missingAirBreakIgnored,
             // receiver's certifications win
-            certifications: this.appSettings.settings.certifications,
+            certificationLimits: this.appSettings.settings.certificationLimits,
             hideBeyondCertifications: this.appSettings.settings.hideBeyondCertifications,
             consumptionInLiters: this.viewSwitch.consumptionInLiters
         };

@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { UnitConversion } from './UnitConversion';
 import { AppSettings } from './models';
-import { CertificationCatalog, Consumption, GasDensity } from 'scuba-physics';
+import { CertificationLimits, Consumption, GasDensity } from 'scuba-physics';
 import { AppOptionsDto } from './serialization.model';
 
 @Injectable()
@@ -60,10 +60,10 @@ export class ApplicationSettingsService {
         return this.appSettings.missingAirBreakIgnored;
     }
 
-    /** selected certification catalog ids */
-    public get certifications(): string[] {
+    /** limits of the diver certification, metric, deco time in seconds */
+    public get certificationLimits(): CertificationLimits {
         this._certificationsVersion();
-        return this.appSettings.certifications;
+        return this.appSettings.certificationLimits;
     }
 
     public get hideBeyondCertifications(): boolean {
@@ -99,14 +99,32 @@ export class ApplicationSettingsService {
         this.appSettings.missingAirBreakIgnored = newValue;
     }
 
-    public set certifications(newValue: string[]) {
-        this.appSettings.certifications = newValue;
+    public set certificationLimits(newValue: CertificationLimits) {
+        this.appSettings.certificationLimits = newValue;
         this.certificationsChanged();
     }
 
     public set hideBeyondCertifications(newValue: boolean) {
         this.appSettings.hideBeyondCertifications = newValue;
         this.certificationsChanged();
+    }
+
+    /** copies only the known fields, the stored data may come from other versions */
+    private static knownLimits(source?: CertificationLimits): CertificationLimits {
+        const result: CertificationLimits = {};
+        if (source?.maxDepth !== undefined) {
+            result.maxDepth = source.maxDepth;
+        }
+        if (source?.maxDecoTime !== undefined) {
+            result.maxDecoTime = source.maxDecoTime;
+        }
+        if (source?.gasLimit !== undefined) {
+            result.gasLimit = source.gasLimit;
+        }
+        if (source?.ccrAllowed !== undefined) {
+            result.ccrAllowed = source.ccrAllowed;
+        }
+        return result;
     }
 
     public loadFrom(source: AppOptionsDto): void {
@@ -117,9 +135,7 @@ export class ApplicationSettingsService {
         this.settings.densityIgnored = source.densityIgnored || false;
         this.settings.noDecoIgnored = source.noDecoIgnored || false;
         this.settings.missingAirBreakIgnored = source.missingAirBreakIgnored || false;
-        // ids of renamed or removed catalog entries stored by older versions are dropped silently
-        this.settings.certifications = (source.certifications ?? [])
-            .filter(id => CertificationCatalog.byId(id) !== undefined);
+        this.settings.certificationLimits = ApplicationSettingsService.knownLimits(source.certificationLimits);
         this.settings.hideBeyondCertifications = source.hideBeyondCertifications ?? true;
         this.certificationsChanged();
     }

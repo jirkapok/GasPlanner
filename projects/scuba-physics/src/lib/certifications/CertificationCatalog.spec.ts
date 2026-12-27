@@ -7,7 +7,7 @@ describe('CertificationCatalog', () => {
     const limitsOf = (name: string): CertificationLimits | undefined => all.find(c => c.name === name)?.limits;
 
     it('contains all diving certifications', () => {
-        expect(all.length).toBe(71);
+        expect(all.length).toBe(73);
     });
 
     it('names are unique and not empty', () => {
@@ -31,14 +31,7 @@ describe('CertificationCatalog', () => {
 
     it('keeps the catalog order', () => {
         expect(all[0].name).toBe('PADI Open Water');
-        expect(all[all.length - 1].name).toBe('UTD Tech 2 Diver');
-    });
-
-    it.each([
-        ['UTD Tech 1 Diver', 'GUE Tech 1'],
-        ['UTD Tech 2 Diver', 'GUE Tech 2']
-    ])('%s uses limits of %s', (utd: string, gue: string) => {
-        expect(limitsOf(utd)).toEqual(limitsOf(gue));
+        expect(all[all.length - 1].name).toBe('UTD Tech 3 Diver');
     });
 
     it('gas only certifications are dropped', () => {
@@ -63,7 +56,11 @@ describe('CertificationCatalog', () => {
         ['CMAS Advanced Trimix Diver', { maxDepth: 100, gasLimit: GasLimit.hypoxicTrimix, ccrAllowed: false }],
         ['IANTD Technical Diver', { maxDepth: 55, gasLimit: GasLimit.nitroxMax100, ccrAllowed: false }],
         ['RAID Normoxic Trimix Decompression', { maxDepth: 60, gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }],
-        ['UTD Recreational Diver 1', { maxDepth: 18, maxDecoTime: 0, gasLimit: GasLimit.nitroxMax40, ccrAllowed: false }]
+        ['UTD Recreational Diver 1', { maxDepth: 18, maxDecoTime: 0, gasLimit: GasLimit.nitroxMax40, ccrAllowed: false }],
+        ['UTD Techreational Diver', { maxDepth: 39, maxDecoTime: minutes(30), gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }],
+        ['UTD Tech 1 Diver', { maxDepth: 48, maxDecoTime: minutes(30), gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }],
+        ['UTD Tech 2 Diver', { maxDepth: 60, maxDecoTime: minutes(60), gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }],
+        ['UTD Tech 3 Diver', { maxDepth: 75, gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false }]
     ])('%s limits', (name: string, expected: CertificationLimits) => {
         expect(limitsOf(name)).toEqual(expected);
     });

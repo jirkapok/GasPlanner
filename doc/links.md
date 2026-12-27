@@ -140,4 +140,7 @@ Sources of the limits of diving certifications used to check the dive plan (see 
 * UTD
   * <https://utdscubadiving.com/recreational-certifications-explainer/>
   * <https://utdscubadiving.com/rec-3/>
-  * <https://utdscubadiving.com/technical-certifications-explainer/> (no published limits, UTD Tech 1 and Tech 2 use the GUE Tech 1 and Tech 2 limits)
+  * <https://utdscubadiving.com/product-category/technical-courses/>
+  * <https://utdscubadiving.com/product/technical-course-package/>
+  * <https://utdscubadiving.com/product/techreational-diver-130ft-39m/>
+  * <https://utdscubadiving.com/product/tech-1-diver-160ft-48m/>

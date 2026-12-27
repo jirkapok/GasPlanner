@@ -5,7 +5,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faChartArea, faFire } from '@fortawesome/free-solid-svg-icons';
 import { takeUntil } from 'rxjs';
-import * as Plotly from 'plotly.js-dist';
+import type * as Plotly from 'plotly.js-dist';
 import { Streamed } from '../../shared/streamed';
 import { ChartPlotterFactory, ChartPlotter, DiveTracesBuilder, ChartLegendColors } from '../../shared/chartPlotter';
 import { ChartLegendValues } from '../../shared/chartLegendValues';
@@ -114,8 +114,8 @@ export class ProfileDifferenceChartComponent extends Streamed implements OnInit,
 
     public ngOnInit(): void {
         this.initialized = true;
-        this.plotCharts();
-        this.hookChartEvents();
+        // the chart element receives events only after Plotly was loaded and plotted it
+        void this.plotCharts().then(() => this.hookChartEvents());
     }
 
     public override ngOnDestroy(): void {
@@ -167,17 +167,17 @@ export class ProfileDifferenceChartComponent extends Streamed implements OnInit,
     }
 
     private selectWayPoint(selected: ComparedWaypoint | undefined): void {
-        this.plotter.plotCursors(selected?.wayPointA, selected?.wayPointB);
+        void this.plotter.plotCursors(selected?.wayPointA, selected?.wayPointB);
     }
 
     /** Applies pending template changes first, because Plotly can't size hidden plot elements */
     private redrawCharts(): void {
         this.cd.detectChanges();
-        this.plotCharts();
+        void this.plotCharts();
     }
 
-    private plotCharts(): void {
-        this.plotter.plotAllCharts();
+    private plotCharts(): Promise<void> {
+        const plotted = this.plotter.plotAllCharts();
 
         // calculating the rest interval tissues is expensive, so only when shown
         if(this.showHeatMap) {
@@ -186,6 +186,8 @@ export class ProfileDifferenceChartComponent extends Streamed implements OnInit,
             this.tissuesA.calculate(comparator.profileAResults, comparator.profileA.optionsService.altitude, rests.profileA);
             this.tissuesB.calculate(comparator.profileBResults, comparator.profileB.optionsService.altitude, rests.profileB);
         }
+
+        return plotted;
     }
 
     private plotHeatMaps(tissuesA: TissueOverPressures[], tissuesB: TissueOverPressures[]): void {

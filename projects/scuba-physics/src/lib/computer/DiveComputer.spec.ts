@@ -1,3 +1,4 @@
+import _ from 'lodash';
 import { AlgorithmParams, RestingParameters } from '../algorithm/BuhlmannAlgorithmParameters';
 import { BuhlmannAlgorithm } from '../algorithm/BuhlmannAlgorithm';
 import { OptionExtensions } from '../algorithm/Options.testing';
@@ -58,23 +59,41 @@ describe('DiveComputer', () => {
     const decoDive = diveFor(fortyMetersFor30Minutes);
     const calculatedDecoDive = calculateDive(decoDive);
     const userPlanEnd = Time.oneMinute * 30;
+    // points for every second take long to calculate, the tests only read them
+    const decoData = _.once(() => DiveComputer.calculate(calculatedDecoDive));
+
+    const afterFirstDive = (surfaceInterval: number): RestingParameters => {
+        const firstDive = diveFor(s => {
+            s.add(30, air, Time.oneMinute * 2);
+            s.addFlat(air, Time.oneMinute * 20);
+        });
+        return new RestingParameters(algorithm.decompression(firstDive).finalTissues, surfaceInterval);
+    };
+
+    const calculateShallowDive = (surface?: RestingParameters): CalculatedDive => {
+        const shallowDive = (segments: Segments): void => {
+            segments.add(20, air, Time.oneMinute);
+            segments.addFlat(air, Time.oneMinute * 10);
+        };
+        return calculateDive(diveFor(shallowDive, [air], surface), surface);
+    };
 
     it('Creates point for every second of the calculated profile', () => {
         const duration = calculatedDecoDive.profile.reduce((sum, s) => sum + s.duration, 0);
-        const data = DiveComputer.calculate(calculatedDecoDive);
+        const data = decoData();
         expect(data.profile.length).toEqual(Math.floor(duration) + 1);
         expect(DiveComputer.start(calculatedDecoDive).total).toEqual(data.profile.length);
     });
 
     it('Points are sampled from the calculated dive', () => {
-        const profile = DiveComputer.calculate(calculatedDecoDive).profile;
+        const profile = decoData().profile;
         expect(profile[0].depth).toBeCloseTo(0, 6);
         expect(profile[profile.length - 1].maxDepth).toBeCloseTo(40, 6);
         expect(profile.some(p => p.ceiling > 0)).toBe(true);
     });
 
     it('Contains stops of the calculated ascent only', () => {
-        const stops = DiveComputer.calculate(calculatedDecoDive).events.filter(e => e.type === ComputerEventType.stop);
+        const stops = decoData().events.filter(e => e.type === ComputerEventType.stop);
         expect(stops.length).toBeGreaterThan(0);
         expect(stops.every(s => s.runTime >= userPlanEnd)).toBe(true);
     });
@@ -111,13 +130,13 @@ describe('DiveComputer', () => {
     });
 
     it('Calculated ascent has no high ascent speed warning', () => {
-        const events = DiveComputer.calculate(calculatedDecoDive).events;
+        const events = decoData().events;
         expect(events.some(e => e.type === ComputerEventType.highAscentSpeed)).toBe(false);
     });
 
     it('Points contain calculated no decompression limit', () => {
         const limits = algorithm.noDecoLimits(decoDive);
-        const profile = DiveComputer.calculate(calculatedDecoDive).profile;
+        const profile = decoData().profile;
         expect(profile[0].ndl).toEqual(limits[0]);
         expect(profile[200].ndl).toEqual(limits[200]);
         expect(profile[200].ndl).toBeGreaterThan(0);
@@ -147,30 +166,21 @@ describe('DiveComputer', () => {
     });
 
     it('Next stop points to the stop event', () => {
-        const data = DiveComputer.calculate(calculatedDecoDive);
+        const data = decoData();
         const withStop = data.profile.find(p => p.nextStop !== undefined);
         expect(withStop).toBeDefined();
         expect(data.events.some(e => e === withStop?.nextStop)).toBe(true);
     });
 
     it('Repetitive dive has shorter no decompression limit', () => {
-        const firstDive = diveFor(s => {
-            s.add(30, air, Time.oneMinute * 2);
-            s.addFlat(air, Time.oneMinute * 20);
-        });
-        const surface = new RestingParameters(algorithm.decompression(firstDive).finalTissues, Time.oneHour);
-        const shallowDive = (segments: Segments): void => {
-            segments.add(20, air, Time.oneMinute);
-            segments.addFlat(air, Time.oneMinute * 10);
-        };
-        const first = DiveComputer.calculate(calculateDive(diveFor(shallowDive)));
-        const repetitive = DiveComputer.calculate(calculateDive(diveFor(shallowDive, [air], surface), surface));
+        const first = DiveComputer.calculate(calculateShallowDive());
+        const repetitive = DiveComputer.calculate(calculateShallowDive(afterFirstDive(Time.oneHour)));
         expect(repetitive.profile[120].ndl).toBeLessThan(first.profile[120].ndl);
     });
 
     describe('Tissues loading', () => {
         it('Tissues loading is 100 when no decompression limit ends', () => {
-            const profile = DiveComputer.calculate(calculatedDecoDive).profile;
+            const profile = decoData().profile;
             const noDecoEnd = profile.findIndex(p => p.ndl === 0);
             expect(profile[0].tissuesLoading).toEqual(0);
             expect(noDecoEnd).toBeGreaterThan(0);
@@ -200,16 +210,7 @@ describe('DiveComputer', () => {
         });
 
         it('Repetitive dive starts loaded', () => {
-            const firstDive = diveFor(s => {
-                s.add(30, air, Time.oneMinute * 2);
-                s.addFlat(air, Time.oneMinute * 20);
-            });
-            const surface = new RestingParameters(algorithm.decompression(firstDive).finalTissues, Time.oneMinute * 30);
-            const shallowDive = (segments: Segments): void => {
-                segments.add(20, air, Time.oneMinute);
-                segments.addFlat(air, Time.oneMinute * 10);
-            };
-            const repetitive = DiveComputer.calculate(calculateDive(diveFor(shallowDive, [air], surface), surface));
+            const repetitive = DiveComputer.calculate(calculateShallowDive(afterFirstDive(Time.oneMinute * 30)));
             expect(repetitive.profile[0].tissuesLoading).toBeGreaterThan(0);
         });
     });

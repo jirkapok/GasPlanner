@@ -36,6 +36,9 @@
               <li><a class="dropdown-item" (click)="saveDefaults()">{{ 'menu.saveAsDefault' | translate }}</a></li>
               <li><a class="dropdown-item" (click)="loadDefaults()">{{ 'menu.loadDefault' | translate }}</a></li>
               <li><a class="dropdown-item" (click)="shareDive()"><fa-icon [icon]="iconShare" class="me-2"></fa-icon>{{ 'menu.share' | translate }}</a></li>
+              @if (diveIsCalculated) {
+                  <li><app-export-dropdown buttonClass="dropdown-item dropdown-toggle" /></li>
+              }
               <li>@if (canDeleteDive) {
                 <a class="dropdown-item" (click)="deleteDive()">
                   <fa-icon [icon]="iconDelete" class="me-2"></fa-icon>{{ 'menu.delete' | translate }}</a>

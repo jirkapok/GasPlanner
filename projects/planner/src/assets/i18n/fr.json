@@ -67,7 +67,16 @@
     "limitsCardTitle": "Limites", "maxGasDensityLabel": "Densité de gaz maximale", "primaryTankReserveLabel": "Réserve minimale bloc principal",
     "stageTankReserveLabel": "Réserve minimale bloc relais", "ignoredIssuesCardTitle": "Problèmes ignorés (avertissements/erreurs)",
     "icdLabel": "Contre-diffusion isobare (ICD)", "densityExceededLabel": "Densité de gaz maximale dépassée",
-    "noDecoReachedLabel": "Limite de non-décompression atteinte", "missingAirBreakLabel": "Pause O2 manquante", "resetToDefault": "Réinitialiser par défaut"
+    "noDecoReachedLabel": "Limite de non-décompression atteinte", "missingAirBreakLabel": "Pause O2 manquante", "resetToDefault": "Réinitialiser par défaut",
+    "certificationsCardTitle": "Certifications", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "certificationsHint": "Select your certification and press Use certification, or enter your own limits. Empty fields are not checked, deco time 0 means no decompression stops.",
+    "certificationLabel": "Certification",
+    "useCertification": "Use certification",
+    "certMaxDepthLabel": "Max. depth",
+    "certMaxDecoTimeLabel": "Max. deco time",
+    "certGasLimitLabel": "Gas limit",
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "Sélectionnez la certification"
   },
   "altitudeCalc": { "cardTitle": "Calculatrice d'altitude", "pressureLabel": "Pression atmosphérique", "actualDepthLabel": "Profondeur réelle", "theoreticalDepthLabel": "Profondeur théorique au niveau de la mer" },
   "gasBlender": {
@@ -113,8 +122,7 @@
   "weight": { "cardTitle": "Calculatrice de lestage", "tankSizeLabel": "Taille du bloc", "workingPressureLabel": "Pression de service", "consumedLabel": "Consommé", "lostWeightLabel": "Poids perdu" },
   "dashboard": {
     "installMessage": "Pour pouvoir utiliser l'application en mode hors ligne, vous devez l'ajouter (installer) sur votre écran d'accueil.",
-    "installAppleMessage": "Appuyez sur le bouton \"Partager\" puis sur \"Sur l'écran d'accueil\".", "addToHomeScreen": "Ajouter à l'écran d'accueil",
-    "sharePlanTitle": "Partager le plan", "shareUrlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
+    "installAppleMessage": "Appuyez sur le bouton \"Partager\" puis sur \"Sur l'écran d'accueil\".", "addToHomeScreen": "Ajouter à l'écran d'accueil"
   },
   "depth": { "label": "Profondeur", "bestMixLabel": "Le meilleur mélange est", "maxDepthTitle": "Définir la profondeur maximale selon la limite narcotique du gaz", "maxButton": "Max" },
   "depthsComplex": { "cardTitle": "Profondeurs", "modify": "Modifier", "from": "De", "to": "À", "duration": "Durée", "tank": "Bloc", "endDepthLabel": "Profondeur finale",
@@ -142,7 +150,12 @@
     "missingAirbreak": "Il est recommandé de ne pas respirer d'oxygène pur pendant plus de 20 minutes. Utilisez l'option pause O2 pour générer les changements de gaz appropriés ou ajoutez manuellement un changement vers le gaz de fond.",
     "noDecoPrefix": "Temps sans décompression pour la profondeur actuelle dépassé (pour une plongée sans décompression, définissez le temps de plongée au maximum à", "noDecoSuffix": "min) !",
     "otuExceededPrefix": "Dépassement de 80 % des unités de toxicité à l'oxygène pour une exposition unique maximale", "otuExceededSuffix": "Il existe un risque élevé de lésion pulmonaire. Réduisez la quantité d'oxygène dans vos gaz, la durée de plongée ou les profondeurs visées.",
-    "cnsExceededPrefix": "Dépassement de 80 % de la toxicité à l'oxygène pour une exposition unique maximale", "cnsExceededSuffix": "Il existe un risque élevé de lésion du SNC. Réduisez la quantité d'oxygène dans vos gaz, la durée de plongée ou les profondeurs visées."
+    "cnsExceededPrefix": "Dépassement de 80 % de la toxicité à l'oxygène pour une exposition unique maximale", "cnsExceededSuffix": "Il existe un risque élevé de lésion du SNC. Réduisez la quantité d'oxygène dans vos gaz, la durée de plongée ou les profondeurs visées.",
+    "certExceeds": "Plan exceeds certification limits:",
+    "certMaxDepth": "Profondeur max. qualifiée", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time",
+    "certGasNotAllowed": "is not allowed by",
+    "certCcr": "Rebreather dives are not allowed"
   },
   "diveInfo": {
     "cardTitle": "Informations de plongée", "resultsTab": "Résultats", "shareTitle": "Partager l'adresse de la plongée", "share": "Partager",
@@ -154,9 +167,9 @@
     "otuToxicity": "Toxicité OTU", "cnsToxicity": "Toxicité CNS", "consumedTab": "Consommé", "rebreatherTanks": "Recycleur", "bailoutTanks": "Bailout", "bailoutRuntime": "bailout", "supply": "Alimentation", "issuesTab": "Problèmes", "inLiters": "En litres"
   },
   "diveOptions": {
-    "allUsable": "Tout utilisable", "halfUsable": "Moitié utilisable", "thirdUsable": "Tiers utilisables", "cardTitle": "Options",
+    "cardTitle": "Options",
     "extendedTrimix": "Étendu (Trimix)", "environmentTab": "Environnement", "conservatismTab": "Conservatisme", "gasesTab": "Gaz",
-    "maxNarcoticDepth": "Profondeur narcotique maximale", "oxygenIsNarcotic": "L'oxygène est narcotique", "airBreaksTab": "Pauses O2",
+    "maxNarcoticDepth": "Profondeur narcotique maximale", "oxygenIsNarcotic": "L'oxygène est narcotique", "cnsLimits": "Limites CNS :", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Révisées 2025 (Hoyt et al.)", "reserveStrategyLabel": "Stratégie de réserve", "allUsable": "Tout utilisable", "halfUsable": "Moitié utilisable", "thirdUsable": "Tiers utilisables", "airBreaksTab": "Pauses O2",
     "generateAirBreaks": "Générer les pauses O2", "maxOxygenStopDuration": "Durée maximale du palier à l'oxygène", "backGasDuration": "Durée du gaz de fond",
     "stopsTab": "Paliers", "solveProblem": "Résoudre le problème", "gasSwitch": "Changement de gaz", "lastStopDepth": "Profondeur du dernier palier",
     "decoStopDistance": "Distance entre les paliers de décompression", "roundDecoStops": "Arrondir les paliers de déco aux minutes", "speedsTab": "Vitesses",
@@ -168,7 +181,7 @@
   "restInterval": { "label": "Intervalle de repos", "zeroMinutes": "0 minute", "thirtyMinutes": "30 minutes", "oneHour": "1 heure", "twoHours": "2 heures", "invalidFormat": "Doit être un texte au format hh:mm" },
   "tankChart": { "gasRemaining": "Gaz restant :", "rockBottom": "Réserve :" },
   "gasChart": { "reserve": "Réserve :", "consumed": "Consommé :", "available": "Disponible :" },
-  "tanksComplex": { "cardTitle": "Blocs", "size": "Taille", "workPressure": "Press. serv.", "pressure": "Pression", "he": "He", "o2": "O2", "sac": "SAC :", "workingPressureLabel": "Pression de service", "startPressureLabel": "Pression de départ", "openCircuit": "Circuit ouvert", "pscr": "pSCR", "tanksTab": "Blocs", "rebreatherTab": "Recycleur", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Diluant", "oxygen": "Oxygène" },
+  "tanksComplex": { "cardTitle": "Blocs", "size": "Taille", "workPressure": "Press. serv.", "pressure": "Pression", "he": "He", "o2": "O2", "sac": "SAC :", "workingPressureLabel": "Pression de service", "startPressureLabel": "Pression de départ", "openCircuit": "Circuit ouvert", "pscr": "pSCR", "tanksTab": "Blocs", "rebreatherTab": "Recycleur", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Diluant", "oxygen": "Oxygène", "enabled": "Inclure dans le calcul", "excluded": "(exclu)" },
   "pscrOptions": { "injectionRatio": "Rapport d'injection", "metabolicO2": "O2 métabolique" },
   "mccrOptions": { "setpoint": "ppO2 cible", "o2Flow": "Débit d'O2", "loopVolume": "Volume de la boucle", "metabolicO2": "O2 métabolique" },
   "eccrOptions": { "descentSetpoint": "Setpoint de descente", "bottomSetpoint": "Setpoint au fond", "decoSetpoint": "Setpoint de déco", "setpointSwitchDepth": "Profondeur de changement de setpoint", "descentAboveBottom": "Le setpoint de descente ne peut pas dépasser le setpoint au fond", "loopVolume": "Volume de la boucle", "metabolicO2": "O2 métabolique" },
@@ -240,7 +253,35 @@
   },
   "qrCodeModal": {
     "title": "QR code du plan de plongée",
-    "close": "Fermer",
     "qrCode": "QR code avec lien vers le plan de plongée"
+  },
+  "modal": {
+    "close": "Fermer"
+  },
+  "export": {
+    "export": "Exporter",
+    "exportText": "Exporter en texte",
+    "exportPdf": "Exporter en PDF",
+    "rockBottom": "Réserve",
+    "tanks": "Blocs",
+    "plan": "Plan",
+    "summary": "Résumé",
+    "issues": "Problèmes",
+    "textExportSuccess": "Plan de plongée copié dans le presse-papiers"
+  },
+  "shareDive": {
+    "urlCopied": "L'adresse URL de ce plan de plongée a été copiée dans le presse-papiers."
+  },
+  "gasLimit": {
+    "noLimit": "Aucune limite",
+    "airOnly": "Air only",
+    "nitroxMax40": "Nitrox up to 40 %",
+    "nitroxMax100": "Nitrox up to 100 %",
+    "normoxicTrimix": "Normoxic trimix",
+    "hypoxicTrimix": "Hypoxic trimix"
+  },
+  "certificationWarning": {
+    "tanks": "Certains gaz des blocs ou la source de gaz dépassent les limites de votre certification",
+    "depths": "Certaines profondeurs ou la décompression dépassent les limites de votre certification"
   }
 }

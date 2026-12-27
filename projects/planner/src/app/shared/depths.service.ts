@@ -77,10 +77,6 @@ export class DepthsService extends Streamed {
         return this.trackedPlan.startAscentTime;
     }
 
-    public get needsReturn(): boolean {
-        return this.trackedPlan.needsReturn;
-    }
-
     public get startAscentIndex(): number {
         return this.trackedPlan.startAscentIndex;
     }
@@ -102,6 +98,12 @@ export class DepthsService extends Streamed {
     /** Start of the emergency ascent in seconds since start of the dive */
     public get rockBottomStart(): number {
         return this.trackedPlan.rockBottomStart;
+    }
+
+    /** Turn time is the half of the plan duration only for plan going down and staying there (two segments not ending at surface) */
+    public get turnTimeApplicable(): boolean {
+        const segments = this.segments;
+        return segments.length === 2 && segments[1].endDepth > 0;
     }
 
     public get minimumSegments(): boolean {

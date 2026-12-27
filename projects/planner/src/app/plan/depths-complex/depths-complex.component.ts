@@ -20,6 +20,7 @@ import { MdbDropdownModule } from 'mdb-angular-ui-kit/dropdown';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
 import { DurationPipe } from '../../pipes/duration.pipe';
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 interface LevelRow {
     duration: FormControl<number>;
@@ -36,6 +37,7 @@ interface DepthsForm {
     templateUrl: './depths-complex.component.html',
     styleUrls: ['./depths-complex.component.scss'],
     imports: [
+        CertificationWarningComponent,
         CardHeaderComponent,
         ReactiveFormsModule,
         SurfaceIntervalComponent,
@@ -79,7 +81,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
 
     // only to get their label, formatted in the tankLabel
     public get tanks(): TankBound[] {
-        return this.schedules.selectedTanks.tanks;
+        return this.schedules.selectedTanks.enabledTanks;
     }
 
     public get levelControls(): FormArray<FormGroup<LevelRow>> {
@@ -216,10 +218,37 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         this.complexForm.patchValue({
             surfaceInterval: this.surfaceInterval,
         });
-        this.levelControls.clear();
-        this.createLevelControls().forEach(c => this.levelControls.push(c));
+        this.reloadLevelControls();
         // reload comes from outside of this component (e.g. url, other dive or applied duration), the rebuilt form controls are not signals
         this.cd.markForCheck();
+    }
+
+    /** Keeps the existing rows, otherwise the whole collection is recreated by the view, e.g. when switching the selected dive. */
+    private reloadLevelControls(): void {
+        const levels = this.depths.levels;
+        while (this.levelControls.length > levels.length) {
+            this.levelControls.removeAt(this.levelControls.length - 1);
+        }
+
+        levels.forEach((level, index) => {
+            if (index < this.levelControls.length) {
+                this.resetLevelControl(this.levelControls.at(index), level);
+            } else {
+                this.levelControls.push(this.createLevelControl(level));
+            }
+        });
+    }
+
+    private resetLevelControl(control: FormGroup<LevelRow>, level: Level): void {
+        control.reset({
+            duration: Precision.round(level.duration, 1),
+            endDepth: Precision.round(level.endDepth, 1)
+        });
+
+        // loaded values (e.g. from url) may already be out of range, show the validation immediately
+        if (control.invalid) {
+            control.markAllAsTouched();
+        }
     }
 
     private createLevelControls(): FormGroup<LevelRow>[] {
@@ -233,10 +262,17 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
     }
 
     private createLevelControl(level: Level): FormGroup<LevelRow> {
-        return this.fb.group({
+        const created = this.fb.group({
             duration: [Precision.round(level.duration, 1), this.validators.duration],
             endDepth: [Precision.round(level.endDepth, 1), this.validators.depthFromSurface]
         });
+
+        // loaded values (e.g. from url) may already be out of range, show the validation immediately
+        if (created.invalid) {
+            created.markAllAsTouched();
+        }
+
+        return created;
     }
 
     private levelAt(index: number): Level {

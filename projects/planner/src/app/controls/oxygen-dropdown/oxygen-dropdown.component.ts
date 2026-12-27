@@ -23,6 +23,8 @@ export class OxygenDropDownComponent implements OnInit {
     /** Disables the standard gases menu, the input is disabled by its form control */
     @Input() public disabled = false;
     @Input() public controlName = 'o2';
+    /** When set, replaces the default standard gas list (e.g. filtered by certifications) */
+    @Input() public gasNames?: string[];
     // cant use gas directly, since tank content properties contain pinning logic
     @Input() public tank: IGasContent = Tank.createDefault();
     @Input() public nitroxForm!: FormGroup;
@@ -36,6 +38,10 @@ export class OxygenDropDownComponent implements OnInit {
     }
 
     public get standardGases(): string[] {
+        if (this.gasNames) {
+            return this.gasNames;
+        }
+
         if (this.showTrimixGases) {
             return StandardGases.allNames();
         }

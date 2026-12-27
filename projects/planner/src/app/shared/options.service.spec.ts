@@ -1,6 +1,6 @@
 import { computed } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Options, Salinity, Tank } from 'scuba-physics';
+import { CnsLimits, Options, ReserveStrategy, Salinity, Tank } from 'scuba-physics';
 import { OptionsService } from './options.service';
 import { UnitConversion } from './UnitConversion';
 import { DiverOptions } from './models';
@@ -135,6 +135,52 @@ describe('Options Service', () => {
     });
 
 
+
+    describe('CNS limits', () => {
+        it('Uses NOAA by default', () => {
+            expect(service.getOptions().cnsLimits).toEqual(CnsLimits.noaa);
+            expect(service.cnsLimitsKey).toEqual(service.cnsNoaaName);
+        });
+
+        it('Use revised 2025 applies to options', () => {
+            service.useCnsRevised2025();
+            expect(service.getOptions().cnsLimits).toEqual(CnsLimits.revised2025);
+            expect(service.cnsLimitsKey).toEqual(service.cnsRevisedName);
+        });
+
+        it('Use NOAA applies to options', () => {
+            service.useCnsRevised2025();
+            service.useCnsNoaa();
+            expect(service.getOptions().cnsLimits).toEqual(CnsLimits.noaa);
+            expect(service.cnsLimitsKey).toEqual(service.cnsNoaaName);
+        });
+    });
+
+    describe('Reserve strategy', () => {
+        it('Uses all usable by default', () => {
+            expect(service.reserveStrategy).toEqual(ReserveStrategy.all);
+        });
+
+        it('Applies to options', () => {
+            service.reserveStrategy = ReserveStrategy.third;
+            expect(service.getOptions().reserveStrategy).toEqual(ReserveStrategy.third);
+            expect(service.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
+
+        it('Uses translation key of the strategy', () => {
+            expect(service.reserveStrategyKey).toEqual('diveOptions.allUsable');
+            service.reserveStrategy = ReserveStrategy.half;
+            expect(service.reserveStrategyKey).toEqual('diveOptions.halfUsable');
+            service.reserveStrategy = ReserveStrategy.third;
+            expect(service.reserveStrategyKey).toEqual('diveOptions.thirdUsable');
+        });
+
+        it('Needs return only when not all usable', () => {
+            expect(service.needsReturn).toBe(false);
+            service.reserveStrategy = ReserveStrategy.half;
+            expect(service.needsReturn).toBe(true);
+        });
+    });
 
     describe('Diver', () => {
         it('Max ppO2 updates diver ppO2', () => {

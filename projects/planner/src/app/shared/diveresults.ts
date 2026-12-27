@@ -3,7 +3,8 @@ import {
     TissueOverPressures, LoadedTissues,
     OtuCalculator, ProfileTissues, CnsExposure,
     CnsCalculator, CnsDailyCalculator, ConsumedGas, ConsumptionByGas,
-    Event, Segment
+    Event, Segment,
+    CertificationViolation, ViolationKind
 } from 'scuba-physics';
 import _ from 'lodash';
 import { Injectable, signal } from '@angular/core';
@@ -74,7 +75,8 @@ interface ConsumptionState {
     emergencyAscent: WayPoint[];
     turnPressure: number;
     turnTime: number;
-    needsReturn: boolean;
+    needsTurnPressure: boolean;
+    needsTurnTime: boolean;
     notEnoughGas: boolean;
     consumedGases: ConsumedGas[];
 }
@@ -112,7 +114,8 @@ const emptyConsumption = (): ConsumptionState => ({
     emergencyAscent: [],
     turnPressure: 0,
     turnTime: 0,
-    needsReturn: false,
+    needsTurnPressure: false,
+    needsTurnTime: false,
     notEnoughGas: false,
     consumedGases: []
 });
@@ -130,6 +133,7 @@ export class DiveResults {
     private consumptionCalculation = new CalculationState();
     private diveInfoCalculation = new CalculationState();
     private readonly _calculationFailed = signal(false);
+    private readonly _certificationViolations = signal<CertificationViolation[]>([]);
 
     public get wayPoints(): WayPoint[] {
         return this._profileState().wayPoints;
@@ -229,6 +233,25 @@ export class DiveResults {
         return this._diveInfoState().algorithmEvents;
     }
 
+    public get certificationViolations(): CertificationViolation[] {
+        return this._certificationViolations();
+    }
+
+    public get hasCertificationViolations(): boolean {
+        return this.certificationViolations.length > 0;
+    }
+
+    /** Gas or rebreather violations, shown in the tanks box */
+    public get hasTanksCertificationViolations(): boolean {
+        return this.certificationViolations.some(v => v.kind === ViolationKind.gas || v.kind === ViolationKind.ccr);
+    }
+
+    /** Depth or decompression violations, shown in the depths box */
+    public get hasDepthsCertificationViolations(): boolean {
+        const depthKinds = [ViolationKind.maxDepth, ViolationKind.decoNotAllowed, ViolationKind.maxDecoTime];
+        return this.certificationViolations.some(v => depthKinds.includes(v.kind));
+    }
+
     public get maxTime(): number {
         return this._consumptionState().maxTime;
     }
@@ -255,8 +278,12 @@ export class DiveResults {
         return this._consumptionState().turnTime;
     }
 
-    public get needsReturn(): boolean {
-        return this._consumptionState().needsReturn;
+    public get needsTurnPressure(): boolean {
+        return this._consumptionState().needsTurnPressure;
+    }
+
+    public get needsTurnTime(): boolean {
+        return this._consumptionState().needsTurnTime;
     }
 
     public get notEnoughGas(): boolean {
@@ -353,7 +380,7 @@ export class DiveResults {
 
     public get hasWarningEvent(): boolean {
         // TODO move csn and otu to events
-        return this.otuExceeded || this.cnsExceeded ||
+        return this.otuExceeded || this.cnsExceeded || this.hasCertificationViolations ||
             this.events.some(e => e.isWarning);
     }
 
@@ -381,6 +408,7 @@ export class DiveResults {
         this.diveInfoCalculation.finished();
         this._profileState.set(emptyProfile());
         this._diveInfoState.set(emptyDiveInfo());
+        this.emptyCertificationState();
         this._consumptionState.set(emptyConsumption());
         this._calculationFailed.set(true);
     }
@@ -431,16 +459,22 @@ export class DiveResults {
         this.diveInfoCalculation.finished();
     }
 
+    /** Call before updateDiveInfo, which marks the dive info as calculated */
+    public updateCertificationViolations(violations: CertificationViolation[]): void {
+        this._certificationViolations.set(violations);
+    }
+
     public updateConsumption(
         maxTime: number,
         timeToSurface: number,
         emergencyAscentStart: number,
         turnPressure: number,
         turnTime: number,
-        needsReturn: boolean,
+        needsTurnPressure: boolean,
         notEnoughGas: boolean,
         emergencyAscent: WayPoint[],
-        consumedGases: ConsumedGas[] = []): void {
+        consumedGases: ConsumedGas[] = [],
+        needsTurnTime = false): void {
         this._consumptionState.set({
             maxTime,
             timeToSurface,
@@ -448,7 +482,8 @@ export class DiveResults {
             emergencyAscent,
             turnPressure,
             turnTime,
-            needsReturn,
+            needsTurnPressure,
+            needsTurnTime,
             notEnoughGas,
             consumedGases
         });
@@ -463,6 +498,7 @@ export class DiveResults {
 
         if(this.diveInfoCalculation.running) {
             this._diveInfoState.set(emptyDiveInfo());
+            this.emptyCertificationState();
         }
 
         if(this.consumptionCalculation.running) {
@@ -472,5 +508,9 @@ export class DiveResults {
         this.profileCalculation.stillRunning();
         this.consumptionCalculation.stillRunning();
         this.diveInfoCalculation.stillRunning();
+    }
+
+    private emptyCertificationState(): void {
+        this._certificationViolations.set([]);
     }
 }

@@ -88,10 +88,15 @@ describe('Depths Complex Component', () => {
     beforeEach(() => {
         fixture = TestBed.createComponent(DepthsComplexComponent);
         depths = TestBed.inject(DiveSchedules).selected.depths;
-        const planner = TestBed.inject(PlannerService);
-        planner.calculate(1);
         fixture.detectChanges();
         complexPage = new ComplexDepthsPage(fixture);
+    });
+
+    it('Offers only enabled tanks', () => {
+        const tanks = TestBed.inject(DiveSchedules).selected.tanksService;
+        tanks.addTank();
+        tanks.setEnabled(tanks.tanks[1], false);
+        expect(fixture.componentInstance.tanks.length).toBe(1);
     });
 
     it('Switch to simple view', () => {
@@ -166,6 +171,23 @@ describe('Depths Complex Component', () => {
         });
     });
 
+    describe('Loaded plan with segment shorter than minimum duration', () => {
+        beforeEach(() => {
+            depths.segments[0].duration = 36; // seconds, e.g. descent to 15 m imported from simple dive url
+            TestBed.inject(ReloadDispatcher).sendDepthsReloaded(depths);
+            fixture.detectChanges();
+        });
+
+        it('marks the descent duration field invalid', () => {
+            expect(complexPage.durationInput(0).classList).toContain('is-invalid');
+        });
+
+        it('shows the duration validation message', () => {
+            const messages = fixture.debugElement.queryAll(By.css('small.text-danger'));
+            expect(messages.length).toBe(1);
+        });
+    });
+
     describe('Modify dive menu', () => {
         let schedules: DiveSchedules;
         let originalDepth: number;
@@ -209,6 +231,10 @@ describe('Depths Complex Component', () => {
             clickItem('#extendDepth');
             expect(complexPage.depthInput(1).value).toBe(String(originalDepth + 5));
         });
+    });
+    it('header shows certification warning for depths', () => {
+        const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
+        expect(header?.querySelector('app-certification-warning[area="depths"][spaceAfter]')).not.toBeNull();
     });
 });
 
@@ -276,5 +302,20 @@ describe('Depths Complex Component OnPush', () => {
         await fixture.whenStable();
 
         expect(rows()).toBeGreaterThan(before);
+    });
+
+    it('reuses rows of the same count after the selected dive switched', async () => {
+        const schedules = TestBed.inject(DiveSchedules);
+        const second = schedules.add();
+        while (second.depths.levels.length < schedules.dives[0].depths.levels.length) {
+            second.depths.addSegment();
+        }
+
+        const durationInput = (): Element | null => (fixture.nativeElement as HTMLElement).querySelector('#durationItem-0');
+        const firstRow = durationInput();
+        schedules.selected = second;
+        await fixture.whenStable();
+
+        expect(durationInput()).toBe(firstRow);
     });
 });

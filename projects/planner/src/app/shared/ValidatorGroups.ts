@@ -108,6 +108,16 @@ export class ValidatorGroups {
         return this.rangeFor(this.ranges.narcoticDepth);
     }
 
+    /** Not required, empty means not checked. Dynamic, because units may change while the settings page is open */
+    public get certificationDepth(): ValidatorFn[] {
+        return [this.validateMinDepth(), this.validateMaxDepth()];
+    }
+
+    /** Not required, empty means not checked */
+    public get certificationDecoTime(): ValidatorFn[] {
+        return this.optionalRangeFor(this.ranges.decoTime);
+    }
+
     // dynamic validation
     public get diverRmv(): ValidatorFn[] {
         return [required, this.validateMinRmv(), this.validateMaxRmv()];
@@ -119,6 +129,10 @@ export class ValidatorGroups {
     }
 
     // dynamic validation
+    public get required(): ValidatorFn[] {
+        return [required];
+    }
+
     public get tankPressure(): ValidatorFn[] {
         return [required, this.validateMinPressure(), this.validateMaxPressure()];
     }
@@ -129,6 +143,10 @@ export class ValidatorGroups {
 
     public rangeFor(range: [number, number]): ValidatorFn[] {
         return [required, Validators.min(range[0]), Validators.max(range[1])];
+    }
+
+    public optionalRangeFor(range: [number, number]): ValidatorFn[] {
+        return [Validators.min(range[0]), Validators.max(range[1])];
     }
 
     public surfaceInterval(): ValidatorFn {
@@ -174,6 +192,14 @@ export class ValidatorGroups {
     }
 
     // only these methods needs direct access to the range without component reload
+    private validateMinDepth(): ValidatorFn {
+        return (control: AbstractControl): ValidationErrors | null => Validators.min(this.ranges.depth[0])(control);
+    }
+
+    private validateMaxDepth(): ValidatorFn {
+        return (control: AbstractControl): ValidationErrors | null => Validators.max(this.ranges.depth[1])(control);
+    }
+
     private validateMinRmv(): ValidatorFn {
         return (control: AbstractControl): ValidationErrors | null => Validators.min(this.ranges.diverRmv[0])(control);
     }

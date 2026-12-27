@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Tank } from 'scuba-physics';
 import { TankChartComponent } from './tank-chart.component';
 import { UnitConversion } from '../../shared/UnitConversion';
@@ -6,6 +7,14 @@ import { TankBound } from '../../shared/models';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { LanguageService } from '../../shared/language.service';
+
+function expectSnappedBorderWidth(element: HTMLElement, cssWidth: number): void {
+    const actual = Number.parseFloat(getComputedStyle(element).borderRightWidth);
+    const dpr = window.devicePixelRatio;
+    const expected = Math.round(cssWidth * dpr) / dpr;
+
+    expect(actual).toBeCloseTo(expected, 5);
+}
 
 /** Consumption is assigned in liters as calculated by the worker, the tests work with bars */
 const assignBars = (target: TankBound, consumed: number, reserve: number): void => {
@@ -121,7 +130,7 @@ describe('TankChartComponent', () => {
         it('rock bottom line is thicker', async () => {
             await renderConsumed(100, 50);
             const line = host().querySelector('.reserve-bar') as HTMLElement;
-            expect(getComputedStyle(line).borderRightWidth).toBe('4px');
+            expectSnappedBorderWidth(line, 4);
         });
 
         it('rock bottom line is shortened to the chart frame', async () => {

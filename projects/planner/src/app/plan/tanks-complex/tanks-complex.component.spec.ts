@@ -3,7 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { ComponentFixture, TestBed, inject } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { StandardGases, TankTemplate } from 'scuba-physics';
+import { GasLimit, StandardGases, TankTemplate } from 'scuba-physics';
 import { ChangeDetectorRef, DebugElement } from '@angular/core';
 import _ from 'lodash';
 import { OxygenDropDownComponent } from '../../controls/oxygen-dropdown/oxygen-dropdown.component';
@@ -28,6 +28,8 @@ import { LanguageService } from '../../shared/language.service';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
 import { planTestProviders } from '../../../testing/plan.testing';
+import { ApplicationSettingsService } from '../../shared/ApplicationSettings';
+import { CertificationsService } from '../../shared/certifications.service';
 
 export class ComplexTanksPage {
     constructor(private fixture: ComponentFixture<TanksComplexComponent>) { }
@@ -96,6 +98,7 @@ describe('Tanks Complex component', () => {
                 Preferences, PreferencesStore, DiveSchedules,
                 ReloadDispatcher, MdbModalService,
                 provideAnimations(), LanguageService, provideTestTranslate(),
+                ApplicationSettingsService, CertificationsService
             ],
             imports: [
                 ReactiveFormsModule, TanksComplexComponent,
@@ -149,6 +152,112 @@ describe('Tanks Complex component', () => {
 
         expect(component.tanks.length).toBe(3);
         expect(complexPage.removeButtons()).toBe(2);
+    });
+
+    it('Checkbox disables unused tank', () => {
+        fixture.detectChanges();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+        checkbox.click();
+
+        expect(component.tanks[1].enabled).toBe(false);
+    });
+
+    it('First tank checkbox is disabled', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-0')).nativeElement as HTMLInputElement;
+        expect(checkbox.disabled).toBe(true);
+    });
+
+    it('Enabled checkbox is in the row right behind the tank id', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabled-0')).nativeElement as HTMLInputElement;
+        const idCell = checkbox.parentElement as HTMLElement;
+        expect(checkbox.closest('.form-check')).toBeNull();
+        expect(idCell.textContent?.trim()).toBe('1.');
+        expect(checkbox.previousSibling?.textContent?.trim()).toBe('1.');
+    });
+
+    it('Mobile header is ordered as id, checkbox, label and buttons', () => {
+        fixture.detectChanges();
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-0')).nativeElement as HTMLInputElement;
+        const idPart = checkbox.parentElement as HTMLElement;
+        const button = idPart.parentElement as HTMLElement;
+        expect(idPart.classList).toContain('order-first');
+        expect(idPart.textContent?.trim()).toBe('1.');
+        // the header text follows the id and does not repeat it
+        expect(button.firstChild?.textContent?.trim().startsWith('Air/')).toBe(true);
+    });
+
+    it('Mobile header id follows renumbering after a tank is removed', () => {
+        fixture.detectChanges();
+        component.addTank();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        component.removeTank(0);
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-1')).nativeElement as HTMLInputElement;
+        expect(checkbox.parentElement?.textContent?.trim()).toBe('2.');
+    });
+
+    it('Mobile remove button fills the rest of the header, so it stays at its end', () => {
+        fixture.detectChanges();
+        component.addTank();
+        fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+        fixture.detectChanges();
+
+        const checkbox = fixture.debugElement.query(By.css('#tankEnabledB-1')).nativeElement as HTMLInputElement;
+        const button = (checkbox.parentElement as HTMLElement).parentElement as HTMLElement;
+        const buttons = Array.from(button.querySelectorAll('button')).filter(b => b.querySelector('fa-icon'));
+        const removeHolder = buttons[0].parentElement as HTMLElement;
+        expect(removeHolder.classList).toContain('flex-grow-1');
+        expect(removeHolder.classList).toContain('justify-content-end');
+    });
+
+    describe('Disabled tank', () => {
+        beforeEach(() => {
+            fixture.detectChanges();
+            component.addTank();
+            fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+            fixture.detectChanges();
+            const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+            checkbox.click();
+            fixture.detectChanges();
+        });
+
+        it('Has disabled inputs', () => {
+            expect(complexPage.sizeInput(1).disabled).toBe(true);
+            expect(complexPage.pressureInput(1).disabled).toBe(true);
+            expect(complexPage.o2Input(1).disabled).toBe(true);
+            expect(complexPage.heInput(1).disabled).toBe(true);
+            const sizeMenu = fixture.debugElement.query(By.css('#sizeItemB-1 #sizeMenu')).nativeElement as HTMLButtonElement;
+            expect(sizeMenu.disabled).toBe(true);
+        });
+
+        it('Row is marked as excluded', () => {
+            const row = fixture.debugElement.query(By.css('#tankRow-1')).nativeElement as HTMLElement;
+            expect(row.classList).toContain('opacity-50');
+        });
+
+        it('Mobile header is marked as excluded', () => {
+            const items = fixture.debugElement.queryAll(By.css('mdb-accordion-item'));
+            const header = (items[1].nativeElement as HTMLElement).textContent;
+            expect(header).toContain('tanksComplex.excluded');
+        });
+
+        it('Enabled again has editable inputs', () => {
+            const checkbox = fixture.debugElement.query(By.css('#tankEnabled-1')).nativeElement as HTMLInputElement;
+            checkbox.click();
+            fixture.detectChanges();
+            expect(complexPage.pressureInput(1).disabled).toBe(false);
+            expect(complexPage.heInput(1).disabled).toBe(false);
+        });
     });
 
     it('Invalid change in complex mode prevents calculate', () => {
@@ -254,6 +363,96 @@ describe('Tanks Complex component', () => {
         }));
     });
 
+    describe('Certifications hide helium', () => {
+        const heInputs = (): number => fixture.debugElement.queryAll(By.css('[id^="heItem-"]')).length;
+        /** desktop layout is rendered as the last one */
+        const o2Cell = (): HTMLElement => {
+            const dropDowns = fixture.debugElement.queryAll(By.css('#o2Item-0'));
+            return (dropDowns[dropDowns.length - 1].nativeElement as HTMLElement).parentElement as HTMLElement;
+        };
+
+        it('He inputs shown without gas limit', () => {
+            fixture.detectChanges();
+            expect(heInputs()).toBeGreaterThan(0);
+            expect(o2Cell().classList).toContain('col-4');
+        });
+
+        it('He inputs hidden for nitrox gas limit', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+                fixture.detectChanges();
+                expect(heInputs()).toBe(0);
+            }));
+
+        it('O2 column takes space of hidden He column', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+                fixture.detectChanges();
+                expect(o2Cell().classList).toContain('col-6');
+            }));
+
+        it('O2 below 21 % stays valid when He inputs are hidden', inject([ApplicationSettingsService, DiveSchedules],
+            (appSettings: ApplicationSettingsService, schedules: DiveSchedules) => {
+                appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+                fixture.detectChanges();
+                complexPage.o2Input(0).value = '19';
+                complexPage.o2Input(0).dispatchEvent(new Event('input'));
+                expect(schedules.selectedTanks.firstTank.o2).toBe(19);
+            }));
+
+        it('He inputs stay visible when a tank already has helium', inject([ApplicationSettingsService, DiveSchedules],
+            (appSettings: ApplicationSettingsService, schedules: DiveSchedules) => {
+                schedules.selectedTanks.firstTank.he = 35;
+                appSettings.certificationLimits = { gasLimit: GasLimit.airOnly };
+                fixture.detectChanges();
+                expect(heInputs()).toBeGreaterThan(0);
+            }));
+    });
+
+    it('Standard gases follow certifications', inject([ApplicationSettingsService],
+        (appSettings: ApplicationSettingsService) => {
+            appSettings.certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+            fixture.detectChanges();
+            (fixture.debugElement.query(By.css('#o2Menu')).nativeElement as HTMLButtonElement).click();
+            fixture.detectChanges();
+            const gasItems = fixture.debugElement.queryAll(By.css('.dropdown-item'))
+                .map(e => (e.nativeElement as HTMLElement).textContent?.trim());
+            expect(gasItems).toContain('EAN32');
+            expect(gasItems).not.toContain('EAN50');
+            expect(gasItems).not.toContain('Trimix 18/45');
+        }));
+
+    describe('Rebreather not allowed by certification limits', () => {
+        const dropdown = (): HTMLButtonElement | null => (fixture.nativeElement as HTMLElement).querySelector('#circuitType');
+        /** dropdown items are rendered only after the dropdown is opened */
+        const circuitItems = (): string[] => {
+            dropdown()?.click();
+            fixture.detectChanges();
+            return Array.from(document.querySelectorAll('[id^="circuit"]')).map(e => e.id).filter(id => id !== 'circuitType');
+        };
+
+        it('all circuit types without limits', () => {
+            fixture.detectChanges();
+            expect(circuitItems()).toEqual(['circuitOc', 'circuitPscr', 'circuitMccr', 'circuitEccr']);
+        });
+
+        it('circuit dropdown hidden for open circuit dive', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                appSettings.certificationLimits = { ccrAllowed: false };
+                fixture.detectChanges();
+                expect(dropdown()).toBeNull();
+            }));
+
+        it('rebreather dive offers only its circuit and open circuit', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                fixture.detectChanges();
+                component.useMccr();
+                appSettings.certificationLimits = { ccrAllowed: false };
+                fixture.detectChanges();
+                expect(circuitItems()).toEqual(['circuitOc', 'circuitMccr']);
+            }));
+    });
+
     it('Assign tank template rebinds new size and working pressure', () => {
         fixture.detectChanges();
 
@@ -266,6 +465,10 @@ describe('Tanks Complex component', () => {
         fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
         fixture.detectChanges();
         expect(complexPage.sizeInput(0).value).toBe('30');
+    });
+    it('header shows certification warning for tanks', () => {
+        const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
+        expect(header?.querySelector('app-certification-warning[area="tanks"][spaceAfter]')).not.toBeNull();
     });
 });
 
@@ -304,6 +507,27 @@ describe('Tanks Complex component OnPush', () => {
         await fixture.whenStable();
 
         expect(label()).not.toEqual(before);
+    });
+
+    it('hides He inputs after certifications changed outside the component', async () => {
+        const heInputs = (): number => element().querySelectorAll('[id^="heItem-"]').length;
+        expect(heInputs()).toBeGreaterThan(0);
+
+        TestBed.inject(ApplicationSettingsService).certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+        await fixture.whenStable();
+
+        expect(heInputs()).toBe(0);
+    });
+
+    it('shows He inputs after a tank got helium outside the component', async () => {
+        const heInputs = (): number => element().querySelectorAll('[id^="heItem-"]').length;
+        TestBed.inject(ApplicationSettingsService).certificationLimits = { gasLimit: GasLimit.nitroxMax40 };
+        await fixture.whenStable();
+
+        TestBed.inject(DiveSchedules).selectedTanks.firstTank.he = 35;
+        await fixture.whenStable();
+
+        expect(heInputs()).toBeGreaterThan(0);
     });
 
     it('renders MOD after diver options changed outside Angular events', async () => {

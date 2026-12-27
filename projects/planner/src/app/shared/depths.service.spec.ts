@@ -119,6 +119,24 @@ describe('Depths service', () => {
         });
     });
 
+    describe('Turn time applicability', () => {
+        it('Applies to two segments, where the second does not end at the surface', () => {
+            expect(depthService.segments.length).toBe(2);
+            expect(depthService.turnTimeApplicable).toBe(true);
+        });
+
+        it('Does not apply to more than two segments', () => {
+            depthService.addSegment();
+            expect(depthService.turnTimeApplicable).toBe(false);
+        });
+
+        it('Does not apply, when the second segment ends at the surface', () => {
+            depthService.segments[1].endDepth = 0;
+            depthService.levelChanged();
+            expect(depthService.turnTimeApplicable).toBe(false);
+        });
+    });
+
     describe('Depths', () => {
         let tanksService: TanksService;
 

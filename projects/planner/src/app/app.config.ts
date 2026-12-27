@@ -113,15 +113,20 @@ import { ResultsComparison } from './shared/diff/results-comparison.service';
 import { SelectedDiffWaypoint } from './shared/diff/selected-diff-waypoint.service';
 import { ResamplingService } from './shared/ResamplingService';
 import { ApplicationSettingsService } from './shared/ApplicationSettings';
+import { CertificationsService } from './shared/certifications.service';
 import { IgnoredIssuesService } from './shared/IgnoredIssues.service';
 import { BlendPricingService } from './shared/blend-pricing.service';
 import { ShareDiveService } from './shared/ShareDiveService';
 import { CardHeaderComponent } from './card-header/card-header.component';
+import { CertificationWarningComponent } from './certification-warning/certification-warning.component';
 import { AppFooterComponent } from './footer/footer.component';
 import { AppSettingsComponent } from './app-settings/app-settings.component';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { LanguageService } from './shared/language.service';
 import { LanguageDropdownComponent } from './language-dropdown/language-dropdown.component';
+import { ExportService } from './shared/export.service';
+import { ClipboardService } from './shared/clipboard.service';
+import { ToastService } from './shared/toast.service';
 
 const ANGULAR_MODULES = [
     CommonModule,
@@ -182,6 +187,7 @@ const STANDALONE = [
     HelpSidebarComponent,
     HelpComponent,
     CardHeaderComponent,
+    CertificationWarningComponent,
     AppFooterComponent,
     AppSettingsComponent,
     MainMenuComponent,
@@ -205,6 +211,10 @@ const SERVICES = [
         fallbackLang: 'en',
     }),
     provideAppInitializer(() => inject(LanguageService).ready()),
+    // listen for the install prompt from start, it may be fired before the dashboard is displayed
+    provideAppInitializer(() => {
+        inject(DashboardStartUp);
+    }),
     LanguageService,
     provideServiceWorker('ngsw-worker.js', {
         enabled: environment.production,
@@ -250,9 +260,13 @@ const SERVICES = [
     ResultsComparison,
     ResamplingService,
     ApplicationSettingsService,
+    CertificationsService,
     IgnoredIssuesService,
     BlendPricingService,
-    ShareDiveService
+    ShareDiveService,
+    ExportService,
+    ClipboardService,
+    ToastService
 ];
 
 export const CONFIG = {

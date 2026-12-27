@@ -90,6 +90,78 @@
                 </div>
             </div>
         </div>
+        <div class="col col-12 col-sm-7 col-lg-5 col-xl-4 col-xxl-3 mt-3">
+            <div class="card">
+                <app-card-header
+                    [cardTitle]="'settings.certificationsCardTitle' | translate"
+                    [headerIcon]="diverIcon"
+                    helpDocument="settings">
+                </app-card-header>
+                <div class="card-body">
+                    <p class="small">{{ 'settings.certificationsHint' | translate }}</p>
+                    <div class="mb-4 col col-12">
+                        <label for="certificationName" class="form-label" mdbLabel>{{ 'settings.certificationLabel' | translate }}:</label>
+                        <div class="d-flex">
+                            <div class="input-group dropdown form-outline" mdbDropdown #certificationDropdown>
+                                <input id="certificationName" class="form-control placeholder-active border"
+                                       type="text" autocomplete="off" #certificationText
+                                       [value]="certificationSearch" [placeholder]="'settings.selectCertification' | translate"
+                                       (input)="searchCertification(certificationText.value); certificationDropdown.show()" />
+                                <button class="btn btn-default dropdown-toggle dropdown-toggle-split" aria-expanded="false" id="certificationMenu"
+                                        type="button" data-mdb-toggle="dropdown" mdbDropdownToggle></button>
+                                <ul class="dropdown-menu dropdown-menu-end overflow-auto certification-menu" mdbDropdownMenu>
+                                    @if (certificationSearch.trim() === '') {
+                                        <li id="certItemNone" (click)="selectCertification()"><a class="dropdown-item">{{ noLimitName | translate }}</a></li>
+                                    }
+                                    @for (certification of foundCertifications; track certification.name) {
+                                        <li [id]="'certItem' + $index" (click)="selectCertification(certification)"><a class="dropdown-item">{{ certification.name }}</a></li>
+                                    }
+                                </ul>
+                            </div>
+                            <button id="useCertification" type="button" class="btn btn-secondary ms-2 text-nowrap" [disabled]="!canUseCertification"
+                                    (click)="useCertification()">{{ 'settings.useCertification' | translate }}</button>
+                        </div>
+                    </div>
+                    <div class="mb-4 col col-12">
+                        <label for="certMaxDepth" class="form-label" mdbLabel>{{ 'settings.certMaxDepthLabel' | translate }} [{{units.length}}]:</label>
+                        <input class="form-control" type="number" id="certMaxDepth" formControlName="certMaxDepth"
+                               [placeholder]="noLimitName | translate"
+                               [min]="ranges.depth[0]" [max]="ranges.depth[1]" step="1" [class.is-invalid]="certMaxDepthInvalid" />
+                        <div class="invalid-feedback position-absolute">{{ 'validation.needsNumber' | translate }} {{ranges.depthLabel}}</div>
+                    </div>
+                    <div class="mb-4 col col-12">
+                        <label for="certMaxDecoTime" class="form-label" mdbLabel>{{ 'settings.certMaxDecoTimeLabel' | translate }} [min]:</label>
+                        <input class="form-control" type="number" id="certMaxDecoTime" formControlName="certMaxDecoTime"
+                               [placeholder]="noLimitName | translate"
+                               [min]="ranges.decoTime[0]" [max]="ranges.decoTime[1]" step="1" [class.is-invalid]="certMaxDecoTimeInvalid" />
+                        <div class="invalid-feedback position-absolute">{{ 'validation.needsNumber' | translate }} {{ranges.decoTimeLabel}}</div>
+                    </div>
+                    <div class="mb-4 col col-12">
+                        <label for="certGasLimit" class="form-label" mdbLabel>{{ 'settings.certGasLimitLabel' | translate }}:</label>
+                        <div class="input-group dropdown form-outline" mdbDropdown>
+                            <input id="certGasLimit" class="form-control" type="text" readonly [value]="selectedGasLimitName | translate" />
+                            <button class="btn btn-default dropdown-toggle dropdown-toggle-split" aria-expanded="false" id="certGasLimitMenu"
+                                    type="button" data-mdb-toggle="dropdown" mdbDropdownToggle></button>
+                            <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
+                                <li id="gasLimitItemNone" (click)="selectGasLimit()"><a class="dropdown-item">{{ noLimitName | translate }}</a></li>
+                                @for (gasLimit of certifications.gasLimits; track gasLimit) {
+                                    <li [id]="'gasLimitItem' + $index" (click)="selectGasLimit(gasLimit)"><a class="dropdown-item">{{ gasLimitName(gasLimit) | translate }}</a></li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input type="checkbox" class="form-check-input" id="certCcrAllowed" formControlName="certCcrAllowed" mdbCheckbox />
+                        <label class="custom-control-label" for="certCcrAllowed">{{ 'settings.certCcrAllowedLabel' | translate }}</label>
+                    </div>
+                    <div class="form-check form-switch mt-3">
+                        <input type="checkbox" class="form-check-input" id="hideBeyondCertifications"
+                               formControlName="hideBeyondCertifications" mdbCheckbox />
+                        <label class="custom-control-label" for="hideBeyondCertifications">{{ 'settings.hideBeyondCertificationsLabel' | translate }}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
     </form>
 </div>
 <div class="row">

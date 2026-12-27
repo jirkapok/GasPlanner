@@ -2,10 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NonNullableFormBuilder, FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { faCog } from '@fortawesome/free-solid-svg-icons';
 import { takeUntil } from 'rxjs';
-import { Salinity, Precision, AirBreakOptions } from 'scuba-physics';
+import { Salinity, Precision, AirBreakOptions, ReserveStrategy } from 'scuba-physics';
 import { InputControls } from '../../shared/inputcontrols';
 import { OptionsService } from '../../shared/options.service';
-import { Gradients } from '../../shared/standard-gradients.service';
+import { Gradients } from '../../shared/standard-gradients';
 import { Streamed } from '../../shared/streamed';
 import { RangeConstants, UnitConversion } from '../../shared/UnitConversion';
 import { ValidatorGroups } from '../../shared/ValidatorGroups';
@@ -37,11 +37,8 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
     @Input() public formValid = true;
     @Input() public rootForm!: FormGroup;
 
-    public readonly allUsableName = 'diveOptions.allUsable';
-    public readonly halfUsableName = 'diveOptions.halfUsable';
-    public readonly thirdUsableName = 'diveOptions.thirdUsable';
-    public strategy = this.allUsableName;
     public icon = faCog;
+    public readonly strategies = ReserveStrategy;
     public optionsForm!: FormGroup<{
         altitude: FormControl<number>;
         gfLow: FormControl<number>;
@@ -152,10 +149,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
     }
 
     public set isComplex(newValue: boolean) {
-        if (!newValue) {
-            this.setAllUsable();
-        }
-
         // we don't need to propagate the calculation, because it is triggered by depths
         this.viewSwitch.isComplex = newValue;
         // switch to simple view also resets all dives (e.g. to open circuit), so it needs to be saved too
@@ -181,7 +174,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
             maxOxygenDuration: [Precision.round(this.airBreaks.oxygenDuration, 0), this.validators.duration100],
             backGasDuration: [Precision.round(this.airBreaks.bottomGasDuration, 0), this.validators.duration100],
             decoStopDistance: [Precision.round(this.options.decoStopDistance, 0), this.validators.decoStopDistance]
-
         });
 
         this.dispatcher.optionsReloaded$.pipe(takeUntil(this.unsubscribe$))
@@ -196,45 +188,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
 
         this.rootForm.addControl('diveOptions', this.optionsForm);
     }
-
-    // public reset(): void {
-    //     switch (this.plan.strategy) {
-    //         case Strategies.half: {
-    //             this.halfUsable();
-    //             break;
-    //         }
-    //         case Strategies.third: {
-    //             this.thirdUsable();
-    //             break;
-    //         }
-    //         default: {
-    //             this.allUsable();
-    //             break;
-    //         }
-    //     }
-    // }
-
-    // public allUsable(): void {
-    //     this.setAllUsable();
-    //     this.applyOptions();
-    // }
-
-    public setAllUsable(): void {
-        // this.plan.strategy = Strategies.all;
-        this.strategy = this.allUsableName;
-    }
-
-    // public halfUsable(): void {
-    //     this.plan.strategy = Strategies.half;
-    //     this.strategy = this.halfUsableName;
-    //     this.applyOptions();
-    // }
-
-    // public thirdUsable(): void {
-    //     this.plan.strategy = Strategies.third;
-    //     this.strategy = this.thirdUsableName;
-    //     this.applyOptions();
-    // }
 
     public useRecreational(): void {
         if(this.rootForm.invalid) {
@@ -275,6 +228,21 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
         this.applyOptions();
     }
 
+    public useReserveStrategy(strategy: ReserveStrategy): void {
+        this.options.reserveStrategy = strategy;
+        this.applyOptions();
+    }
+
+    public useCnsNoaa(): void {
+        this.options.useCnsNoaa();
+        this.applyOptions();
+    }
+
+    public useCnsRevised2025(): void {
+        this.options.useCnsRevised2025();
+        this.applyOptions();
+    }
+
     public switchOxygenNarcotic(): void {
         this.options.oxygenNarcotic = !this.options.oxygenNarcotic;
         this.applyOptions();
@@ -287,7 +255,7 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
 
     public updateGradients(gf: Gradients): void {
         this.options.gfLow = gf.gfLow;
-        this.options.gfHigh = gf.gfHeigh;
+        this.options.gfHigh = gf.gfHigh;
         this.applyOptions();
     }
 
@@ -348,7 +316,6 @@ export class DiveOptionsComponent extends Streamed implements OnInit {
             maxOxygenDuration: Precision.round(this.airBreaks.oxygenDuration),
             backGasDuration: Precision.round(this.airBreaks.bottomGasDuration),
             decoStopDistance: Precision.round(this.options.decoStopDistance, 0)
-
         });
     }
 }

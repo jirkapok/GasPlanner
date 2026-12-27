@@ -91,6 +91,11 @@ describe('PlanTabsComponent OnPush', () => {
 });
 
 describe('PlanTabsComponent OnPush title', () => {
+    // units and language saved in preferences by other tests change the title
+    beforeEach(() => localStorage.clear());
+
+    afterEach(() => localStorage.clear());
+
     it('renders title of depth changed outside the component', async () => {
         TestBed.configureTestingModule({
             imports: [MdbTabsModule, PlanTabsComponent],

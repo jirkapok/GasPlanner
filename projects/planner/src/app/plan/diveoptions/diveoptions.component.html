@@ -27,6 +27,19 @@
                 [gfForm]="optionsForm" (inputChange)="updateGradients($event)"
               [simple]="true" [showTitle]="true"></app-gradients>
             </div>
+            <div class="mb-4 col col-12 col-sm-6 col-md-4 col-lg-12 col-xl-6">
+              <label for="reserveStrategy" class="form-label" mdbLabel>{{ 'diveOptions.reserveStrategyLabel' | translate }}:</label>
+              <div class="input-group dropdown form-outline" mdbDropdown>
+                <input id="reserveStrategy" [value]="options.reserveStrategyKey | translate" class="form-control" type="text" readonly/>
+                <button type="button" class="btn btn-default dropdown-toggle dropdown-toggle-split"
+                  id="reserveStrategyMenu" aria-expanded="false" data-mdb-toggle="dropdown" mdbDropdownToggle></button>
+                <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
+                  <li (click)="useReserveStrategy(strategies.all)"><a class="dropdown-item">{{ 'diveOptions.allUsable' | translate }}</a></li>
+                  <li (click)="useReserveStrategy(strategies.half)"><a class="dropdown-item">{{ 'diveOptions.halfUsable' | translate }}</a></li>
+                  <li (click)="useReserveStrategy(strategies.third)"><a class="dropdown-item">{{ 'diveOptions.thirdUsable' | translate }}</a></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       }
@@ -73,6 +86,37 @@
                       <input type="checkbox" class="form-check-input" id="oxygenNarcotic" mdbCheckbox
                         [checked]="options.oxygenNarcotic" (change)="switchOxygenNarcotic()" />
                         <label class="form-check-label" for="roundStops">{{ 'diveOptions.oxygenIsNarcotic' | translate }}</label>
+                      </div>
+                    </div>
+                    <div class="mb-3 col col-12 col-sm-6">
+                      <label for="cnsLimits" class="form-label" mdbLabel>{{ 'diveOptions.cnsLimits' | translate }}</label>
+                      <div class="input-group dropdown form-outline" mdbDropdown>
+                        <input id="cnsLimits" [value]="options.cnsLimitsKey | translate" class="form-control"
+                          type="text" readonly/>
+                        <button type="button" class="btn btn-default dropdown-toggle dropdown-toggle-split"
+                          id="cnsLimitsMenu" aria-expanded="false" data-mdb-toggle="dropdown"
+                          mdbDropdownToggle></button>
+                        <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
+                          <li (click)="useCnsNoaa()"><a
+                            class="dropdown-item">{{ options.cnsNoaaName | translate }}</a>
+                          </li>
+                          <li (click)="useCnsRevised2025()"><a
+                            class="dropdown-item">{{ options.cnsRevisedName | translate }}</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="mb-3 col col-12 col-sm-6">
+                      <label for="reserveStrategy" class="form-label" mdbLabel>{{ 'diveOptions.reserveStrategyLabel' | translate }}:</label>
+                      <div class="input-group dropdown form-outline" mdbDropdown>
+                        <input id="reserveStrategy" [value]="options.reserveStrategyKey | translate" class="form-control" type="text" readonly/>
+                        <button type="button" class="btn btn-default dropdown-toggle dropdown-toggle-split"
+                          id="reserveStrategyMenu" aria-expanded="false" data-mdb-toggle="dropdown" mdbDropdownToggle></button>
+                        <ul class="dropdown-menu dropdown-menu-end" mdbDropdownMenu>
+                          <li (click)="useReserveStrategy(strategies.all)"><a class="dropdown-item">{{ 'diveOptions.allUsable' | translate }}</a></li>
+                          <li (click)="useReserveStrategy(strategies.half)"><a class="dropdown-item">{{ 'diveOptions.halfUsable' | translate }}</a></li>
+                          <li (click)="useReserveStrategy(strategies.third)"><a class="dropdown-item">{{ 'diveOptions.thirdUsable' | translate }}</a></li>
+                        </ul>
                       </div>
                     </div>
                   </div>

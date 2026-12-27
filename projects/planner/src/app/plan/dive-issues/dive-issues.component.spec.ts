@@ -8,7 +8,10 @@ import { DiveSchedules } from '../../shared/dive.schedules';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { LanguageService } from '../../shared/language.service';
 import { BoundEvent } from '../../shared/models';
-import { EventsFactory, HighestDensity, StandardGases, Time } from 'scuba-physics';
+import {
+    CertificationViolation, EventsFactory, GasLimit,
+    HighestDensity, StandardGases, Time, ViolationKind
+} from 'scuba-physics';
 import { renderOnPush } from '../../../testing/onPush.testing';
 
 describe('DiveIssuesComponent', () => {
@@ -75,6 +78,44 @@ describe('DiveIssuesComponent', () => {
         expect(overLimit?.textContent).toContain('diveIssues.highN2SwitchOverLimit');
         expect(icd.n2OverLimit).toBe(4);
     });
+
+    describe('Certification warnings', () => {
+        const render = (violations: CertificationViolation[]): string | undefined => {
+            const dive = component.dive;
+            dive.updateCertificationViolations(violations);
+            // marks the dive info as calculated
+            dive.updateDiveInfo(0, false, 0, 0, 0, 0, 0, 0, 0, HighestDensity.createDefault(), [], [], [], 0, [], []);
+            fixture.detectChanges();
+            const element = (fixture.nativeElement as HTMLElement).querySelector('#certificationWarning');
+            return element?.textContent.replace(/\s+/g, ' ');
+        };
+
+        it('nothing rendered without violations', () => {
+            expect(render([])).toBeUndefined();
+        });
+
+        it('renders header and all violation lines', () => {
+            const text = render([
+                { kind: ViolationKind.maxDepth, limit: 18, actual: 30 },
+                { kind: ViolationKind.decoNotAllowed },
+                { kind: ViolationKind.maxDecoTime, limit: 900, actual: 1200 },
+                { kind: ViolationKind.gas, gas: { fO2: 0.5, fHe: 0 }, gasLimit: GasLimit.nitroxMax40 },
+                { kind: ViolationKind.ccr }
+            ]);
+            expect(text).toContain('diveIssues.certExceeds');
+            expect(text).toContain('diveIssues.certMaxDepth 18 m, diveIssues.certPlanned 30 m');
+            expect(text).toContain('diveIssues.certDecoNotAllowed');
+            expect(text).toContain('diveIssues.certMaxDecoTime 15 min, diveIssues.certPlanned 20 min');
+            expect(text).toContain('EAN50 diveIssues.certGasNotAllowed gasLimit.nitroxMax40');
+            expect(text).toContain('diveIssues.certCcr');
+        });
+
+        it('depth in imperial units', () => {
+            TestBed.inject(UnitConversion).imperialUnits = true;
+            const text = render([{ kind: ViolationKind.maxDepth, limit: 18, actual: 30 }]);
+            expect(text).toContain('diveIssues.certMaxDepth 59 ft, diveIssues.certPlanned 98 ft');
+        });
+    });
 });
 
 describe('DiveIssuesComponent OnPush', () => {
@@ -101,5 +142,17 @@ describe('DiveIssuesComponent OnPush', () => {
 
         const element = fixture.nativeElement as HTMLElement;
         expect(element.querySelectorAll('.alert-danger').length).toBe(1);
+    });
+
+    it('renders certification warning changed outside Angular events', async () => {
+        const dive = TestBed.inject(DiveSchedules).selected.diveResult;
+        dive.updateDiveInfo(0, false, 0, 0, 0, 0, 0, 0, 0, HighestDensity.createDefault(), [], [], [], 0, [], []);
+        await fixture.whenStable();
+
+        dive.updateCertificationViolations([{ kind: ViolationKind.ccr }]);
+        await fixture.whenStable();
+
+        const element = fixture.nativeElement as HTMLElement;
+        expect(element.querySelector('#certificationWarning')?.textContent).toContain('diveIssues.certCcr');
     });
 });

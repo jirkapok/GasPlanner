@@ -11,6 +11,7 @@ import { RangeConstants, UnitConversion } from '../../shared/UnitConversion';
 import { DiveSchedules } from '../../shared/dive.schedules';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
 import { TanksService } from '../../shared/tanks.service';
+import { CertificationsService } from '../../shared/certifications.service';
 import { CardHeaderComponent } from '../../card-header/card-header.component';
 import { MdbFormsModule } from 'mdb-angular-ui-kit/forms';
 import { TankSizeComponent } from '../../controls/tank.size/tank.size.component';
@@ -18,6 +19,7 @@ import { TankSizeComponent } from '../../controls/tank.size/tank.size.component'
 import { OxygenComponent } from '../../controls/oxygen/oxygen.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
+import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 interface TankForm {
     firstTankSize: FormControl<number>;
@@ -30,7 +32,9 @@ interface TankForm {
     selector: 'app-tanks-simple',
     templateUrl: './tanks-simple.component.html',
     styleUrls: ['./tanks-simple.component.scss'],
-    imports: [ReactiveFormsModule, CardHeaderComponent, MdbFormsModule, TankSizeComponent, OxygenComponent, LocaleNumberPipe, TranslatePipe]
+    imports: [
+        CertificationWarningComponent, ReactiveFormsModule, CardHeaderComponent, MdbFormsModule,
+        TankSizeComponent, OxygenComponent, LocaleNumberPipe, TranslatePipe]
 })
 export class TanksSimpleComponent extends Streamed implements OnInit {
     @Input() public rootForm!: FormGroup;
@@ -41,7 +45,8 @@ export class TanksSimpleComponent extends Streamed implements OnInit {
         private fb: NonNullableFormBuilder,
         private validators: ValidatorGroups,
         private diveSchedules: DiveSchedules,
-        private dispatcher: ReloadDispatcher) {
+        private dispatcher: ReloadDispatcher,
+        private certifications: CertificationsService) {
         super();
         this.rootForm = this.fb.group({});
     }
@@ -52,6 +57,11 @@ export class TanksSimpleComponent extends Streamed implements OnInit {
 
     public get firstTank(): TankBound {
         return this.diveSchedules.selectedTanks.firstTank;
+    }
+
+    /** Nitrox standard gases allowed by certifications */
+    public get standardGases(): string[] {
+        return this.certifications.standardGases(false);
     }
 
     public get ranges(): RangeConstants {

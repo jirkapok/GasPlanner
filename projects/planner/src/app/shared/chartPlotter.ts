@@ -1,4 +1,5 @@
-import * as Plotly from 'plotly.js-dist';
+import type * as Plotly from 'plotly.js-dist';
+import { PlotlyLoader } from './plotly.loader';
 import _ from 'lodash';
 import { UnitConversion } from './UnitConversion';
 import { ResamplingService } from './ResamplingService';
@@ -464,15 +465,15 @@ export class ChartPlotter {
         this.options = chartPlotterFactory.createOptions();
     }
 
-    public plotAllCharts(): void {
-        this.plotCharts(b => b.allTraces());
+    public plotAllCharts(): Promise<void> {
+        return this.plotCharts(b => b.allTraces());
     }
 
-    public plotProfileChartsOnly(): void {
-        this.plotCharts(b => b.profileTraces());
+    public plotProfileChartsOnly(): Promise<void> {
+        return this.plotCharts(b => b.profileTraces());
     }
 
-    public plotCursors(wayPointA?: WayPoint, wayPointB?: WayPoint): void {
+    public plotCursors(wayPointA?: WayPoint, wayPointB?: WayPoint): Promise<void> {
         const shapes: Partial<Plotly.Shape>[] = [];
 
         if (wayPointA) {
@@ -487,16 +488,20 @@ export class ChartPlotter {
         }
 
         const update: Partial<Plotly.Layout> = { shapes };
-        void Plotly.relayout(this.elementName, update);
+        return PlotlyLoader.load()
+            .then(plotly => plotly.relayout(this.elementName, update))
+            .then(() => undefined);
     }
 
-    public plotCharts(getTraces: (b: DiveTracesBuilder) => Partial<Plotly.ScatterData>[]): void {
+    public plotCharts(getTraces: (b: DiveTracesBuilder) => Partial<Plotly.ScatterData>[]): Promise<void> {
         this.updateLayoutThickFormat();
         this.updateLayoutAxisTitles();
         const traces: Plotly.Data[] = _(this.builders).map(b => getTraces(b))
             .flatten()
             .toArray().value();
-        void Plotly.react(this.elementName, traces, this.layout, this.options);
+        return PlotlyLoader.load()
+            .then(plotly => plotly.react(this.elementName, traces, this.layout, this.options))
+            .then(() => undefined);
     }
 
     private updateLayoutThickFormat(): void {

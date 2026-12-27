@@ -1,28 +1,20 @@
+import { MockInstance } from 'vitest';
 import { DecimalPipe } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
-import { By } from '@angular/platform-browser';
 import { RouterTestingModule } from '@angular/router/testing';
 import { InputControls } from '../../shared/inputcontrols';
 import { OptionsService } from '../../shared/options.service';
 import { UnitConversion } from '../../shared/UnitConversion';
 import { ValidatorGroups } from '../../shared/ValidatorGroups';
 import { OxygenDropDownComponent } from './oxygen-dropdown.component';
+import { StandardGases } from 'scuba-physics';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
-
-export class OxygenDropDownPage {
-    constructor(private fixture: ComponentFixture<OxygenDropDownComponent>) { }
-
-    public get oxygenInput(): HTMLInputElement {
-        return this.fixture.debugElement.query(By.css('input')).nativeElement as HTMLInputElement;
-    }
-}
 
 describe('Oxygen DropDown component', () => {
     let component: OxygenDropDownComponent;
     let fixture: ComponentFixture<OxygenDropDownComponent>;
-    let page: OxygenDropDownPage;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
@@ -40,7 +32,6 @@ describe('Oxygen DropDown component', () => {
         fixture = TestBed.createComponent(OxygenDropDownComponent);
         component = fixture.componentInstance;
         fixture.detectChanges();
-        page = new OxygenDropDownPage(fixture);
     });
 
     describe('Standard gases', () => {
@@ -83,10 +74,25 @@ describe('Oxygen DropDown component', () => {
         });
     });
 
+    describe('Provided gas names', () => {
+        it('uses provided gas names instead of defaults', () => {
+            component.gasNames = ['Air', 'EAN32'];
+            expect(component.standardGases).toEqual(['Air', 'EAN32']);
+        });
+
+        it('defaults to nitrox names without gas names', () => {
+            component.gasNames = undefined;
+            component.showTrimixGases = false;
+            expect(component.standardGases).toEqual(StandardGases.nitroxNames());
+        });
+    });
+
     describe('Apply Standard gas', () => {
+        let emitSpy: MockInstance<(value?: string) => void>;
+
         beforeEach(() => {
             fixture.detectChanges();
-            vi.spyOn(component.standardGasApplied, 'emit').mockImplementation(() => {});
+            emitSpy = vi.spyOn(component.standardGasApplied, 'emit').mockImplementation(() => {});
             component.assignStandardGas('Oxygen');
         });
 
@@ -95,7 +101,7 @@ describe('Oxygen DropDown component', () => {
         });
 
         it('Fires event', () => {
-            expect(component.standardGasApplied.emit).toHaveBeenCalledExactlyOnceWith('Oxygen');
+            expect(emitSpy).toHaveBeenCalledExactlyOnceWith('Oxygen');
         });
     });
 });

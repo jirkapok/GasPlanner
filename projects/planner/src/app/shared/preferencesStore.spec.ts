@@ -1,7 +1,9 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { PreferencesStore } from './preferencesStore';
 import { PlannerService } from './planner.service';
-import { Options, Tank, Salinity, SafetyStop, AirBreakOptions, CircuitType, RebreatherDefaults } from 'scuba-physics';
+import {
+    Options, Tank, Salinity, SafetyStop, AirBreakOptions, CircuitType, CnsLimits, RebreatherDefaults, ReserveStrategy, GasLimit
+} from 'scuba-physics';
 import { AppPreferences } from './serialization.model';
 import { OptionExtensions } from './Options.testing';
 import { WorkersFactoryCommon } from './serial.workers.factory';
@@ -128,7 +130,6 @@ describe('PreferencesStore', () => {
                 tanks[0].startPressure = 150;
                 tanks[1].o2 = 50;
                 viewSwitch.isComplex = true; // otherwise the tank will be removed.
-                planner.calculate(1);
                 sut.save();
 
                 tanks[0].startPressure = 130;
@@ -136,7 +137,7 @@ describe('PreferencesStore', () => {
                 tanks[1].workingPressure = 0;
                 sut.load();
 
-                planner.calculate(1); // not called automatically
+                planner.calculate(1); // consumption isn't saved
                 const expected1 = new Tank(15, 150, 21);
                 expected1.id = 1;
                 expected1.consumedVolume = 1601.2190984999997; // precise liters from the consumption worker
@@ -152,8 +153,8 @@ describe('PreferencesStore', () => {
                 expect(tanksService.tanks[1].workingPressureBars).toBeCloseTo(0, 6);
             }));
 
-        it('Plan is loaded after save', inject([PlannerService, ViewSwitchService],
-            (planner: PlannerService, viewSwitch: ViewSwitchService) => {
+        it('Plan is loaded after save', inject([ViewSwitchService],
+            (viewSwitch: ViewSwitchService) => {
                 viewSwitch.isComplex = true;
                 tanksService.addTank();
                 tanksService.addTank();
@@ -161,7 +162,6 @@ describe('PreferencesStore', () => {
                 const lastSegment = depthsService.levels[2];
                 const secondTank = tanksService.tanks[1];
                 lastSegment.tank = secondTank;
-                planner.calculate(1);
                 sut.save();
 
                 depthsService.removeSegment(lastSegment);
@@ -202,24 +202,22 @@ describe('PreferencesStore', () => {
                 expect(loaded.rockBottomTime).toEqual(0);
             }));
 
-        it('Simple profile is loaded after save and trims tank', inject([PlannerService],
-            (planner: PlannerService) => {
-                const optionsResetToSimple = vi.spyOn(options, 'resetToSimple');
+        it('Simple profile is loaded after save and trims tank', () => {
+            const optionsResetToSimple = vi.spyOn(options, 'resetToSimple');
 
-                // invalid operations for simple profile simulate wrong data
-                tanksService.addTank();
-                tanksService.addTank();
+            // invalid operations for simple profile simulate wrong data
+            tanksService.addTank();
+            tanksService.addTank();
 
-                depthsService.addSegment();
-                planner.calculate(1);
-                sut.save();
+            depthsService.addSegment();
+            sut.save();
 
-                sut.load();
+            sut.load();
 
-                expect(tanksService.tanks.length).toEqual(1);
-                expect(depthsService.segments.length).toEqual(2);
-                expect(optionsResetToSimple).toHaveBeenCalledTimes(1);
-            }));
+            expect(tanksService.tanks.length).toEqual(1);
+            expect(depthsService.segments.length).toEqual(2);
+            expect(optionsResetToSimple).toHaveBeenCalledTimes(1);
+        });
 
         it('Applies imperial units', inject(
             [PreferencesStore, UnitConversion, SettingsNormalizationService],
@@ -306,6 +304,33 @@ describe('PreferencesStore', () => {
                 expect(appSettings.primaryTankReserve).toBeCloseTo(31, 1);
                 expect(appSettings.stageTankReserve).toBeCloseTo(21, 1);
             }));
+
+        it('Certification limits are loaded after save', inject([ApplicationSettingsService],
+            (appSettings: ApplicationSettingsService) => {
+                const limits = { maxDepth: 40, maxDecoTime: 900, gasLimit: GasLimit.normoxicTrimix, ccrAllowed: false };
+                appSettings.certificationLimits = limits;
+                appSettings.hideBeyondCertifications = false;
+
+                sut.save();
+                appSettings.certificationLimits = {};
+                appSettings.hideBeyondCertifications = true;
+                sut.load();
+
+                expect(appSettings.certificationLimits).toEqual(limits);
+                expect(appSettings.hideBeyondCertifications).toBe(false);
+            }));
+
+        it('Reserve strategy of dive loads saved value', () => {
+            localStorage.clear();
+
+            sut.ensureDefault();
+            options.reserveStrategy = ReserveStrategy.third;
+            sut.save();
+            options.reserveStrategy = ReserveStrategy.half;
+            sut.load();
+
+            expect(options.reserveStrategy).toEqual(ReserveStrategy.third);
+        });
 
         it('Air breaks loads saved values', () => {
             localStorage.clear();
@@ -486,5 +511,27 @@ describe('PreferencesStore', () => {
 
                 expect(viewSwitch.showBailoutProfile).toBe(false);
             }));
+
+        it('CNS limits loads saved value', () => {
+            options.getOptions().cnsLimits = CnsLimits.revised2025;
+            sut.save();
+
+            options.getOptions().cnsLimits = CnsLimits.noaa;
+            sut.load();
+
+            expect(options.getOptions().cnsLimits).toEqual(CnsLimits.revised2025);
+        });
+
+        it('CNS limits missing in saved preferences loads as NOAA', () => {
+            sut.save();
+            const saved = JSON.parse(localStorage.getItem('preferences') ?? '{}') as { dives: { options: Record<string, unknown> }[] };
+            delete saved.dives[0].options['cnsLimits'];
+            localStorage.setItem('preferences', JSON.stringify(saved));
+
+            options.getOptions().cnsLimits = CnsLimits.revised2025;
+            sut.load();
+
+            expect(options.getOptions().cnsLimits).toEqual(CnsLimits.noaa);
+        });
     });
 });

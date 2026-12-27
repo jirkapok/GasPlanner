@@ -226,7 +226,17 @@
     "densityExceededLabel": "Maximum gas density Exceeded",
     "noDecoReachedLabel": "No decompression limit reached",
     "missingAirBreakLabel": "Missing air break",
-    "resetToDefault": "Reset to Default"
+    "resetToDefault": "Reset to Default",
+    "certificationsCardTitle": "Certifications",
+    "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "certificationsHint": "Select your certification and press Use certification, or enter your own limits. Empty fields are not checked, deco time 0 means no decompression stops.",
+    "certificationLabel": "Certification",
+    "useCertification": "Use certification",
+    "certMaxDepthLabel": "Max. depth",
+    "certMaxDecoTimeLabel": "Max. deco time",
+    "certGasLimitLabel": "Gas limit",
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "Select certification"
   },
   "altitudeCalc": {
     "cardTitle": "Altitude calculator",
@@ -350,9 +360,7 @@
   "dashboard": {
     "installMessage": "To be able to use the application in offline mode, you need to add it (install) to your Home screen.",
     "installAppleMessage": "Tap \"Share\" button and than \"Add to home screen\".",
-    "addToHomeScreen": "Add to Home screen",
-    "sharePlanTitle": "Share plan",
-    "shareUrlCopied": "URL address of this dive plan was copied to the clipboard."
+    "addToHomeScreen": "Add to Home screen"
   },
   "depth": {
     "label": "Depth",
@@ -407,7 +415,14 @@
     "otuExceededPrefix": "Exceeded 80 % of maximum single exposure oxygen toxicity units",
     "otuExceededSuffix": "There is a high risk of lungs injury. Reduce amount of oxygen in your gases, dive duration or target depths.",
     "cnsExceededPrefix": "Exceeded 80 % of maximum single exposure oxygen toxicity",
-    "cnsExceededSuffix": "There is a high risk of CNS injury. Reduce amount of oxygen in your gases, dive duration or target depths."
+    "cnsExceededSuffix": "There is a high risk of CNS injury. Reduce amount of oxygen in your gases, dive duration or target depths.",
+    "certExceeds": "Plan exceeds certification limits:",
+    "certMaxDepth": "Max. qualified depth",
+    "certPlanned": "planned",
+    "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time",
+    "certGasNotAllowed": "is not allowed by",
+    "certCcr": "Rebreather dives are not allowed"
   },
   "diveInfo": {
     "cardTitle": "Dive Info",
@@ -440,9 +455,6 @@
     "inLiters": "In liters"
   },
   "diveOptions": {
-    "allUsable": "All usable",
-    "halfUsable": "Half usable",
-    "thirdUsable": "Thirds usable",
     "cardTitle": "Options",
     "extendedTrimix": "Extended (Trimix)",
     "environmentTab": "Environment",
@@ -450,6 +462,13 @@
     "gasesTab": "Gases",
     "maxNarcoticDepth": "Max narcotic depth",
     "oxygenIsNarcotic": "Oxygen is narcotic",
+    "cnsLimits": "CNS limits:",
+    "cnsLimitsNoaa": "NOAA",
+    "cnsLimitsRevised2025": "Revised 2025 (Hoyt et al.)",
+    "reserveStrategyLabel": "Reserve strategy",
+    "allUsable": "All usable",
+    "halfUsable": "Half usable",
+    "thirdUsable": "Thirds usable",
     "airBreaksTab": "Air breaks",
     "generateAirBreaks": "Generate Air breaks",
     "maxOxygenStopDuration": "Maximum Oxygen stop duration",
@@ -526,7 +545,9 @@
     "mccr": "mCCR",
     "eccr": "eCCR",
     "diluent": "Diluent",
-    "oxygen": "Oxygen"
+    "oxygen": "Oxygen",
+    "enabled": "Include in calculation",
+    "excluded": "(excluded)"
   },
   "pscrOptions": {
     "injectionRatio": "Injection ratio",
@@ -631,7 +652,35 @@
   },
   "qrCodeModal": {
     "title": "Dive plan QR code",
-    "close": "Close",
     "qrCode": "QR code with link to the dive plan"
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "export": {
+    "export": "Export",
+    "exportText": "Export as text",
+    "exportPdf": "Export as PDF",
+    "rockBottom": "Rock bottom",
+    "tanks": "Tanks",
+    "plan": "Plan",
+    "summary": "Summary",
+    "issues": "Issues",
+    "textExportSuccess": "Dive plan copied to clipboard"
+  },
+  "shareDive": {
+    "urlCopied": "URL address of this dive plan was copied to the clipboard."
+  },
+  "gasLimit": {
+    "noLimit": "No limit",
+    "airOnly": "Air only",
+    "nitroxMax40": "Nitrox up to 40 %",
+    "nitroxMax100": "Nitrox up to 100 %",
+    "normoxicTrimix": "Normoxic trimix",
+    "hypoxicTrimix": "Hypoxic trimix"
+  },
+  "certificationWarning": {
+    "tanks": "Some tank gases or the gas source are outside of your certification limits",
+    "depths": "Some depths or decompression are outside of your certification limits"
   }
 }

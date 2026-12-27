@@ -3,7 +3,7 @@ import _ from 'lodash';
 import {
     AirBreakOptions, OptionDefaults,
     Diver, Options, SafetyStop, Salinity, Segment,
-    CircuitType, RebreatherDefaults, RebreatherOptions
+    CircuitType, CnsLimits, RebreatherDefaults, RebreatherOptions, ReserveStrategy
 } from 'scuba-physics';
 import { PlanValidation } from './PlanValidation';
 import { Preferences } from './preferences';
@@ -120,7 +120,9 @@ export class PlanUrlSerialization {
             roundStopsToMinutes: context.parseBoolean(16),
             safetyStop: context.parseEnum<SafetyStop>(17),
             salinity: context.parseEnum<Salinity>(18),
-            airBreaks: PlanUrlSerialization.fromAirBreakParam(context)
+            airBreaks: PlanUrlSerialization.fromAirBreakParam(context),
+            cnsLimits: PlanUrlSerialization.fromCnsLimitsParam(context),
+            reserveStrategy: PlanUrlSerialization.fromReserveStrategyParam(context)
         };
         return result;
     }
@@ -136,7 +138,7 @@ export class PlanUrlSerialization {
             `${o.gfHigh},${o.gfLow},${o.lastStopDepth},${o.maxDecoPpO2},${o.maxEND},` +
             `${o.maxPpO2},${o.minimumAutoStopDepth},${oxygenNarcotic},${o.problemSolvingDuration},` +
             `${roundStopsToMinutes},${o.safetyStop},${o.salinity},` +
-            `${airBreaks}`;
+            `${airBreaks},${o.cnsLimits},${o.reserveStrategy}`;
         return optionsParam;
     }
 
@@ -196,6 +198,24 @@ export class PlanUrlSerialization {
             `${rebreather.descentSetpoint},${rebreather.bottomSetpoint},${rebreather.decoSetpoint},${rebreather.setpointSwitchDepth}`;
     }
 
+    /** Optional trailing value, urls created before the CNS limits option use NOAA */
+    private static fromCnsLimitsParam(context: ParseContext): CnsLimits {
+        if(context.paramValues.length > 22) {
+            return context.parseEnum<CnsLimits>(22);
+        }
+
+        return CnsLimits.noaa;
+    }
+
+    /** Optional trailing value, urls created before the reserve strategy option use all usable */
+    private static fromReserveStrategyParam(context: ParseContext): ReserveStrategy {
+        if(context.paramValues.length > 23) {
+            return context.parseEnum<ReserveStrategy>(23);
+        }
+
+        return ReserveStrategy.all;
+    }
+
     private static fromDiverParam(parseParam: string): DiverDto {
         const context = new ParseContext(parseParam, ',');
         const result: DiverDto = {
@@ -229,6 +249,8 @@ export class PlanUrlSerialization {
                     fO2: context.parseNumber(4),
                     fHe: context.parseNumber(5)
                 },
+                // optional, only disabled tanks are marked to keep the url short and old urls valid
+                enabled: context.paramValues.length > 6 ? context.parseBoolean(6) : true,
                 // consumption properties are calculated, so ignoring them
             };
             result.push(tank);
@@ -246,7 +268,8 @@ export class PlanUrlSerialization {
             const tank = t.tank;
             const gas = tank.gas;
             const workPressure = t.workingPressureBars;
-            const tParam = `${tank.id}-${tank.size}-${workPressure}-${tank.startPressure}-${gas.fO2}-${gas.fHe}`;
+            const enabledParam = t.enabled ? '' : `-${ParseContext.serializeBoolean(false)}`;
+            const tParam = `${tank.id}-${tank.size}-${workPressure}-${tank.startPressure}-${gas.fO2}-${gas.fHe}${enabledParam}`;
             result.push(tParam);
         });
         return result.join(',');
@@ -452,6 +475,9 @@ export class PlanUrlSerialization {
             densityIgnored: this.appSettings.settings.densityIgnored,
             noDecoIgnored: this.appSettings.settings.noDecoIgnored,
             missingAirBreakIgnored: this.appSettings.settings.missingAirBreakIgnored,
+            // receiver's certifications win
+            certificationLimits: this.appSettings.settings.certificationLimits,
+            hideBeyondCertifications: this.appSettings.settings.hideBeyondCertifications,
             consumptionInLiters: this.viewSwitch.consumptionInLiters
         };
     }

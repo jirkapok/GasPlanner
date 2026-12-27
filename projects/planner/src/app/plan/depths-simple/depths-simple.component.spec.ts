@@ -183,6 +183,10 @@ describe('Depths Simple Component', () => {
             expect(depths.plannedDepth).toBeCloseTo(20);
         });
     });
+    it('header shows certification warning for depths', () => {
+        const header = (fixture.nativeElement as HTMLElement).querySelector('app-card-header');
+        expect(header?.querySelector('app-certification-warning[area="depths"]')).not.toBeNull();
+    });
 });
 
 describe('Depths Simple Component OnPush', () => {

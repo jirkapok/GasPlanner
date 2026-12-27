@@ -3,7 +3,7 @@ import { takeUntil } from 'rxjs';
 import { WayPointsService } from './waypoints.service';
 import { WorkersFactoryCommon } from './serial.workers.factory';
 import {
-    CalculatedProfile, Precision
+    CalculatedProfile, DiveFactsFactory, Precision
 } from 'scuba-physics';
 import {
     ConsumptionResultDto, ConsumptionRequestDto, EventOptionsDto,
@@ -22,6 +22,7 @@ import { ViewSwitchService } from './viewSwitchService';
 import { WayPoint } from './wayPoint';
 import { ApplicationSettingsService } from './ApplicationSettings';
 import { IgnoredIssuesService } from './IgnoredIssues.service';
+import { CertificationLimitsService } from './certificationLimits.service';
 import { BoundEvent } from './models';
 
 
@@ -32,6 +33,7 @@ export class PlannerService extends Streamed {
     private diveInfoTask: IBackgroundTask<DiveInfoRequestDto, DiveInfoResultDto>;
     private waypoints: WayPointsService;
     private ignoredIssues: IgnoredIssuesService;
+    private certificationLimits: CertificationLimitsService;
 
     constructor(
         private schedules: DiveSchedules,
@@ -44,6 +46,7 @@ export class PlannerService extends Streamed {
 
         this.waypoints = new WayPointsService(units);
         this.ignoredIssues = new IgnoredIssuesService(this.appSettings);
+        this.certificationLimits = new CertificationLimitsService(this.appSettings);
         this.profileTask = workerFactory.createProfileWorker();
         this.profileTask.calculated$.pipe(takeUntil(this.unsubscribe$))
             .subscribe((data) => this.continueCalculation(data));
@@ -120,7 +123,8 @@ export class PlannerService extends Streamed {
             consumptionOptions: {
                 diver: DtoSerialization.fromDiver(dive.optionsService.getDiver()),
                 primaryTankReserve: this.appSettings.primaryTankReserve,
-                stageTankReserve: this.appSettings.stageTankReserve
+                stageTankReserve: this.appSettings.stageTankReserve,
+                reserveStrategy: dive.optionsService.reserveStrategy
             },
             tanks: infoRequest.tanks,
             previousTissues: previousTissues,
@@ -162,6 +166,10 @@ export class PlannerService extends Streamed {
         const filteredEvents = this.ignoredIssues.filterIgnored(events.items)
             .map(e => new BoundEvent(this.units, e));
         const density = DtoSerialization.toDensity(diveInfoResult.density);
+        // computed on the main thread, needs the profile already stored by the profile calculation
+        const facts = DiveFactsFactory.fromProfile(diveResult.profile, dive.depths.segments.length,
+            diveInfoResult.ceilings, dive.optionsService.getOptions(), dive.optionsService.isRebreather);
+        diveResult.updateCertificationViolations(this.certificationLimits.check(facts));
         diveResult.updateDiveInfo(
             diveInfoResult.noDeco,
             dive.depths.notEnoughTime,
@@ -193,7 +201,8 @@ export class PlannerService extends Streamed {
 
         const tanks = dive.tanksService;
         // result of a plan with other tanks arrived after the tanks were changed, the following result will be applied
-        if (result.tanks.length !== tanks.tanks.length) {
+        // disabled tanks are not calculated, so they are not part of the result
+        if (result.tanks.length !== tanks.enabledTanks.length) {
             return;
         }
 
@@ -201,7 +210,9 @@ export class PlannerService extends Streamed {
         const diveResult = dive.diveResult;
         const turnPressure = tanks.calculateTurnPressure();
         // this needs to be moved to each gas or do we have other option?
-        const needsReturn = dive.depths.needsReturn && tanks.singleTank;
+        const needsReturn = dive.optionsService.needsReturn;
+        const needsTurnPressure = needsReturn && tanks.singleTank;
+        const needsTurnTime = needsReturn && dive.depths.turnTimeApplicable;
         const turnTime = Precision.floor(dive.depths.planDuration / 2);
         const emergencyAscentSegments = DtoSerialization.toSegments(result.emergencyAscent, tanks.tankData);
         const ascentStart = this.useCustomRockBottom(dive) ? dive.depths.rockBottomStart : dive.depths.startAscentTime;
@@ -214,10 +225,11 @@ export class PlannerService extends Streamed {
             ascentStart,
             turnPressure,
             turnTime,
-            needsReturn,
+            needsTurnPressure,
             !tanks.enoughGas,
             emergencyAscent,
-            consumedGases
+            consumedGases,
+            needsTurnTime
         );
 
         this.fireFinishedEvents(dive);

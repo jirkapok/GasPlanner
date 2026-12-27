@@ -67,7 +67,16 @@
     "limitsCardTitle": "Limity", "maxGasDensityLabel": "Maximální hustota plynu", "primaryTankReserveLabel": "Minimální rezerva hlavní lahve",
     "stageTankReserveLabel": "Minimální rezerva stage lahve", "ignoredIssuesCardTitle": "Ignorované problémy (varování/chyby)",
     "icdLabel": "Izobarická kontradifúze (ICD)", "densityExceededLabel": "Překročena maximální hustota plynu",
-    "noDecoReachedLabel": "Dosažen bezdekompresní limit", "missingAirBreakLabel": "Chybějící vzduchová přestávka", "resetToDefault": "Obnovit výchozí nastavení"
+    "noDecoReachedLabel": "Dosažen bezdekompresní limit", "missingAirBreakLabel": "Chybějící vzduchová přestávka", "resetToDefault": "Obnovit výchozí nastavení",
+    "certificationsCardTitle": "Certifications", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "certificationsHint": "Select your certification and press Use certification, or enter your own limits. Empty fields are not checked, deco time 0 means no decompression stops.",
+    "certificationLabel": "Certification",
+    "useCertification": "Use certification",
+    "certMaxDepthLabel": "Max. depth",
+    "certMaxDecoTimeLabel": "Max. deco time",
+    "certGasLimitLabel": "Gas limit",
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "Vyberte certifikaci"
   },
   "altitudeCalc": { "cardTitle": "Kalkulačka nadmořské výšky", "pressureLabel": "Atmosférický tlak", "actualDepthLabel": "Skutečná hloubka", "theoreticalDepthLabel": "Teoretická hloubka na úrovni moře" },
   "gasBlender": {
@@ -113,8 +122,7 @@
   "weight": { "cardTitle": "Kalkulačka zátěže", "tankSizeLabel": "Objem lahve", "workingPressureLabel": "Pracovní tlak", "consumedLabel": "Spotřebováno", "lostWeightLabel": "Ztracená zátěž" },
   "dashboard": {
     "installMessage": "Aby bylo možné aplikaci používat v offline režimu, je potřeba ji přidat (nainstalovat) na plochu.",
-    "installAppleMessage": "Klepněte na tlačítko \"Sdílet\" a poté na \"Přidat na plochu\".", "addToHomeScreen": "Přidat na plochu",
-    "sharePlanTitle": "Sdílet plán", "shareUrlCopied": "Adresa URL tohoto plánu ponoru byla zkopírována do schránky."
+    "installAppleMessage": "Klepněte na tlačítko \"Sdílet\" a poté na \"Přidat na plochu\".", "addToHomeScreen": "Přidat na plochu"
   },
   "depth": { "label": "Hloubka", "bestMixLabel": "Nejlepší směs je", "maxDepthTitle": "Nastavit maximální hloubku podle narkotického limitu plynu", "maxButton": "Max" },
   "depthsComplex": { "cardTitle": "Hloubky", "modify": "Upravit", "from": "Od", "to": "Do", "duration": "Doba", "tank": "Lahev", "endDepthLabel": "Koncová hloubka",
@@ -142,7 +150,12 @@
     "missingAirbreak": "Doporučuje se nedýchat čistý kyslík déle než 20 minut. Použijte volbu vzduchových přestávek pro vygenerování správných přepnutí plynu, nebo ručně přidejte přepnutí na dnovou směs.",
     "noDecoPrefix": "Byl překročen bezdekompresní čas pro aktuální hloubku (pro bezdekompresní ponor nastavte dobu ponoru maximálně na", "noDecoSuffix": "min)!",
     "otuExceededPrefix": "Bylo překročeno 80 % maximálních jednotek toxicity kyslíku pro jednorázovou expozici", "otuExceededSuffix": "Hrozí vysoké riziko poškození plic. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky.",
-    "cnsExceededPrefix": "Bylo překročeno 80 % maximální toxicity kyslíku pro jednorázovou expozici", "cnsExceededSuffix": "Hrozí vysoké riziko poškození CNS. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky."
+    "cnsExceededPrefix": "Bylo překročeno 80 % maximální toxicity kyslíku pro jednorázovou expozici", "cnsExceededSuffix": "Hrozí vysoké riziko poškození CNS. Snižte množství kyslíku ve vašich plynech, dobu ponoru nebo cílové hloubky.",
+    "certExceeds": "Plan exceeds certification limits:",
+    "certMaxDepth": "Max. kvalifikovaná hloubka", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time",
+    "certGasNotAllowed": "is not allowed by",
+    "certCcr": "Rebreather dives are not allowed"
   },
   "diveInfo": {
     "cardTitle": "Informace o ponoru", "resultsTab": "Výsledky", "shareTitle": "Sdílet adresu ponoru", "share": "Sdílet",
@@ -154,9 +167,9 @@
     "otuToxicity": "Toxicita OTU", "cnsToxicity": "Toxicita CNS", "consumedTab": "Spotřeba", "rebreatherTanks": "Rebreather", "bailoutTanks": "Bailout", "bailoutRuntime": "bailout", "supply": "Zásobní", "issuesTab": "Problémy", "inLiters": "V litrech"
   },
   "diveOptions": {
-    "allUsable": "Celý objem využitelný", "halfUsable": "Polovina objemu využitelná", "thirdUsable": "Třetina objemu využitelná", "cardTitle": "Možnosti",
+    "cardTitle": "Možnosti",
     "extendedTrimix": "Rozšířený (Trimix)", "environmentTab": "Prostředí", "conservatismTab": "Konzervatismus", "gasesTab": "Plyny",
-    "maxNarcoticDepth": "Maximální narkotická hloubka", "oxygenIsNarcotic": "Kyslík je narkotický", "airBreaksTab": "Vzduchové přestávky",
+    "maxNarcoticDepth": "Maximální narkotická hloubka", "oxygenIsNarcotic": "Kyslík je narkotický", "cnsLimits": "Limity CNS:", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "Revidované 2025 (Hoyt a kol.)", "reserveStrategyLabel": "Strategie rezervy", "allUsable": "Celý objem využitelný", "halfUsable": "Polovina objemu využitelná", "thirdUsable": "Třetina objemu využitelná", "airBreaksTab": "Vzduchové přestávky",
     "generateAirBreaks": "Generovat vzduchové přestávky", "maxOxygenStopDuration": "Maximální doba kyslíkové zastávky", "backGasDuration": "Doba na dnové směsi",
     "stopsTab": "Zastávky", "solveProblem": "Řešit problém", "gasSwitch": "Přepnutí plynu", "lastStopDepth": "Hloubka poslední zastávky",
     "decoStopDistance": "Vzdálenost mezi dekompresními zastávkami", "roundDecoStops": "Zaokrouhlit dekompresní zastávky na minuty", "speedsTab": "Rychlosti",
@@ -168,7 +181,7 @@
   "restInterval": { "label": "Doba odpočinku", "zeroMinutes": "0 minut", "thirtyMinutes": "30 minut", "oneHour": "1 hodina", "twoHours": "2 hodiny", "invalidFormat": "Musí být text ve formátu hh:mm" },
   "tankChart": { "gasRemaining": "Zbývající plyn:", "rockBottom": "Rock bottom:" },
   "gasChart": { "reserve": "Rezerva:", "consumed": "Spotřebováno:", "available": "K dispozici:" },
-  "tanksComplex": { "cardTitle": "Lahve", "size": "Objem", "workPressure": "Prac. tlak", "pressure": "Tlak", "he": "He", "o2": "O2", "sac": "SAC:", "workingPressureLabel": "Pracovní tlak", "startPressureLabel": "Počáteční tlak", "openCircuit": "Otevřený okruh", "pscr": "pSCR", "tanksTab": "Lahve", "rebreatherTab": "Rebreather", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Diluent", "oxygen": "Kyslík" },
+  "tanksComplex": { "cardTitle": "Lahve", "size": "Objem", "workPressure": "Prac. tlak", "pressure": "Tlak", "he": "He", "o2": "O2", "sac": "SAC:", "workingPressureLabel": "Pracovní tlak", "startPressureLabel": "Počáteční tlak", "openCircuit": "Otevřený okruh", "pscr": "pSCR", "tanksTab": "Lahve", "rebreatherTab": "Rebreather", "mccr": "mCCR", "eccr": "eCCR", "diluent": "Diluent", "oxygen": "Kyslík", "enabled": "Zahrnout do výpočtu", "excluded": "(vyřazeno)" },
   "pscrOptions": { "injectionRatio": "Poměr výměny", "metabolicO2": "Spotřeba O2" },
   "mccrOptions": { "setpoint": "Cílový ppO2", "o2Flow": "Průtok O2", "loopVolume": "Objem smyčky", "metabolicO2": "Spotřeba O2" },
   "eccrOptions": { "descentSetpoint": "Setpoint pro sestup", "bottomSetpoint": "Setpoint na dně", "decoSetpoint": "Dekompresní setpoint", "setpointSwitchDepth": "Hloubka přepnutí setpointu", "descentAboveBottom": "Setpoint pro sestup nemůže být vyšší než setpoint na dně", "loopVolume": "Objem smyčky", "metabolicO2": "Spotřeba O2" },
@@ -240,7 +253,35 @@
   },
   "qrCodeModal": {
     "title": "QR kód plánu ponoru",
-    "close": "Zavřít",
     "qrCode": "QR kód s odkazem na plán ponoru"
+  },
+  "modal": {
+    "close": "Zavřít"
+  },
+  "export": {
+    "export": "Exportovat",
+    "exportText": "Exportovat jako text",
+    "exportPdf": "Exportovat jako PDF",
+    "rockBottom": "Rezerva",
+    "tanks": "Láhve",
+    "plan": "Plán",
+    "summary": "Souhrn",
+    "issues": "Problémy",
+    "textExportSuccess": "Plán ponoru zkopírován do schránky"
+  },
+  "shareDive": {
+    "urlCopied": "Adresa URL tohoto plánu ponoru byla zkopírována do schránky."
+  },
+  "gasLimit": {
+    "noLimit": "Bez omezení",
+    "airOnly": "Air only",
+    "nitroxMax40": "Nitrox up to 40 %",
+    "nitroxMax100": "Nitrox up to 100 %",
+    "normoxicTrimix": "Normoxic trimix",
+    "hypoxicTrimix": "Hypoxic trimix"
+  },
+  "certificationWarning": {
+    "tanks": "Některé plyny v lahvích nebo zdroj plynu jsou mimo limity vaší certifikace",
+    "depths": "Některé hloubky nebo dekomprese jsou mimo limity vaší certifikace"
   }
 }

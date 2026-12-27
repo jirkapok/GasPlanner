@@ -67,7 +67,16 @@
     "limitsCardTitle": "限制", "maxGasDensityLabel": "最大气体密度", "primaryTankReserveLabel": "主气瓶最低储备",
     "stageTankReserveLabel": "副气瓶最低储备", "ignoredIssuesCardTitle": "忽略的问题（警告/错误）",
     "icdLabel": "等压逆向扩散 (ICD)", "densityExceededLabel": "超过最大气体密度",
-    "noDecoReachedLabel": "已达到免减压极限", "missingAirBreakLabel": "缺少纯氧间歇", "resetToDefault": "恢复默认设置"
+    "noDecoReachedLabel": "已达到免减压极限", "missingAirBreakLabel": "缺少纯氧间歇", "resetToDefault": "恢复默认设置",
+    "certificationsCardTitle": "Certifications", "hideBeyondCertificationsLabel": "Hide features beyond my certifications",
+    "certificationsHint": "Select your certification and press Use certification, or enter your own limits. Empty fields are not checked, deco time 0 means no decompression stops.",
+    "certificationLabel": "Certification",
+    "useCertification": "Use certification",
+    "certMaxDepthLabel": "Max. depth",
+    "certMaxDecoTimeLabel": "Max. deco time",
+    "certGasLimitLabel": "Gas limit",
+    "certCcrAllowedLabel": "Rebreather dives allowed",
+    "selectCertification": "选择认证"
   },
   "altitudeCalc": { "cardTitle": "海拔计算器", "pressureLabel": "大气压力", "actualDepthLabel": "实际深度", "theoreticalDepthLabel": "理论海平面深度" },
   "gasBlender": {
@@ -113,8 +122,7 @@
   "weight": { "cardTitle": "配重计算器", "tankSizeLabel": "气瓶容量", "workingPressureLabel": "工作压力", "consumedLabel": "已消耗", "lostWeightLabel": "减少的配重" },
   "dashboard": {
     "installMessage": "要在离线模式下使用本应用程序，您需要将其添加（安装）到主屏幕。",
-    "installAppleMessage": "点击“分享”按钮，然后选择“添加到主屏幕”。", "addToHomeScreen": "添加到主屏幕",
-    "sharePlanTitle": "分享计划", "shareUrlCopied": "此潜水计划的URL地址已复制到剪贴板。"
+    "installAppleMessage": "点击“分享”按钮，然后选择“添加到主屏幕”。", "addToHomeScreen": "添加到主屏幕"
   },
   "depth": { "label": "深度", "bestMixLabel": "最佳配比为", "maxDepthTitle": "根据气体氮醉极限设置最大深度", "maxButton": "最大" },
   "depthsComplex": { "cardTitle": "深度", "modify": "修改", "from": "从", "to": "到", "duration": "持续时间", "tank": "气瓶", "endDepthLabel": "结束深度",
@@ -142,7 +150,12 @@
     "missingAirbreak": "建议不要连续呼吸纯氧超过20分钟。请使用纯氧间歇选项生成适当的气体切换，或手动添加切换回水底气体的操作。",
     "noDecoPrefix": "当前深度下的免减压时间已超出（如需进行免减压潜水，请将潜水时间最大设置为", "noDecoSuffix": "分钟）！",
     "otuExceededPrefix": "已超过单次暴露氧气毒性单位最大值的80%", "otuExceededSuffix": "存在肺部损伤的高风险。请减少气体中的氧气含量、缩短潜水时间或减小目标深度。",
-    "cnsExceededPrefix": "已超过单次暴露氧气毒性最大值的80%", "cnsExceededSuffix": "存在中枢神经系统（CNS）损伤的高风险。请减少气体中的氧气含量、缩短潜水时间或减小目标深度。"
+    "cnsExceededPrefix": "已超过单次暴露氧气毒性最大值的80%", "cnsExceededSuffix": "存在中枢神经系统（CNS）损伤的高风险。请减少气体中的氧气含量、缩短潜水时间或减小目标深度。",
+    "certExceeds": "Plan exceeds certification limits:",
+    "certMaxDepth": "最大资质深度", "certPlanned": "planned", "certDecoNotAllowed": "Decompression stops are not allowed",
+    "certMaxDecoTime": "Max. deco time",
+    "certGasNotAllowed": "is not allowed by",
+    "certCcr": "Rebreather dives are not allowed"
   },
   "diveInfo": {
     "cardTitle": "潜水信息", "resultsTab": "结果", "shareTitle": "分享潜水地址", "share": "分享",
@@ -154,9 +167,9 @@
     "otuToxicity": "OTU毒性", "cnsToxicity": "CNS毒性", "consumedTab": "消耗量", "rebreatherTanks": "循环呼吸器", "bailoutTanks": "应急脱困", "bailoutRuntime": "应急脱困", "supply": "供气", "issuesTab": "问题", "inLiters": "以升为单位"
   },
   "diveOptions": {
-    "allUsable": "全部可用", "halfUsable": "一半可用", "thirdUsable": "三分之一可用", "cardTitle": "选项",
+    "cardTitle": "选项",
     "extendedTrimix": "扩展（三元气）", "environmentTab": "环境", "conservatismTab": "保守度", "gasesTab": "气体",
-    "maxNarcoticDepth": "最大氮醉深度", "oxygenIsNarcotic": "氧气具有麻醉性", "airBreaksTab": "纯氧间歇",
+    "maxNarcoticDepth": "最大氮醉深度", "oxygenIsNarcotic": "氧气具有麻醉性", "cnsLimits": "CNS 限值：", "cnsLimitsNoaa": "NOAA", "cnsLimitsRevised2025": "2025 修订版 (Hoyt 等)", "reserveStrategyLabel": "储备策略", "allUsable": "全部可用", "halfUsable": "一半可用", "thirdUsable": "三分之一可用", "airBreaksTab": "纯氧间歇",
     "generateAirBreaks": "生成纯氧间歇", "maxOxygenStopDuration": "最大纯氧停留时长", "backGasDuration": "水底气体持续时间",
     "stopsTab": "停留点", "solveProblem": "解决问题", "gasSwitch": "气体切换", "lastStopDepth": "最后停留深度",
     "decoStopDistance": "减压停留点间距", "roundDecoStops": "将减压停留点四舍五入到整分钟", "speedsTab": "速度",
@@ -168,7 +181,7 @@
   "restInterval": { "label": "休息间隔", "zeroMinutes": "0分钟", "thirtyMinutes": "30分钟", "oneHour": "1小时", "twoHours": "2小时", "invalidFormat": "必须为hh:mm格式的文本" },
   "tankChart": { "gasRemaining": "剩余气体：", "rockBottom": "最低安全气量：" },
   "gasChart": { "reserve": "储备：", "consumed": "已消耗：", "available": "可用：" },
-  "tanksComplex": { "cardTitle": "气瓶", "size": "容量", "workPressure": "工作压力", "pressure": "压力", "he": "He", "o2": "O2", "sac": "SAC：", "workingPressureLabel": "工作压力", "startPressureLabel": "起始压力", "openCircuit": "开路", "pscr": "pSCR", "tanksTab": "气瓶", "rebreatherTab": "循环呼吸器", "mccr": "mCCR", "eccr": "eCCR", "diluent": "稀释气", "oxygen": "氧气" },
+  "tanksComplex": { "cardTitle": "气瓶", "size": "容量", "workPressure": "工作压力", "pressure": "压力", "he": "He", "o2": "O2", "sac": "SAC：", "workingPressureLabel": "工作压力", "startPressureLabel": "起始压力", "openCircuit": "开路", "pscr": "pSCR", "tanksTab": "气瓶", "rebreatherTab": "循环呼吸器", "mccr": "mCCR", "eccr": "eCCR", "diluent": "稀释气", "oxygen": "氧气", "enabled": "计入计算", "excluded": "（已排除）" },
   "pscrOptions": { "injectionRatio": "注入比", "metabolicO2": "代谢耗氧" },
   "mccrOptions": { "setpoint": "目标 ppO2", "o2Flow": "O2 流量", "loopVolume": "回路容积", "metabolicO2": "代谢耗氧" },
   "eccrOptions": { "descentSetpoint": "下潜设定点", "bottomSetpoint": "水底设定点", "decoSetpoint": "减压设定点", "setpointSwitchDepth": "设定点切换深度", "descentAboveBottom": "下潜设定点不能高于水底设定点", "loopVolume": "回路容积", "metabolicO2": "代谢耗氧" },
@@ -240,7 +253,35 @@
   },
   "qrCodeModal": {
     "title": "潜水计划二维码",
-    "close": "关闭",
     "qrCode": "包含潜水计划链接的二维码"
+  },
+  "modal": {
+    "close": "关闭"
+  },
+  "export": {
+    "export": "导出",
+    "exportText": "导出为文本",
+    "exportPdf": "导出为 PDF",
+    "rockBottom": "最低储备",
+    "tanks": "气瓶",
+    "plan": "计划",
+    "summary": "摘要",
+    "issues": "问题",
+    "textExportSuccess": "潜水计划已复制到剪贴板"
+  },
+  "shareDive": {
+    "urlCopied": "此潜水计划的URL地址已复制到剪贴板。"
+  },
+  "gasLimit": {
+    "noLimit": "无限制",
+    "airOnly": "Air only",
+    "nitroxMax40": "Nitrox up to 40 %",
+    "nitroxMax100": "Nitrox up to 100 %",
+    "normoxicTrimix": "Normoxic trimix",
+    "hypoxicTrimix": "Hypoxic trimix"
+  },
+  "certificationWarning": {
+    "tanks": "部分气瓶气体或气源超出了您的认证限制",
+    "depths": "部分深度或减压超出了您的认证限制"
   }
 }

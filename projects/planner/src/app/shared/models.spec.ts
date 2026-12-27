@@ -17,6 +17,11 @@ describe('Bound tank', () => {
         expect(tank.label).toBe('3. Air/15/200');
     });
 
+    it('Generates description without the id', () => {
+        tank.id = 3;
+        expect(tank.description).toBe('Air/15/200');
+    });
+
     it('Working pressure can\'t be NaN', () => {
         tank.workingPressure = NaN;
         expect(tank.workingPressure).not.toBeNaN();

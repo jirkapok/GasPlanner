@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { ComponentFixture, TestBed, inject } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -72,7 +72,7 @@ describe('Depths Complex Component', () => {
             providers: [
                 WorkersFactoryCommon, PlannerService,
                 UnitConversion, InputControls,
-                ValidatorGroups, DecimalPipe,
+                ValidatorGroups, DecimalPipe, DatePipe,
                 ViewSwitchService, WayPointsService,
                 SubViewStorage, ViewStates, DiveSchedules,
                 PreferencesStore, Preferences,
@@ -116,6 +116,72 @@ describe('Depths Complex Component', () => {
             // in case of wrong binding, the algorithm ads segment with 0 duration
             expect(eventFired).toBeTruthy();
         }));
+
+    describe('Rock bottom time', () => {
+        const type = (value: string): HTMLInputElement => {
+            const input = complexPage.debugElement('#rockBottomTime');
+            input.value = value;
+            input.dispatchEvent(new Event('input'));
+            fixture.detectChanges();
+            return input;
+        };
+
+        it('Shows time of the deepest point as placeholder by default', () => {
+            const input = complexPage.debugElement('#rockBottomTime');
+            expect(input.value).toBe('');
+            expect(input.placeholder).toBe('00:12');
+        });
+
+        it('Typed time applies custom time', () => {
+            type('00:07');
+            expect(depths.rockBottomTime).toBe(420);
+        });
+
+        it('Typed time out of the dive is invalid and not applied', () => {
+            const input = type('00:59');
+            expect(input.classList).toContain('is-invalid');
+            expect(depths.rockBottomTime).toBe(0);
+        });
+
+        it('Time out of dive after removing level is reported as invalid', () => {
+            depths.addSegment();
+            depths.rockBottomTime = 1320;
+            depths.removeSegment(depths.levels[2]);
+            expect(fixture.componentInstance.rockBottomInvalid).toBe(true);
+        });
+
+        it('Reset button returns default and clears the input', () => {
+            const input = type('00:07');
+            const reset = complexPage.debugElement('#rockBottomReset');
+            expect(reset.getAttribute('title')).toBe('depthsComplex.rockBottomResetHint');
+            reset.click();
+            fixture.detectChanges();
+            expect(depths.rockBottomTime).toBe(0);
+            expect(input.value).toBe('');
+        });
+
+        it('Invalid rock bottom time does not block editing levels', () => {
+            depths.addSegment();
+            type('00:20');
+            depths.removeSegment(depths.levels[2]);
+            fixture.componentInstance.levelChanged(1);
+            fixture.detectChanges();
+            expect(complexPage.debugElement('#rockBottomTime').classList).toContain('is-invalid');
+
+            complexPage.durationInput(1).value = '5';
+            complexPage.durationInput(1).dispatchEvent(new Event('input'));
+            expect(depths.levels[1].duration).toBe(5);
+        });
+
+        it('Shortening the dive below typed time reports it as invalid', () => {
+            depths.addSegment();
+            type('00:20');
+            depths.removeSegment(depths.levels[2]);
+            fixture.componentInstance.levelChanged(1);
+            fixture.detectChanges();
+            expect(complexPage.debugElement('#rockBottomTime').classList).toContain('is-invalid');
+        });
+    });
 
     describe('Levels enforce calculation', () => {
         it('Adds level to end of profile segments', () => {
@@ -230,6 +296,25 @@ describe('Depths Complex Component OnPush', () => {
             providers: planTestProviders
         });
         fixture = await renderOnPush(DepthsComplexComponent);
+    });
+
+    it('renders rock bottom time out of dive as invalid', async () => {
+        const depths = TestBed.inject(DiveSchedules).selectedDepths;
+        const input = (): HTMLInputElement => (fixture.nativeElement as HTMLElement).querySelector('#rockBottomTime') as HTMLInputElement;
+        const message = (): Element | null => (fixture.nativeElement as HTMLElement).querySelector('#rockBottomInvalid');
+        expect(input().classList).not.toContain('is-invalid');
+        expect(message()).toBeNull();
+
+        depths.addSegment();
+        depths.rockBottomTime = 1320;
+        depths.removeSegment(depths.levels[2]);
+        await fixture.whenStable();
+
+        expect(input().classList).toContain('is-invalid');
+        expect(message()).not.toBeNull();
+        // flows directly below the input group, absolute position would move it to the top of the row
+        expect(message()?.previousElementSibling).toBe(input().parentElement);
+        expect(message()?.classList).not.toContain('position-absolute');
     });
 
     it('renders gas of a tank changed in tanks', async () => {

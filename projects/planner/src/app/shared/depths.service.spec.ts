@@ -89,6 +89,70 @@ describe('Depths service', () => {
         });
     });
 
+    describe('Rock bottom time', () => {
+        it('Default is deepest point', () => {
+            expect(depthService.rockBottomTime).toBe(0);
+            expect(depthService.rockBottomTimeValid).toBe(true);
+            expect(depthService.rockBottomStart).toBe(720);
+        });
+
+        it('Default is shown as time of the deepest point', () => {
+            expect(depthService.rockBottomTimeText).toBeNull();
+            expect(depthService.rockBottomPlaceholder).toBe('00:12');
+        });
+
+        it('Maximum is end of the user defined segments', () => {
+            depthService.addSegment();
+            expect(depthService.rockBottomMaxTime).toBe(1320);
+        });
+
+        it('Text sets custom time in seconds and fires depth change', () => {
+            const dispatcher = TestBed.inject(ReloadDispatcher);
+            const spy = vi.spyOn(dispatcher, 'sendDepthChanged');
+            depthService.setRockBottomTimeText('00:07');
+            expect(depthService.rockBottomTime).toBe(420);
+            expect(depthService.rockBottomTimeText).toBe('00:07');
+            expect(spy).toHaveBeenCalledWith();
+        });
+
+        it('Empty text returns default', () => {
+            depthService.setRockBottomTimeText('00:07');
+            depthService.setRockBottomTimeText('');
+            expect(depthService.rockBottomTime).toBe(0);
+            expect(depthService.rockBottomTimeText).toBeNull();
+        });
+
+        it('Reset returns default', () => {
+            depthService.setRockBottomTimeText('00:07');
+            depthService.resetRockBottomTime();
+            expect(depthService.rockBottomTime).toBe(0);
+            expect(depthService.rockBottomStart).toBe(720);
+        });
+
+        it('Switching to simple profile resets custom time', () => {
+            depthService.setRockBottomTimeText('00:07');
+            depthService.setSimple();
+            expect(depthService.rockBottomTime).toBe(0);
+        });
+
+        it('Custom time is used as start and fires depth change', () => {
+            const dispatcher = TestBed.inject(ReloadDispatcher);
+            const spy = vi.spyOn(dispatcher, 'sendDepthChanged');
+            depthService.addSegment();
+            depthService.rockBottomTime = 1320;
+            expect(depthService.rockBottomStart).toBe(1320);
+            expect(spy).toHaveBeenCalledWith();
+        });
+
+        it('Time out of dive is invalid and falls back to deepest point', () => {
+            depthService.addSegment();
+            depthService.rockBottomTime = 1320;
+            depthService.removeSegment(depthService.levels[2]);
+            expect(depthService.rockBottomTimeValid).toBe(false);
+            expect(depthService.rockBottomStart).toBe(720);
+        });
+    });
+
     describe('Turn time applicability', () => {
         it('Applies to two segments, where the second does not end at the surface', () => {
             expect(depthService.segments.length).toBe(2);

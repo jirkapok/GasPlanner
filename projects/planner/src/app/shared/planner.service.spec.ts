@@ -26,6 +26,7 @@ import { DiveResults } from './diveresults';
 import { ReloadDispatcher } from './reloadDispatcher';
 import { DiveSchedules } from './dive.schedules';
 import { ApplicationSettingsService } from './ApplicationSettings';
+import { ViewSwitchService } from './viewSwitchService';
 import { plannerTestProviders } from '../../testing/plan.testing';
 import { withCachedPlanning } from '../../testing/cachedPlanning.testing';
 
@@ -677,6 +678,49 @@ describe('PlannerService', () => {
 
         it('Keeps all algorithm events for the dive computer', () => {
             expect(dive.algorithmEvents.some(e => e.type === EventType.noDecoEnd)).toBe(true);
+        });
+    });
+
+    describe('Custom rock bottom time', () => {
+        let customTime: number;
+
+        beforeEach(() => {
+            depthsService.addSegment();
+            depthsService.levels[2].endDepth = 20;
+            depthsService.levelChanged();
+            customTime = depthsService.rockBottomMaxTime;
+            depthsService.rockBottomTime = customTime;
+        });
+
+        it('Extended view starts emergency ascent at custom time', () => {
+            TestBed.inject(ViewSwitchService).isComplex = true;
+            planner.calculate(1);
+            expect(dive.emergencyAscentStart).toEqual(customTime);
+            expect(dive.emergencyAscent[0].startDepth).toEqual(20);
+            expect(dive.emergencyAscent[0].startTime).toEqual(customTime);
+        });
+
+        it('Extended view sends custom time to consumption', () => {
+            TestBed.inject(ViewSwitchService).isComplex = true;
+            const spy = vi.spyOn(PlanningTasks, 'calculateConsumption');
+            planner.calculate(1);
+            expect(spy).toHaveBeenCalledWith(expect.objectContaining({ rockBottomTime: customTime }));
+        });
+
+        it('Extended view calculates max bottom time from the deepest point', () => {
+            TestBed.inject(ViewSwitchService).isComplex = true;
+            depthsService.rockBottomTime = 0;
+            planner.calculate(1);
+            const defaultMax = dive.maxTime;
+            depthsService.rockBottomTime = customTime;
+            planner.calculate(1);
+            // custom time would never limit the search, because the reserve doesn't grow with the extended bottom time
+            expect(dive.maxTime).toEqual(defaultMax);
+        });
+
+        it('Simple view ignores custom time', () => {
+            planner.calculate(1);
+            expect(dive.emergencyAscentStart).toEqual(depthsService.startAscentTime);
         });
     });
 

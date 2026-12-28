@@ -421,6 +421,12 @@ export class PlanUrlSerialization {
             result += `&si=${dive.surfaceInterval}`;
         }
 
+        // written only for custom value, so default urls stay the same
+        // and ignored in simple view
+        if (this.viewSwitch.isComplex && dive.depths.rockBottomTimeValid && dive.depths.rockBottomTime > 0) {
+            result += `&rb=${dive.depths.rockBottomTime}`;
+        }
+
         return result;
     }
 
@@ -434,6 +440,7 @@ export class PlanUrlSerialization {
         const siParam = params.get('si') || '';
         const rebreatherParam = params.get('r') || '';
         const siContext = new ParseContext(siParam, ',');
+        const rbContext = new ParseContext(params.get('rb') || '', ',');
 
         const tanks = PlanUrlSerialization.fromTanksParam(tanksParam);
         const options = PlanUrlSerialization.fromOptionsParam(optionsParam);
@@ -445,7 +452,8 @@ export class PlanUrlSerialization {
                 diver: PlanUrlSerialization.fromDiverParam(diverParam),
                 tanks: tanks,
                 plan: PlanUrlSerialization.fromDepthsParam(tanks, depthsParam),
-                surfaceInterval: siContext.parseNullableNumber(0)
+                surfaceInterval: siContext.parseNullableNumber(0),
+                rockBottomTime: rbContext.parseNullableNumber(0)
             }]
         };
 

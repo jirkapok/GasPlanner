@@ -55,7 +55,19 @@ export class PlanValidation {
         const optionsValid = this.optionsValid(plan.options);
         const diverValid = this.diverValid(plan.diver);
         const rebreatherTanksValid = this.rebreatherTanksValid(plan);
-        return tanksValid && segmentsValid && optionsValid && diverValid && rebreatherTanksValid;
+        const rockBottomValid = this.rockBottomTimeValid(plan);
+        return tanksValid && segmentsValid && optionsValid && diverValid && rebreatherTanksValid && rockBottomValid;
+    }
+
+    /** Missing time means the deepest point, custom one needs to be within the dive */
+    private rockBottomTimeValid(plan: DiveDto): boolean {
+        const rockBottomTime = plan.rockBottomTime;
+        if (rockBottomTime === undefined) {
+            return true;
+        }
+
+        const duration = _(plan.plan).sumBy(s => s.duration);
+        return Number.isFinite(rockBottomTime) && rockBottomTime >= 0 && rockBottomTime <= duration;
     }
 
     private selectContentRanges(isComplex: boolean): [[number, number], [number, number]] {

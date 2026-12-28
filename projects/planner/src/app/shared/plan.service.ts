@@ -5,6 +5,8 @@ import { Time, Segment, Segments, PlanFactory,
 @Injectable()
 export class Plan {
     private static readonly defaultDuration = Time.oneMinute * 10;
+    /** Custom rock bottom time in seconds since start of the dive, 0 = deepest point */
+    public rockBottomTime = 0;
     private _segments: Segments = new Segments();
 
     constructor() {
@@ -36,6 +38,20 @@ export class Plan {
 
     public get startAscentTime(): number {
         return this._segments.startAscentTime;
+    }
+
+    /** End of the user defined segments in seconds since start of the dive */
+    public get rockBottomMaxTime(): number {
+        return Segments.duration(this.segments);
+    }
+
+    public get rockBottomTimeValid(): boolean {
+        return this.rockBottomTime === 0 || PlanFactory.isValidRockBottomTime(this.segments, this.rockBottomTime);
+    }
+
+    /** Start of emergency ascent in seconds since start of the dive */
+    public get rockBottomStart(): number {
+        return PlanFactory.rockBottomStart(this.segments, this.rockBottomTime);
     }
 
     /** in minutes */

@@ -1,5 +1,5 @@
-import { test, expect } from './fixtures';
-import { Page, type Locator } from '@playwright/test';
+import { test } from './fixtures';
+import { expect, Page, type Locator } from '@playwright/test';
 
 class DiveInfoPage {
     private readonly timeValueSelector = '#total-dive-time-value';

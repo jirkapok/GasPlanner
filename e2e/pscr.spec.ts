@@ -1,5 +1,5 @@
-import { test, expect } from './fixtures';
-import { Page } from '@playwright/test';
+import { test } from './fixtures';
+import { expect, Page } from '@playwright/test';
 
 class RebreatherPlannerPage {
     constructor(private page: Page) {}

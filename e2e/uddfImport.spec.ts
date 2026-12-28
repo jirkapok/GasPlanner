@@ -1,5 +1,5 @@
-import { test, expect } from './fixtures';
-import { Page } from '@playwright/test';
+import { test } from './fixtures';
+import { expect, Page } from '@playwright/test';
 
 /** Plan from other planner with one dive, the ascent is replaced by Dugong */
 const onePlan = `<?xml version="1.0" encoding="UTF-8"?>

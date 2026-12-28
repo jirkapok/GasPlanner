@@ -46,5 +46,3 @@ export const test = base.extend({
         expect(reported, 'Browser console contains errors or Angular warnings').toEqual([]);
     }
 });
-
-export { expect };

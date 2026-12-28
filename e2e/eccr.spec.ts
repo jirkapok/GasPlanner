@@ -1,5 +1,5 @@
-import { test, expect } from './fixtures';
-import { Page, Locator } from '@playwright/test';
+import { test } from './fixtures';
+import { expect, Page, Locator } from '@playwright/test';
 
 class EccrPlannerPage {
     constructor(private page: Page) {}

@@ -55,7 +55,7 @@ const createRequest = (input: PlanDiveInput, options: Options, tanks: Tank[]): P
     return {
         diveId: 1,
         // metric input, the working pressure is needed only for imperial units
-        tanks: DtoSerialization.fromTanks(tanks.map(t => ({ id: t.id, workingPressureBars: 0, tank: t }))),
+        tanks: DtoSerialization.fromTanks(tanks.map(t => ({ id: t.id, workingPressureBars: 0, tank: t, enabled: true }))),
         plan: DtoSerialization.fromSegments(plan.items),
         options: DtoSerialization.fromOptions(options),
         diver: DtoSerialization.fromDiver(diver),
@@ -180,7 +180,8 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         consumptionOptions: {
             diver: request.diver,
             primaryTankReserve: Consumption.defaultPrimaryReserve,
-            stageTankReserve: Consumption.defaultStageReserve
+            stageTankReserve: Consumption.defaultStageReserve,
+            reserveStrategy: options.reserveStrategy
         },
         tanks: request.tanks,
         previousTissues: request.previousTissues,

@@ -42,7 +42,7 @@ export const appReference = (input: PlanDiveInput): AppReference => {
     const plan = PlanFactory.createPlan(input.depth, input.bottomTime, tanks[0], options);
     const request = {
         diveId: 1,
-        tanks: DtoSerialization.fromTanks(tanks.map(t => ({ id: t.id, workingPressureBars: 0, tank: t }))),
+        tanks: DtoSerialization.fromTanks(tanks.map(t => ({ id: t.id, workingPressureBars: 0, tank: t, enabled: true }))),
         plan: DtoSerialization.fromSegments(plan.items),
         options: DtoSerialization.fromOptions(options),
         diver: DtoSerialization.fromDiver(diver),
@@ -65,7 +65,9 @@ export const appReference = (input: PlanDiveInput): AppReference => {
         plan: request.plan,
         profile: profile.segments,
         options: request.options,
-        consumptionOptions: { diver: request.diver, primaryTankReserve: 30, stageTankReserve: 20 },
+        consumptionOptions: {
+            diver: request.diver, primaryTankReserve: 30, stageTankReserve: 20, reserveStrategy: options.reserveStrategy
+        },
         tanks: request.tanks,
         previousTissues: request.previousTissues,
         surfaceInterval: request.surfaceInterval

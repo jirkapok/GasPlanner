@@ -13,6 +13,7 @@ import { provideTestTranslate } from '../../testing/translate-testing.helpers';
 import { LayoutService } from '../shared/layout.service';
 import { createSpyObj } from '../../testing/spy-testing.helpers';
 import { renderOnPush } from '../../testing/onPush.testing';
+import { ExportService } from '../shared/export.service';
 
 function createSchedulesMock(): Mocked<ManagedDiveSchedules> {
     const mock = createSpyObj<ManagedDiveSchedules>([
@@ -58,6 +59,7 @@ describe('Main menu component', () => {
                 Urls,
                 { provide: ManagedDiveSchedules, useValue: schedules },
                 { provide: ShareDiveService, useValue: createSpyObj<ShareDiveService>(['sharePlan']) },
+                { provide: ExportService, useValue: createSpyObj<ExportService>(['exportText', 'exportPdf']) },
                 { provide: PreferencesStore, useValue: createSpyObj<PreferencesStore>(['save']) }
             ]
         }).compileComponents();
@@ -103,6 +105,7 @@ describe('Main menu component OnPush', () => {
                 LanguageService, LayoutService, Urls,
                 { provide: ManagedDiveSchedules, useValue: createSchedulesMock() },
                 { provide: ShareDiveService, useValue: createSpyObj<ShareDiveService>(['sharePlan']) },
+                { provide: ExportService, useValue: createSpyObj<ExportService>(['exportText', 'exportPdf']) },
                 { provide: PreferencesStore, useValue: createSpyObj<PreferencesStore>(['save']) }
             ]
         });

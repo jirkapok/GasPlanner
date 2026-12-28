@@ -40,8 +40,13 @@ describe('UddfUnits', () => {
             expect(UddfUnits.mixId(0.18, 0.45)).toBe('mix-18-45');
         });
 
-        it('rounds to whole percent', () => {
-            expect(UddfUnits.mixId(0.209, 0)).toBe('mix-21-0');
+        it('keeps whole percent including decimals', () => {
+            expect(UddfUnits.mixId(0.209, 0)).toBe('mix-20.9-0');
+        });
+
+        it('distinguishes gases differing by less than one percent', () => {
+            expect(UddfUnits.mixId(0.32, 0)).not.toBe(UddfUnits.mixId(0.325, 0));
+            expect(UddfUnits.mixId(0.18, 0.45)).not.toBe(UddfUnits.mixId(0.18, 0.451));
         });
     });
 });

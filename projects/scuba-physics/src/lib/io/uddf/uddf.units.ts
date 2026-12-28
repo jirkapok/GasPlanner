@@ -45,8 +45,8 @@ export class UddfUnits {
     }
 
     public static mixId(fO2: number, fHe: number): string {
-        const o2 = Precision.round(fO2 * 100);
-        const he = Precision.round(fHe * 100);
+        const o2 = Precision.round(fO2 * 100, 1);
+        const he = Precision.round(fHe * 100, 1);
         return `mix-${o2}-${he}`;
     }
 }

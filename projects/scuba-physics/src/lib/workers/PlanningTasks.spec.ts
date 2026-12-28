@@ -47,7 +47,8 @@ describe('PlanningTasks', () => {
         consumptionOptions: { diver: request.diver, primaryTankReserve: 30, stageTankReserve: 20 },
         tanks: request.tanks,
         previousTissues: request.previousTissues,
-        surfaceInterval: request.surfaceInterval
+        surfaceInterval: request.surfaceInterval,
+        rockBottomTime: 0
     };
 
     it('calculates the profile ending at the surface without errors', () => {

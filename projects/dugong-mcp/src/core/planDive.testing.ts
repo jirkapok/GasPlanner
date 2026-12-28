@@ -70,7 +70,8 @@ export const appReference = (input: PlanDiveInput): AppReference => {
         },
         tanks: request.tanks,
         previousTissues: request.previousTissues,
-        surfaceInterval: request.surfaceInterval
+        surfaceInterval: request.surfaceInterval,
+        rockBottomTime: 0
     });
 
     const calculated = DtoSerialization.toSegments(profile.segments, tanks);

@@ -185,7 +185,8 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         },
         tanks: request.tanks,
         previousTissues: request.previousTissues,
-        surfaceInterval: request.surfaceInterval
+        surfaceInterval: request.surfaceInterval,
+        rockBottomTime: 0
     });
 
     return toResult(input, request, tanks, profile.segments, info, consumption);

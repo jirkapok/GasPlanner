@@ -21,11 +21,29 @@
   <form [formGroup]="complexForm">
 
     <div class="card-body">
-      @if (!isFirstDive) {
-        <div class="row col-md-6 col-lg-12 col-xl-6 pb-2 mb-4">
-          <app-surface-interval [form]="complexForm" controlName="surfaceInterval"/>
+      <div class="row pb-2 mb-4">
+        @if (!isFirstDive) {
+          <div class="col-12 col-md-6 pb-2 pb-md-0">
+            <app-surface-interval [form]="complexForm" controlName="surfaceInterval"/>
+          </div>
+        }
+        <div class="col-12 col-md-6">
+          <label for="rockBottomTime" class="form-label" mdbLabel>{{ 'depthsComplex.rockBottomTime' | translate }}:</label>
+          <div class="input-group">
+            <input id="rockBottomTime" formControlName="rockBottomTime" class="form-control" type="text"
+              [class.is-invalid]="rockBottomInvalid" (input)="rockBottomChanged()"
+              [maskito]="maskitoTimeOptions" [placeholder]="rockBottomPlaceholder" />
+            <button class="btn btn-default" id="rockBottomReset" type="button"
+              [title]="'depthsComplex.rockBottomResetHint' | translate" (click)="resetRockBottomTime()">
+              <fa-icon [icon]="resetIcon"></fa-icon>
+            </button>
+          </div>
+          @if (rockBottomInvalid) {
+            <div class="text-danger form-text" id="rockBottomInvalid">
+              {{ 'depthsComplex.rockBottomInvalid' | translate }}</div>
+          }
         </div>
-      }
+      </div>
 
       <!-- Small devices -->
       <div class=" d-md-none d-block" formArrayName="levels">
@@ -176,22 +194,6 @@
                           <div class="col col-1"></div>
                         </div>
                       </div>
-                    }
-                  </div>
-                  <div class="row col-12 col-md-6 col-lg-12 col-xl-6 pt-2">
-                    <label for="rockBottomTime" class="form-label" mdbLabel>{{ 'depthsComplex.rockBottomTime' | translate }}:</label>
-                    <div class="input-group">
-                      <input id="rockBottomTime" formControlName="rockBottomTime" class="form-control" type="text"
-                        [class.is-invalid]="rockBottomInvalid" (input)="rockBottomChanged()"
-                        [maskito]="maskitoTimeOptions" [placeholder]="rockBottomPlaceholder" />
-                      <button class="btn btn-default" id="rockBottomReset" type="button"
-                        [title]="'depthsComplex.rockBottomResetHint' | translate" (click)="resetRockBottomTime()">
-                        <fa-icon [icon]="resetIcon"></fa-icon>
-                      </button>
-                    </div>
-                    @if (rockBottomInvalid) {
-                      <div class="text-danger form-text" id="rockBottomInvalid">
-                        {{ 'depthsComplex.rockBottomInvalid' | translate }}</div>
                     }
                   </div>
                 </div>

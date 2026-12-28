@@ -707,14 +707,15 @@ describe('PlannerService', () => {
             expect(spy).toHaveBeenCalledWith(expect.objectContaining({ rockBottomTime: customTime }));
         });
 
-        it('Extended view calculates max bottom time with the custom time', () => {
+        it('Extended view calculates max bottom time from the deepest point', () => {
             TestBed.inject(ViewSwitchService).isComplex = true;
             depthsService.rockBottomTime = 0;
             planner.calculate(1);
             const defaultMax = dive.maxTime;
             depthsService.rockBottomTime = customTime;
             planner.calculate(1);
-            expect(dive.maxTime).not.toEqual(defaultMax);
+            // custom time would never limit the search, because the reserve doesn't grow with the extended bottom time
+            expect(dive.maxTime).toEqual(defaultMax);
         });
 
         it('Simple view ignores custom time', () => {

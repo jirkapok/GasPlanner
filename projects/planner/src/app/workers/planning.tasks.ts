@@ -140,7 +140,7 @@ export class PlanningTasks {
         const previousTissues = DtoSerialization.toTissues(task.previousTissues);
         const surfaceInterval = new RestingParameters(previousTissues, task.surfaceInterval);
         // Max bottom changes tank consumed bars, so we need it calculate before real profile consumption
-        const maxTime = consumption.calculateMaxBottomTime(plan, tanks, consumptionOptions, options, surfaceInterval, task.rockBottomTime);
+        const maxTime = consumption.calculateMaxBottomTime(plan, tanks, consumptionOptions, options, surfaceInterval);
 
         // bottom is breathed by the dive breathing model, the ascent from bailout gases as open circuit
         const emergencyAscent = PlanFactory.emergencyAscent(originProfile, options, tanks, breathing,

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { beforeEach, describe, expect, it, Mocked } from 'vitest';
+import { beforeEach, describe, expect, it, Mock, Mocked } from 'vitest';
 import { MainMenuComponent } from './mainmenu.component';
 import { ManagedDiveSchedules } from '../shared/managedDiveSchedules';
 import { ShareDiveService } from '../shared/ShareDiveService';
@@ -29,6 +29,9 @@ function createSchedulesMock(): Mocked<ManagedDiveSchedules> {
 
     return mock;
 }
+
+/** Method spies read by name, because direct method references break the unbound-method lint rule */
+const spiesOf = (mock: object): Record<string, Mock> => mock as Record<string, Mock>;
 
 describe('Main menu component', () => {
     let fixture: ComponentFixture<MainMenuComponent>;
@@ -68,7 +71,7 @@ describe('Main menu component', () => {
     it('sets LayoutService\'s mainMenuHeight correctly', () => {
         const layout = TestBed.inject(LayoutService);
 
-        const componentHeight = fixture.nativeElement.getBoundingClientRect().height;
+        const componentHeight = (fixture.nativeElement as HTMLElement).getBoundingClientRect().height;
 
         expect(layout.mainMenuHeight).toBe(componentHeight);
     });
@@ -76,17 +79,17 @@ describe('Main menu component', () => {
     describe('Dive menu', () => {
         it('+5 m clones deeper dive', () => {
             clickItem('#menuCloneDeeper');
-            expect(schedules.cloneSelectedDeeper).toHaveBeenCalledTimes(1);
+            expect(spiesOf(schedules)['cloneSelectedDeeper']).toHaveBeenCalledTimes(1);
         });
 
         it('+5 min clones longer dive', () => {
             clickItem('#menuCloneLonger');
-            expect(schedules.cloneSelectedLonger).toHaveBeenCalledTimes(1);
+            expect(spiesOf(schedules)['cloneSelectedLonger']).toHaveBeenCalledTimes(1);
         });
 
         it('+5 min, +5 m clones deeper and longer dive', () => {
             clickItem('#menuCloneDeeperAndLonger');
-            expect(schedules.cloneSelectedDeeperAndLonger).toHaveBeenCalledTimes(1);
+            expect(spiesOf(schedules)['cloneSelectedDeeperAndLonger']).toHaveBeenCalledTimes(1);
         });
     });
 });

@@ -1,4 +1,4 @@
-import { Component, ElementRef, AfterViewInit, ViewChild, signal } from '@angular/core';
+import { Component, ElementRef, AfterViewInit, ViewChild, signal, inject } from '@angular/core';
 import { Urls } from '../shared/navigation.service';
 import {
     faBars, faMountainSun, faHouse, faLungs, faTable,
@@ -23,6 +23,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageDropdownComponent } from '../language-dropdown/language-dropdown.component';
 import { LayoutService } from '../shared/layout.service';
 import { ExportDropdownComponent } from '../plan/export-dropdown/export-dropdown.component';
+import { ExportService } from '../shared/export.service';
 
 @Component({
     selector: 'app-mainmenu',
@@ -57,6 +58,7 @@ export class MainMenuComponent extends Streamed implements AfterViewInit {
     public iconDelete = faTrashCan;
     // changed by router events outside Angular template events
     private readonly _inPlanner = signal(false);
+    public export = inject(ExportService);
 
     constructor(
         private router: Router,

@@ -160,6 +160,19 @@ describe('Depths Complex Component', () => {
             expect(input.value).toBe('');
         });
 
+        it('Invalid rock bottom time does not block editing levels', () => {
+            depths.addSegment();
+            type('00:20');
+            depths.removeSegment(depths.levels[2]);
+            fixture.componentInstance.levelChanged(1);
+            fixture.detectChanges();
+            expect(complexPage.debugElement('#rockBottomTime').classList).toContain('is-invalid');
+
+            complexPage.durationInput(1).value = '5';
+            complexPage.durationInput(1).dispatchEvent(new Event('input'));
+            expect(depths.levels[1].duration).toBe(5);
+        });
+
         it('Shortening the dive below typed time reports it as invalid', () => {
             depths.addSegment();
             type('00:20');

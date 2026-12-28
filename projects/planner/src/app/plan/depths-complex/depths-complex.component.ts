@@ -31,7 +31,6 @@ interface LevelRow {
 
 interface DepthsForm {
     surfaceInterval: FormControl<string | null>;
-    rockBottomTime: FormControl<string | null>;
     levels: FormArray<FormGroup<LevelRow>>;
 }
 
@@ -64,6 +63,8 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         timeSegmentMaxValues: { hours: 48 }
     });
     public complexForm!: FormGroup<DepthsForm>;
+    /** Not part of the form, so its invalid value doesn't block editing of the levels and the surface interval */
+    public readonly rockBottomControl = new FormControl<string | null>(null);
 
     constructor(
         private fb: NonNullableFormBuilder,
@@ -107,7 +108,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
     }
 
     public get rockBottomInvalid(): boolean {
-        const control = this.complexForm.controls.rockBottomTime;
+        const control = this.rockBottomControl;
         return InputControls.isControlInvalid(control) || !this.depths.rockBottomTimeValid;
     }
 
@@ -116,7 +117,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
     }
 
     public rockBottomChanged(): void {
-        const control = this.complexForm.controls.rockBottomTime;
+        const control = this.rockBottomControl;
         if (control.invalid) {
             return;
         }
@@ -126,7 +127,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
 
     public resetRockBottomTime(): void {
         this.depths.resetRockBottomTime();
-        this.complexForm.controls.rockBottomTime.reset(null);
+        this.rockBottomControl.reset(null);
     }
 
     public depthItemInvalid(index: number): boolean {
@@ -160,9 +161,10 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
     }
 
     public ngOnInit(): void {
+        this.rockBottomControl.setValidators(this.validators.rockBottomTime(() => this.depths.rockBottomMaxTime));
+        this.rockBottomControl.setValue(this.depths.rockBottomTimeText);
         this.complexForm = this.fb.group({
             surfaceInterval: [this.surfaceInterval, this.validators.surfaceInterval()],
-            rockBottomTime: [this.depths.rockBottomTimeText, this.validators.rockBottomTime(() => this.depths.rockBottomMaxTime)],
             levels: this.fb.array(this.createLevelControls())
         });
 
@@ -193,7 +195,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         const newLevel = this.levelAt(index);
         const levelControls = this.createLevelControl(newLevel);
         this.levelControls.push(levelControls);
-        this.complexForm.controls.rockBottomTime.updateValueAndValidity();
+        this.rockBottomControl.updateValueAndValidity();
     }
 
     public removeLevel(index: number): void {
@@ -204,7 +206,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         const level = this.levelAt(index);
         this.depths.removeSegment(level);
         this.levelControls.removeAt(index);
-        this.complexForm.controls.rockBottomTime.updateValueAndValidity();
+        this.rockBottomControl.updateValueAndValidity();
     }
 
     public extendDepth(): void {
@@ -230,14 +232,14 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         level.duration = Number(levelValue.duration);
         level.endDepth = Number(levelValue.endDepth);
         this.depths.levelChanged();
-        this.complexForm.controls.rockBottomTime.updateValueAndValidity();
+        this.rockBottomControl.updateValueAndValidity();
     }
 
     private reload(): void {
         this.complexForm.patchValue({
-            surfaceInterval: this.surfaceInterval,
-            rockBottomTime: this.depths.rockBottomTimeText
+            surfaceInterval: this.surfaceInterval
         });
+        this.rockBottomControl.setValue(this.depths.rockBottomTimeText);
         this.reloadLevelControls();
         // reload comes from outside of this component (e.g. url, other dive or applied duration), the rebuilt form controls are not signals
         this.cd.markForCheck();

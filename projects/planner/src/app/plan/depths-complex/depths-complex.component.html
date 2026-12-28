@@ -30,7 +30,7 @@
         <div class="col-12 col-md-6">
           <label for="rockBottomTime" class="form-label" mdbLabel>{{ 'depthsComplex.rockBottomTime' | translate }}:</label>
           <div class="input-group">
-            <input id="rockBottomTime" formControlName="rockBottomTime" class="form-control" type="text"
+            <input id="rockBottomTime" [formControl]="rockBottomControl" class="form-control" type="text"
               [class.is-invalid]="rockBottomInvalid" (input)="rockBottomChanged()"
               [maskito]="maskitoTimeOptions" [placeholder]="rockBottomPlaceholder" />
             <button class="btn btn-default" id="rockBottomReset" type="button"

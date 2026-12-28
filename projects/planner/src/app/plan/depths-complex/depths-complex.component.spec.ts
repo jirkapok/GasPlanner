@@ -299,6 +299,9 @@ describe('Depths Complex Component OnPush', () => {
 
         expect(input().classList).toContain('is-invalid');
         expect(message()).not.toBeNull();
+        // flows directly below the input group, absolute position would move it to the top of the row
+        expect(message()?.previousElementSibling).toBe(input().parentElement);
+        expect(message()?.classList).not.toContain('position-absolute');
     });
 
     it('renders gas of a tank changed in tanks', async () => {

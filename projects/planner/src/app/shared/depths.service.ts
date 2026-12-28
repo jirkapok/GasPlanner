@@ -11,6 +11,7 @@ import {
 } from 'scuba-physics';
 import { DiveResults } from './diveresults';
 import { ReloadDispatcher } from './reloadDispatcher';
+import { DateFormats } from './formaters';
 
 @Injectable()
 export class DepthsService extends Streamed {
@@ -86,9 +87,20 @@ export class DepthsService extends Streamed {
         return this.trackedPlan.rockBottomTime;
     }
 
-    /** Available custom rock bottom times (end of each level) in seconds */
-    public get rockBottomTimes(): number[] {
-        return this.trackedPlan.segmentEndTimes;
+    /** Maximum custom rock bottom time (end of the user defined segments) in seconds */
+    public get rockBottomMaxTime(): number {
+        return this.trackedPlan.rockBottomMaxTime;
+    }
+
+    /** Custom rock bottom time as HH:MM, null for the default (deepest point) */
+    public get rockBottomTimeText(): string | null {
+        const custom = this.trackedPlan.rockBottomTime;
+        return custom > 0 ? DateFormats.formatShortTime(custom) : null;
+    }
+
+    /** Time of the deepest point as HH:MM, used when no custom rock bottom time is defined */
+    public get rockBottomPlaceholder(): string {
+        return DateFormats.formatShortTime(this.trackedPlan.startAscentTime);
     }
 
     public get rockBottomTimeValid(): boolean {
@@ -145,6 +157,15 @@ export class DepthsService extends Streamed {
     public set rockBottomTime(newValue: number) {
         this.plan.rockBottomTime = newValue;
         this.apply();
+    }
+
+    /** @param text time as HH:MM, empty or not parsable text returns the default (deepest point) */
+    public setRockBottomTimeText(text: string | null): void {
+        this.rockBottomTime = DateFormats.parseToShortTime(text) ?? 0;
+    }
+
+    public resetRockBottomTime(): void {
+        this.rockBottomTime = 0;
     }
 
     public addSegment(): void {
@@ -214,6 +235,7 @@ export class DepthsService extends Streamed {
 
     /** does not send any vent since it needs to be handled for all dives at once */
     public setSimple(): void {
+        this.plan.rockBottomTime = 0;
         this.plan.setSimple(this.plan.maxDepth, this.plan.duration, this.firstTank, this.optionsService.getOptions());
         this.updateLevels();
     }

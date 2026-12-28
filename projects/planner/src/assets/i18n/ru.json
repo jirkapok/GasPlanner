@@ -126,7 +126,7 @@
   },
   "depth": { "label": "Глубина", "bestMixLabel": "Оптимальная смесь —", "maxDepthTitle": "Установить максимальную глубину по наркотическому пределу газа", "maxButton": "Макс" },
   "depthsComplex": { "cardTitle": "Глубины", "modify": "Изменить", "from": "От", "to": "До", "duration": "Длительность", "tank": "Баллон", "endDepthLabel": "Конечная глубина",
-    "rockBottomTime": "Момент расчёта резерва", "rockBottomDeepest": "Самая глубокая точка", "rockBottomLevelEnd": "Конец уровня {{index}}",
+    "rockBottomTime": "Момент расчёта резерва", "rockBottomResetHint": "Сбрасывает собственное время рок-боттом на значение по умолчанию — конец самой глубокой точки.",
     "rockBottomInvalid": "Момент расчёта резерва должен быть в пределах погружения." },
   "depthsSimple": { "cardTitle": "Глубина", "bottomTime": "Время на глубине", "noDecoLimit": "Бездекомпрессионный предел", "maxDurationTitle": "Установить максимальное время погружения по расходу газа", "maxButton": "Макс", "noDecoTitle": "Установить время погружения по бездекомпрессионному пределу", "noDecoButton": "Без деко" },
   "diveIssues": {

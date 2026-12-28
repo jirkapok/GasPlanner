@@ -688,7 +688,7 @@ describe('PlannerService', () => {
             depthsService.addSegment();
             depthsService.levels[2].endDepth = 20;
             depthsService.levelChanged();
-            customTime = depthsService.rockBottomTimes[2];
+            customTime = depthsService.rockBottomMaxTime;
             depthsService.rockBottomTime = customTime;
         });
 
@@ -705,6 +705,16 @@ describe('PlannerService', () => {
             const spy = vi.spyOn(PlanningTasks, 'calculateConsumption');
             planner.calculate(1);
             expect(spy).toHaveBeenCalledWith(expect.objectContaining({ rockBottomTime: customTime }));
+        });
+
+        it('Extended view calculates max bottom time with the custom time', () => {
+            TestBed.inject(ViewSwitchService).isComplex = true;
+            depthsService.rockBottomTime = 0;
+            planner.calculate(1);
+            const defaultMax = dive.maxTime;
+            depthsService.rockBottomTime = customTime;
+            planner.calculate(1);
+            expect(dive.maxTime).not.toEqual(defaultMax);
         });
 
         it('Simple view ignores custom time', () => {

@@ -126,7 +126,7 @@
   },
   "depth": { "label": "Tiefe", "bestMixLabel": "Beste Mischung ist", "maxDepthTitle": "Maximale Tiefe anhand der narkotischen Gasgrenze setzen", "maxButton": "Max" },
   "depthsComplex": { "cardTitle": "Tiefen", "modify": "Ändern", "from": "Von", "to": "Bis", "duration": "Dauer", "tank": "Flasche", "endDepthLabel": "Endtiefe",
-    "rockBottomTime": "Rock-Bottom-Zeitpunkt", "rockBottomDeepest": "Tiefster Punkt", "rockBottomLevelEnd": "Ende von Stufe {{index}}",
+    "rockBottomTime": "Rock-Bottom-Zeitpunkt", "rockBottomResetHint": "Setzt die benutzerdefinierte Rock-Bottom-Zeit auf den Standard zurück, das Ende des tiefsten Punktes.",
     "rockBottomInvalid": "Der Rock-Bottom-Zeitpunkt muss innerhalb des Tauchgangs liegen." },
   "depthsSimple": { "cardTitle": "Tiefe", "bottomTime": "Grundzeit", "noDecoLimit": "Nullzeitgrenze", "maxDurationTitle": "Tauchzeit anhand des Gasverbrauchs maximieren", "maxButton": "Max", "noDecoTitle": "Tauchzeit auf Nullzeitgrenze setzen", "noDecoButton": "Nullzeit" },
   "diveIssues": {

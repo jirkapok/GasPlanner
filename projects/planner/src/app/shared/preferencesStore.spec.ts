@@ -177,7 +177,7 @@ describe('PreferencesStore', () => {
             (viewSwitch: ViewSwitchService) => {
                 viewSwitch.isComplex = true;
                 depthsService.addSegment();
-                const customTime = depthsService.rockBottomTimes[2];
+                const customTime = depthsService.rockBottomMaxTime;
                 depthsService.rockBottomTime = customTime;
                 sut.save();
                 depthsService.rockBottomTime = 0;
@@ -191,7 +191,7 @@ describe('PreferencesStore', () => {
             (viewSwitch: ViewSwitchService) => {
                 viewSwitch.isComplex = true;
                 depthsService.addSegment();
-                depthsService.rockBottomTime = depthsService.rockBottomTimes[2];
+                depthsService.rockBottomTime = depthsService.rockBottomMaxTime;
                 sut.save();
                 const stored = JSON.parse(localStorage.getItem('preferences') ?? '{}') as AppPreferences;
                 stored.dives.forEach(d => delete d.rockBottomTime);

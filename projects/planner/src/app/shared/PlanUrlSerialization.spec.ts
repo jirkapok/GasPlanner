@@ -630,7 +630,7 @@ describe('Url Serialization', () => {
 
         it('Restores custom rock bottom time', () => {
             const source = createComplexSut();
-            source.depths.rockBottomTime = source.depths.rockBottomTimes[2];
+            source.depths.rockBottomTime = source.depths.rockBottomMaxTime;
             const url = source.urlSerialization.toUrl();
             expect(url.indexOf('&rb=')).not.toEqual(-1);
 
@@ -641,8 +641,27 @@ describe('Url Serialization', () => {
 
         it('Url without rock bottom time loads deepest point', () => {
             const current = createComplexSut();
-            current.depths.rockBottomTime = current.depths.rockBottomTimes[2];
+            current.depths.rockBottomTime = current.depths.rockBottomMaxTime;
             current.urlSerialization.fromUrl(complexViewUrl);
+            expect(current.depths.rockBottomTime).toEqual(0);
+        });
+
+        it('Simple view does not write the custom time', () => {
+            const source = createComplexSut();
+            source.depths.rockBottomTime = source.depths.rockBottomMaxTime;
+            source.viewSwitch.isComplex = false;
+            expect(source.urlSerialization.toUrl().indexOf('&rb=')).toEqual(-1);
+        });
+
+        it('Invalid custom time is not loaded', () => {
+            const current = createComplexSut();
+            current.urlSerialization.fromUrl(`${complexViewUrl}&rb=999999`);
+            expect(current.depths.rockBottomTime).toEqual(0);
+        });
+
+        it('Negative custom time is not loaded', () => {
+            const current = createComplexSut();
+            current.urlSerialization.fromUrl(`${complexViewUrl}&rb=-5`);
             expect(current.depths.rockBottomTime).toEqual(0);
         });
     });

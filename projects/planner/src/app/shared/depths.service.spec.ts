@@ -96,9 +96,43 @@ describe('Depths service', () => {
             expect(depthService.rockBottomStart).toBe(720);
         });
 
-        it('Offers end of each level', () => {
+        it('Default is shown as time of the deepest point', () => {
+            expect(depthService.rockBottomTimeText).toBeNull();
+            expect(depthService.rockBottomPlaceholder).toBe('00:12');
+        });
+
+        it('Maximum is end of the user defined segments', () => {
             depthService.addSegment();
-            expect(depthService.rockBottomTimes).toEqual([102, 720, 1320]);
+            expect(depthService.rockBottomMaxTime).toBe(1320);
+        });
+
+        it('Text sets custom time in seconds and fires depth change', () => {
+            const dispatcher = TestBed.inject(ReloadDispatcher);
+            const spy = vi.spyOn(dispatcher, 'sendDepthChanged');
+            depthService.setRockBottomTimeText('00:07');
+            expect(depthService.rockBottomTime).toBe(420);
+            expect(depthService.rockBottomTimeText).toBe('00:07');
+            expect(spy).toHaveBeenCalledWith();
+        });
+
+        it('Empty text returns default', () => {
+            depthService.setRockBottomTimeText('00:07');
+            depthService.setRockBottomTimeText('');
+            expect(depthService.rockBottomTime).toBe(0);
+            expect(depthService.rockBottomTimeText).toBeNull();
+        });
+
+        it('Reset returns default', () => {
+            depthService.setRockBottomTimeText('00:07');
+            depthService.resetRockBottomTime();
+            expect(depthService.rockBottomTime).toBe(0);
+            expect(depthService.rockBottomStart).toBe(720);
+        });
+
+        it('Switching to simple profile resets custom time', () => {
+            depthService.setRockBottomTimeText('00:07');
+            depthService.setSimple();
+            expect(depthService.rockBottomTime).toBe(0);
         });
 
         it('Custom time is used as start and fires depth change', () => {

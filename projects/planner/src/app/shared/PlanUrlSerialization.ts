@@ -422,7 +422,8 @@ export class PlanUrlSerialization {
         }
 
         // written only for custom value, so default urls stay the same
-        if (dive.depths.rockBottomTime > 0) {
+        // and ignored in simple view
+        if (this.viewSwitch.isComplex && dive.depths.rockBottomTimeValid && dive.depths.rockBottomTime > 0) {
             result += `&rb=${dive.depths.rockBottomTime}`;
         }
 

@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormControl, NonNullableFormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { takeUntil } from 'rxjs';
 import { Precision } from 'scuba-physics';
-import { faLayerGroup, faPlus, faMinus } from '@fortawesome/free-solid-svg-icons';
+import { faLayerGroup, faPlus, faMinus, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import { InputControls } from '../../shared/inputcontrols';
 import { Level, TankBound } from '../../shared/models';
 import { Streamed } from '../../shared/streamed';
@@ -17,9 +17,11 @@ import { SurfaceIntervalComponent } from '../surface-interval/surface-interval.c
 import { MdbAccordionModule } from 'mdb-angular-ui-kit/accordion';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MdbDropdownModule } from 'mdb-angular-ui-kit/dropdown';
+import { MdbFormsModule } from 'mdb-angular-ui-kit/forms';
+import { MaskitoDirective } from '@maskito/angular';
+import { maskitoTime } from '@maskito/kit';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocaleNumberPipe } from '../../pipes/locale-number.pipe';
-import { DurationPipe } from '../../pipes/duration.pipe';
 import { CertificationWarningComponent } from '../../certification-warning/certification-warning.component';
 
 interface LevelRow {
@@ -29,6 +31,7 @@ interface LevelRow {
 
 interface DepthsForm {
     surfaceInterval: FormControl<string | null>;
+    rockBottomTime: FormControl<string | null>;
     levels: FormArray<FormGroup<LevelRow>>;
 }
 
@@ -46,7 +49,8 @@ interface DepthsForm {
         MdbDropdownModule,
         LocaleNumberPipe,
         TranslatePipe,
-        DurationPipe
+        MdbFormsModule,
+        MaskitoDirective
     ]
 })
 export class DepthsComplexComponent extends Streamed implements OnInit {
@@ -54,6 +58,11 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
     public cardIcon = faLayerGroup;
     public addIcon = faPlus;
     public removeIcon = faMinus;
+    public resetIcon = faRotateLeft;
+    public readonly maskitoTimeOptions = maskitoTime({
+        mode: 'HH:MM',
+        timeSegmentMaxValues: { hours: 48 }
+    });
     public complexForm!: FormGroup<DepthsForm>;
 
     constructor(
@@ -92,26 +101,32 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         return this.schedules.selectedDepths;
     }
 
-    /** in seconds, 0 = deepest point */
-    public get rockBottomTime(): number {
-        return this.depths.rockBottomTime;
-    }
-
-    /** in seconds */
-    public get rockBottomTimes(): number[] {
-        return this.depths.rockBottomTimes;
+    /** Time of the deepest point as HH:MM, shown while no custom time is defined */
+    public get rockBottomPlaceholder(): string {
+        return this.depths.rockBottomPlaceholder;
     }
 
     public get rockBottomInvalid(): boolean {
-        return !this.depths.rockBottomTimeValid;
+        const control = this.complexForm.controls.rockBottomTime;
+        return InputControls.isControlInvalid(control) || !this.depths.rockBottomTimeValid;
     }
 
     private get surfaceInterval(): string | null {
         return this.schedules.selected.surfaceIntervalText;
     }
 
-    public selectRockBottomTime(newValue: number): void {
-        this.depths.rockBottomTime = newValue;
+    public rockBottomChanged(): void {
+        const control = this.complexForm.controls.rockBottomTime;
+        if (control.invalid) {
+            return;
+        }
+
+        this.depths.setRockBottomTimeText(control.value);
+    }
+
+    public resetRockBottomTime(): void {
+        this.depths.resetRockBottomTime();
+        this.complexForm.controls.rockBottomTime.reset(null);
     }
 
     public depthItemInvalid(index: number): boolean {
@@ -147,6 +162,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
     public ngOnInit(): void {
         this.complexForm = this.fb.group({
             surfaceInterval: [this.surfaceInterval, this.validators.surfaceInterval()],
+            rockBottomTime: [this.depths.rockBottomTimeText, this.validators.rockBottomTime(() => this.depths.rockBottomMaxTime)],
             levels: this.fb.array(this.createLevelControls())
         });
 
@@ -177,6 +193,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         const newLevel = this.levelAt(index);
         const levelControls = this.createLevelControl(newLevel);
         this.levelControls.push(levelControls);
+        this.complexForm.controls.rockBottomTime.updateValueAndValidity();
     }
 
     public removeLevel(index: number): void {
@@ -187,6 +204,7 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         const level = this.levelAt(index);
         this.depths.removeSegment(level);
         this.levelControls.removeAt(index);
+        this.complexForm.controls.rockBottomTime.updateValueAndValidity();
     }
 
     public extendDepth(): void {
@@ -212,11 +230,13 @@ export class DepthsComplexComponent extends Streamed implements OnInit {
         level.duration = Number(levelValue.duration);
         level.endDepth = Number(levelValue.endDepth);
         this.depths.levelChanged();
+        this.complexForm.controls.rockBottomTime.updateValueAndValidity();
     }
 
     private reload(): void {
         this.complexForm.patchValue({
             surfaceInterval: this.surfaceInterval,
+            rockBottomTime: this.depths.rockBottomTimeText
         });
         this.reloadLevelControls();
         // reload comes from outside of this component (e.g. url, other dive or applied duration), the rebuilt form controls are not signals

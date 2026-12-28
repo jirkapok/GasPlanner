@@ -40,10 +40,9 @@ export class Plan {
         return this._segments.startAscentTime;
     }
 
-    /** End of each segment in seconds since start of the dive */
-    public get segmentEndTimes(): number[] {
-        let elapsed = 0;
-        return this.segments.map(s => elapsed += s.duration);
+    /** End of the user defined segments in seconds since start of the dive */
+    public get rockBottomMaxTime(): number {
+        return Segments.duration(this.segments);
     }
 
     public get rockBottomTimeValid(): boolean {

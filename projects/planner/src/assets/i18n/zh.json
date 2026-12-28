@@ -126,7 +126,7 @@
   },
   "depth": { "label": "深度", "bestMixLabel": "最佳配比为", "maxDepthTitle": "根据气体氮醉极限设置最大深度", "maxButton": "最大" },
   "depthsComplex": { "cardTitle": "深度", "modify": "修改", "from": "从", "to": "到", "duration": "持续时间", "tank": "气瓶", "endDepthLabel": "结束深度",
-    "rockBottomTime": "最低安全气量计算时间", "rockBottomDeepest": "最深点", "rockBottomLevelEnd": "第 {{index}} 段结束",
+    "rockBottomTime": "最低安全气量计算时间", "rockBottomResetHint": "将自定义的岩底时间重置为默认值，即最深点的结束时间。",
     "rockBottomInvalid": "最低安全气量计算时间必须在潜水时间内。" },
   "depthsSimple": { "cardTitle": "深度", "bottomTime": "水底时间", "noDecoLimit": "免减压极限", "maxDurationTitle": "根据消耗的气体将潜水时间设置为最大值", "maxButton": "最大", "noDecoTitle": "将潜水时间设置为免减压极限", "noDecoButton": "免减压" },
   "diveIssues": {

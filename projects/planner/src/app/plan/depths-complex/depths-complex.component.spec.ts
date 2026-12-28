@@ -118,21 +118,55 @@ describe('Depths Complex Component', () => {
         }));
 
     describe('Rock bottom time', () => {
-        it('Shows deepest point by default', () => {
+        const type = (value: string): HTMLInputElement => {
             const input = complexPage.debugElement('#rockBottomTime');
-            expect(input.value).toBe('depthsComplex.rockBottomDeepest');
+            input.value = value;
+            input.dispatchEvent(new Event('input'));
+            fixture.detectChanges();
+            return input;
+        };
+
+        it('Shows time of the deepest point as placeholder by default', () => {
+            const input = complexPage.debugElement('#rockBottomTime');
+            expect(input.value).toBe('');
+            expect(input.placeholder).toBe('00:12');
         });
 
-        it('Selecting level end applies custom time', () => {
-            fixture.componentInstance.selectRockBottomTime(depths.rockBottomTimes[1]);
-            expect(depths.rockBottomTime).toBe(depths.rockBottomTimes[1]);
+        it('Typed time applies custom time', () => {
+            type('00:07');
+            expect(depths.rockBottomTime).toBe(420);
         });
 
-        it('Time out of dive is reported as invalid', () => {
+        it('Typed time out of the dive is invalid and not applied', () => {
+            const input = type('00:59');
+            expect(input.classList).toContain('is-invalid');
+            expect(depths.rockBottomTime).toBe(0);
+        });
+
+        it('Time out of dive after removing level is reported as invalid', () => {
             depths.addSegment();
-            depths.rockBottomTime = depths.rockBottomTimes[2];
+            depths.rockBottomTime = 1320;
             depths.removeSegment(depths.levels[2]);
             expect(fixture.componentInstance.rockBottomInvalid).toBe(true);
+        });
+
+        it('Reset button returns default and clears the input', () => {
+            const input = type('00:07');
+            const reset = complexPage.debugElement('#rockBottomReset');
+            expect(reset.getAttribute('title')).toBe('depthsComplex.rockBottomResetHint');
+            reset.click();
+            fixture.detectChanges();
+            expect(depths.rockBottomTime).toBe(0);
+            expect(input.value).toBe('');
+        });
+
+        it('Shortening the dive below typed time reports it as invalid', () => {
+            depths.addSegment();
+            type('00:20');
+            depths.removeSegment(depths.levels[2]);
+            fixture.componentInstance.levelChanged(1);
+            fixture.detectChanges();
+            expect(complexPage.debugElement('#rockBottomTime').classList).toContain('is-invalid');
         });
     });
 
@@ -259,7 +293,7 @@ describe('Depths Complex Component OnPush', () => {
         expect(message()).toBeNull();
 
         depths.addSegment();
-        depths.rockBottomTime = depths.rockBottomTimes[2];
+        depths.rockBottomTime = 1320;
         depths.removeSegment(depths.levels[2]);
         await fixture.whenStable();
 

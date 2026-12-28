@@ -165,6 +165,26 @@ export class ValidatorGroups {
         };
     }
 
+    /**
+     * Empty value means the default (deepest point), custom time as HH:MM has to be within the dive.
+     * @param maxTime End of the user defined segments in seconds, evaluated at each validation.
+     */
+    public rockBottomTime(maxTime: () => number): ValidatorFn {
+        return (control: AbstractControl): ValidationErrors | null => {
+            const value = (control as FormControl<string | null>)?.value;
+            if (!value) {
+                return null;
+            }
+
+            const parsed = DateFormats.parseToShortTime(value);
+            if (parsed === null || parsed > maxTime()) {
+                return { rockBottomTime: true };
+            }
+
+            return null;
+        };
+    }
+
     /** Has to be 0-24 hours */
     public restInterval(path: SchemaPath<string>): void {
         validate(path, ({ value }) => {

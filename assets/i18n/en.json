@@ -375,7 +375,10 @@
     "to": "To",
     "duration": "Duration",
     "tank": "Tank",
-    "endDepthLabel": "End depth"
+    "endDepthLabel": "End depth",
+    "rockBottomTime": "Rock bottom time",
+    "rockBottomResetHint": "Resets the custom rock bottom time to the default, the end of the deepest point.",
+    "rockBottomInvalid": "Rock bottom time has to be within the dive."
   },
   "depthsSimple": {
     "cardTitle": "Depth",

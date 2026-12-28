@@ -1,3 +1,10 @@
+# [0.32.0](https://github.com/jirkapok/GasPlanner/compare/v0.31.0...v0.32.0) (2026-12-28)
+
+
+### Features
+
+* [#28](https://github.com/jirkapok/GasPlanner/issues/28) custom rock bottom time ([#151](https://github.com/jirkapok/GasPlanner/issues/151)) ([422fbe4](https://github.com/jirkapok/GasPlanner/commit/422fbe44319a2ff1d3aa8d272cfbcde326a3a66c))
+
 # [0.31.0](https://github.com/jirkapok/GasPlanner/compare/v0.30.0...v0.31.0) (2026-12-27)
 
 

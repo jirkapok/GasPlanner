@@ -74,7 +74,7 @@ export class PlanFactory {
         breathing: BreathingModel, surfaceInterval?: RestingParameters, rockBottomTime?: number): Segment[] {
         const emergencySegments = PlanFactory.issuePart(originalPlan, rockBottomTime);
         const issueSegmentIndex = emergencySegments.length;
-        const issueTime = Segments.duration(emergencySegments);
+        const issueDepth = emergencySegments[emergencySegments.length - 1]?.endDepth ?? 0;
 
         // 1. add after the deepest part the solving segment - because it may affect the calculated decompression
         PlanFactory.addSolvingSegment(emergencySegments, options.problemSolvingDuration);
@@ -82,8 +82,8 @@ export class PlanFactory {
         // 2. add any non deepest segments with tank (i.e. user defined segments)
         // - this covers overhead environment, where we need to follow user defined ascent
         // - in case the issue happens inside a segment, its rest is followed from the interpolated depth
-        const afterIssue = Segments.fromCollection(originalPlan).partAfter(issueTime);
-        PlanFactory.addUserDefinedAscent(emergencySegments, afterIssue);
+        const afterIssue = PlanFactory.afterIssuePart(originalPlan, issueSegmentIndex, rockBottomTime);
+        PlanFactory.addUserDefinedAscent(emergencySegments, afterIssue, issueDepth);
 
         // 3. calculate real ascent and return all segments after the deepest part
         const emergencyPlan = Segments.fromCollection(emergencySegments);
@@ -108,6 +108,15 @@ export class PlanFactory {
         return profile.deepestPart();
     }
 
+    private static afterIssuePart(plan: Segment[], issueSegmentIndex: number, rockBottomTime?: number): Segment[] {
+        if (rockBottomTime !== undefined && PlanFactory.isValidRockBottomTime(plan, rockBottomTime)) {
+            return Segments.fromCollection(plan).partAfter(rockBottomTime);
+        }
+
+        // the deepest part is split by segment index, so no segment at its end is lost or duplicated
+        return plan.slice(issueSegmentIndex);
+    }
+
     private static bailoutBreathing(options: Options, breathing: BreathingModel): BreathingModel {
         const depthConverter = new DepthConverterFactory(options).create();
         return new BailoutBreathing(breathing, depthConverter);
@@ -130,10 +139,19 @@ export class PlanFactory {
     }
 
     // add only segments with tank, i.e. user defined
-    private static addUserDefinedAscent(emergencySegments: Segment[], afterIssue: Segment[]): void {
+    // Segments going deeper than the issue depth are never followed (diver already ascends), continued stay at the issue depth is skipped.
+    private static addUserDefinedAscent(emergencySegments: Segment[], afterIssue: Segment[], issueDepth: number): void {
         for (const userSegment of afterIssue) {
             if(!userSegment.tank) {
                 return;
+            }
+
+            if (userSegment.endDepth > issueDepth) {
+                return;
+            }
+
+            if (userSegment.endDepth === issueDepth && userSegment.startDepth === issueDepth) {
+                continue;
             }
 
             emergencySegments.push(userSegment);

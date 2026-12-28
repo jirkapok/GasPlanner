@@ -47,6 +47,16 @@ describe('Consumption', () => {
             expect(maxBottomTime).toEqual(17);
         });
 
+        it('Custom rock bottom time is used by the emergency ascent', () => {
+            const tank = new Tank(15, 200, 21);
+            const tanks = [tank];
+            const segments = deepSegments(tank);
+            const defaultTime = consumption.calculateMaxBottomTime(segments, tanks, consumptionOptions, options);
+            const customStart = Time.oneMinute * 2;
+            const customTime = consumption.calculateMaxBottomTime(segments, tanks, consumptionOptions, options, undefined, customStart);
+            expect(customTime).not.toEqual(defaultTime);
+        });
+
         it('Decompression dive is calculated using all tanks', () => {
             const airTank = new Tank(20, 200, 21);
             const ean50Tank = new Tank(10, 200, 50);

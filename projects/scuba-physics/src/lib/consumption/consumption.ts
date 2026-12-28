@@ -57,15 +57,16 @@ export class Consumption {
      * @param tanks All tanks used to generate the profile, their gases need to fit all used in segments param
      * @param consumptionOptions Not null definition how to consume the gases.
      * @param surfaceInterval Optional surface interval, resting from previous dive. Null, for first dive.
+     * @param rockBottomTime Optional custom rock bottom time in seconds since start of the dive. If not valid, the deepest point is used.
      */
     public consumeFromTanks(segments: Segment[], options: Options, tanks: Tank[],
-        consumptionOptions: ConsumptionOptions, surfaceInterval?: RestingParameters): void {
+        consumptionOptions: ConsumptionOptions, surfaceInterval?: RestingParameters, rockBottomTime?: number): void {
         if (segments.length < 2) {
             throw new Error('Profile needs to contain at least 2 segments.');
         }
 
         // bottom is breathed by the dive breathing model, the ascent from bailout gases as open circuit
-        const emergencyAscent = PlanFactory.emergencyAscent(segments, options, tanks, this.breathing, surfaceInterval);
+        const emergencyAscent = PlanFactory.emergencyAscent(segments, options, tanks, this.breathing, surfaceInterval, rockBottomTime);
         this.consumeFromTanks2(segments, emergencyAscent, tanks, consumptionOptions);
     }
 
@@ -114,11 +115,12 @@ export class Consumption {
      * @param consumptionOptions Not null consumption definition
      * @param options ppO2 definitions needed to estimate ascent profile
      * @param surfaceInterval Optional surface interval, resting from previous dive. Null, for first dive.
+     * @param rockBottomTime Optional custom rock bottom time in seconds since start of the dive. If not valid, the deepest point is used.
      * @returns Number of minutes representing maximum time we can spend as bottom time.
      * Returns 0 in case the duration is shorter than user defined segments.
      */
     public calculateMaxBottomTime(sourceSegments: Segments, tanks: Tank[],
-        consumptionOptions: ConsumptionOptions, options: Options, surfaceInterval?: RestingParameters): number {
+        consumptionOptions: ConsumptionOptions, options: Options, surfaceInterval?: RestingParameters, rockBottomTime?: number): number {
         const testSegments = this.createTestProfile(sourceSegments);
         const addedSegment = testSegments.last();
 
@@ -129,7 +131,7 @@ export class Consumption {
             maxValue: Time.oneDay,
             doWork: (newValue: number) => {
                 addedSegment.duration = newValue;
-                this.consumeFromProfile(testSegments, tanks, consumptionOptions, options, surfaceInterval);
+                this.consumeFromProfile(testSegments, tanks, consumptionOptions, options, surfaceInterval, rockBottomTime);
             },
             meetsCondition: () => Tanks.haveReserve(tanks)
         };
@@ -148,9 +150,9 @@ export class Consumption {
     }
 
     private consumeFromProfile(testSegments: Segments, tanks: Tank[], consumptionOptions: ConsumptionOptions,
-        options: Options, surfaceInterval?: RestingParameters) {
+        options: Options, surfaceInterval?: RestingParameters, rockBottomTime?: number) {
         const profile = Consumption.calculateDecompression(testSegments, tanks, options, this.breathing, surfaceInterval);
-        this.consumeFromTanks(profile.segments, options, tanks, consumptionOptions, surfaceInterval);
+        this.consumeFromTanks(profile.segments, options, tanks, consumptionOptions, surfaceInterval, rockBottomTime);
     }
 
     private createTestProfile(sourceSegments: Segments): Segments {

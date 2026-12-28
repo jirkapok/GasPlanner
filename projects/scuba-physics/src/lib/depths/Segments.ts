@@ -434,7 +434,8 @@ export class Segments {
             const passed = runtime - elapsed;
             elapsed += segment.duration;
 
-            if (passed >= segment.duration) {
+            // zero duration segment exactly at the runtime follows it
+            if (passed > 0 && passed >= segment.duration) {
                 continue;
             }
 

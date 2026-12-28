@@ -86,6 +86,33 @@ describe('Plan factory - Rock bottom time', () => {
             }
         });
 
+        it('Custom time before deepest point does not follow later descent', () => {
+            const stepped = PlanFactory.createPlan(20, 10, tank, options);
+            stepped.add(40, tank, Time.oneMinute * 5);
+            const issue = Time.oneMinute * 10;
+            const ascent = PlanFactory.emergencyAscent(stepped.items, options, [tank], breathing, undefined, issue);
+            const deepestInAscent = Math.max(...ascent.map(s => Math.max(s.startDepth, s.endDepth)));
+            expect(deepestInAscent).toBeLessThanOrEqual(20);
+        });
+
+        it('Custom time inside flat level does not continue the bottom time', () => {
+            const flat = PlanFactory.createPlan(30, 12, tank, options);
+            flat.addFlat(tank, Time.oneMinute * 10);
+            const issue = Time.oneMinute * 15;
+            const result = PlanFactory.emergencyAscent(flat.items, options, [tank], breathing, undefined, issue);
+            const solving = options.problemSolvingDuration * Time.oneMinute;
+            expect(result[0].duration).toBe(solving);
+            expect(result[1].startDepth).toBeGreaterThan(result[1].endDepth);
+        });
+
+        it('Default keeps zero duration user segment after the deepest part', () => {
+            const withMarker = PlanFactory.createPlan(30, 12, tank, options);
+            withMarker.add(20, tank, Time.oneMinute * 2);
+            withMarker.addFlat(tank, 0);
+            const result = PlanFactory.emergencyAscent(withMarker.items, options, [tank], breathing);
+            expect(result.some(s => s.duration === 0 && s.tank === tank)).toBe(true);
+        });
+
         it('Invalid custom time equals default', () => {
             const invalid = emergencyAscent(levelEnd + 100);
             const expected = emergencyAscent();

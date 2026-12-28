@@ -309,6 +309,14 @@ describe('Segments', () => {
             expect(part[0].endDepth).toBe(20);
         });
 
+        it('Keeps zero duration segment at the runtime', () => {
+            const segments = createSegments();
+            segments.addFlat(StandardGases.air, 0);
+            const part = segments.partAfter(780);
+            expect(part.length).toBe(1);
+            expect(part[0].duration).toBe(0);
+        });
+
         it('Runtime beyond duration = empty result', () => {
             expect(createSegments().partAfter(10000).length).toBe(0);
         });

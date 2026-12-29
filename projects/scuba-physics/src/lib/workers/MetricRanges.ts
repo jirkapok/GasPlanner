@@ -65,8 +65,8 @@ export interface RangeConstants {
     decoStopDistanceLabel: string;
 }
 
-export const perMinute = '/min';
-export const toLabel = (range: [number, number], unit: string): string => `${range[0]} - ${range[1]} ${unit}`;
+const perMinute = '/min';
+const toLabel = (range: [number, number], unit: string): string => `${range[0]} - ${range[1]} ${unit}`;
 
 /** Validation ranges of the application in metric units, shared with the MCP server */
 export class MetricRanges implements RangeConstants {

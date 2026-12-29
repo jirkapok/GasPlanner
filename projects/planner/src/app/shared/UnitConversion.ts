@@ -2,11 +2,14 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import {
     DefaultValues, ImperialDefaults, ImperialUnits,
-    MetricDefaults, MetricRanges, perMinute, RangeConstants, toLabel, Units
+    MetricDefaults, MetricRanges, RangeConstants, Units
 } from 'scuba-physics';
 
 /** Kept here, so the components get all ranges from the unit conversion */
 export type { RangeConstants } from 'scuba-physics';
+
+const perMinute = '/min';
+const toLabel = (range: [number, number], unit: string): string => `${range[0]} - ${range[1]} ${unit}`;
 
 @Injectable()
 export class UnitConversion {

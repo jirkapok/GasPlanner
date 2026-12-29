@@ -22,6 +22,8 @@ param(
 $ErrorActionPreference = 'Stop'
 
 Add-Type -AssemblyName System.IO.Compression
+# ZipFile type lives in its own assembly, not always loaded by PowerShell
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $downloads = Join-Path ([IO.Path]::GetTempPath()) "dugong-ai-downloads-$([Guid]::NewGuid())"
 New-Item -ItemType Directory -Force $downloads | Out-Null

@@ -25,7 +25,7 @@
 
 1. **Row not longer than the travel added before it** (30 m for 1 min): readable error naming the row and its minimum duration, never a negative or zero duration row (Tasks 2, 4).
 2. **Rows returning to the surface** (30 m, 0 m, 20 m, or ending at 0 m): a result with a plan or `errors`, no exception (Task 4).
-3. **One travel row only** (0 → 10 m in 20 min): planned, but no link, because the app ignores a plan with one segment (Task 5).
+3. **One travel row only** (0 → 10 m in 20 min): planned and linked to the complex view (Task 5).
 4. **All rows at 0 m**: validation error (Task 3).
 5. **User rows after the deepest point at decompression depths** (a stay at 6 m): not listed in `decoStops`, even when the algorithm merges them with calculated segments (Task 4).
 
@@ -255,7 +255,6 @@ No URL, with one reason per cause, when the app would refuse or change the dive:
 | Cause | Condition |
 | --- | --- |
 | refused | gas switch duration > 10 min; gradient factor > 100 %; stress RMV > 90 l/min (also the default 1.5 × RMV); a row shorter than 1 s |
-| ignored | plan has one row |
 | rounded to whole numbers | row depths, tank start pressure, altitude, the four speeds, last stop depth |
 | rounded | tank size beyond 1 decimal; RMV or stress RMV beyond 2 decimals |
 
@@ -283,10 +282,10 @@ it.each([
     expect(summaryText(result)).toContain('No link to the application');
 });
 
-it('has no link for a plan of one segment', () => {
+it('links a plan of one segment to the complex view', () => {
     const result = planDive({ tanks: base.tanks, segments: [{ startDepth: 0, endDepth: 10, duration: 20 }] });
     expect(result.errors).toEqual([]);
-    expect(result.shareUrl).toBeUndefined();
+    expect(result.shareUrl).toMatch(/&ao=1,0$/);
 });
 
 it.each(fixtures)('creates the link checked by the application: $name', f => expect(planDive(f.input).shareUrl).toBe(f.url));
@@ -294,7 +293,7 @@ it.each(fixtures)('creates the link checked by the application: $name', f => exp
 
 - [ ] **Step 2: Run to verify they fail.**
 - [ ] **Step 3: Implement** `shareLink.ts`; build the `ShareDiveDto` in `planDive` from the request DTOs.
-- [ ] **Step 4: Add fixtures** `[{ name, input, url }]` for: the simple dive; a multilevel nitrox dive with a deco tank; a trimix dive with changed options. Fill `url` from the output.
+- [ ] **Step 4: Add fixtures** `[{ name, input, url }]` for: the simple dive; a multilevel nitrox dive with a deco tank; a trimix dive with changed options; the one row dive. Fill `url` from the output.
 - [ ] **Step 5: Write the planner spec** building the SUT like `PlanUrlSerialization.spec.ts` (`createSimpleSut`). For each fixture: `fromUrl(url.split('?')[1])`, then assert on the selected dive: segments `[startDepth, endDepth, duration, tankId]` equal the fixture's `de` rows; tanks' size, start pressure, O2, He equal `input.tanks`; `viewSwitch.isComplex` equals `ao`; `urlSerialization.toUrl()` equals the query of the fixture (nothing rounded or lost).
 - [ ] **Step 6: Verify** — `npm run test-mcp-ci` and `npm run test-ci` PASS; `npm run lint`.
 - [ ] **Step 7: Commit** — `feat: #141 plan_dive link to the application`

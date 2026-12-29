@@ -90,7 +90,8 @@ const toEvents = (events: EventDto[], noDecoLimit: number): DiveEvent[] => event
 const toDecoStops = (profile: SegmentDto[], planDuration: number, tanks: Tank[]): DecoStop[] => Segments
     .fromCollection(DtoSerialization.toSegments(profile, tanks))
     .partAfter(planDuration)
-    .filter(s => s.startDepth === s.endDepth && s.endDepth > 0)
+    // shorter than 1 s is only rounding leftover of the split segment
+    .filter(s => s.startDepth === s.endDepth && s.endDepth > 0 && s.duration >= 1)
     .map(s => ({ depth: Precision.round(s.endDepth, 1), duration: minutes(s.duration), gas: s.gas.name }));
 
 const toTanks = (tanks: Tank[], consumption: ConsumptionResultDto): TankResult[] => tanks.map((tank, index) => {
@@ -193,7 +194,7 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         previousCnsExposures: []
     });
 
-    const isComplex = isComplexDive(tanks, plan.items);
+    const isComplex = isComplexDive(tanks, plan.items, options);
     const consumption = PlanningTasks.calculateConsumption({
         diveId: request.diveId,
         isComplex: isComplex,

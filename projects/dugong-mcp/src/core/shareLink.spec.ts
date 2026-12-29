@@ -52,6 +52,24 @@ describe('plan_dive share link', () => {
         expect(result.shareUrlReasons).toEqual([]);
     });
 
+    it('links a dive with RMV, whose default stress RMV carries float noise', () => {
+        const result = plan({ diver: { rmv: 13.3 } });
+        expect(result.shareUrlReasons).toEqual([]);
+        expect(result.shareUrl).toBeDefined();
+    });
+
+    it('links a descent slower than the descent speed to the complex view', () => {
+        const segments = [{ startDepth: 0, endDepth: 30, duration: 10 }, { startDepth: 30, endDepth: 30, duration: 20 }];
+        expect(planDive({ tanks: base.tanks, segments }).shareUrl).toMatch(/&ao=1,0$/);
+    });
+
+    it('doesn\'t list rounding leftover of the last segment as deco stop', () => {
+        const segments = [{ startDepth: 24, endDepth: 24, duration: 16.1 }, { startDepth: 12, endDepth: 12, duration: 8.3 }];
+        const result = planDive({ tanks: [{ size: 24, startPressure: 200, o2: 21 }], segments });
+        expect(result.errors).toEqual([]);
+        expect(result.decoStops.filter(s => s.duration === 0)).toEqual([]);
+    });
+
     it.each(fixtures)('creates the link checked by the application: $name', fixture => {
         expect(planDive(fixture.input as PlanDiveInput).shareUrl).toBe(fixture.url);
     });

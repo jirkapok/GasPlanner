@@ -11,7 +11,8 @@ export interface ShareLink {
 
 const isWhole = (...values: number[]): boolean => values.every(v => Number.isInteger(v));
 
-const hasDecimals = (value: number, decimals: number): boolean => Precision.round(value, decimals) !== value;
+// tolerates float noise, e.g. default stress RMV 13.3 * 1.5 = 19.950000000000003
+const hasDecimals = (value: number, decimals: number): boolean => Math.abs(Precision.round(value, decimals) - value) > 1e-9;
 
 /**
  * Values, which the application refuses or changes, when loading a link.

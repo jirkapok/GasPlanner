@@ -56,10 +56,14 @@ export const createPlanRows = (input: PlanDiveInput, tanks: Tank[], options: Opt
     multilevelRows(input.segments, tanks, options) :
     singleLevelRows(input.depth ?? 0, input.bottomTime ?? 0, tanks[0], options);
 
-/** True, when the application simple view can't show the dive: anything else than one level with one air or nitrox tank */
-export const isComplexDive = (tanks: Tank[], plan: Segment[]): boolean => {
+/**
+ * True, when the application simple view can't show the dive: anything else than one level with one air or nitrox tank,
+ * reached by the descent speed. The simple view recalculates the descent, e.g. when the application is reloaded.
+ */
+export const isComplexDive = (tanks: Tank[], plan: Segment[], options: Options): boolean => {
     const simpleTank = tanks.length === 1 && tanks[0].he === 0 && tanks[0].o2 >= 21;
     const simplePlan = plan.length === 2 && plan[0].startDepth === 0 && plan[0].endDepth > 0 &&
-        plan[1].startDepth === plan[0].endDepth && plan[1].endDepth === plan[0].endDepth;
+        plan[1].startDepth === plan[0].endDepth && plan[1].endDepth === plan[0].endDepth &&
+        plan[0].duration === PlanFactory.descentDuration(plan[0].endDepth, options);
     return !(simpleTank && simplePlan);
 };

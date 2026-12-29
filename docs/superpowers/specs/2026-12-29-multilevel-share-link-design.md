@@ -99,7 +99,7 @@ The owner chose B, with the AI asking the user for travel times and the tool add
   parsing stays in the app, its existing spec passes unchanged.
 - `shareUrl` = `https://dugong.online/?<query>`, always metric.
 - `ao` selects the view which can hold the dive. The complex view is used for more than one tank, any helium, more than
-  two rows, or any other dive the simple view can't show (rows other than a descent and a stay at that depth, oxygen
+  two rows, or any other dive the simple view can't show (rows other than a descent by the descent speed and a stay at that depth, oxygen
   outside its range). The owner said "more than two tanks"; the threshold here is more than one, because the app refuses a
   simple view link with two tanks. This corrects the original design, which said "simple view for a single level dive".
 - `shareUrl` and `qrCode` are returned only when the app opens exactly the same dive *(builder's call)*. Otherwise both

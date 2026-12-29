@@ -1,3 +1,10 @@
+## [0.33.1](https://github.com/jirkapok/GasPlanner/compare/v0.33.0...v0.33.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* load dive with only one segment from shared link and preferences ([ace845d](https://github.com/jirkapok/GasPlanner/commit/ace845d61be9684bed8464ea913edf6cfd4fe9a4))
+
 # [0.33.0](https://github.com/jirkapok/GasPlanner/compare/v0.32.1...v0.33.0) (2026-12-29)
 
 

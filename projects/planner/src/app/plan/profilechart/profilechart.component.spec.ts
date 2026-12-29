@@ -4,7 +4,8 @@ import * as Plotly from 'plotly.js-dist';
 import { firstValueFrom } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
-import { TraceKind } from '../../shared/chartPlotter';
+import { ChartPlotter, TraceKind } from '../../shared/chartPlotter';
+import type { MockInstance } from 'vitest';
 import { CircuitType, HighestDensity, ProfileTissues, Segment, StandardGases, TissueOverPressures } from 'scuba-physics';
 import { ProfileChartComponent } from './profilechart.component';
 import { WorkersFactoryCommon } from '../../shared/serial.workers.factory';
@@ -76,6 +77,42 @@ describe('ProfileChartComponent', () => {
         expect(component.showHeatMap).toBe(true);
         expect(heatMap.classList).toContain('plot-display');
         expect(plot?.getAttribute('width')).toEqual(heatMap.clientWidth.toString());
+    });
+
+    describe('Selected waypoint cursor', () => {
+        let cursors: MockInstance<ChartPlotter['plotCursors']>;
+        let bailout: WayPoint;
+        let planned: WayPoint;
+
+        beforeEach(() => {
+            const schedules = TestBed.inject(DiveSchedules);
+            const units = TestBed.inject(UnitConversion);
+            planned = WayPoint.fromSegment(units, new Segment(0, 10, StandardGases.air, 60));
+            bailout = WayPoint.fromSegment(units, new Segment(10, 0, StandardGases.air, 60));
+            schedules.selected.diveResult.updateConsumption(0, 0, 0, 0, 0, false, false, [bailout]);
+            cursors = vi.spyOn(component['plotter'], 'plotCursors');
+        });
+
+        it('highlights bailout waypoint when the bailout line is visible', () => {
+            component.switchEmergencyAscent();
+            cursors.mockClear();
+
+            TestBed.inject(SelectedWaypoint).selected = bailout;
+
+            expect(cursors).toHaveBeenCalledWith(bailout);
+        });
+
+        it('doesn\'t highlight bailout waypoint when the bailout line is hidden', () => {
+            TestBed.inject(SelectedWaypoint).selected = bailout;
+
+            expect(cursors).toHaveBeenCalledWith(undefined);
+        });
+
+        it('highlights planned waypoint even when the bailout line is hidden', () => {
+            TestBed.inject(SelectedWaypoint).selected = planned;
+
+            expect(cursors).toHaveBeenCalledWith(planned);
+        });
     });
 
     describe('Chart legend', () => {

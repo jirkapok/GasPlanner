@@ -189,7 +189,9 @@ export class ProfileChartComponent extends Streamed implements OnInit, OnDestroy
     }
 
     private selectWayPoint(wayPoint: WayPoint | undefined) {
-        void this.plotter.plotCursors(wayPoint);
+        // the bailout table can select emergency ascent way points, which are in the chart only when its bailout line is shown
+        const isHidden = wayPoint !== undefined && !this.showEmergencyAscent && this.dive.emergencyAscent.includes(wayPoint);
+        void this.plotter.plotCursors(isHidden ? undefined : wayPoint);
     }
 
     private plotProfile(): void {

@@ -50,7 +50,7 @@
 ---
 
 ### Task 1: Share URL encoder in the library
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Create: `projects/scuba-physics/src/lib/workers/ShareUrlEncoder.ts`, `ShareUrlEncoder.spec.ts`
@@ -62,7 +62,7 @@
   - `interface ShareViewDto { isComplex: boolean; imperialUnits: boolean }`
   - `class ShareUrlEncoder { static toDiveQuery(dive: ShareDiveDto): string; static toQuery(dive: ShareDiveDto, view: ShareViewDto): string }`. `toQuery` = `toDiveQuery` + `&ao=<0|1>,<0|1>`. `r`, `si`, `rb` are written only when the value is defined.
 
-- [ ] **Step 1: Write the failing test** (a dive of one air tank 15 l/200 bar, rows 0→30 m 102 s and 30→30 m 1098 s, default diver and `DtoSerialization.fromOptions(new Options())`)
+- [x] **Step 1: Write the failing test** (a dive of one air tank 15 l/200 bar, rows 0→30 m 102 s and 30→30 m 1098 s, default diver and `DtoSerialization.fromOptions(new Options())`)
 
 ```ts
 it('encodes the dive in the application url format', () => {
@@ -81,10 +81,10 @@ it('writes surface interval and custom rock bottom time', () => {
 });
 ```
 
-- [ ] **Step 2: Run to verify it fails** — `ShareUrlEncoder` not found.
-- [ ] **Step 3: Move** `toTanksParam`, `toDepthsParam`, `toDiverParam`, `toOptionsParam`, `toAirBreakParams`, `toRebreatherParam` into `ShareUrlEncoder`, working on the DTOs, with identical output. In `PlanUrlSerialization.toDiveUrl` build the `ShareDiveDto` with `DtoSerialization` (`fromTanks`, `fromSegments`, `fromDiver`, `fromOptions`); keep the existing conditions for `rebreather`, `surfaceInterval`, `rockBottomTime` there.
-- [ ] **Step 4: Verify** — library spec PASS; `npm run build-lib`; `npm run test-ci` PASS with `PlanUrlSerialization.spec.ts` unchanged; `npm run lint`.
-- [ ] **Step 5: Commit** — `refactor: #141 share url encoder in scuba-physics`
+- [x] **Step 2: Run to verify it fails** — `ShareUrlEncoder` not found.
+- [x] **Step 3: Move** `toTanksParam`, `toDepthsParam`, `toDiverParam`, `toOptionsParam`, `toAirBreakParams`, `toRebreatherParam` into `ShareUrlEncoder`, working on the DTOs, with identical output. In `PlanUrlSerialization.toDiveUrl` build the `ShareDiveDto` with `DtoSerialization` (`fromTanks`, `fromSegments`, `fromDiver`, `fromOptions`); keep the existing conditions for `rebreather`, `surfaceInterval`, `rockBottomTime` there.
+- [x] **Step 4: Verify** — library spec PASS; `npm run build-lib`; `npm run test-ci` PASS with `PlanUrlSerialization.spec.ts` unchanged; `npm run lint`.
+- [x] **Step 5: Commit** — `refactor: #141 share url encoder in scuba-physics`
 
 ### Task 2: Missing travel in the library
 - [ ] Status

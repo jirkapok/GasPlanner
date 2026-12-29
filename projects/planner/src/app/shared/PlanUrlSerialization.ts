@@ -1,15 +1,14 @@
 import { Injectable } from '@angular/core';
 import _ from 'lodash';
 import {
-    AirBreakOptions, OptionDefaults, Diver, Options, SafetyStop, Salinity, Segment, CircuitType, CnsLimits,
-    RebreatherDefaults, RebreatherOptions, ReserveStrategy, AirBreaksDto, DiverDto, OptionsDto, RebreatherDto,
+    OptionDefaults, Diver, SafetyStop, Salinity, CircuitType, CnsLimits, DtoSerialization, ShareUrlEncoder,
+    RebreatherDefaults, ReserveStrategy, AirBreaksDto, DiverDto, OptionsDto, RebreatherDto,
     SegmentDto, TankDto
 } from 'scuba-physics';
 import { PlanValidation } from './PlanValidation';
 import { Preferences } from './preferences';
 import { AppOptionsDto, AppPreferencesDto } from './serialization.model';
 import { ViewSwitchService } from './viewSwitchService';
-import { TankBound } from './models';
 import { UnitConversion } from './UnitConversion';
 import { DiveSchedule, DiveSchedules } from './dive.schedules';
 import { Logger } from './Logger';
@@ -123,26 +122,6 @@ export class PlanUrlSerialization {
         return result;
     }
 
-    private static toOptionsParam(o: Options): string {
-        const oxygenNarcotic = ParseContext.serializeBoolean(o.oxygenNarcotic);
-        const roundStopsToMinutes = ParseContext.serializeBoolean(o.roundStopsToMinutes);
-        const airBreaks = PlanUrlSerialization.toAirBreakParams(o.airBreaks);
-
-        const optionsParam = `${o.altitude},` +
-            `${o.ascentSpeed50perc},${o.ascentSpeed50percTo6m},${o.ascentSpeed6m},` +
-            `${o.decoStopDistance},${o.descentSpeed},${o.gasSwitchDuration},` +
-            `${o.gfHigh},${o.gfLow},${o.lastStopDepth},${o.maxDecoPpO2},${o.maxEND},` +
-            `${o.maxPpO2},${o.minimumAutoStopDepth},${oxygenNarcotic},${o.problemSolvingDuration},` +
-            `${roundStopsToMinutes},${o.safetyStop},${o.salinity},` +
-            `${airBreaks},${o.cnsLimits},${o.reserveStrategy}`;
-        return optionsParam;
-    }
-
-    private static toAirBreakParams(airBreaks: AirBreakOptions): string {
-        const enabled = ParseContext.serializeBoolean(airBreaks.enabled);
-        const airBreaksParam = `${enabled},${airBreaks.oxygenDuration},${airBreaks.bottomGasDuration}`;
-        return airBreaksParam;
-    }
     private static fromAirBreakParam(context: ParseContext): AirBreaksDto {
         if(context.paramValues.length > 21) {
             return {
@@ -187,13 +166,6 @@ export class PlanUrlSerialization {
         };
     }
 
-    private static toRebreatherParam(rebreather: RebreatherOptions): string {
-        // all values for every rebreather, so the indexes stay stable
-        return `${rebreather.circuit},${rebreather.injectionRatio},${rebreather.metabolicO2},` +
-            `${rebreather.o2Flow},${rebreather.loopVolume},${rebreather.setpoint},` +
-            `${rebreather.descentSetpoint},${rebreather.bottomSetpoint},${rebreather.decoSetpoint},${rebreather.setpointSwitchDepth}`;
-    }
-
     /** Optional trailing value, urls created before the CNS limits option use NOAA */
     private static fromCnsLimitsParam(context: ParseContext): CnsLimits {
         if(context.paramValues.length > 22) {
@@ -226,11 +198,6 @@ export class PlanUrlSerialization {
         return result;
     }
 
-    private static toDiverParam(di: Diver): string {
-        const result = `${di.rmv},${di.stressRmv}`;
-        return result;
-    }
-
     private static fromTanksParam(parseParam: string): TankDto[] {
         let result: TankDto[] = [];
         const tanksContext = new ParseContext(parseParam, ',');
@@ -254,21 +221,6 @@ export class PlanUrlSerialization {
 
         result = _.sortBy(result, [(t) => t.id]);
         return result;
-    }
-
-    private static toTanksParam(tanks: TankBound[]): string {
-        const result: string[] = [];
-
-        // consumption and reserve are calculated values, we don't need to serialize them here
-        tanks.forEach((t) => {
-            const tank = t.tank;
-            const gas = tank.gas;
-            const workPressure = t.workingPressureBars;
-            const enabledParam = t.enabled ? '' : `-${ParseContext.serializeBoolean(false)}`;
-            const tParam = `${tank.id}-${tank.size}-${workPressure}-${tank.startPressure}-${gas.fO2}-${gas.fHe}${enabledParam}`;
-            result.push(tParam);
-        });
-        return result.join(',');
     }
 
     private static fromDepthsParam(tanks: TankDto[], parseParam: string): SegmentDto[] {
@@ -308,20 +260,6 @@ export class PlanUrlSerialization {
         }
 
         return segment;
-    }
-
-    private static toDepthsParam(segments: Segment[]): string {
-        const result: string[] = [];
-
-        segments.forEach((s: Segment) => {
-            // here tanks is always defined
-            const tankId = s.tank ? s.tank.id : 0;
-            // gas isn't relevant, because in plan, gas is defined by tank
-            const tParam = `${s.startDepth}-${s.endDepth}-${s.duration}-${tankId}`;
-            result.push(tParam);
-        });
-
-        return result.join(',');
     }
 
     public toUrl(): string {
@@ -401,29 +339,22 @@ export class PlanUrlSerialization {
 
     // always use selected dive, in case of multiple dives, we are unable to show the complete all dives url
     private toDiveUrl(dive: DiveSchedule): string {
-        const tanksParam = PlanUrlSerialization.toTanksParam(dive.tanksService.tanks);
-        const depthsParam = PlanUrlSerialization.toDepthsParam(dive.depths.segments);
-        const diParam = PlanUrlSerialization.toDiverParam(dive.optionsService.getDiver());
         const options = dive.optionsService.getOptions();
-        const optionsParam = PlanUrlSerialization.toOptionsParam(options);
-        let result = `t=${tanksParam}&de=${depthsParam}&di=${diParam}&o=${optionsParam}`;
-
-        // written only for rebreathers, so open circuit urls stay the same
-        if (dive.optionsService.isRebreather) {
-            result += `&r=${PlanUrlSerialization.toRebreatherParam(options.rebreather)}`;
-        }
-
-        if(dive.isRepetitive) {
-            result += `&si=${dive.surfaceInterval}`;
-        }
-
+        const optionsDto = DtoSerialization.fromOptions(options);
         // written only for custom value, so default urls stay the same
         // and ignored in simple view
-        if (this.viewSwitch.isComplex && dive.depths.rockBottomTimeValid && dive.depths.rockBottomTime > 0) {
-            result += `&rb=${dive.depths.rockBottomTime}`;
-        }
+        const customRockBottom = this.viewSwitch.isComplex && dive.depths.rockBottomTimeValid && dive.depths.rockBottomTime > 0;
 
-        return result;
+        return ShareUrlEncoder.toDiveQuery({
+            tanks: DtoSerialization.fromTanks(dive.tanksService.tanks),
+            plan: DtoSerialization.fromSegments(dive.depths.segments),
+            diver: DtoSerialization.fromDiver(dive.optionsService.getDiver()),
+            options: optionsDto,
+            // written only for rebreathers, so open circuit urls stay the same
+            rebreather: dive.optionsService.isRebreather ? optionsDto.rebreather : undefined,
+            surfaceInterval: dive.isRepetitive ? dive.surfaceInterval : undefined,
+            rockBottomTime: customRockBottom ? dive.depths.rockBottomTime : undefined
+        });
     }
 
     private parseDto(url: string): AppPreferencesDto {

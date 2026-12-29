@@ -26,7 +26,8 @@ repetitive dives, rebreathers, calculators. *(order of the later parts is the bu
 
 - Profile chart, repetitive dives, rebreathers, calculators.
 - Custom rock bottom (emergency ascent start) time: the app's default, the deepest point, is used.
-- Any change of the app UI or of the share URL format (only the loading ranges below are fixed).
+- Any change of the app UI, of the share URL format or of link loading (mismatches:
+  [#157](https://github.com/jirkapok/GasPlanner/issues/157)).
 
 ## Anti-goals
 
@@ -101,10 +102,13 @@ The owner chose B, with the AI asking the user for travel times and the tool add
   two rows, or any other dive the simple view can't show (rows other than a descent and a stay at that depth, oxygen
   outside its range). The owner said "more than two tanks"; the threshold here is more than one, because the app refuses a
   simple view link with two tanks. This corrects the original design, which said "simple view for a single level dive".
-- The app's link loading accepts less than its own inputs: the gas switch duration *option* up to 10 min (the input
-  allows 100) and gradient factors up to 100 % (the inputs allow 120). The option is the stop the calculated ascent makes
-  on a gas switch, not the duration of a user defined row. So a link the app itself creates with such values doesn't load.
-  **Proposed fix in this part:** link loading accepts the same ranges as the inputs.
+- `shareUrl` and `qrCode` are returned only when the app opens exactly the same dive *(builder's call)*. Otherwise both
+  are left out and the result names the values. The app's link loading doesn't match its inputs
+  ([#157](https://github.com/jirkapok/GasPlanner/issues/157), owner: fixed separately), so this covers: gas switch duration
+  option over 10 min, gradient factors over 100 %, default stress RMV over 90 l/min (RMV over 60), and decimals the app
+  rounds on loading (row depths, tank start pressure, altitude, speeds, last stop depth).
+- Added travel shorter than 1 min stays as computed, as the app's simple view does; the complex view marks such a row
+  invalid (#157).
 - The recipient's app settings (reserve, maximum density, certification limits) aren't part of the link, so warnings and
   reserve can differ there; the instructions say the link carries the dive, not the settings.
 - QR code is a **PNG** *(builder's call, changes the original SVG: AI clients don't accept SVG images from tools)*,

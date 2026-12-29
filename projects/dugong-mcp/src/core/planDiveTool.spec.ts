@@ -24,6 +24,13 @@ describe('plan_dive MCP tool', () => {
         expect(tools[0].inputSchema.properties).toHaveProperty('depth');
     });
 
+    it('instructs about multilevel dives and the link', async () => {
+        const description = (await client.listTools()).tools[0].description;
+        expect(description).toContain('ask the user for the travel times');
+        expect(description).toContain('shareUrl');
+        expect(description).not.toContain('Multilevel, repetitive');
+    });
+
     it('plans a dive', async () => {
         const response = await client.callTool({ name: 'plan_dive', arguments: air18m20min });
         expect(response.isError).toBeFalsy();

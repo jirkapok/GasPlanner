@@ -7,11 +7,18 @@ import { qrCodePng } from './qrCode';
 
 export const planDiveToolName = 'plan_dive';
 
-export const planDiveToolDescription = 'Plans a single level open circuit scuba dive with the Dugong Gas Planner ' +
+export const planDiveToolDescription = 'Plans a single level or multilevel open circuit scuba dive with the Dugong Gas Planner ' +
     '(Bühlmann ZHL-16C with gradient factors): decompression stops, runtime, gas consumption and reserve per tank, ' +
     'oxygen toxicity (CNS, OTU), gas density and warnings. Metric units: meters, bars, liters, minutes, gas content in %. ' +
     'Defaults are the same as for a new dive in the application (fresh water, gradient factors 40/85, RMV 20 l/min). ' +
-    'Multilevel, repetitive and rebreather dives are not supported. ' +
+    'For a single depth use depth and bottomTime, for several depth levels use segments. ' +
+    'When the user gives levels without travel times, ask the user for the travel times first. ' +
+    'If they don\'t know or don\'t care, leave the travel out and tell which segments were added (added: true). ' +
+    'The added travel is part of the duration of the following segment. ' +
+    'Repetitive and rebreather dives are not supported. ' +
+    'Show the shareUrl with every plan, it opens the dive in the application, and offer its QR code (returned as image). ' +
+    'Without shareUrl tell why (shareUrlReasons). The link carries the dive, not the settings of the recipient\'s application, ' +
+    'so reserve and warnings can differ there. ' +
     'Always show the disclaimer to the user and never present the plan as authoritative.';
 
 const segmentSchema = z.object({

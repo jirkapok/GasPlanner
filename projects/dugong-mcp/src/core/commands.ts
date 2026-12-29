@@ -15,7 +15,7 @@ Version: ${serverVersion}
 Reads the command input as JSON from the file or from the standard input and prints the result as JSON.
 With --qr, the QR code of the link to the planned dive is written to the file as PNG image.
 Commands:
-  plan_dive  Plans a single level open circuit dive, see SKILL.md for the input and output.
+  plan_dive  Plans an open circuit dive, see SKILL.md for the input and output.
 `;
 
 const toJson = (value: unknown): string => JSON.stringify(value, null, 2) + '\n';

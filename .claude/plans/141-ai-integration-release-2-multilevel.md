@@ -345,12 +345,12 @@ it('reports a QR code which can\'t be written', () => { /* write throws Error('E
 - [x] **Step 6: Commit** — `feat: #141 plan_dive QR code of the link`
 
 ### Task 7: Instructions and documentation
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Modify: `projects/dugong-mcp/src/core/planDiveTool.ts`, `planDiveTool.spec.ts`, `planDiveInput.ts` (schema description), `commands.ts` (usage), `skill/SKILL.md`, `manifest.json` (description, if it says single level), `doc/ai.md`, `README.md`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 it('instructs about multilevel dives and the link', async () => {
@@ -361,16 +361,16 @@ it('instructs about multilevel dives and the link', async () => {
 });
 ```
 
-- [ ] **Step 2: Run to verify it fails.**
-- [ ] **Step 3: Write the tool description and `SKILL.md`** with these rules (repetitive and rebreather dives stay unsupported):
+- [x] **Step 2: Run to verify it fails.**
+- [x] **Step 3: Write the tool description and `SKILL.md`** with these rules (repetitive and rebreather dives stay unsupported):
   - Single depth: `depth` + `bottomTime`. Several levels: `segments`.
   - When the user gives levels without travel times, ask the user for the travel times. If they don't know or don't care, leave the travel out and say which segments were added (`added: true`).
   - Added travel is part of the following segment's duration.
   - Show `shareUrl` with every plan and offer the QR code; when it is missing, tell why (`shareUrlReasons`). The link carries the dive, not the recipient's app settings, so reserve and warnings can differ there.
   - `SKILL.md` also: input and output fields of Tasks 3–6, the two level example, `--qr <file>` (write it outside the Skill folder).
-- [ ] **Step 4: Update `doc/ai.md` and `README.md`** — multilevel dives, link and QR code, "Not supported yet" without multilevel, example prompt "Plan a dive to 30 m for 20 minutes and then 15 m for 20 minutes on air with a 15 l tank at 200 bar."
-- [ ] **Step 5: Verify** — `npm run test-mcp-ci` PASS; `npm run lint`; `npm run build-mcp` PASS.
-- [ ] **Step 6: Commit** — `docs: #141 multilevel dives and link in AI instructions`
+- [x] **Step 4: Update `doc/ai.md` and `README.md`** — multilevel dives, link and QR code, "Not supported yet" without multilevel, example prompt "Plan a dive to 30 m for 20 minutes and then 15 m for 20 minutes on air with a 15 l tank at 200 bar."
+- [x] **Step 5: Verify** — `npm run test-mcp-ci` PASS; `npm run lint`; `npm run build-mcp` PASS.
+- [x] **Step 6: Commit** — `docs: #141 multilevel dives and link in AI instructions`
 
 ---
 

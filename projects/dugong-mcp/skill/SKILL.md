@@ -1,6 +1,6 @@
 ---
 name: dugong-dive-planner
-description: Plans recreational and technical open circuit scuba dives with the Dugong Gas Planner (Bühlmann ZHL-16C with gradient factors) - decompression stops, runtime, gas consumption and reserve per tank, oxygen toxicity (CNS, OTU), gas density and warnings. Use it when the user asks to plan a dive, check if the gas is enough or which decompression stops a dive needs.
+description: Plans recreational and technical open circuit scuba dives with the Dugong Gas Planner (Bühlmann ZHL-16C with gradient factors) - decompression stops, runtime, gas consumption and reserve per tank, oxygen toxicity (CNS, OTU), gas density and warnings. Use it when the user asks to plan a dive (single level or multilevel), check if the gas is enough or which decompression stops a dive needs.
 ---
 
 # Dugong dive planner
@@ -12,10 +12,10 @@ Never calculate the plan yourself, always run the bundled command.
 
 ## When to use
 
-- The user wants to plan a single level open circuit scuba dive: depth, bottom time and tanks.
+- The user wants to plan an open circuit scuba dive: a single depth, or several depth levels, and tanks.
 - The user asks about decompression stops, the no decompression limit, gas consumption, reserve or oxygen toxicity of such a dive.
 
-Not supported in this version: multilevel dives, repetitive dives (surface interval), rebreathers (CCR, pSCR) and
+Not supported in this version: repetitive dives (surface interval), rebreathers (CCR, pSCR) and
 the application calculators (SAC, nitrox, blending, ...). Say so instead of guessing.
 
 ## How to run
@@ -27,6 +27,12 @@ node scripts/dugong.mjs plan_dive --input dive.json
 ```
 
 or pass the JSON on the standard input: `node scripts/dugong.mjs plan_dive < dive.json`.
+Add `--qr <file>` to write the QR code of the link as PNG image, choose a file outside of this Skill folder:
+
+```bash
+node scripts/dugong.mjs plan_dive --input dive.json --qr /tmp/dive-qr.png
+```
+
 Exit code 0 prints the plan as JSON, exit code 1 prints `{ "errors": ["field: message", ...] }`: fix the input
 (or ask the user) and run again.
 
@@ -34,8 +40,35 @@ Exit code 0 prints the plan as JSON, exit code 1 prints `{ "errors": ["field: me
 
 All units are metric. Example: [examples/air-30m.json](examples/air-30m.json).
 
-- `depth` (required): maximum depth in meters, more than 0 up to 350.
-- `bottomTime` (required): minutes from the start of the dive (including the descent) to the start of the ascent, 1 - 1440.
+Define the profile in one of two forms, never both:
+
+- Single depth:
+  - `depth`: maximum depth in meters, more than 0 up to 350.
+  - `bottomTime`: minutes from the start of the dive (including the descent) to the start of the ascent, 1 - 1440.
+- Several levels:
+  - `segments`: parts of the dive in order, without the final ascent and decompression.
+    - `startDepth`, `endDepth`: meters, 0 - 350. Equal values are a stay at that depth, different ones are travel.
+    - `duration`: minutes, more than 0, total of all segments at most 1440.
+    - `tank` (optional): number of the breathed tank, the order in `tanks` starting at 1, default 1.
+
+Example of 20 minutes at 30 m followed by 20 minutes at 15 m:
+
+```json
+{
+  "tanks": [{ "size": 24, "startPressure": 200, "o2": 21 }],
+  "segments": [
+    { "startDepth": 30, "endDepth": 30, "duration": 20 },
+    { "startDepth": 15, "endDepth": 15, "duration": 20 }
+  ]
+}
+```
+
+Travel, which the segments don't describe (the descent to the first one, or a gap between two depths), is added with
+the descent or ascent speed. Its duration is taken from the following segment, so the total time doesn't change.
+A segment has to be longer than the travel leading to it.
+
+Other fields:
+
 - `tanks` (required, at least one): the first tank is the bottom gas, the others are decompression gases.
   - `size`: water volume in liters, 1 - 50 (e.g. 15, or 24 for twin 12 l).
   - `startPressure`: pressure of the filled tank in bars, 1 - 350.
@@ -54,15 +87,25 @@ All units are metric. Example: [examples/air-30m.json](examples/air-30m.json).
 
 ## Output
 
+- `segments`: the planned profile `{ startDepth, endDepth, duration, gas, added }`, `added` is travel added by the planner.
 - `noDecoDive`, `noDecoLimit` (min, `null` when there is no practical limit at the depth, i.e. 1000 min or more, e.g. shallow dives), `runtime` (min), `timeToSurface` (min, emergency ascent), `maxDepth`, `averageDepth` (m).
 - `decoStops`: `{ depth, duration, gas }` of the ascent incl. gas switches and the safety stop.
 - `tanks`: per tank `startPressure`, `endPressure`, `reservePressure` (bar), `consumedVolume` (l), `hasReserve`.
 - `cns` (%), `otu`, `maxDensity` (g/l at depth).
+- `shareUrl`: opens the dive in the application. Missing when the application can't open the same dive,
+  `shareUrlReasons` tells why, e.g. decimals the application rounds.
+- `qrCodeFile`: written QR code image with `--qr`, or `qrCodeError` when it can't be written.
 - `events`: warnings and errors, e.g. `lowPpO2`, `highPpO2`, `highGasDensity`, `noDecoEnd`, with a message.
 - `errors`: the plan was not calculated when not empty.
 - `disclaimer`: text to show to the user.
 
 ## Rules
+
+- When the user gives depth levels without travel times, ask the user for the travel times first. If they don't know
+  or don't care, leave the travel out and tell which segments were added (`added: true`), and that their duration is
+  part of the following segment.
+- Show the `shareUrl` with every plan and offer the QR code. Without `shareUrl` tell why (`shareUrlReasons`).
+  The link carries the dive, not the settings of the recipient's application, so reserve and warnings can differ there.
 
 - Always show the `disclaimer` to the user with the plan.
 - Never present the plan as authoritative: it is for planning and education, the diver verifies it with their training and dive computer.

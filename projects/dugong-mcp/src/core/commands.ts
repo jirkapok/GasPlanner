@@ -31,7 +31,8 @@ const planDiveCommand = (input: string): CommandResult => {
 
     const parsed = planDiveInputSchema.safeParse(json);
     if (!parsed.success) {
-        return invalidInput(parsed.error.issues.map(i => `${i.path.join('.')}: ${i.message}`));
+        // issues of the whole input object (e.g. unknown keys) have empty path
+        return invalidInput(parsed.error.issues.map(i => `${i.path.length > 0 ? i.path.join('.') : 'input'}: ${i.message}`));
     }
 
     return { exitCode: 0, output: toJson(planDive(parsed.data)) };

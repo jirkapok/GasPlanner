@@ -39,6 +39,12 @@ describe('plan_dive command', () => {
         expect((JSON.parse(result.output) as { errors: string[] }).errors[0]).toMatch(/^depth: /);
     });
 
+    it('names the input in errors of the whole input', () => {
+        const result = executeCommand('plan_dive', JSON.stringify({ ...air18m20min, gf: 30 }));
+        expect(result.exitCode).toBe(1);
+        expect((JSON.parse(result.output) as { errors: string[] }).errors[0]).toMatch(/^input: .*gf/);
+    });
+
     it('prints error for invalid json', () => {
         const result = executeCommand('plan_dive', '{');
         expect(result.exitCode).toBe(1);

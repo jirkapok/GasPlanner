@@ -12,6 +12,7 @@ import { DiveSchedules } from '../../shared/dive.schedules';
 import { ReloadDispatcher } from '../../shared/reloadDispatcher';
 import { SelectedDiffWaypoint } from '../../shared/diff/selected-diff-waypoint.service';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
+import { navigateAway, unhandledRejections } from '../../../testing/navigation.testing';
 import { ProfileTissues } from 'scuba-physics';
 import { ValidatorGroups } from '../../shared/ValidatorGroups';
 import { RestIntervalTissues } from '../../shared/restIntervalTissues';
@@ -65,6 +66,20 @@ describe('ProfileDifferenceChartComponent', () => {
         expect(component).toBeTruthy();
         expect(page.heatMapButton).toBeTruthy();
         expect(page.alignByEndButton).toBeTruthy();
+    });
+
+    // navigation destroys the chart, before lazy loaded Plotly draws it
+    it('destroyed before chart is drawn doesn\'t fail', async () => {
+        // otherwise its chart element would be found
+        navigateAway(fixture);
+
+        const rejections = await unhandledRejections(() => {
+            const destroyed = TestBed.createComponent(ProfileDifferenceChartComponent);
+            destroyed.detectChanges();
+            navigateAway(destroyed);
+        });
+
+        expect(rejections).toEqual([]);
     });
 
     it('has functional heatMap button', () => {

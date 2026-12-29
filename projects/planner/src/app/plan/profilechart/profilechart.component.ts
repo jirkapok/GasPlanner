@@ -220,7 +220,12 @@ export class ProfileChartComponent extends Streamed implements OnInit, OnDestroy
     }
 
     private hookChartEvents(): void {
-        const chartElement = document.getElementById(this.elementName) as Plotly.PlotlyHTMLElement;
+        const chartElement = document.getElementById(this.elementName) as Plotly.PlotlyHTMLElement | null;
+        // navigation destroyed the chart, before lazy loaded Plotly drew it
+        if (chartElement === null) {
+            return;
+        }
+
         // Plotly events are outside Angular events, so they have to schedule the change detection
         chartElement.on('plotly_hover', (e: Plotly.PlotMouseEvent) => {
             this.plotlyHover(e);

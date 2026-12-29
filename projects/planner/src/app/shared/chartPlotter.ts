@@ -465,6 +465,11 @@ export class ChartPlotter {
         this.options = chartPlotterFactory.createOptions();
     }
 
+    /** The chart component may be destroyed by navigation, before lazy loaded Plotly draws the chart */
+    private get chartExists(): boolean {
+        return document.getElementById(this.elementName) !== null;
+    }
+
     public plotAllCharts(): Promise<void> {
         return this.plotCharts(b => b.allTraces());
     }
@@ -489,7 +494,7 @@ export class ChartPlotter {
 
         const update: Partial<Plotly.Layout> = { shapes };
         return PlotlyLoader.load()
-            .then(plotly => plotly.relayout(this.elementName, update))
+            .then(plotly => this.chartExists ? plotly.relayout(this.elementName, update) : undefined)
             .then(() => undefined);
     }
 
@@ -500,7 +505,7 @@ export class ChartPlotter {
             .flatten()
             .toArray().value();
         return PlotlyLoader.load()
-            .then(plotly => plotly.react(this.elementName, traces, this.layout, this.options))
+            .then(plotly => this.chartExists ? plotly.react(this.elementName, traces, this.layout, this.options) : undefined)
             .then(() => undefined);
     }
 

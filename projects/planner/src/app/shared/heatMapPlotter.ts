@@ -105,6 +105,11 @@ export class HeatMapPlotter {
         ];
 
         const plotly = await PlotlyLoader.load();
+        // the chart component may be destroyed by navigation, before lazy loaded Plotly draws the chart
+        if (document.getElementById(this.elementName) === null) {
+            return;
+        }
+
         await plotly.newPlot(this.elementName, data, this.layout, this.config);
         await plotly.relayout(this.elementName, this.layout);
         // fixes initial sizing issues when the plot is hidden on init,

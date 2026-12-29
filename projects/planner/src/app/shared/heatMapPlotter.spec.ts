@@ -7,6 +7,12 @@ describe('HeatMapPlotter', () => {
         expect(sut).toBeTruthy();
     });
 
+    // the chart component may be destroyed by navigation, before lazy loaded Plotly draws the chart
+    it('skips plotting into removed element', async () => {
+        const input = [Array.from({ length: 16 }, (_, i) => i)] as HeatMapOverPressures;
+        await expect(new HeatMapPlotter('removed-heatmap').plotHeatMap(input)).resolves.toBeUndefined();
+    });
+
     it('plots the heat map', async () => {
         const id = 'heatmap-dom-test';
         const graphDiv = document.createElement('div');

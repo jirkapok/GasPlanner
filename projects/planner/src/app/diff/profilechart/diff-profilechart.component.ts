@@ -202,7 +202,12 @@ export class ProfileDifferenceChartComponent extends Streamed implements OnInit,
     }
 
     private hookChartEvents(): void {
-        const chartElement = document.getElementById(this.plotter.elementName) as Plotly.PlotlyHTMLElement;
+        const chartElement = document.getElementById(this.plotter.elementName) as Plotly.PlotlyHTMLElement | null;
+        // navigation destroyed the chart, before lazy loaded Plotly drew it
+        if (chartElement === null) {
+            return;
+        }
+
         chartElement.on('plotly_hover', (e: Plotly.PlotMouseEvent) => this.plotlyHover(e));
         chartElement.on('plotly_click', (e: Plotly.PlotMouseEvent) => this.plotlyHover(e));
         chartElement.on('plotly_unhover', () => this.plotlyHoverLeave());

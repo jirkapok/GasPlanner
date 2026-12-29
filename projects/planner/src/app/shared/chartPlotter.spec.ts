@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ChartPlotterFactory, DiveTracesBuilder } from './chartPlotter';
+import { ChartPlotter, ChartPlotterFactory, DiveTracesBuilder } from './chartPlotter';
 import { ResamplingService } from './ResamplingService';
 import { UnitConversion } from './UnitConversion';
 import { DiveResults } from './diveresults';
@@ -164,5 +164,33 @@ describe('DiveTracesBuilder', () => {
 
             expect(builder.chartEnd).toBe(fortyMinutes + 600);
         });
+    });
+});
+
+// the chart component may be destroyed by navigation, before lazy loaded Plotly draws the chart
+describe('ChartPlotter of removed chart element', () => {
+    let sut: ChartPlotter;
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [ResamplingService, UnitConversion, provideTestTranslate()]
+        });
+
+        const factory = new ChartPlotterFactory(TestBed.inject(ResamplingService), TestBed.inject(UnitConversion));
+        const dive = new DiveResults();
+        sut = new ChartPlotter('removed-chart', () => 0, factory, factory.create(() => dive));
+    });
+
+    it('skips plotting all charts', async () => {
+        await expect(sut.plotAllCharts()).resolves.toBeUndefined();
+    });
+
+    it('skips plotting profile charts', async () => {
+        await expect(sut.plotProfileChartsOnly()).resolves.toBeUndefined();
+    });
+
+    it('skips plotting cursors', async () => {
+        const wayPoint = WayPoint.fromSegment(new UnitConversion(), new Segment(0, 10, StandardGases.air, 60));
+        await expect(sut.plotCursors(wayPoint)).resolves.toBeUndefined();
     });
 });

@@ -19,6 +19,7 @@ import { ResamplingService } from '../../shared/ResamplingService';
 import { MdbModalService } from 'mdb-angular-ui-kit/modal';
 import { provideTestTranslate } from '../../../testing/translate-testing.helpers';
 import { renderOnPush } from '../../../testing/onPush.testing';
+import { navigateAway, unhandledRejections } from '../../../testing/navigation.testing';
 import { StopsFilter } from '../../shared/stopsFilter.service';
 import { ViewSwitchService } from '../../shared/viewSwitchService';
 import { ValidatorGroups } from '../../shared/ValidatorGroups';
@@ -57,6 +58,20 @@ describe('ProfileChartComponent', () => {
 
     it('should create', () => {
         expect(component).toBeTruthy();
+    });
+
+    // navigation destroys the chart, before lazy loaded Plotly draws it
+    it('destroyed before chart is drawn doesn\'t fail', async () => {
+        // otherwise its chart element would be found
+        navigateAway(fixture);
+
+        const rejections = await unhandledRejections(() => {
+            const destroyed = TestBed.createComponent(ProfileChartComponent);
+            destroyed.detectChanges();
+            navigateAway(destroyed);
+        });
+
+        expect(rejections).toEqual([]);
     });
 
     it('plots heat map when heat map is switched on', async () => {

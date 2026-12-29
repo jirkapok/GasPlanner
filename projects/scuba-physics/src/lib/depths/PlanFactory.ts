@@ -34,8 +34,18 @@ export class PlanFactory {
 
     /** Calculates duration in seconds for descent from surface to target depth (meters) based on descent speed */
     public static descentDuration(targetDepth: number, options: Options): number {
+        return PlanFactory.travelDuration(targetDepth, options.descentSpeed);
+    }
+
+    /**
+     * Calculates duration in seconds needed to change depth
+     *
+     * @param depthDelta in meters
+     * @param speed in meters/min
+     */
+    public static travelDuration(depthDelta: number, speed: number): number {
         // to avoid precise numbers lik 1.6666 minutes when using speed 18 meters/min
-        let estimate = targetDepth / options.descentSpeed;
+        let estimate = depthDelta / speed;
         // loosing precision +-6 seconds acceptable rounding
         estimate = Precision.ceil(estimate, 1);
         estimate = Time.toSeconds(estimate);

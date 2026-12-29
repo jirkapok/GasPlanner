@@ -38,6 +38,7 @@ export * from './lib/calculators/NitroxCalculator';
 export * from './lib/algorithm/Options';
 export * from './lib/calculators/OtuCalculator';
 export * from './lib/depths/PlanFactory';
+export * from './lib/depths/TravelFactory';
 export * from './lib/common/precision';
 export * from './lib/physics/pressure-converter';
 export * from './lib/algorithm/ProfileTissues';

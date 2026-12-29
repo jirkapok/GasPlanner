@@ -87,7 +87,7 @@ it('writes surface interval and custom rock bottom time', () => {
 - [x] **Step 5: Commit** — `refactor: #141 share url encoder in scuba-physics`
 
 ### Task 2: Missing travel in the library
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Create: `projects/scuba-physics/src/lib/depths/TravelFactory.ts`, `TravelFactory.spec.ts`
@@ -103,7 +103,7 @@ it('writes surface interval and custom rock bottom time', () => {
 
 Rules: travel is missing when row 0 doesn't start at 0 m, or a row doesn't start at the previous row's end. Down uses `descentSpeed`, up `ascentSpeed50perc`. The travel is subtracted from the row it leads to. The added descent from the surface uses that row's tank, other added travel the previous row's tank. A row with `duration <= travel` is reported in `shortRows` and `rows` is then empty.
 
-- [ ] **Step 1: Write the failing tests** (`tank` = air, `options` = `new Options()`; `stay(depth, minutes, t = tank)` builds a flat row)
+- [x] **Step 1: Write the failing tests** (`tank` = air, `options` = `new Options()`; `stay(depth, minutes, t = tank)` builds a flat row)
 
 ```ts
 it('takes the descent from the first row, as the simple plan', () => {
@@ -130,10 +130,10 @@ it('reports rows not longer than the travel', () => {
 });
 ```
 
-- [ ] **Step 2: Run to verify it fails.**
-- [ ] **Step 3: Implement** `travelDuration` and `TravelFactory.addMissingTravel`. Don't mutate the input rows.
-- [ ] **Step 4: Verify** — `npm run test-lib-ci` PASS; `npm run build-lib`; `npm run lint`.
-- [ ] **Step 5: Commit** — `feat: #141 add missing travel between plan segments`
+- [x] **Step 2: Run to verify it fails.**
+- [x] **Step 3: Implement** `travelDuration` and `TravelFactory.addMissingTravel`. Don't mutate the input rows.
+- [x] **Step 4: Verify** — `npm run test-lib-ci` PASS; `npm run build-lib`; `npm run lint`.
+- [x] **Step 5: Commit** — `feat: #141 add missing travel between plan segments`
 
 ### Task 3: `segments` input form
 - [ ] Status

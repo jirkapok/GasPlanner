@@ -1,3 +1,29 @@
+# [0.33.0](https://github.com/jirkapok/GasPlanner/compare/v0.32.1...v0.33.0) (2026-12-29)
+
+
+### Bug Fixes
+
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) charts don't fail when navigation removes them before lazy loaded plotly draws them ([ea3ed18](https://github.com/jirkapok/GasPlanner/commit/ea3ed18c76910f20ef7a7945c5a9d1f8221ea7df))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) dugong-mcp names the input in errors of the whole input ([2ccbe7a](https://github.com/jirkapok/GasPlanner/commit/2ccbe7a10d0bb2b83392156fbb5356b851dbb894))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) dugong-mcp rejects bottom time shorter than the descent ([49a756c](https://github.com/jirkapok/GasPlanner/commit/49a756c9590641213b66e3ecb30e20a1bf921176))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) dugong-mcp reports no decompression limit from 1000 min as the app ([abfc483](https://github.com/jirkapok/GasPlanner/commit/abfc4833c2c0a3ec421de478f242fa237a0721f4))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) shallow dives without no decompression limit ([ccc9750](https://github.com/jirkapok/GasPlanner/commit/ccc9750271c7807ab82539765e9905817292b3b3))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) skill command line reads input only for plan_dive and reports unreadable input ([6147d9b](https://github.com/jirkapok/GasPlanner/commit/6147d9b92b1d27f8ed978a6d39903fe0bd6731d4))
+
+
+### Features
+
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan single level dive in dugong-mcp core ([dc1759b](https://github.com/jirkapok/GasPlanner/commit/dc1759ba6d6aafccba607e2c25d0ff9986e9077f))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive input schema ([97d1cef](https://github.com/jirkapok/GasPlanner/commit/97d1cef5e4a3ad272d1c7772ecdc969bea74eeea))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive MCP tool ([06de6ea](https://github.com/jirkapok/GasPlanner/commit/06de6ea5107a220e9de2f0861884088f8e44571c))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive Skill command ([2e1bf71](https://github.com/jirkapok/GasPlanner/commit/2e1bf71cda313b7aca344f75963e2bd5f6c95833))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) promote AI integration in the app ([23fb037](https://github.com/jirkapok/GasPlanner/commit/23fb0374bb19ffd277f5e259046492ec1cf66550))
+
+
+### Reverts
+
+* Revert "docs: [#141](https://github.com/jirkapok/GasPlanner/issues/141) verify deployment scripts locally with a dry run" ([0d68b6b](https://github.com/jirkapok/GasPlanner/commit/0d68b6bc5b9c10b428c3d97eac4561562f9d4060))
+
 ## [0.32.1](https://github.com/jirkapok/GasPlanner/compare/v0.32.0...v0.32.1) (2026-12-29)
 
 

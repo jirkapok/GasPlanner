@@ -1,4 +1,4 @@
-import { EventType, PlanningTasks, SafetyStop, Salinity } from 'scuba-physics';
+import { EventType, PlanningTasks, SafetyStop, Salinity, Segments, Tank } from 'scuba-physics';
 import { planDive } from './planDive';
 import { appReference } from './planDive.testing';
 import { PlanDiveInput } from './planDiveInput';
@@ -180,6 +180,67 @@ describe('planDive', () => {
         const text = summaryText(planDive(air18m20min));
         expect(text).toContain('Runtime');
         expect(text.trimEnd().endsWith(disclaimer)).toBe(true);
+    });
+
+    describe('multilevel dive', () => {
+        const air = [{ size: 24, startPressure: 200, o2: 21 }];
+        const stay = (depth: number, duration: number) => ({ startDepth: depth, endDepth: depth, duration });
+        const twoLevels: PlanDiveInput = { tanks: air, segments: [stay(30, 20), stay(15, 20)] };
+
+        it('plans two levels with the added travel', () => {
+            const rows = planDive(twoLevels).segments.map(s => [s.startDepth, s.endDepth, s.duration, s.added]);
+            expect(rows).toEqual([[0, 30, 1.7, true], [30, 30, 18.3, false], [30, 15, 1.7, true], [15, 15, 18.3, false]]);
+        });
+
+        it('multilevel dive matches the app', () => {
+            const tank = new Tank(24, 200, 21);
+            tank.id = 1;
+            const rows = new Segments();
+            rows.add(30, tank, 102);
+            rows.add(30, tank, 1098);
+            rows.add(15, tank, 102);
+            rows.add(15, tank, 1098);
+
+            const result = planDive(twoLevels);
+            const app = appReference(twoLevels, rows);
+            expect(result.errors).toEqual([]);
+            expect(result.decoStops).toEqual(app.stops.map(s => ({ ...s, duration: round(s.duration) })));
+            expect(result.runtime).toBeCloseTo(app.runtime, 1);
+            expect(result.cns).toBe(Math.round(app.cns));
+            expect(result.otu).toBe(Math.round(app.otu));
+            expect(result.tanks[0].endPressure).toBeCloseTo(app.endPressures[0], 1);
+        });
+
+        it('single level segments equal depth and bottom time', () => {
+            const rows = planDive({ tanks: air, segments: [stay(30, 20)] });
+            const simple = planDive({ tanks: air, depth: 30, bottomTime: 20 });
+            expect({ ...rows, segments: [] }).toEqual({ ...simple, segments: [] });
+        });
+
+        it('reports a row shorter than its travel', () => {
+            expect(planDive({ tanks: air, segments: [stay(30, 1)] }).errors)
+                .toEqual([expect.stringContaining('segments.0.duration: Must be longer than 1.7 min')]);
+        });
+
+        it.each([
+            [[stay(30, 10), stay(0, 5), stay(20, 10)]],
+            [[stay(30, 10), stay(0, 5)]]
+        ])('doesn\'t fail on a return to the surface %#', segments => {
+            const result = planDive({ tanks: air, segments });
+            expect(result.errors.length > 0 || result.runtime > 0).toBe(true);
+        });
+
+        it('doesn\'t report user rows as deco stops', () => {
+            const result = planDive({ tanks: air, segments: [stay(30, 20), stay(6, 10)] });
+            const planned = result.segments.reduce((sum, s) => sum + s.duration, 0);
+            const stops = result.decoStops.reduce((sum, s) => sum + s.duration, 0);
+            expect(planned).toBeCloseTo(30, 1);
+            expect(planned + stops).toBeLessThanOrEqual(result.runtime + 0.5);
+        });
+
+        it('multilevel dive without ceiling is no deco', () => {
+            expect(planDive({ tanks: air, segments: [stay(18, 20), stay(9, 20)] }).noDecoDive).toBe(true);
+        });
     });
 
     const round = (value: number): number => Math.round(value * 10) / 10;

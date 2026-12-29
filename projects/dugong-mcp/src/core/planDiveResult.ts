@@ -5,6 +5,18 @@ export const disclaimer = 'None of the authors, contributors, administrators, or
     'can be responsible for your use of the information provided by this application or linked from these web pages. ' +
     'Use the results at your own risk.';
 
+export interface PlannedSegment {
+    /** m */
+    startDepth: number;
+    /** m */
+    endDepth: number;
+    /** min */
+    duration: number;
+    gas: string;
+    /** travel not described by the input */
+    added: boolean;
+}
+
 export interface DecoStop {
     /** m */
     depth: number;
@@ -41,6 +53,8 @@ export interface DiveEvent {
 }
 
 export interface PlanDiveResult {
+    /** the planned profile before the final ascent */
+    segments: PlannedSegment[];
     /** bottom time is not longer than the no decompression limit */
     noDecoDive: boolean;
     /** min, null when there is no practical limit at the depth (1000 min or more, shallow dives) */

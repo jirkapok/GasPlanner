@@ -17,7 +17,7 @@ export interface AppReference {
 }
 
 /** Runs the planning tasks with the requests built as the planner builds them for the first dive of the day */
-export const appReference = (input: PlanDiveInput): AppReference => {
+export const appReference = (input: PlanDiveInput, rows?: Segments): AppReference => {
     const options = new Options();
     // as the OptionsService constructor
     options.salinity = Salinity.fresh;
@@ -46,7 +46,7 @@ export const appReference = (input: PlanDiveInput): AppReference => {
         return tank;
     });
     const diver = new Diver(input.diver?.rmv ?? Diver.defaultSac, input.diver?.stressRmv);
-    const plan = PlanFactory.createPlan(input.depth ?? 0, input.bottomTime ?? 0, tanks[0], options);
+    const plan = rows ?? PlanFactory.createPlan(input.depth ?? 0, input.bottomTime ?? 0, tanks[0], options);
     const request = {
         diveId: 1,
         tanks: DtoSerialization.fromTanks(tanks.map(t => ({ id: t.id, workingPressureBars: 0, tank: t, enabled: true }))),
@@ -68,7 +68,7 @@ export const appReference = (input: PlanDiveInput): AppReference => {
     });
     const consumption = PlanningTasks.calculateConsumption({
         diveId: 1,
-        isComplex: tanks.length > 1 || tanks.some(t => t.he > 0),
+        isComplex: tanks.length > 1 || tanks.some(t => t.he > 0) || plan.items.length > 2,
         plan: request.plan,
         profile: profile.segments,
         options: request.options,

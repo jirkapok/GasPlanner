@@ -13,6 +13,10 @@ export const planDiveToolDescription = 'Plans a single level open circuit scuba 
     'Multilevel, repetitive and rebreather dives are not supported. ' +
     'Always show the disclaimer to the user and never present the plan as authoritative.';
 
+const segmentSchema = z.object({
+    startDepth: z.number(), endDepth: z.number(), duration: z.number(), gas: z.string(), added: z.boolean()
+});
+
 const decoStopSchema = z.object({ depth: z.number(), duration: z.number(), gas: z.string() });
 
 const tankResultSchema = z.object({
@@ -30,6 +34,8 @@ const eventSchema = z.object({ type: z.string(), runtime: z.number(), depth: z.n
 
 /** Structure of PlanDiveResult, see planDiveResult.ts for the units */
 const planDiveOutputSchema = z.object({
+    segments: z.array(segmentSchema)
+        .describe('planned profile, depths in m, duration in min, added is travel not described by the input'),
     noDecoDive: z.boolean(),
     noDecoLimit: z.number().nullable().describe('min, null when there is no practical limit (1000 min or more, shallow dives)'),
     runtime: z.number().describe('min'),

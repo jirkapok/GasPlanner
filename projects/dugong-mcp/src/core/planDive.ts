@@ -1,9 +1,10 @@
 import {
     BuhlmannAlgorithm, Consumption, ConsumptionResultDto, DiveInfoResultDto, Diver, DtoSerialization, EventDto, EventType, GasDensity,
-    Options, PlanFactory, PlanningTasks, PlanRequestDto, Precision, ProfileTissues, SafetyStop, Salinity, SegmentDto, Segments, Tank, Time
+    Options, PlanningTasks, PlanRequestDto, Precision, ProfileTissues, SafetyStop, Salinity, SegmentDto, Segments, Tank, Time
 } from 'scuba-physics';
 import { PlanDiveInput } from './planDiveInput';
-import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, TankResult } from './planDiveResult';
+import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, PlannedSegment, TankResult } from './planDiveResult';
+import { createPlanRows, isComplexDive } from './planRows';
 
 type InputOptions = NonNullable<PlanDiveInput['options']>;
 
@@ -49,15 +50,6 @@ const createTanks = (source: PlanDiveInput['tanks']): Tank[] => source.map((t, i
     return tank;
 });
 
-/** The same as Plan.notEnoughTime in the app, the bottom segment of single level plan has no time left after the descent */
-const notEnoughTime = (plan: Segments): boolean => plan.items[1].duration === 0;
-
-/** The app message shown for not enough time */
-const notEnoughTimeMessage = (plan: Segments): string => {
-    const minimumDuration = Math.round(Time.toMinutes(plan.duration) + 1);
-    return `Not enough time to realize the dive (duration needs to be at least ${minimumDuration} min)! Set longer planned dive time.`;
-};
-
 const createRequest = (input: PlanDiveInput, options: Options, tanks: Tank[], plan: Segments): PlanRequestDto => {
     const diver = new Diver(input.diver?.rmv ?? Diver.defaultSac, input.diver?.stressRmv);
     return {
@@ -93,9 +85,10 @@ const toEvents = (events: EventDto[], noDecoLimit: number): DiveEvent[] => event
         message: e.message
     }));
 
-const toDecoStops = (profile: SegmentDto[], userSegments: number, tanks: Tank[]): DecoStop[] => DtoSerialization
-    .toSegments(profile, tanks)
-    .slice(userSegments)
+/** Split by time, the algorithm may merge the last user segment with the following calculated stop */
+const toDecoStops = (profile: SegmentDto[], planDuration: number, tanks: Tank[]): DecoStop[] => Segments
+    .fromCollection(DtoSerialization.toSegments(profile, tanks))
+    .partAfter(planDuration)
     .filter(s => s.startDepth === s.endDepth && s.endDepth > 0)
     .map(s => ({ depth: Precision.round(s.endDepth, 1), duration: minutes(s.duration), gas: s.gas.name }));
 
@@ -115,7 +108,16 @@ const toTanks = (tanks: Tank[], consumption: ConsumptionResultDto): TankResult[]
     };
 });
 
+const toPlannedSegments = (plan: Segments, added: boolean[]): PlannedSegment[] => plan.items.map((s, index) => ({
+    startDepth: Precision.round(s.startDepth, 1),
+    endDepth: Precision.round(s.endDepth, 1),
+    duration: minutes(s.duration),
+    gas: s.gas.name,
+    added: added[index]
+}));
+
 const failed = (errors: string[]): PlanDiveResult => ({
+    segments: [],
     noDecoDive: false,
     noDecoLimit: 0,
     runtime: 0,
@@ -132,18 +134,21 @@ const failed = (errors: string[]): PlanDiveResult => ({
     disclaimer: disclaimer
 });
 
-const toResult = (input: PlanDiveInput, request: PlanRequestDto, tanks: Tank[], profile: SegmentDto[],
+const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks: Tank[], profile: SegmentDto[],
     info: DiveInfoResultDto, consumption: ConsumptionResultDto): PlanDiveResult => {
     const density = DtoSerialization.toDensity(info.density);
+    // multilevel dive has no single bottom time to compare with the no decompression limit
+    const noDecoDive = input.segments ? info.ceilings.every(c => c.depth <= 0) : (input.bottomTime ?? 0) <= info.noDeco;
     return {
-        noDecoDive: (input.bottomTime ?? 0) <= info.noDeco,
+        segments: toPlannedSegments(plan, added),
+        noDecoDive: noDecoDive,
         // infinite or too long in shallow depths, where the tissues don't load enough to require decompression
         noDecoLimit: BuhlmannAlgorithm.isValidNoDecoLimit(info.noDeco) ? info.noDeco : null,
         runtime: minutes(Segments.duration(DtoSerialization.toSegments(profile, tanks))),
         timeToSurface: Precision.round(consumption.timeToSurface, 1),
         maxDepth: Precision.round(Math.max(...profile.map(s => s.endDepth)), 1),
         averageDepth: Precision.round(info.averageDepth, 1),
-        decoStops: toDecoStops(profile, request.plan.length, tanks),
+        decoStops: toDecoStops(profile, plan.duration, tanks),
         tanks: toTanks(tanks, consumption),
         cns: Math.round(info.cns),
         otu: Math.round(info.otu),
@@ -158,14 +163,14 @@ const toResult = (input: PlanDiveInput, request: PlanRequestDto, tanks: Tank[], 
     };
 };
 
-/** Plans a single level open circuit dive the same way as the application plans a new dive */
+/** Plans an open circuit dive the same way as the application plans a new dive */
 export const planDive = (input: PlanDiveInput): PlanDiveResult => {
     const options = createOptions(input.options);
     const tanks = createTanks(input.tanks);
-    const plan = PlanFactory.createPlan(input.depth ?? 0, input.bottomTime ?? 0, tanks[0], options);
+    const { plan, added, errors } = createPlanRows(input, tanks, options);
 
-    if (notEnoughTime(plan)) {
-        return failed([notEnoughTimeMessage(plan)]);
+    if (errors.length > 0) {
+        return failed(errors);
     }
 
     const request = createRequest(input, options, tanks, plan);
@@ -186,8 +191,7 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
 
     const consumption = PlanningTasks.calculateConsumption({
         diveId: request.diveId,
-        // the application needs the complex view for more tanks or trimix
-        isComplex: input.tanks.length > 1 || input.tanks.some(t => (t.he ?? 0) > 0),
+        isComplex: isComplexDive(tanks, plan.items),
         plan: request.plan,
         profile: profile.segments,
         options: request.options,
@@ -203,5 +207,5 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         rockBottomTime: 0
     });
 
-    return toResult(input, request, tanks, profile.segments, info, consumption);
+    return toResult(input, plan, added, tanks, profile.segments, info, consumption);
 };

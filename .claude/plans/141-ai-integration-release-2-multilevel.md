@@ -174,7 +174,7 @@ it('rejects zero duration', () => expect(messages({ tanks, segments: [{ ...level
 - [x] **Step 5: Commit** — `feat: #141 plan_dive segments input`
 
 ### Task 4: Multilevel planning
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Create: `projects/dugong-mcp/src/core/planRows.ts`
@@ -189,7 +189,7 @@ it('rejects zero duration', () => expect(messages({ tanks, segments: [{ ...level
 
 Changes in `planDive`: `decoStops` come from `Segments.fromCollection(profile).partAfter(<plan duration>)` instead of `slice`. `noDecoDive`: unchanged rule for `bottomTime`; for `segments` it is `info.ceilings.every(c => c.depth <= 0)`.
 
-- [ ] **Step 1: Write the failing tests.** Change `appReference(input, plan?: Segments)` in the testing helper to accept rows built by the test the app's way (default stays `createPlan`), and use `isComplex: true` when more than two rows.
+- [x] **Step 1: Write the failing tests.** Change `appReference(input, plan?: Segments)` in the testing helper to accept rows built by the test the app's way (default stays `createPlan`), and use `isComplex: true` when more than two rows.
 
 ```ts
 const air = [{ size: 24, startPressure: 200, o2: 21 }];
@@ -232,10 +232,10 @@ it('multilevel dive without ceiling is no deco', () =>
     expect(planDive({ tanks: air, segments: [stay(18, 20), stay(9, 20)] }).noDecoDive).toBe(true));
 ```
 
-- [ ] **Step 2: Run to verify they fail.**
-- [ ] **Step 3: Implement** `planRows.ts`, move `notEnoughTime`/message there, adjust `planDive`, result types and the tool output schema.
-- [ ] **Step 4: Verify** — `npm run build-lib`; `npm run test-mcp-ci` PASS; `npm run lint`.
-- [ ] **Step 5: Commit** — `feat: #141 plan_dive multilevel dives`
+- [x] **Step 2: Run to verify they fail.**
+- [x] **Step 3: Implement** `planRows.ts`, move `notEnoughTime`/message there, adjust `planDive`, result types and the tool output schema.
+- [x] **Step 4: Verify** — `npm run build-lib`; `npm run test-mcp-ci` PASS; `npm run lint`.
+- [x] **Step 5: Commit** — `feat: #141 plan_dive multilevel dives`
 
 ### Task 5: Share link
 - [ ] Status

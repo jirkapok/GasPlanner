@@ -1,3 +1,12 @@
+## [0.32.1](https://github.com/jirkapok/GasPlanner/compare/v0.32.0...v0.32.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* bailout way point is highlighted only when the bailout line is visible ([cba9ddb](https://github.com/jirkapok/GasPlanner/commit/cba9ddb25493b848acd27b98ab4b01601d3f264d))
+* dive menu no longer has export sub menu ([2d74553](https://github.com/jirkapok/GasPlanner/commit/2d74553031036e7398edc1778e6db7b27f0cd7db))
+* mainmenu spec provides ExportService ([a3f918e](https://github.com/jirkapok/GasPlanner/commit/a3f918ea7765aa5069b076af92310c960e7b816f))
+
 # [0.32.0](https://github.com/jirkapok/GasPlanner/compare/v0.31.0...v0.32.0) (2026-12-28)
 
 

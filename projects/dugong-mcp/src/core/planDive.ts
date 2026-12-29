@@ -49,9 +49,17 @@ const createTanks = (source: PlanDiveInput['tanks']): Tank[] => source.map((t, i
     return tank;
 });
 
-const createRequest = (input: PlanDiveInput, options: Options, tanks: Tank[]): PlanRequestDto => {
+/** The same as Plan.notEnoughTime in the app, the bottom segment of single level plan has no time left after the descent */
+const notEnoughTime = (plan: Segments): boolean => plan.items[1].duration === 0;
+
+/** The app message shown for not enough time */
+const notEnoughTimeMessage = (plan: Segments): string => {
+    const minimumDuration = Math.round(Time.toMinutes(plan.duration) + 1);
+    return `Not enough time to realize the dive (duration needs to be at least ${minimumDuration} min)! Set longer planned dive time.`;
+};
+
+const createRequest = (input: PlanDiveInput, options: Options, tanks: Tank[], plan: Segments): PlanRequestDto => {
     const diver = new Diver(input.diver?.rmv ?? Diver.defaultSac, input.diver?.stressRmv);
-    const plan = PlanFactory.createPlan(input.depth, input.bottomTime, tanks[0], options);
     return {
         diveId: 1,
         // metric input, the working pressure is needed only for imperial units
@@ -107,7 +115,7 @@ const toTanks = (tanks: Tank[], consumption: ConsumptionResultDto): TankResult[]
     };
 });
 
-const failed = (errors: EventDto[]): PlanDiveResult => ({
+const failed = (errors: string[]): PlanDiveResult => ({
     noDecoDive: false,
     noDecoLimit: 0,
     runtime: 0,
@@ -120,7 +128,7 @@ const failed = (errors: EventDto[]): PlanDiveResult => ({
     otu: 0,
     maxDensity: { density: 0, depth: 0, gas: '' },
     events: [],
-    errors: errors.map(e => e.message ?? eventText(e.type) ?? 'The dive can\'t be calculated.'),
+    errors: errors,
     disclaimer: disclaimer
 });
 
@@ -154,11 +162,17 @@ const toResult = (input: PlanDiveInput, request: PlanRequestDto, tanks: Tank[], 
 export const planDive = (input: PlanDiveInput): PlanDiveResult => {
     const options = createOptions(input.options);
     const tanks = createTanks(input.tanks);
-    const request = createRequest(input, options, tanks);
+    const plan = PlanFactory.createPlan(input.depth, input.bottomTime, tanks[0], options);
+
+    if (notEnoughTime(plan)) {
+        return failed([notEnoughTimeMessage(plan)]);
+    }
+
+    const request = createRequest(input, options, tanks, plan);
     const profile = PlanningTasks.calculateDecompression(request).profile;
 
     if (profile.errors.length > 0) {
-        return failed(profile.errors);
+        return failed(profile.errors.map(e => e.message ?? eventText(e.type) ?? 'The dive can\'t be calculated.'));
     }
 
     const info = PlanningTasks.diveInfo({

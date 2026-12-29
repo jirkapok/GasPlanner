@@ -99,10 +99,20 @@ describe('planDive', () => {
         expect(result.noDecoDive).toBe(true);
     });
 
-    it('bottom time shorter than descent still plans the dive', () => {
+    // the app shows the same issue and no results, see Plan.notEnoughTime
+    it('bottom time shorter than descent is rejected', () => {
         const result = planDive({ ...air18m20min, depth: 40, bottomTime: 1 });
+        expect(result.errors).toEqual([
+            'Not enough time to realize the dive (duration needs to be at least 3 min)! Set longer planned dive time.'
+        ]);
+        expect(result.tanks).toEqual([]);
+        expect(result.disclaimer).toBe(disclaimer);
+    });
+
+    it('bottom time just longer than descent plans the dive', () => {
+        const result = planDive({ ...air18m20min, depth: 40, bottomTime: 3 });
         expect(result.errors).toEqual([]);
-        expect(result.runtime).toBeGreaterThan(0);
+        expect(result.runtime).toBeGreaterThan(3);
     });
 
     it('reports tanks without reserve', () => {

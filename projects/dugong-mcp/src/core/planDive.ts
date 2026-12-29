@@ -136,7 +136,7 @@ const toResult = (input: PlanDiveInput, request: PlanRequestDto, tanks: Tank[], 
     info: DiveInfoResultDto, consumption: ConsumptionResultDto): PlanDiveResult => {
     const density = DtoSerialization.toDensity(info.density);
     return {
-        noDecoDive: input.bottomTime <= info.noDeco,
+        noDecoDive: (input.bottomTime ?? 0) <= info.noDeco,
         // infinite or too long in shallow depths, where the tissues don't load enough to require decompression
         noDecoLimit: BuhlmannAlgorithm.isValidNoDecoLimit(info.noDeco) ? info.noDeco : null,
         runtime: minutes(Segments.duration(DtoSerialization.toSegments(profile, tanks))),
@@ -162,7 +162,7 @@ const toResult = (input: PlanDiveInput, request: PlanRequestDto, tanks: Tank[], 
 export const planDive = (input: PlanDiveInput): PlanDiveResult => {
     const options = createOptions(input.options);
     const tanks = createTanks(input.tanks);
-    const plan = PlanFactory.createPlan(input.depth, input.bottomTime, tanks[0], options);
+    const plan = PlanFactory.createPlan(input.depth ?? 0, input.bottomTime ?? 0, tanks[0], options);
 
     if (notEnoughTime(plan)) {
         return failed([notEnoughTimeMessage(plan)]);

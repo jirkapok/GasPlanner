@@ -13,6 +13,41 @@ describe('plan_dive input schema', () => {
         expect(issue?.message.length).toBeGreaterThan(0);
     };
 
+    const tanks = [{ size: 15, startPressure: 200, o2: 21 }];
+    const level = { startDepth: 30, endDepth: 30, duration: 20 };
+    const messages = (input: unknown): string[] =>
+        planDiveInputSchema.safeParse(input).error?.issues.map(i => `${i.path.join('.')}: ${i.message}`) ?? [];
+
+    it('accepts segments', () => {
+        expect(planDiveInputSchema.safeParse({ tanks, segments: [level] }).success).toBe(true);
+    });
+
+    it.each([
+        [{ tanks, segments: [level], depth: 30, bottomTime: 20 }],
+        [{ tanks }],
+        [{ tanks, depth: 30 }]
+    ])('requires exactly one form %#', input => {
+        expect(messages(input)[0]).toContain('either depth and bottomTime, or segments');
+    });
+
+    it('names unknown tank', () => {
+        expect(messages({ tanks, segments: [{ ...level, tank: 2 }] }))
+            .toEqual(['segments.0.tank: Unknown tank 2, the number of tanks is 1']);
+    });
+
+    it('limits total duration', () => {
+        const segments = [{ ...level, duration: 800 }, { ...level, duration: 800 }];
+        expect(messages({ tanks, segments })[0]).toContain('at most 1440 min');
+    });
+
+    it('requires a depth', () => {
+        expect(messages({ tanks, segments: [{ startDepth: 0, endDepth: 0, duration: 5 }] })[0]).toContain('deeper than 0 m');
+    });
+
+    it('rejects zero duration', () => {
+        expect(messages({ tanks, segments: [{ ...level, duration: 0 }] })[0]).toMatch(/^segments\.0\.duration: /);
+    });
+
     it('accepts minimal air dive', () => {
         expect(planDiveInputSchema.safeParse(air).success).toBe(true);
     });

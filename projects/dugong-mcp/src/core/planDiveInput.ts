@@ -67,19 +67,74 @@ const diverSchema = z.strictObject({
         'Respiratory minute volume under stress (emergency ascent) in liters/minute, default 1.5 x rmv.').optional()
 }).describe('Diver gas consumption.');
 
+const depthMessage = `Must be more than 0 m and at most ${ranges.depth[1]} m`;
+const segmentDepthRange: [number, number] = [0, ranges.depth[1]];
+const durationMessage = `Must be more than 0 min and at most ${ranges.duration[1]} min`;
+
+const segmentSchema = z.strictObject({
+    startDepth: inRange(segmentDepthRange, 'm', 'Depth at the start of the segment in meters.'),
+    endDepth: inRange(segmentDepthRange, 'm',
+        'Depth at the end of the segment in meters. Equal to startDepth it is a stay at that depth, otherwise travel.'),
+    duration: z.number()
+        .gt(0, { error: durationMessage })
+        .max(ranges.duration[1], { error: durationMessage })
+        .describe('Duration of the segment in minutes.'),
+    tank: z.number()
+        .int({ error: 'Must be a whole number' })
+        .min(1, { error: 'Tank numbers start at 1' })
+        .describe('Number of the breathed tank, the order in tanks starting at 1, default 1.')
+        .optional()
+}).describe('Part of the dive profile.');
+
 /** Input of the plan_dive tool and Skill command, in metric units */
 export const planDiveInputSchema = z.strictObject({
     depth: z.number()
-        .gt(0, { error: `Must be more than 0 m and at most ${ranges.depth[1]} m` })
-        .max(ranges.depth[1], { error: `Must be more than 0 m and at most ${ranges.depth[1]} m` })
-        .describe('Maximum depth of the dive in meters.'),
+        .gt(0, { error: depthMessage })
+        .max(ranges.depth[1], { error: depthMessage })
+        .describe('Maximum depth of a single level dive in meters. Use together with bottomTime, not with segments.')
+        .optional(),
     bottomTime: inRange(ranges.duration, 'min',
-        'Bottom time in minutes from the start of the dive (including the descent) to the start of the ascent.'),
+        'Bottom time of a single level dive in minutes from the start of the dive (including the descent) to the start of the ascent.')
+        .optional(),
+    segments: z.array(segmentSchema)
+        .min(1, { error: 'At least one segment is required' })
+        .describe('Profile of a multilevel dive, instead of depth and bottomTime. The first segment starts at 0 m. ' +
+            'Travel between the depths, which the segments don\'t describe, is added by the tool ' +
+            'and its duration is taken from the following segment. Don\'t include the final ascent and decompression.')
+        .optional(),
     tanks: z.array(tankSchema)
         .min(1, { error: 'At least one tank is required' })
         .describe('Tanks of the dive, the first one is the bottom gas, the others are decompression gases.'),
     options: optionsSchema.optional(),
     diver: diverSchema.optional()
-}).describe('Single level open circuit dive.');
+}).superRefine((input, context) => {
+    const issue = (path: (string | number)[], message: string): void => context.addIssue({ code: 'custom', path, message });
+    const singleLevel = input.depth !== undefined && input.bottomTime !== undefined;
+    const anySingleLevel = input.depth !== undefined || input.bottomTime !== undefined;
+    const segments = input.segments;
+
+    if (segments ? anySingleLevel : !singleLevel) {
+        issue([], 'Define either depth and bottomTime, or segments, not both');
+        return;
+    }
+
+    if (!segments) {
+        return;
+    }
+
+    segments.forEach((segment, index) => {
+        if (segment.tank !== undefined && segment.tank > input.tanks.length) {
+            issue(['segments', index, 'tank'], `Unknown tank ${segment.tank}, the number of tanks is ${input.tanks.length}`);
+        }
+    });
+
+    if (segments.reduce((total, s) => total + s.duration, 0) > ranges.duration[1]) {
+        issue(['segments'], `Total duration must be at most ${ranges.duration[1]} min`);
+    }
+
+    if (segments.every(s => s.startDepth === 0 && s.endDepth === 0)) {
+        issue(['segments'], 'At least one segment needs to be deeper than 0 m');
+    }
+}).describe('Open circuit dive, either single level (depth and bottomTime) or multilevel (segments).');
 
 export type PlanDiveInput = z.infer<typeof planDiveInputSchema>;

@@ -46,7 +46,7 @@ export const appReference = (input: PlanDiveInput): AppReference => {
         return tank;
     });
     const diver = new Diver(input.diver?.rmv ?? Diver.defaultSac, input.diver?.stressRmv);
-    const plan = PlanFactory.createPlan(input.depth, input.bottomTime, tanks[0], options);
+    const plan = PlanFactory.createPlan(input.depth ?? 0, input.bottomTime ?? 0, tanks[0], options);
     const request = {
         diveId: 1,
         tanks: DtoSerialization.fromTanks(tanks.map(t => ({ id: t.id, workingPressureBars: 0, tank: t, enabled: true }))),

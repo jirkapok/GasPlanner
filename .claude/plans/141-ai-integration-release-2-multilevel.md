@@ -136,7 +136,7 @@ it('reports rows not longer than the travel', () => {
 - [x] **Step 5: Commit** — `feat: #141 add missing travel between plan segments`
 
 ### Task 3: `segments` input form
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Modify: `projects/dugong-mcp/src/core/planDiveInput.ts`, `planDiveInput.spec.ts`, `planDive.ts`, `planDive.testing.ts` (compile fixes only)
@@ -146,7 +146,7 @@ it('reports rows not longer than the travel', () => {
 
 Ranges: `startDepth`, `endDepth` 0–350; `duration` more than 0, at most 1440; `tank` integer from 1; `segments` at least one item. Field descriptions say: `startDepth === endDepth` is a stay, otherwise travel; travel not described is added by the tool and taken from the following segment.
 
-- [ ] **Step 1: Write the failing tests** (`messages(input)` returns `path.join('.') + ': ' + message` of each issue)
+- [x] **Step 1: Write the failing tests** (`messages(input)` returns `path.join('.') + ': ' + message` of each issue)
 
 ```ts
 const tanks = [{ size: 15, startPressure: 200, o2: 21 }];
@@ -168,10 +168,10 @@ it('rejects zero duration', () => expect(messages({ tanks, segments: [{ ...level
     .toMatch(/^segments\.0\.duration: /));
 ```
 
-- [ ] **Step 2: Run to verify it fails.**
-- [ ] **Step 3: Implement** with optional fields on the existing `strictObject` and a `superRefine` for the cross field rules.
-- [ ] **Step 4: Verify** — `npm run test-mcp-ci` PASS (Release 1 specs unchanged); `npm run lint`.
-- [ ] **Step 5: Commit** — `feat: #141 plan_dive segments input`
+- [x] **Step 2: Run to verify it fails.**
+- [x] **Step 3: Implement** with optional fields on the existing `strictObject` and a `superRefine` for the cross field rules.
+- [x] **Step 4: Verify** — `npm run test-mcp-ci` PASS (Release 1 specs unchanged); `npm run lint`.
+- [x] **Step 5: Commit** — `feat: #141 plan_dive segments input`
 
 ### Task 4: Multilevel planning
 - [ ] Status

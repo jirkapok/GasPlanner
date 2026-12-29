@@ -26,7 +26,7 @@ repetitive dives, rebreathers, calculators. *(order of the later parts is the bu
 
 - Profile chart, repetitive dives, rebreathers, calculators.
 - Custom rock bottom (emergency ascent start) time: the app's default, the deepest point, is used.
-- Any change of the app UI or of the share URL format.
+- Any change of the app UI or of the share URL format (only the loading ranges below are fixed).
 
 ## Anti-goals
 
@@ -70,9 +70,10 @@ The owner chose B, with the AI asking the user for travel times and the tool add
 - Duration = depth difference / speed, rounded up to 0.1 min, as the app computes a descent.
   Down: `descentSpeed`. Up: `ascentSpeed50perc` *(builder's call, the app has three ascent speeds for calculated ascent
   only)*.
-- **Added travel is extra time** *(builder's call, reading "they will be added")*: a row's `duration` is exactly what the
-  input says. This differs from `bottomTime`, which includes the descent: 30 m for 20 min as a single row runs about
-  1.7 min longer than `depth: 30, bottomTime: 20`. The AI instructions say so.
+- **Added travel is taken from the next row**, the one it leads to (owner): that row is shortened by the travel, so the
+  total time stays as the input says. 30 m for 20 min as a single row equals `depth: 30, bottomTime: 20`.
+- A row not longer than the travel added before it is an error naming the row and its minimum duration, like the app's
+  "not enough time" *(builder's call)*. A next row which is itself travel is shortened the same way.
 - The added descent is breathed from the tank of the first row, other added travel from the tank of the row before it
   *(builder's call)*.
 - The final ascent and decompression after the last row are calculated as today.
@@ -81,7 +82,7 @@ The owner chose B, with the AI asking the user for travel times and the tool add
 
 - When the user gives levels without travel times, ask for them before planning.
 - If the user doesn't know or doesn't care, leave the travel out, and say which travel rows the tool added.
-- Say that with `segments` a row's duration is time on that row only, while `bottomTime` includes the descent.
+- Say that travel the tool adds is part of the following row's duration.
 
 ## Output
 
@@ -96,11 +97,14 @@ The owner chose B, with the AI asking the user for travel times and the tool add
 - A pure share URL encoder moves into `scuba-physics` (dive DTOs → query string). `PlanUrlSerialization` delegates to it,
   parsing stays in the app, its existing spec passes unchanged.
 - `shareUrl` = `https://dugong.online/?<query>`, always metric.
-- `ao` selects the simple view only for single depth input the simple view can hold (one tank, no helium, content within
-  its ranges); everything else opens the complex view. This corrects the original design, which said "simple view for a
-  single level dive": the app refuses such a link with deco tanks or trimix.
-- The app's link validation is stricter than the tool in places (e.g. gas switch duration up to 10 min, the tool allows
-  100). When the app would refuse the link, `shareUrl` and `qrCode` are left out and the result says why.
+- `ao` selects the view which can hold the dive. The complex view is used for more than one tank, any helium, more than
+  two rows, or any other dive the simple view can't show (rows other than a descent and a stay at that depth, oxygen
+  outside its range). The owner said "more than two tanks"; the threshold here is more than one, because the app refuses a
+  simple view link with two tanks. This corrects the original design, which said "simple view for a single level dive".
+- The app's link loading accepts less than its own inputs: the gas switch duration *option* up to 10 min (the input
+  allows 100) and gradient factors up to 100 % (the inputs allow 120). The option is the stop the calculated ascent makes
+  on a gas switch, not the duration of a user defined row. So a link the app itself creates with such values doesn't load.
+  **Proposed fix in this part:** link loading accepts the same ranges as the inputs.
 - The recipient's app settings (reserve, maximum density, certification limits) aren't part of the link, so warnings and
   reserve can differ there; the instructions say the link carries the dive, not the settings.
 - QR code is a **PNG** *(builder's call, changes the original SVG: AI clients don't accept SVG images from tools)*,

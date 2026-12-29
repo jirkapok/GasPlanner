@@ -30,7 +30,14 @@ export const appReference = (input: PlanDiveInput): AppReference => {
     options.ascentSpeed50perc = source.ascentSpeed50perc ?? options.ascentSpeed50perc;
     options.descentSpeed = source.descentSpeed ?? options.descentSpeed;
     options.problemSolvingDuration = source.problemSolvingDuration ?? options.problemSolvingDuration;
-    options.safetyStop = source.safetyStop === 'always' ? SafetyStop.always : options.safetyStop;
+    options.gasSwitchDuration = source.gasSwitchDuration ?? options.gasSwitchDuration;
+    options.lastStopDepth = source.lastStopDepth ?? options.lastStopDepth;
+    options.maxPpO2 = source.maxPpO2 ?? options.maxPpO2;
+    options.maxDecoPpO2 = source.maxDecoPpO2 ?? options.maxDecoPpO2;
+    options.altitude = source.altitude ?? options.altitude;
+    options.salinity = source.salinity === 'salt' ? Salinity.salt : source.salinity === 'brackish' ? Salinity.brackish : options.salinity;
+    options.safetyStop = source.safetyStop === 'always' ? SafetyStop.always :
+        source.safetyStop === 'never' ? SafetyStop.never : options.safetyStop;
 
     const tanks = input.tanks.map((t, index) => {
         const tank = new Tank(t.size, t.startPressure, 21);

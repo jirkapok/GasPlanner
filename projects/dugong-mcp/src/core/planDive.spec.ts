@@ -1,4 +1,4 @@
-import { EventType, PlanningTasks } from 'scuba-physics';
+import { EventType, PlanningTasks, SafetyStop, Salinity } from 'scuba-physics';
 import { planDive } from './planDive';
 import { appReference } from './planDive.testing';
 import { PlanDiveInput } from './planDiveInput';
@@ -74,6 +74,36 @@ describe('planDive', () => {
             diver: { rmv: 20, stressRmv: 30 }
         });
         expect(defaults).toEqual(explicit);
+    });
+
+    const allOptions: PlanDiveInput['options'] = {
+        gfLow: 30, gfHigh: 70, salinity: 'salt', altitude: 300, maxPpO2: 1.2, maxDecoPpO2: 1.5,
+        ascentSpeed50perc: 8, ascentSpeed50percTo6m: 5, ascentSpeed6m: 2, descentSpeed: 15,
+        lastStopDepth: 6, safetyStop: 'never', gasSwitchDuration: 3, problemSolvingDuration: 2
+    };
+
+    // values written independently on the mapping in planDive, to catch wrongly mapped option
+    it('passes all options to the calculation', () => {
+        const calculateDecompression = vi.spyOn(PlanningTasks, 'calculateDecompression');
+        planDive({ ...air18m20min, options: allOptions });
+        const options = calculateDecompression.mock.calls[0][0].options;
+        expect(options).toEqual(expect.objectContaining({
+            gfLow: 0.3, gfHigh: 0.7, salinity: Salinity.salt, altitude: 300, maxPpO2: 1.2, maxDecoPpO2: 1.5,
+            ascentSpeed50perc: 8, ascentSpeed50percTo6m: 5, ascentSpeed6m: 2, descentSpeed: 15,
+            lastStopDepth: 6, safetyStop: SafetyStop.never, gasSwitchDuration: 3, problemSolvingDuration: 2
+        }));
+    });
+
+    it('deco dive with all options matches the app', () => {
+        const input: PlanDiveInput = {
+            depth: 40, bottomTime: 30, options: allOptions,
+            tanks: [{ size: 24, startPressure: 200, o2: 28 }, { size: 11, startPressure: 200, o2: 50 }]
+        };
+        const result = planDive(input);
+        const app = appReference(input);
+        expect(result.decoStops).toEqual(app.stops.map(s => ({ ...s, duration: round(s.duration) })));
+        expect(result.runtime).toBeCloseTo(app.runtime, 1);
+        expect(result.tanks[0].endPressure).toBeCloseTo(app.endPressures[0], 1);
     });
 
     it('salt water changes the plan', () => {

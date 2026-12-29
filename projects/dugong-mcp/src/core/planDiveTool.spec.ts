@@ -4,6 +4,7 @@ import { planDive } from './planDive';
 import { disclaimer } from './planDiveResult';
 import { createServer } from './server';
 import { connectClient } from './testing/client.testing';
+import { decodeQrPng } from './testing/qr.testing';
 
 describe('plan_dive MCP tool', () => {
     const air18m20min = { depth: 18, bottomTime: 20, tanks: [{ size: 15, startPressure: 200, o2: 21 }] };
@@ -28,6 +29,26 @@ describe('plan_dive MCP tool', () => {
         expect(response.isError).toBeFalsy();
         expect(response.structuredContent).toEqual(planDive(air18m20min));
         expect(textOf(response)).toContain(disclaimer);
+    });
+
+    interface Content {
+        type: string;
+        data?: string;
+        mimeType?: string;
+    }
+
+    it('returns the QR code of the link as image', async () => {
+        const response = await client.callTool({ name: 'plan_dive', arguments: air18m20min });
+        const image = (response.content as Content[])[1];
+        expect([image.type, image.mimeType]).toEqual(['image', 'image/png']);
+        const png = Uint8Array.from(atob(image.data ?? ''), c => c.charCodeAt(0));
+        expect(decodeQrPng(png)).toBe((response.structuredContent as { shareUrl: string }).shareUrl);
+    });
+
+    it('returns no image without link', async () => {
+        const response = await client.callTool({ name: 'plan_dive', arguments: { ...air18m20min, diver: { rmv: 61 } } });
+        expect(response.isError).toBeFalsy();
+        expect((response.content as Content[]).map(c => c.type)).toEqual(['text']);
     });
 
     it('plans a shallow dive without decompression limit', async () => {

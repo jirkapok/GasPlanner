@@ -38,6 +38,15 @@ describe('Command line arguments', () => {
         expect(parseArguments(['plan_dive'])).toEqual({ command: 'plan_dive', inputFile: undefined });
     });
 
+    it('reads the qr file argument', () => {
+        expect(parseArguments(['plan_dive', '--qr', 'q.png', '--input', 'd.json']))
+            .toEqual({ command: 'plan_dive', inputFile: 'd.json', qrFile: 'q.png' });
+    });
+
+    it('reads command after the qr file', () => {
+        expect(parseArguments(['--qr', 'q.png', 'plan_dive'])).toEqual({ command: 'plan_dive', qrFile: 'q.png' });
+    });
+
     it('reads no arguments', () => {
         expect(parseArguments([])).toEqual({ command: undefined, inputFile: undefined });
     });
@@ -89,6 +98,30 @@ describe('plan_dive command', () => {
 
     it('example input is valid', () => {
         expect(planDiveInputSchema.safeParse(exampleInput).success).toBe(true);
+    });
+
+    it('writes the QR code', () => {
+        const write = vi.fn();
+        const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min), { file: 'q.png', write });
+        expect(write).toHaveBeenCalledOnce();
+        expect(JSON.parse(result.output)).toEqual({ ...planDive(air18m20min), qrCodeFile: 'q.png' });
+    });
+
+    it('reports a QR code which can\'t be written', () => {
+        const write = (): void => {
+            throw new Error('EACCES');
+        };
+        const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min), { file: 'q.png', write });
+        expect(result.exitCode).toBe(0);
+        expect((JSON.parse(result.output) as { qrCodeError: string }).qrCodeError).toContain('EACCES');
+    });
+
+    it('writes no QR code without link', () => {
+        const write = vi.fn();
+        const input = { ...air18m20min, diver: { rmv: 61 } };
+        const result = executeCommand('plan_dive', () => JSON.stringify(input), { file: 'q.png', write });
+        expect(write).not.toHaveBeenCalled();
+        expect(JSON.parse(result.output)).toEqual(planDive(input));
     });
 
     it('usage lists the plan_dive command', () => {

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { planDive } from './planDive';
 import { planDiveInputSchema } from './planDiveInput';
 import { summaryText } from './planDiveResult';
+import { qrCodePng } from './qrCode';
 
 export const planDiveToolName = 'plan_dive';
 
@@ -54,6 +55,14 @@ const planDiveOutputSchema = z.object({
     disclaimer: z.string().describe('always show it to the user')
 });
 
+const toBase64 = (data: Uint8Array): string => btoa(Array.from(data, b => String.fromCharCode(b)).join(''));
+
+/** Image of the QR code of the link, empty without link or for a link too long for QR code */
+const qrContent = (shareUrl: string | undefined): { type: 'image'; mimeType: string; data: string }[] => {
+    const png = shareUrl ? qrCodePng(shareUrl) : undefined;
+    return png ? [{ type: 'image', mimeType: 'image/png', data: toBase64(png) }] : [];
+};
+
 /** Registers the plan_dive tool, the input is validated by the server using the schema */
 export const registerPlanDive = (server: McpServer): void => {
     server.registerTool(planDiveToolName, {
@@ -65,7 +74,7 @@ export const registerPlanDive = (server: McpServer): void => {
     }, (input) => {
         const result = planDive(input);
         return {
-            content: [{ type: 'text', text: summaryText(result) }],
+            content: [{ type: 'text', text: summaryText(result) }, ...qrContent(result.shareUrl)],
             structuredContent: { ...result }
         };
     });

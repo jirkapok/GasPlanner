@@ -299,7 +299,7 @@ it.each(fixtures)('creates the link checked by the application: $name', f => exp
 - [x] **Step 7: Commit** — `feat: #141 plan_dive link to the application`
 
 ### Task 6: QR code
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Create: `projects/dugong-mcp/src/core/qrCode.ts`, `qrCode.spec.ts`, `qrcode.d.ts`
@@ -313,8 +313,8 @@ it.each(fixtures)('creates the link checked by the application: $name', f => exp
 
 PNG: 8 bit grayscale, 4 px per module, 4 modules white border, zlib stream of stored (uncompressed) blocks, so no Node or DOM API is needed. Matrix from `qrcode/lib/core/qrcode` `create(text, { errorCorrectionLevel: 'M' })`.
 
-- [ ] **Step 1: Install** — `npm install --save-dev --legacy-peer-deps qrcode@1.5.4 jsqr pngjs @types/pngjs`
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 1: Install** — `npm install --save-dev --legacy-peer-deps qrcode@1.5.4 jsqr pngjs @types/pngjs`
+- [x] **Step 2: Write the failing tests**
 
 ```ts
 it('encodes the link', () => {
@@ -339,10 +339,10 @@ it('writes the QR code', () => {
 it('reports a QR code which can\'t be written', () => { /* write throws Error('EACCES'): exitCode 0, qrCodeError contains 'EACCES' */ });
 ```
 
-- [ ] **Step 3: Run to verify they fail.**
-- [ ] **Step 4: Implement** `qrCode.ts`, the image block, the option; `cli.ts` passes `{ file, write: data => writeFileSync(file, data) }` when `qrFile` is set; usage text lists `--qr <file>`.
-- [ ] **Step 5: Verify** — `npm run test-mcp-ci` PASS; `npm run lint`; `npm run build-mcp` PASS; then `node dist/dugong-mcp/skill/scripts/dugong.mjs plan_dive --input projects/dugong-mcp/skill/examples/air-30m.json --qr <scratch>/qr.png` prints `shareUrl` and creates a readable PNG.
-- [ ] **Step 6: Commit** — `feat: #141 plan_dive QR code of the link`
+- [x] **Step 3: Run to verify they fail.**
+- [x] **Step 4: Implement** `qrCode.ts`, the image block, the option; `cli.ts` passes `{ file, write: data => writeFileSync(file, data) }` when `qrFile` is set; usage text lists `--qr <file>`.
+- [x] **Step 5: Verify** — `npm run test-mcp-ci` PASS; `npm run lint`; `npm run build-mcp` PASS; then `node dist/dugong-mcp/skill/scripts/dugong.mjs plan_dive --input projects/dugong-mcp/skill/examples/air-30m.json --qr <scratch>/qr.png` prints `shareUrl` and creates a readable PNG.
+- [x] **Step 6: Commit** — `feat: #141 plan_dive QR code of the link`
 
 ### Task 7: Instructions and documentation
 - [ ] Status

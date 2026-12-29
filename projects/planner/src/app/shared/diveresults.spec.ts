@@ -27,6 +27,27 @@ describe('DiveResults', () => {
         sut = new DiveResults();
     });
 
+    describe('No decompression limit', () => {
+        const updateNoDeco = (noDecoTime: number): void => {
+            sut.updateDiveInfo(noDecoTime, false, 0, 0, 0, 0, 0, 0, 0, HighestDensity.createDefault(), [], [], [], 0, [], []);
+        };
+
+        it('Is valid below 1000 minutes', () => {
+            updateNoDeco(999);
+            expect(sut.ndlValid).toBe(true);
+        });
+
+        it('Is invalid from 1000 minutes', () => {
+            updateNoDeco(1000);
+            expect(sut.ndlValid).toBe(false);
+        });
+
+        it('Is invalid for infinite limit', () => {
+            updateNoDeco(Infinity);
+            expect(sut.ndlValid).toBe(false);
+        });
+    });
+
     describe('Emergency ascent', () => {
         beforeEach(() => {
             const segment = new Segment(0, 10, StandardGases.air, 60);

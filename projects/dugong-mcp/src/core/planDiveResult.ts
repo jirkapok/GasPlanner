@@ -43,7 +43,7 @@ export interface DiveEvent {
 export interface PlanDiveResult {
     /** bottom time is not longer than the no decompression limit */
     noDecoDive: boolean;
-    /** min, null when there is no limit at the depth (shallow dives) */
+    /** min, null when there is no practical limit at the depth (1000 min or more, shallow dives) */
     noDecoLimit: number | null;
     /** min, the whole calculated profile */
     runtime: number;

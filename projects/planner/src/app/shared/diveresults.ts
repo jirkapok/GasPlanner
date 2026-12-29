@@ -1,5 +1,5 @@
 import {
-    Ceiling, HighestDensity,
+    BuhlmannAlgorithm, Ceiling, HighestDensity,
     TissueOverPressures, LoadedTissues,
     OtuCalculator, ProfileTissues, CnsExposure,
     CnsCalculator, CnsDailyCalculator, ConsumedGas, ConsumptionByGas,
@@ -123,8 +123,6 @@ const emptyConsumption = (): ConsumptionState => ({
 /** Results of one dive. Kept in signals, because they are updated by web workers and timers outside Angular events. */
 @Injectable()
 export class DiveResults {
-    private static readonly maxAcceptableNdl = 1000;
-
     private readonly _profileState = signal(emptyProfile());
     private readonly _diveInfoState = signal(emptyDiveInfo());
     private readonly _consumptionState = signal(emptyConsumption());
@@ -339,7 +337,7 @@ export class DiveResults {
     }
 
     public get ndlValid(): boolean {
-        return this.diveInfoCalculated && this.noDecoTime < DiveResults.maxAcceptableNdl;
+        return this.diveInfoCalculated && BuhlmannAlgorithm.isValidNoDecoLimit(this.noDecoTime);
     }
 
     /** the only errors preventing draw chart */

@@ -90,6 +90,15 @@ describe('planDive', () => {
         expect(summaryText(result)).toContain('No decompression dive, no decompression limit at this depth.');
     });
 
+    // the app doesn't show the limit from 1000 minutes, see DiveResults.ndlValid
+    it('very long decompression limit is reported as no limit', () => {
+        const diveInfo = PlanningTasks.diveInfo.bind(PlanningTasks);
+        vi.spyOn(PlanningTasks, 'diveInfo').mockImplementation(task => ({ ...diveInfo(task), noDeco: 1400 }));
+        const result = planDive(air18m20min);
+        expect(result.noDecoLimit).toBeNull();
+        expect(result.noDecoDive).toBe(true);
+    });
+
     it('bottom time shorter than descent still plans the dive', () => {
         const result = planDive({ ...air18m20min, depth: 40, bottomTime: 1 });
         expect(result.errors).toEqual([]);

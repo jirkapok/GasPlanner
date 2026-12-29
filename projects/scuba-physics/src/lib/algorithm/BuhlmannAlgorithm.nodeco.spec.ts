@@ -8,6 +8,20 @@ import { StandardGases } from '../gases/StandardGases';
 import { AlgorithmParams } from './BuhlmannAlgorithmParameters';
 
 describe('Buhlmann Algorithm - No decompression times', () => {
+    describe('Valid no decompression limit', () => {
+        it('accepts limit below 1000 minutes', () => {
+            expect(BuhlmannAlgorithm.isValidNoDecoLimit(999)).toBe(true);
+        });
+
+        it('rejects limit of 1000 minutes', () => {
+            expect(BuhlmannAlgorithm.isValidNoDecoLimit(1000)).toBe(false);
+        });
+
+        it('rejects infinite limit', () => {
+            expect(BuhlmannAlgorithm.isValidNoDecoLimit(Infinity)).toBe(false);
+        });
+    });
+
     it('Ndl at surface returns Infinity', () => {
         const depth = 0;
         const options = OptionExtensions.createOptions(1, 1, 1.6, 1.6, Salinity.fresh);

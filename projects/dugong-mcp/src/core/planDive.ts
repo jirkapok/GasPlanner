@@ -1,6 +1,6 @@
 import {
-    Consumption, ConsumptionResultDto, DiveInfoResultDto, Diver, DtoSerialization, EventDto, EventType, GasDensity, Options,
-    PlanFactory, PlanningTasks, PlanRequestDto, Precision, ProfileTissues, SafetyStop, Salinity, SegmentDto, Segments, Tank, Time
+    BuhlmannAlgorithm, Consumption, ConsumptionResultDto, DiveInfoResultDto, Diver, DtoSerialization, EventDto, EventType, GasDensity,
+    Options, PlanFactory, PlanningTasks, PlanRequestDto, Precision, ProfileTissues, SafetyStop, Salinity, SegmentDto, Segments, Tank, Time
 } from 'scuba-physics';
 import { PlanDiveInput } from './planDiveInput';
 import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, TankResult } from './planDiveResult';
@@ -129,8 +129,8 @@ const toResult = (input: PlanDiveInput, request: PlanRequestDto, tanks: Tank[], 
     const density = DtoSerialization.toDensity(info.density);
     return {
         noDecoDive: input.bottomTime <= info.noDeco,
-        // the algorithm returns infinity in shallow depths, where the tissues don't load enough to require decompression
-        noDecoLimit: Number.isFinite(info.noDeco) ? info.noDeco : null,
+        // infinite or too long in shallow depths, where the tissues don't load enough to require decompression
+        noDecoLimit: BuhlmannAlgorithm.isValidNoDecoLimit(info.noDeco) ? info.noDeco : null,
         runtime: minutes(Segments.duration(DtoSerialization.toSegments(profile, tanks))),
         timeToSurface: Precision.round(consumption.timeToSurface, 1),
         maxDepth: Precision.round(Math.max(...profile.map(s => s.endDepth)), 1),

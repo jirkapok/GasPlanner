@@ -29,8 +29,18 @@ type CreateAlgorithmContext = (
 ) => AlgorithmContext;
 
 export class BuhlmannAlgorithm {
+    /** Minutes, longer no decompression limits are not shown, since they are not predicted */
+    private static readonly maxNoDecoLimit = 1000;
     /** Prediction of no decompression limit is not calculated beyond this limit in seconds */
-    private static readonly maxPredictedNdl = Time.oneMinute * 1000;
+    private static readonly maxPredictedNdl = Time.oneMinute * BuhlmannAlgorithm.maxNoDecoLimit;
+
+    /**
+     * True, if the no decompression limit in minutes is worth to show, i.e. it is finite and shorter than 1000 minutes.
+     * Longer limits mean, the tissues load so slowly, that there is practically no limit.
+     */
+    public static isValidNoDecoLimit(noDecoLimit: number): boolean {
+        return noDecoLimit < BuhlmannAlgorithm.maxNoDecoLimit;
+    }
 
     /**
      * Calculates no decompression limit in minutes.

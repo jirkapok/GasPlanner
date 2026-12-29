@@ -551,6 +551,18 @@ describe('Url Serialization', () => {
             expect(currentComplex.viewSwitch.isComplex).toBeTruthy();
         });
 
+        it('Load complex plan with one descent segment only', () => {
+            const source = createSimpleSut();
+            source.viewSwitch.isComplex = true;
+            source.depths.removeSegment(source.depths.levels[1]);
+            const url = source.urlSerialization.toUrl();
+
+            const current = createSimpleSut();
+            current.urlSerialization.fromUrl(url);
+
+            expectSelectedEquals(current, source);
+        });
+
         // Solutions considered:
         // * Prolong duration shorter than one minute - with small differences, but it is acceptable.
         //   Also keeps aligned the UI for both views minimum 1 minute.

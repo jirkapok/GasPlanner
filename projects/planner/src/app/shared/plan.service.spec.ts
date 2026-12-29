@@ -10,4 +10,13 @@ describe('Plan service', () => {
         plan.loadFrom(segments);
         expect(plan.length).toBe(2);
     });
+
+    it('Loads plan with one segment only', () => {
+        const plan = new Plan();
+        const tank = Tank.createDefault();
+        plan.assignDepth(30, tank, new Options());
+        const descent = plan.segments[0];
+        plan.loadFrom([descent]);
+        expect(plan.length).toBe(1);
+    });
 });

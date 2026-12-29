@@ -95,7 +95,7 @@ export class Plan {
     }
 
     public loadFrom(other: Segment[]): void {
-        if (other.length <= 1) {
+        if (other.length === 0) {
             return;
         }
 

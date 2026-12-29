@@ -34,6 +34,8 @@ const eventSchema = z.object({ type: z.string(), runtime: z.number(), depth: z.n
 
 /** Structure of PlanDiveResult, see planDiveResult.ts for the units */
 const planDiveOutputSchema = z.object({
+    shareUrl: z.string().describe('opens the dive in the application').optional(),
+    shareUrlReasons: z.array(z.string()).describe('why there is no shareUrl'),
     segments: z.array(segmentSchema)
         .describe('planned profile, depths in m, duration in min, added is travel not described by the input'),
     noDecoDive: z.boolean(),

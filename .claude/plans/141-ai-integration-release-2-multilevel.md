@@ -238,7 +238,7 @@ it('multilevel dive without ceiling is no deco', () =>
 - [x] **Step 5: Commit** — `feat: #141 plan_dive multilevel dives`
 
 ### Task 5: Share link
-- [ ] Status
+- [x] Status
 
 **Files:**
 - Create: `projects/dugong-mcp/src/core/shareLink.ts`, `shareLink.spec.ts`, `projects/dugong-mcp/fixtures/shareUrls.json`, `projects/planner/src/app/shared/PlanUrlSerialization.ai.spec.ts`
@@ -258,7 +258,7 @@ No URL, with one reason per cause, when the app would refuse or change the dive:
 | rounded to whole numbers | row depths, tank start pressure, altitude, the four speeds, last stop depth |
 | rounded | tank size beyond 1 decimal; RMV or stress RMV beyond 2 decimals |
 
-- [ ] **Step 1: Write the failing tests** (`plan = (extra) => planDive({ ...base, ...extra })`, `base` = 30 m, 20 min, 15 l air 200 bar)
+- [x] **Step 1: Write the failing tests** (`plan = (extra) => planDive({ ...base, ...extra })`, `base` = 30 m, 20 min, 15 l air 200 bar)
 
 ```ts
 it('links a simple dive to the simple view', () => expect(plan({}).shareUrl).toMatch(/^https:\/\/dugong\.online\/\?t=.*&ao=0,0$/));
@@ -291,12 +291,12 @@ it('links a plan of one segment to the complex view', () => {
 it.each(fixtures)('creates the link checked by the application: $name', f => expect(planDive(f.input).shareUrl).toBe(f.url));
 ```
 
-- [ ] **Step 2: Run to verify they fail.**
-- [ ] **Step 3: Implement** `shareLink.ts`; build the `ShareDiveDto` in `planDive` from the request DTOs.
-- [ ] **Step 4: Add fixtures** `[{ name, input, url }]` for: the simple dive; a multilevel nitrox dive with a deco tank; a trimix dive with changed options; the one row dive. Fill `url` from the output.
-- [ ] **Step 5: Write the planner spec** building the SUT like `PlanUrlSerialization.spec.ts` (`createSimpleSut`). For each fixture: `fromUrl(url.split('?')[1])`, then assert on the selected dive: segments `[startDepth, endDepth, duration, tankId]` equal the fixture's `de` rows; tanks' size, start pressure, O2, He equal `input.tanks`; `viewSwitch.isComplex` equals `ao`; `urlSerialization.toUrl()` equals the query of the fixture (nothing rounded or lost).
-- [ ] **Step 6: Verify** — `npm run test-mcp-ci` and `npm run test-ci` PASS; `npm run lint`.
-- [ ] **Step 7: Commit** — `feat: #141 plan_dive link to the application`
+- [x] **Step 2: Run to verify they fail.**
+- [x] **Step 3: Implement** `shareLink.ts`; build the `ShareDiveDto` in `planDive` from the request DTOs.
+- [x] **Step 4: Add fixtures** `[{ name, input, url }]` for: the simple dive; a multilevel nitrox dive with a deco tank; a trimix dive with changed options; the one row dive. Fill `url` from the output.
+- [x] **Step 5: Write the planner spec** building the SUT like `PlanUrlSerialization.spec.ts` (`createSimpleSut`). For each fixture: `fromUrl(url.split('?')[1])`, then assert on the selected dive: segments `[startDepth, endDepth, duration, tankId]` equal the fixture's `de` rows; tanks' size, start pressure, O2, He equal `input.tanks`; `viewSwitch.isComplex` equals `ao`; `urlSerialization.toUrl()` equals the query of the fixture (nothing rounded or lost).
+- [x] **Step 6: Verify** — `npm run test-mcp-ci` and `npm run test-ci` PASS; `npm run lint`.
+- [x] **Step 7: Commit** — `feat: #141 plan_dive link to the application`
 
 ### Task 6: QR code
 - [ ] Status

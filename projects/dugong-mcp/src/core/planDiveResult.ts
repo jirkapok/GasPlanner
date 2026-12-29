@@ -55,6 +55,10 @@ export interface DiveEvent {
 export interface PlanDiveResult {
     /** the planned profile before the final ascent */
     segments: PlannedSegment[];
+    /** opens the dive in the application, missing when it can't open the same dive or the plan failed */
+    shareUrl?: string;
+    /** why there is no link to a planned dive */
+    shareUrlReasons: string[];
     /** bottom time is not longer than the no decompression limit */
     noDecoDive: boolean;
     /** min, null when there is no practical limit at the depth (1000 min or more, shallow dives) */
@@ -142,6 +146,9 @@ export const summaryText = (result: PlanDiveResult): string => {
             lines.push('Warnings:');
             result.events.forEach(e => lines.push(`- ${e.runtime} min, ${e.depth} m: ${e.message}`));
         }
+
+        lines.push(result.shareUrl ? `Open in Dugong: ${result.shareUrl}` :
+            `No link to the application: ${result.shareUrlReasons.join('; ')}`);
     }
 
     lines.push('', result.disclaimer);

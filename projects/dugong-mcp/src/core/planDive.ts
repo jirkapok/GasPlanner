@@ -5,6 +5,7 @@ import {
 import { PlanDiveInput } from './planDiveInput';
 import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, PlannedSegment, TankResult } from './planDiveResult';
 import { createPlanRows, isComplexDive } from './planRows';
+import { createShareLink, ShareLink } from './shareLink';
 
 type InputOptions = NonNullable<PlanDiveInput['options']>;
 
@@ -118,6 +119,7 @@ const toPlannedSegments = (plan: Segments, added: boolean[]): PlannedSegment[] =
 
 const failed = (errors: string[]): PlanDiveResult => ({
     segments: [],
+    shareUrlReasons: [],
     noDecoDive: false,
     noDecoLimit: 0,
     runtime: 0,
@@ -135,12 +137,14 @@ const failed = (errors: string[]): PlanDiveResult => ({
 });
 
 const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks: Tank[], profile: SegmentDto[],
-    info: DiveInfoResultDto, consumption: ConsumptionResultDto): PlanDiveResult => {
+    info: DiveInfoResultDto, consumption: ConsumptionResultDto, link: ShareLink): PlanDiveResult => {
     const density = DtoSerialization.toDensity(info.density);
     // multilevel dive has no single bottom time to compare with the no decompression limit
     const noDecoDive = input.segments ? info.ceilings.every(c => c.depth <= 0) : (input.bottomTime ?? 0) <= info.noDeco;
     return {
         segments: toPlannedSegments(plan, added),
+        ...(link.shareUrl ? { shareUrl: link.shareUrl } : {}),
+        shareUrlReasons: link.reasons,
         noDecoDive: noDecoDive,
         // infinite or too long in shallow depths, where the tissues don't load enough to require decompression
         noDecoLimit: BuhlmannAlgorithm.isValidNoDecoLimit(info.noDeco) ? info.noDeco : null,
@@ -189,9 +193,10 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         previousCnsExposures: []
     });
 
+    const isComplex = isComplexDive(tanks, plan.items);
     const consumption = PlanningTasks.calculateConsumption({
         diveId: request.diveId,
-        isComplex: isComplexDive(tanks, plan.items),
+        isComplex: isComplex,
         plan: request.plan,
         profile: profile.segments,
         options: request.options,
@@ -207,5 +212,10 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         rockBottomTime: 0
     });
 
-    return toResult(input, plan, added, tanks, profile.segments, info, consumption);
+    const link = createShareLink(
+        { tanks: request.tanks, plan: request.plan, diver: request.diver, options: request.options },
+        isComplex
+    );
+
+    return toResult(input, plan, added, tanks, profile.segments, info, consumption, link);
 };

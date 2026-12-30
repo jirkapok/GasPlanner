@@ -69,7 +69,9 @@ const optionsSchema = z.strictObject({
     cnsLimits: z.enum(['noaa', 'revised2025'])
         .describe('Oxygen toxicity (CNS) limits: NOAA or the revised limits of 2025, default noaa.').optional(),
     reserveStrategy: z.enum(['all', 'half', 'third'])
-        .describe('Usable part of the gas above the rock bottom: all, half (half out, half back) or third, default all.').optional(),
+        .describe('Reserve strategy: all usable above the rock bottom, half (half out, half back, same numbers as all) ' +
+            'or third (third out, third back, third kept as reserve), default all. The result has no turn pressure or turn time, ' +
+            'reservePressure is not a turn pressure.').optional(),
     airBreaks: airBreaksSchema.optional(),
     decoStopDistance: inRange(ranges.decoStopDistance, 'm',
         `Distance between decompression stops in meters, default ${OptionDefaults.decoStopDistance}.`).optional(),

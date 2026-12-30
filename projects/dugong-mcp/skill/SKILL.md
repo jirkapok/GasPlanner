@@ -87,7 +87,10 @@ Other fields:
   - `maxEND`: maximum narcotic depth in meters, 1 - 100, default 30. Deeper use of a gas is reported in `events`.
   - `oxygenNarcotic`: count oxygen as narcotic gas, default `true`.
   - `cnsLimits`: oxygen toxicity limits, `noaa` (default) or `revised2025`.
-  - `reserveStrategy`: usable part of the gas above the rock bottom, `all` (default), `half` or `third`.
+  - `reserveStrategy`: `all` (default, everything above the rock bottom is usable), `half` (half out, half back, the
+    numbers are the same as `all`) or `third` (third out, third back, third kept as reserve). The result has no turn
+    pressure or turn time, don't calculate them and don't present `reservePressure` as turn pressure. The application
+    shows them for a dive with one tank.
   - `airBreaks`: `{ "enabled": true, "oxygenDuration": 20, "bottomGasDuration": 5 }`, durations in minutes 1 - 100
     (defaults shown), air breaks are disabled by default.
   - `decoStopDistance`: distance between decompression stops in meters, 1 - 10, default 3.

@@ -1,7 +1,7 @@
 import { CnsLimits, EventType, ReserveStrategy } from 'scuba-physics';
 import { planDive } from './planDive';
 import { appReference } from './planDive.testing';
-import { PlanDiveInput } from './planDiveInput';
+import { PlanDiveInput, planDiveInputSchema } from './planDiveInput';
 import { createOptions } from './planOptions';
 
 describe('plan_dive options', () => {
@@ -86,5 +86,14 @@ describe('plan_dive options', () => {
         const events = planWith({ maxEND: 30 }).events.map(e => e.type);
         expect(events).toContain(EventType[EventType.maxEndExceeded]);
         expect(planWith({ maxEND: 50 }).events.map(e => e.type)).not.toContain(EventType[EventType.maxEndExceeded]);
+    });
+});
+
+describe('plan_dive reserve strategy instructions', () => {
+    it('tells the AI, that there is no turn pressure in the result', () => {
+        const options = planDiveInputSchema.shape.options.unwrap();
+        const description = options.shape.reserveStrategy.unwrap().description;
+        expect(description).toContain('no turn pressure');
+        expect(description).toContain('third out, third back');
     });
 });

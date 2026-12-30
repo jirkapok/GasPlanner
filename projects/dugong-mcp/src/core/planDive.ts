@@ -2,6 +2,7 @@ import {
     BuhlmannAlgorithm, Consumption, ConsumptionResultDto, DiveInfoResultDto, Diver, DtoSerialization, EventDto, EventType, GasDensity,
     Options, PlanningTasks, PlanRequestDto, Precision, ProfileChartDataFactory, ProfileTissues, SegmentDto, Segments, Tank, Time
 } from 'scuba-physics';
+import { decoGasWarnings } from './decoGasWarnings';
 import { PlanDiveInput } from './planDiveInput';
 import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, PlannedSegment, TankResult } from './planDiveResult';
 import { createOptions } from './planOptions';
@@ -182,10 +183,13 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         rockBottomTime: 0
     });
 
+    const warnings = decoGasWarnings(profile.segments, plan.duration, tanks, options);
+    const events = [...info.events, ...warnings].sort((a, b) => a.timeStamp - b.timeStamp);
+
     const link = createShareLink(
         { tanks: request.tanks, plan: request.plan, diver: request.diver, options: request.options },
         isComplex
     );
 
-    return toResult(input, plan, added, tanks, profile.segments, info, consumption, link);
+    return toResult(input, plan, added, tanks, profile.segments, { ...info, events }, consumption, link);
 };

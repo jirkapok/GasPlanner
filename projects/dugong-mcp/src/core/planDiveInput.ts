@@ -27,6 +27,14 @@ const tankSchema = z.strictObject({
     .refine(tank => tank.o2 + (tank.he ?? 0) <= 100, { error: 'Oxygen and helium content together must not exceed 100 %' })
     .describe('Tank with its gas.');
 
+const airBreaksSchema = z.strictObject({
+    enabled: z.boolean().describe('True to add air breaks during long decompression on oxygen.'),
+    oxygenDuration: inRange(duration100Range, 'min',
+        `Maximum duration of a stop on oxygen in minutes, default ${OptionDefaults.airBreakOxygenDuration}.`).optional(),
+    bottomGasDuration: inRange(duration100Range, 'min',
+        `Duration of the break on the bottom gas in minutes, default ${OptionDefaults.airBreakBottomGasDuration}.`).optional()
+}).describe('Air breaks, default disabled.');
+
 const optionsSchema = z.strictObject({
     gfLow: inRange(gradientRange, '%', `Gradient factor low in %, default ${defaultGfLow}.`).optional(),
     gfHigh: inRange(gradientRange, '%', `Gradient factor high in %, default ${defaultGfHigh}.`).optional(),
@@ -54,7 +62,18 @@ const optionsSchema = z.strictObject({
         `Duration of a gas switch in minutes, default ${OptionDefaults.gasSwitchDuration}.`).optional(),
     problemSolvingDuration: inRange(duration100Range, 'min',
         `Time to solve a problem at the bottom before the emergency ascent in minutes, default ${OptionDefaults.problemSolvingDuration}.`)
-        .optional()
+        .optional(),
+    maxEND: inRange(ranges.narcoticDepth, 'm',
+        `Maximum narcotic depth in meters, deeper use of a gas is reported, default ${OptionDefaults.maxEND}.`).optional(),
+    oxygenNarcotic: z.boolean().describe('Count oxygen as narcotic gas, default true.').optional(),
+    cnsLimits: z.enum(['noaa', 'revised2025'])
+        .describe('Oxygen toxicity (CNS) limits: NOAA or the revised limits of 2025, default noaa.').optional(),
+    reserveStrategy: z.enum(['all', 'half', 'third'])
+        .describe('Usable part of the gas above the rock bottom: all, half (half out, half back) or third, default all.').optional(),
+    airBreaks: airBreaksSchema.optional(),
+    decoStopDistance: inRange(ranges.decoStopDistance, 'm',
+        `Distance between decompression stops in meters, default ${OptionDefaults.decoStopDistance}.`).optional(),
+    roundStopsToMinutes: z.boolean().describe('Round decompression stops up to whole minutes, default false.').optional()
 })
     .refine(options => (options.gfLow ?? defaultGfLow) <= (options.gfHigh ?? defaultGfHigh),
         { error: 'Gradient factor low must not be higher than gradient factor high' })

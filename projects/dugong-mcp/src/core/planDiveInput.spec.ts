@@ -113,4 +113,23 @@ describe('plan_dive input schema', () => {
     it('rejects unknown field', () => {
         expectError({ ...air, levels: [] }, '');
     });
+
+    it('accepts all dive options of the application', () => {
+        const options = {
+            maxEND: 40, oxygenNarcotic: false, cnsLimits: 'revised2025', reserveStrategy: 'third',
+            airBreaks: { enabled: true, oxygenDuration: 12, bottomGasDuration: 6 }, decoStopDistance: 3, roundStopsToMinutes: true
+        };
+        expect(messages({ ...air, options })).toEqual([]);
+    });
+
+    it.each([
+        [{ maxEND: 101 }, 'options.maxEND'],
+        [{ decoStopDistance: 0 }, 'options.decoStopDistance'],
+        [{ airBreaks: { enabled: true, oxygenDuration: 101 } }, 'options.airBreaks.oxygenDuration'],
+        [{ airBreaks: { enabled: true, bottomGasDuration: 0 } }, 'options.airBreaks.bottomGasDuration'],
+        [{ cnsLimits: 'other' }, 'options.cnsLimits'],
+        [{ reserveStrategy: 'quarter' }, 'options.reserveStrategy']
+    ])('refuses invalid dive option %j', (options, path) => {
+        expectError({ ...air, options }, path);
+    });
 });

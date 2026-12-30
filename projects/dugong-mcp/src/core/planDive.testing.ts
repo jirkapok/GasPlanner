@@ -1,5 +1,6 @@
 import {
-    CnsLimits, Diver, DtoSerialization, GasDensity, Options, PlanFactory, PlanningTasks, ProfileTissues, ReserveStrategy, Salinity,
+    CircuitType, CnsLimits, Diver, DtoSerialization, GasDensity, Options, PlanFactory, PlanningTasks, ProfileTissues, ReserveStrategy,
+    Salinity,
     SafetyStop, Segments, Tank, Time
 } from 'scuba-physics';
 import { PlanDiveInput } from './planDiveInput';
@@ -34,6 +35,16 @@ const applyAdvancedOptions = (options: Options, source: NonNullable<PlanDiveInpu
     }
 };
 
+const circuits = { pscr: CircuitType.pscr, mccr: CircuitType.mccr, eccr: CircuitType.eccr };
+
+/** The rebreather options card of the application */
+const applyRebreather = (options: Options, source: PlanDiveInput['rebreather']): void => {
+    if (source) {
+        const { circuit, ...values } = source;
+        Object.assign(options.rebreather, values, { circuit: circuits[circuit] });
+    }
+};
+
 /** Runs the planning tasks with the requests built as the planner builds them for the first dive of the day */
 export const appReference = (input: PlanDiveInput, rows?: Segments): AppReference => {
     const options = new Options();
@@ -58,6 +69,7 @@ export const appReference = (input: PlanDiveInput, rows?: Segments): AppReferenc
         source.safetyStop === 'never' ? SafetyStop.never : options.safetyStop;
 
     applyAdvancedOptions(options, source);
+    applyRebreather(options, input.rebreather);
 
     const tanks = input.tanks.map((t, index) => {
         const tank = new Tank(t.size, t.startPressure, 21);
@@ -88,7 +100,7 @@ export const appReference = (input: PlanDiveInput, rows?: Segments): AppReferenc
     });
     const consumption = PlanningTasks.calculateConsumption({
         diveId: 1,
-        isComplex: tanks.length > 1 || tanks.some(t => t.he > 0) || plan.items.length > 2,
+        isComplex: !!input.rebreather || tanks.length > 1 || tanks.some(t => t.he > 0) || plan.items.length > 2,
         plan: request.plan,
         profile: profile.segments,
         options: request.options,

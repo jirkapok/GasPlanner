@@ -25,6 +25,9 @@ export interface DecoStop {
     gas: string;
 }
 
+/** Use of the tank by a rebreather */
+export type TankRole = 'diluent' | 'oxygen' | 'supply' | 'bailout';
+
 export interface TankResult {
     /** 1 based order of the tank in the input */
     index: number;
@@ -40,6 +43,8 @@ export interface TankResult {
     /** l */
     consumedVolume: number;
     hasReserve: boolean;
+    /** only for rebreathers */
+    role?: TankRole;
 }
 
 export interface DiveEvent {
@@ -53,6 +58,10 @@ export interface DiveEvent {
 }
 
 export interface PlanDiveResult {
+    /** rebreather of the dive, missing for open circuit */
+    circuit?: 'pscr' | 'mccr' | 'eccr';
+    /** rebreathers only: markdown table of the profile with the emergency ascent breathed from the bailout tanks */
+    bailoutProfileTable?: string;
     /** the planned profile before the final ascent */
     segments: PlannedSegment[];
     /** opens the dive in the application, missing when it can't open the same dive or the plan failed */

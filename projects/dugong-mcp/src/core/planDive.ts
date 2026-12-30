@@ -8,6 +8,7 @@ import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, PlannedSegm
 import { createOptions } from './planOptions';
 import { createPlanRows, isComplexDive } from './planRows';
 import { profileTable } from './profileTable';
+import { loopPpO2Message, withRebreather } from './rebreatherResult';
 import { createShareLink, ShareLink } from './shareLink';
 
 const createTanks = (source: PlanDiveInput['tanks']): Tank[] => source.map((t, index) => {
@@ -34,16 +35,20 @@ const createRequest = (input: PlanDiveInput, options: Options, tanks: Tank[], pl
 
 const minutes = (seconds: number): number => Precision.round(Time.toMinutes(seconds), 1);
 
-const eventMessage = (event: EventDto, noDecoLimit: number): string | undefined => {
+const eventMessage = (event: EventDto, noDecoLimit: number, options: Options): string | undefined => {
     if (event.type === EventType.noDecoEnd) {
         return `No decompression time for current depth exceeded (For no decompression dive set dive time maximum to ${noDecoLimit} min)!`;
+    }
+
+    if (event.type === EventType.ppO2OutOfRange) {
+        return loopPpO2Message(event, options);
     }
 
     return eventText(event.type);
 };
 
-const toEvents = (events: EventDto[], noDecoLimit: number): DiveEvent[] => events
-    .map(e => ({ event: e, message: eventMessage(e, noDecoLimit) }))
+const toEvents = (events: EventDto[], noDecoLimit: number, options: Options): DiveEvent[] => events
+    .map(e => ({ event: e, message: eventMessage(e, noDecoLimit, options) }))
     .filter((e): e is { event: EventDto; message: string } => e.message !== undefined)
     .map(e => ({
         type: EventType[e.event.type],
@@ -104,7 +109,7 @@ const failed = (errors: string[]): PlanDiveResult => ({
 });
 
 const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks: Tank[], profile: SegmentDto[],
-    info: DiveInfoResultDto, consumption: ConsumptionResultDto, link: ShareLink): PlanDiveResult => {
+    info: DiveInfoResultDto, consumption: ConsumptionResultDto, link: ShareLink, options: Options): PlanDiveResult => {
     const density = DtoSerialization.toDensity(info.density);
     // multilevel dive has no single bottom time to compare with the no decompression limit
     const noDecoDive = input.segments ? info.ceilings.every(c => c.depth <= 0) : (input.bottomTime ?? 0) <= info.noDeco;
@@ -130,7 +135,7 @@ const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks:
             depth: Precision.round(density.depth, 1),
             gas: density.gas.name
         },
-        events: toEvents(info.events, info.noDeco),
+        events: toEvents(info.events, info.noDeco, options),
         errors: [],
         disclaimer: disclaimer,
         chart: ProfileChartDataFactory.create(calculated, info.ceilings),
@@ -138,9 +143,9 @@ const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks:
     };
 };
 
-/** Plans an open circuit dive the same way as the application plans a new dive */
+/** Plans a dive the same way as the application plans a new dive */
 export const planDive = (input: PlanDiveInput): PlanDiveResult => {
-    const options = createOptions(input.options);
+    const options = createOptions(input.options, input.rebreather);
     const tanks = createTanks(input.tanks);
     const { plan, added, errors } = createPlanRows(input, tanks, options);
 
@@ -180,7 +185,9 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         tanks: request.tanks,
         previousTissues: request.previousTissues,
         surfaceInterval: request.surfaceInterval,
-        rockBottomTime: 0
+        rockBottomTime: 0,
+        // not part of the result
+        skipMaxTime: true
     });
 
     const warnings = decoGasWarnings(profile.segments, plan.duration, tanks, options);
@@ -191,5 +198,6 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
         isComplex
     );
 
-    return toResult(input, plan, added, tanks, profile.segments, { ...info, events }, consumption, link);
+    const result = toResult(input, plan, added, tanks, profile.segments, { ...info, events }, consumption, link, options);
+    return withRebreather(result, input.rebreather, tanks, plan);
 };

@@ -1,4 +1,4 @@
-import { AirBreakOptions, CnsLimits, Options, ReserveStrategy, SafetyStop, Salinity } from 'scuba-physics';
+import { AirBreakOptions, CircuitType, CnsLimits, Options, ReserveStrategy, SafetyStop, Salinity } from 'scuba-physics';
 import { PlanDiveInput } from './planDiveInput';
 
 type InputOptions = NonNullable<PlanDiveInput['options']>;
@@ -24,6 +24,12 @@ const reserveStrategies: Record<NonNullable<InputOptions['reserveStrategy']>, Re
     all: ReserveStrategy.all,
     half: ReserveStrategy.half,
     third: ReserveStrategy.third
+};
+
+const circuits: Record<NonNullable<PlanDiveInput['rebreather']>['circuit'], CircuitType> = {
+    pscr: CircuitType.pscr,
+    mccr: CircuitType.mccr,
+    eccr: CircuitType.eccr
 };
 
 /** The library value of the input name, fallback when not defined */
@@ -71,8 +77,16 @@ const applyAirBreaks = (target: AirBreakOptions, source: InputOptions['airBreaks
     target.bottomGasDuration = source?.bottomGasDuration ?? target.bottomGasDuration;
 };
 
+/** The input fields are named as the library rebreather options, missing ones keep the defaults */
+const applyRebreather = (options: Options, source: PlanDiveInput['rebreather']): void => {
+    if (source) {
+        const { circuit, ...values } = source;
+        Object.assign(options.rebreather, values, { circuit: circuits[circuit] });
+    }
+};
+
 /** Options of a new dive in the application (see OptionsService constructor) overridden by the input */
-export const createOptions = (source: InputOptions = {}): Options => {
+export const createOptions = (source: InputOptions = {}, rebreather?: PlanDiveInput['rebreather']): Options => {
     const options = new Options();
     options.salinity = Salinity.fresh;
     options.safetyStop = SafetyStop.auto;
@@ -82,5 +96,6 @@ export const createOptions = (source: InputOptions = {}): Options => {
     applySpeeds(options, source);
     applyStops(options, source);
     applyAirBreaks(options.airBreaks, source.airBreaks);
+    applyRebreather(options, rebreather);
     return options;
 };

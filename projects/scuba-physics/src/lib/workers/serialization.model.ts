@@ -134,6 +134,8 @@ export interface ConsumptionRequestDto {
     surfaceInterval: number;
     /** Custom rock bottom time in seconds since start of the dive, 0 = deepest point */
     rockBottomTime: number;
+    /** For callers not showing the maximum bottom time, whose search takes long for dives using little gas */
+    skipMaxTime?: boolean;
 }
 
 export interface ConsumptionOptionsDto {

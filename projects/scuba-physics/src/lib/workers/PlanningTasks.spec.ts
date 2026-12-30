@@ -51,6 +51,16 @@ describe('PlanningTasks', () => {
         rockBottomTime: 0
     };
 
+    it('skips the maximum bottom time, when not needed', () => {
+        const full = PlanningTasks.calculateConsumption(consumptionRequest);
+        const result = PlanningTasks.calculateConsumption({ ...consumptionRequest, skipMaxTime: true });
+
+        expect(full.maxTime).toBeGreaterThan(0);
+        expect(result.maxTime).toBe(0);
+        expect(result.tanks).toEqual(full.tanks);
+        expect(result.timeToSurface).toBe(full.timeToSurface);
+    });
+
     it('calculates the profile ending at the surface without errors', () => {
         expect(profileResult.profile.errors).toEqual([]);
         expect(profileResult.profile.segments.at(-1)?.endDepth).toBe(0);

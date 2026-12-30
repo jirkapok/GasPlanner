@@ -69,3 +69,4 @@ export * from './lib/certifications/GasRules';
 export * from './lib/certifications/CertificationLimitsChecker';
 export * from './lib/certifications/DiveFactsFactory';
 export * from './lib/charts/ProfileChartData';
+export * from './lib/charts/ProfileChartSvg';

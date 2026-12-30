@@ -43,11 +43,19 @@ const swimSymbol = (segment: Segment, previous: Segment | undefined): string => 
     return segment.startDepth < segment.endDepth ? symbols.descent : symbols.ascent;
 };
 
+/** Setpoint in bars held at the end of the segment starting at the time in seconds, undefined without setpoint */
+export type SetpointAt = (segment: Segment, startTime: number) => number | undefined;
+
+const gasText = (segment: Segment, setpoint: number | undefined): string => {
+    const gas = GasNames.nameFor(segment.gas.fO2, segment.gas.fHe);
+    return setpoint ? `${gas} SP ${setpoint.toFixed(2)}` : gas;
+};
+
 /**
  * Markdown table of the calculated profile with the columns of the application "Dive way points" table.
  * Empty text for dive without profile.
  */
-export const profileTable = (profile: Segment[]): string => {
+export const profileTable = (profile: Segment[], setpointAt: SetpointAt = () => undefined): string => {
     if (profile.length === 0) {
         return '';
     }
@@ -57,12 +65,13 @@ export const profileTable = (profile: Segment[]): string => {
     let runTime = 0;
 
     const rows = profile.map((segment, index) => {
+        const setpoint = setpointAt(segment, runTime);
         runTime = Precision.roundTwoDecimals(runTime + segment.duration);
         const symbol = swimSymbol(segment, profile[index - 1]);
         const depth = Math.round(segment.endDepth);
         const duration = formatDuration(segment.duration, longDive);
         const run = formatDuration(runTime, longDive);
-        const gas = GasNames.nameFor(segment.gas.fO2, segment.gas.fHe);
+        const gas = gasText(segment, setpoint);
         return `| ${symbol} | ${depth} | ${duration} | ${run} | ${gas} |`;
     });
 

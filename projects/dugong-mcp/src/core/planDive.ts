@@ -194,10 +194,20 @@ export const planDive = (input: PlanDiveInput): PlanDiveResult => {
     const events = [...info.events, ...warnings].sort((a, b) => a.timeStamp - b.timeStamp);
 
     const link = createShareLink(
-        { tanks: request.tanks, plan: request.plan, diver: request.diver, options: request.options },
+        {
+            tanks: request.tanks, plan: request.plan, diver: request.diver, options: request.options,
+            rebreather: input.rebreather ? request.options.rebreather : undefined
+        },
         isComplex
     );
 
     const result = toResult(input, plan, added, tanks, profile.segments, { ...info, events }, consumption, link, options);
-    return withRebreather(result, input.rebreather, tanks, plan);
+    return withRebreather(result, {
+        rebreather: input.rebreather,
+        options,
+        tanks,
+        plan,
+        calculated: DtoSerialization.toSegments(profile.segments, tanks),
+        emergencyAscent: DtoSerialization.toSegments(consumption.emergencyAscent, tanks)
+    });
 };

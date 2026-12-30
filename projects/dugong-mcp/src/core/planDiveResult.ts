@@ -125,6 +125,22 @@ const eventTexts: Partial<Record<EventType, string>> = {
 /** Gets the English message of the event reported to the user, undefined for events which aren't issues (e.g. gas switch) */
 export const eventText = (type: EventType): string | undefined => eventTexts[type];
 
+const circuitNames = { pscr: 'pSCR', mccr: 'mCCR', eccr: 'eCCR' };
+
+const rebreatherText = (circuit: keyof typeof circuitNames): string =>
+    `Rebreather ${circuitNames[circuit]}: the profile and stops are on the loop. Time to surface and the reserve are of the ` +
+    'emergency ascent on open circuit (bailout).';
+
+const tankLine = (tank: TankResult): string => {
+    const reserve = tank.hasReserve ? 'reserve kept' : 'NOT ENOUGH GAS, reserve not kept';
+    const role = tank.role ? `${tank.role}, ` : '';
+    return `- ${tank.index}. ${role}${tank.size} l ${tank.gas}: ${tank.startPressure} -> ${tank.endPressure} bar ` +
+        `(reserve ${tank.reservePressure} bar, ${reserve})`;
+};
+
+const bailoutLines = (table: string | undefined): string[] =>
+    table ? ['Bailout profile, open circuit from the problem at the bottom:', '', table, ''] : [];
+
 /** Short English text of the plan for the user, the disclaimer is always the last paragraph */
 export const summaryText = (result: PlanDiveResult): string => {
     const lines: string[] = [];
@@ -140,7 +156,11 @@ export const summaryText = (result: PlanDiveResult): string => {
         lines.push(`Runtime ${result.runtime} min, time to surface ${result.timeToSurface} min.`);
         lines.push(`Max depth ${result.maxDepth} m, average depth ${result.averageDepth} m.`);
 
-        lines.push('', result.profileTable ?? '', '');
+        if (result.circuit) {
+            lines.push(rebreatherText(result.circuit));
+        }
+
+        lines.push('', result.profileTable ?? '', '', ...bailoutLines(result.bailoutProfileTable));
 
         if (result.decoStops.length > 0) {
             lines.push('Stops:');
@@ -148,11 +168,7 @@ export const summaryText = (result: PlanDiveResult): string => {
         }
 
         lines.push('Tanks:');
-        result.tanks.forEach(t => {
-            const reserve = t.hasReserve ? 'reserve kept' : 'NOT ENOUGH GAS, reserve not kept';
-            lines.push(`- ${t.index}. ${t.size} l ${t.gas}: ${t.startPressure} -> ${t.endPressure} bar ` +
-                `(reserve ${t.reservePressure} bar, ${reserve})`);
-        });
+        lines.push(...result.tanks.map(tankLine));
 
         lines.push(`CNS ${result.cns} %, OTU ${result.otu}.`);
         lines.push(`Max gas density ${result.maxDensity.density} g/l at ${result.maxDensity.depth} m (${result.maxDensity.gas}).`);

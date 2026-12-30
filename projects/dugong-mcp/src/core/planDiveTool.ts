@@ -40,7 +40,8 @@ const tankResultSchema = z.object({
     endPressure: z.number(),
     reservePressure: z.number(),
     consumedVolume: z.number(),
-    hasReserve: z.boolean()
+    hasReserve: z.boolean(),
+    role: z.enum(['diluent', 'oxygen', 'supply', 'bailout']).describe('use of the tank by the rebreather').optional()
 });
 
 const eventSchema = z.object({ type: z.string(), runtime: z.number(), depth: z.number(), message: z.string() });
@@ -65,7 +66,9 @@ const planDiveOutputSchema = z.object({
     events: z.array(eventSchema).describe('warnings and errors, runtime in min, depth in m'),
     errors: z.array(z.string()).describe('the plan is not calculated when not empty'),
     disclaimer: z.string().describe('always show it to the user'),
-    profileTable: z.string().describe('markdown table of the dive profile, show it to the user as it is').optional()
+    profileTable: z.string().describe('markdown table of the dive profile, show it to the user as it is').optional(),
+    circuit: z.enum(['pscr', 'mccr', 'eccr']).describe('rebreather, missing for open circuit').optional(),
+    bailoutProfileTable: z.string().describe('rebreathers only, markdown table of the emergency ascent on open circuit').optional()
 });
 
 const toBase64 = (data: Uint8Array): string => btoa(Array.from(data, b => String.fromCharCode(b)).join(''));

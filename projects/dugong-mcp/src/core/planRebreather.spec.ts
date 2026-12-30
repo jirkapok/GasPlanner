@@ -2,6 +2,7 @@ import { planDive } from './planDive';
 import { appReference } from './planDive.testing';
 import { PlanDiveInput } from './planDiveInput';
 import { PlanDiveResult, summaryText } from './planDiveResult';
+import { planDiveToolDescription } from './planDiveTool';
 
 describe('plan_dive with rebreather', () => {
     const diluent = { size: 3, startPressure: 200, o2: 21, he: 35 };
@@ -132,6 +133,10 @@ describe('plan_dive rebreather tables and link', () => {
 
         expect(result.shareUrl).toBeUndefined();
         expect(result.shareUrlReasons.join(' ')).toContain(name);
+    });
+
+    it('tells the AI how to read the reserve of a rebreather', () => {
+        expect(planDiveToolDescription).toContain('never derive bailout tank sizes from their reservePressure');
     });
 
     it('describes the rebreather dive in the summary', () => {

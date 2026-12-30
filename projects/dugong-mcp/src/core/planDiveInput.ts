@@ -119,7 +119,8 @@ export const planDiveInputSchema = z.strictObject({
         .optional(),
     tanks: z.array(tankSchema)
         .min(1, { error: 'At least one tank is required' })
-        .describe('Tanks of the dive, the first one is the bottom gas, the others are decompression gases.'),
+        .describe('Tanks of the dive, the first one is the bottom gas, the others are decompression gases. ' +
+            'For mCCR and eCCR see rebreather.'),
     options: optionsSchema.optional(),
     rebreather: rebreatherSchema.optional(),
     diver: diverSchema.optional()

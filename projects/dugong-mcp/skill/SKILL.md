@@ -113,13 +113,12 @@ bailout gases, or gases to switch to during decompression.
 
 ```json
 {
-  "depth": 45,
-  "bottomTime": 25,
+  "depth": 30,
+  "bottomTime": 20,
   "tanks": [
-    { "size": 3, "startPressure": 200, "o2": 21, "he": 35 },
+    { "size": 3, "startPressure": 200, "o2": 21 },
     { "size": 3, "startPressure": 200, "o2": 100 },
-    { "size": 11, "startPressure": 200, "o2": 21, "he": 35 },
-    { "size": 11, "startPressure": 200, "o2": 50 }
+    { "size": 11, "startPressure": 200, "o2": 32 }
   ],
   "rebreather": { "circuit": "eccr", "bottomSetpoint": 1.2, "decoSetpoint": 1.3 }
 }
@@ -141,14 +140,19 @@ bailout gases, or gases to switch to during decompression.
 - Rebreathers only: `circuit`, `role` of each tank (`diluent`, `oxygen`, `supply`, `bailout`),
   `bailoutProfileTable` (the dive till the problem at the bottom and the open circuit ascent). `profileTable` shows the
   held setpoint (SP) of mCCR and eCCR, `decoStops` are on the loop, `timeToSurface` is of the bailout ascent.
-- `events`: warnings and errors, `ppO2OutOfRange` for the loop of a rebreather, e.g. `lowPpO2`, `highPpO2`, `highGasDensity`, `noDecoEnd`, with a message.
+- `events`: warnings and errors with a message, e.g. `lowPpO2`, `highPpO2`, `highGasDensity`, `noDecoEnd`. A rebreather
+  loop reports `ppO2OutOfRange` instead of the two ppO2 ones.
 - `errors`: the plan was not calculated when not empty.
 - `disclaimer`: text to show to the user.
 
 ## Rules
 
-- For a rebreather ask the user for the diluent, the setpoints and the bailout tanks, don't invent tanks. Tell which
-  setpoints were used and show the `bailoutProfileTable` as it is.
+- For a rebreather ask the user for the gases and tanks (mCCR and eCCR: diluent, oxygen, bailout) and for mCCR and
+  eCCR the setpoints, don't invent tanks. Tell which settings were used and show the `bailoutProfileTable` as it is.
+- On mCCR and eCCR the planner counts the emergency ascent on the diluent and oxygen first, the same as the
+  application. `hasReserve: false` on them means the ascent counts on more gas than they keep after the dive, report
+  it. The `reservePressure` of the other bailout tanks is then not the gas a bailout needs from them: never derive
+  bailout tank sizes from it and never call them enough because of it.
 - When the user gives depth levels without travel times, ask the user for the travel times first. If they don't know
   or don't care, leave the travel out and tell which segments were added (`added: true`), and that their duration is
   part of the following segment.

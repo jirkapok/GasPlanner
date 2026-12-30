@@ -18,9 +18,12 @@ export const planDiveToolDescription = 'Plans a single level or multilevel open 
     'When the user gives levels without travel times, ask the user for the travel times first. ' +
     'If they don\'t know or don\'t care, leave the travel out and tell which segments were added (added: true). ' +
     'The added travel is part of the duration of the following segment. ' +
-    'For a rebreather (pSCR, mCCR, eCCR) set rebreather, ask the user for the diluent and setpoints and tell which were used. ' +
+    'For a rebreather (pSCR, mCCR, eCCR) set rebreather, ask the user for the gases and tanks, for mCCR and eCCR also the setpoints, ' +
+    'and tell which settings were used. ' +
     'mCCR and eCCR need the diluent as tank 1 and oxygen as tank 2, other tanks are bailout gases, don\'t add them on your own. ' +
     'Show the bailoutProfileTable of a rebreather dive too. ' +
+    'On mCCR and eCCR the emergency ascent is counted on the diluent and oxygen first: report hasReserve false of them, ' +
+    'never derive bailout tank sizes from their reservePressure or call the bailout tanks enough because of it. ' +
     'Repetitive dives are not supported. ' +
     'Clients supporting MCP Apps show the user a chart of the dive profile with the call, others show none, ' +
     'so don\'t claim the user sees it. ' +
@@ -72,7 +75,8 @@ const planDiveOutputSchema = z.object({
     disclaimer: z.string().describe('always show it to the user'),
     profileTable: z.string().describe('markdown table of the dive profile, show it to the user as it is').optional(),
     circuit: z.enum(['pscr', 'mccr', 'eccr']).describe('rebreather, missing for open circuit').optional(),
-    bailoutProfileTable: z.string().describe('rebreathers only, markdown table of the emergency ascent on open circuit').optional()
+    bailoutProfileTable: z.string()
+        .describe('rebreathers only, markdown table of the dive till the problem and the open circuit ascent').optional()
 });
 
 const toBase64 = (data: Uint8Array): string => btoa(Array.from(data, b => String.fromCharCode(b)).join(''));

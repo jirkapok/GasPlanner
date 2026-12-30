@@ -13,6 +13,7 @@ None of the authors, contributors, administrators, or anyone else connected with
 ## Features
 
 * **Share dive plan** using url address
+* **Plan dives from your AI assistant** (MCP server and Skill), see [Use with AI](./doc/ai.md)
 * **Compare dives**
 * Consumed gas charts
 * List of warnings with explanation

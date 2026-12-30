@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { Diver, MetricRanges, OptionDefaults } from 'scuba-physics';
+import { inRange } from './inRange';
+import { checkRebreather, rebreatherSchema } from './rebreatherInput';
 
 /** Same validation ranges as the application in metric units */
 const ranges = new MetricRanges();
@@ -9,14 +11,6 @@ const gradientRange: [number, number] = [10, 120];
 const duration100Range: [number, number] = [1, 100];
 const defaultGfLow = OptionDefaults.gfLow * 100;
 const defaultGfHigh = OptionDefaults.gfHigh * 100;
-
-const inRange = (range: [number, number], unit: string, description: string): z.ZodNumber => {
-    const message = `Must be between ${range[0]} and ${range[1]} ${unit}`.trimEnd();
-    return z.number()
-        .min(range[0], { error: message })
-        .max(range[1], { error: message })
-        .describe(description);
-};
 
 const tankSchema = z.strictObject({
     size: inRange(ranges.tankSize, 'l', 'Water volume of the tank in liters, e.g. 15 for a 15 l tank.'),
@@ -127,6 +121,7 @@ export const planDiveInputSchema = z.strictObject({
         .min(1, { error: 'At least one tank is required' })
         .describe('Tanks of the dive, the first one is the bottom gas, the others are decompression gases.'),
     options: optionsSchema.optional(),
+    rebreather: rebreatherSchema.optional(),
     diver: diverSchema.optional()
 }).superRefine((input, context) => {
     const issue = (path: (string | number)[], message: string): void => context.addIssue({ code: 'custom', path, message });
@@ -156,6 +151,7 @@ export const planDiveInputSchema = z.strictObject({
     if (segments.every(s => s.startDepth === 0 && s.endDepth === 0)) {
         issue(['segments'], 'At least one segment needs to be deeper than 0 m');
     }
-}).describe('Open circuit dive, either single level (depth and bottomTime) or multilevel (segments).');
+}).superRefine(checkRebreather)
+    .describe('Dive, either single level (depth and bottomTime) or multilevel (segments), open circuit or rebreather.');
 
 export type PlanDiveInput = z.infer<typeof planDiveInputSchema>;

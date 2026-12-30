@@ -61,6 +61,27 @@ describe('PlanningTasks', () => {
         expect(result.timeToSurface).toBe(full.timeToSurface);
     });
 
+    it('ascends to the surface in emergency, when the deco gas is switched at the maximum depth', () => {
+        const air = Tank.createDefault();
+        air.id = 1;
+        const ean50 = new Tank(11, 200, 50);
+        ean50.id = 2;
+        const tanks = [air, ean50];
+        const switched: ProfileRequestDto = {
+            ...request,
+            tanks: DtoSerialization.fromTanks(tanks.map(t => ({ id: t.id, workingPressureBars: 0, tank: t, enabled: true }))),
+            plan: DtoSerialization.fromSegments(PlanFactory.createPlan(20, 40, air, options).items)
+        };
+        const profile = PlanningTasks.calculateDecompression(switched).profile.segments;
+
+        const result = PlanningTasks.calculateConsumption({
+            ...consumptionRequest, plan: switched.plan, profile: profile, tanks: switched.tanks
+        });
+
+        expect(result.emergencyAscent.at(-1)?.endDepth).toBe(0);
+        expect(result.timeToSurface).toBeGreaterThan(5);
+    });
+
     it('calculates the profile ending at the surface without errors', () => {
         expect(profileResult.profile.errors).toEqual([]);
         expect(profileResult.profile.segments.at(-1)?.endDepth).toBe(0);

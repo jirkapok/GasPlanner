@@ -124,8 +124,9 @@ export class Gases {
         this.items.push(gas);
     }
 
+    /** By composition, calculated segments without tank hold a copy of the gas after serialization */
     public isRegistered(gas: Gas): boolean {
-        return this.items.includes(gas);
+        return this.items.some(item => item.compositionEquals(gas));
     }
 }
 

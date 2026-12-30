@@ -84,6 +84,14 @@ Other fields:
   - `lastStopDepth`: last decompression stop in meters, 3 - 6, default 3.
   - `safetyStop`: `never`, `auto` (default, dives deeper than 10 m) or `always`.
   - `gasSwitchDuration`, `problemSolvingDuration`: minutes, 1 - 100, default 2 / 1.
+  - `maxEND`: maximum narcotic depth in meters, 1 - 100, default 30. Deeper use of a gas is reported in `events`.
+  - `oxygenNarcotic`: count oxygen as narcotic gas, default `true`.
+  - `cnsLimits`: oxygen toxicity limits, `noaa` (default) or `revised2025`.
+  - `reserveStrategy`: usable part of the gas above the rock bottom, `all` (default), `half` or `third`.
+  - `airBreaks`: `{ "enabled": true, "oxygenDuration": 20, "bottomGasDuration": 5 }`, durations in minutes 1 - 100
+    (defaults shown), air breaks are disabled by default.
+  - `decoStopDistance`: distance between decompression stops in meters, 1 - 10, default 3.
+  - `roundStopsToMinutes`: round decompression stops up to whole minutes, default `false`.
 - `diver` (optional): `rmv` respiratory minute volume in liters/minute, 5 - 90, default 20; `stressRmv` default 1.5 x `rmv`.
 
 ## Output

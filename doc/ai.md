@@ -8,7 +8,7 @@ The AI shows this disclaimer with every plan. Always verify the plan before the 
 
 ## What it can do
 
-This version plans single level and multilevel open circuit dives: depth and bottom time, or a list of depth levels, the bottom gas tank and optional decompression gas tanks. The result contains the runtime, decompression stops, the no decompression limit, gas consumption and reserve per tank, oxygen toxicity (CNS, OTU), the maximum gas density and warnings. The options (gradient factors, salinity, altitude, speeds, safety stop, ...) and the defaults are the same as for a new dive in this application. All values are in metric units.
+This version plans single level and multilevel open circuit dives: depth and bottom time, or a list of depth levels, the bottom gas tank and optional decompression gas tanks. The result contains the runtime, decompression stops, the no decompression limit, gas consumption and reserve per tank, oxygen toxicity (CNS, OTU), the maximum gas density and warnings. All [plan options](./plan_options.md) of this application can be set (gradient factors, salinity, altitude, speeds, safety stop, maximum narcotic depth, CNS limits, reserve strategy, air breaks, deco stops, ...), the defaults are the same as for a new dive. All values are in metric units.
 
 For several levels, the AI asks you for the travel times between them. If you don't care, the planner adds the travel with the descent or ascent speed and takes its duration from the following level.
 

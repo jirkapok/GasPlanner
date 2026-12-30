@@ -1,6 +1,7 @@
 import {
     BuhlmannAlgorithm, Consumption, ConsumptionResultDto, DiveInfoResultDto, Diver, DtoSerialization, EventDto, EventType, GasDensity,
-    Options, PlanningTasks, PlanRequestDto, Precision, ProfileTissues, SafetyStop, Salinity, SegmentDto, Segments, Tank, Time
+    Options, PlanningTasks, PlanRequestDto, Precision, ProfileChartDataFactory, ProfileTissues, SafetyStop, Salinity, SegmentDto, Segments,
+    Tank, Time
 } from 'scuba-physics';
 import { PlanDiveInput } from './planDiveInput';
 import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, PlannedSegment, TankResult } from './planDiveResult';
@@ -142,6 +143,8 @@ const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks:
     const density = DtoSerialization.toDensity(info.density);
     // multilevel dive has no single bottom time to compare with the no decompression limit
     const noDecoDive = input.segments ? info.ceilings.every(c => c.depth <= 0) : (input.bottomTime ?? 0) <= info.noDeco;
+    const calculated = DtoSerialization.toSegments(profile, tanks);
+    const totalDuration = Segments.duration(calculated);
     return {
         segments: toPlannedSegments(plan, added),
         ...(link.shareUrl ? { shareUrl: link.shareUrl } : {}),
@@ -149,7 +152,7 @@ const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks:
         noDecoDive: noDecoDive,
         // infinite or too long in shallow depths, where the tissues don't load enough to require decompression
         noDecoLimit: BuhlmannAlgorithm.isValidNoDecoLimit(info.noDeco) ? info.noDeco : null,
-        runtime: minutes(Segments.duration(DtoSerialization.toSegments(profile, tanks))),
+        runtime: minutes(totalDuration),
         timeToSurface: Precision.round(consumption.timeToSurface, 1),
         maxDepth: Precision.round(Math.max(...profile.map(s => s.endDepth)), 1),
         averageDepth: Precision.round(info.averageDepth, 1),
@@ -164,7 +167,8 @@ const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks:
         },
         events: toEvents(info.events, info.noDeco),
         errors: [],
-        disclaimer: disclaimer
+        disclaimer: disclaimer,
+        chart: ProfileChartDataFactory.create(calculated, info.ceilings)
     };
 };
 

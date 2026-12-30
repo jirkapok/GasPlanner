@@ -44,6 +44,14 @@ describe('plan_dive MCP tool', () => {
         mimeType?: string;
     }
 
+    it('declares and returns the chart data', async () => {
+        const tool = (await client.listTools()).tools[0];
+        const response = await client.callTool({ name: 'plan_dive', arguments: air18m20min });
+
+        expect(tool.outputSchema?.properties).toHaveProperty('chart');
+        expect(response.structuredContent).toHaveProperty('chart.segments');
+    });
+
     it('returns the QR code of the link as image', async () => {
         const response = await client.callTool({ name: 'plan_dive', arguments: air18m20min });
         const image = (response.content as Content[])[1];

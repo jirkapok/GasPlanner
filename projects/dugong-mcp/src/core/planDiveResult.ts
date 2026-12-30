@@ -1,4 +1,4 @@
-import { EventType } from 'scuba-physics';
+import { EventType, ProfileChartData } from 'scuba-physics';
 
 /** The disclaimer shown by the application (English "disclaimerText" in the planner i18n files) */
 export const disclaimer = 'None of the authors, contributors, administrators, or anyone else connected with this project ' +
@@ -84,6 +84,8 @@ export interface PlanDiveResult {
     /** algorithm errors, the plan is not calculated when not empty */
     errors: string[];
     disclaimer: string;
+    /** data of the dive profile chart, missing when the plan failed */
+    chart?: ProfileChartData;
 }
 
 /** English texts of the application dive issues (en.json "diveIssues") of the events reported to the user */

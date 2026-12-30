@@ -38,6 +38,12 @@ const tankResultSchema = z.object({
     hasReserve: z.boolean()
 });
 
+const chartSchema = z.object({
+    segments: z.array(z.object({ startDepth: z.number(), endDepth: z.number(), seconds: z.number(), gas: z.string() })),
+    ceilings: z.array(z.object({ second: z.number(), depth: z.number() })),
+    gasSwitches: z.array(z.object({ second: z.number(), depth: z.number(), gas: z.string() }))
+}).describe('data of the profile chart drawn for the user: calculated profile, sampled ceilings and gas switches, depths in m');
+
 const eventSchema = z.object({ type: z.string(), runtime: z.number(), depth: z.number(), message: z.string() });
 
 /** Structure of PlanDiveResult, see planDiveResult.ts for the units */
@@ -59,7 +65,8 @@ const planDiveOutputSchema = z.object({
     maxDensity: z.object({ density: z.number(), depth: z.number(), gas: z.string() }).describe('g/l at depth in m'),
     events: z.array(eventSchema).describe('warnings and errors, runtime in min, depth in m'),
     errors: z.array(z.string()).describe('the plan is not calculated when not empty'),
-    disclaimer: z.string().describe('always show it to the user')
+    disclaimer: z.string().describe('always show it to the user'),
+    chart: chartSchema.optional()
 });
 
 const toBase64 = (data: Uint8Array): string => btoa(Array.from(data, b => String.fromCharCode(b)).join(''));

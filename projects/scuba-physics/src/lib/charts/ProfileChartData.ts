@@ -74,7 +74,8 @@ export class ProfileChartDataFactory {
 
     /** The deepest ceiling of each equal time slot, so the deepest one of the dive is never lost */
     private static sampleCeilings(ceilings: Ceiling[]): ProfileChartCeiling[] {
-        if (!ceilings.some(c => c.notAtSurface)) {
+        // not using the notAtSurface getter, ceilings received from a worker are plain objects
+        if (!ceilings.some(c => c.depth > 0)) {
             return [];
         }
 

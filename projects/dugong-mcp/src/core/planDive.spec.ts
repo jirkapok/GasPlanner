@@ -245,3 +245,34 @@ describe('planDive', () => {
 
     const round = (value: number): number => Math.round(value * 10) / 10;
 });
+
+describe('planDive chart data', () => {
+    const trimix: PlanDiveInput = {
+        depth: 45, bottomTime: 25,
+        tanks: [{ size: 24, startPressure: 200, o2: 21, he: 35 }, { size: 11, startPressure: 200, o2: 50 }]
+    };
+
+    it('describes the calculated profile with the same numbers as the result', () => {
+        const result = planDive(trimix);
+        const segments = result.chart?.segments ?? [];
+
+        const seconds = segments.reduce((sum, s) => sum + s.seconds, 0);
+        expect(seconds / 60).toBeCloseTo(result.runtime, 1);
+        expect(Math.max(...segments.map(s => s.endDepth))).toBeCloseTo(result.maxDepth, 1);
+        expect(result.chart?.gasSwitches.map(s => s.gas)).toEqual(['EAN50']);
+        expect(result.chart?.ceilings.length).toBeGreaterThan(0);
+    });
+
+    it('has no ceilings for no decompression dive', () => {
+        const result = planDive({ depth: 18, bottomTime: 20, tanks: [{ size: 15, startPressure: 200, o2: 21 }] });
+
+        expect(result.chart?.ceilings).toEqual([]);
+    });
+
+    it('is missing for dive, which can\'t be planned', () => {
+        const result = planDive({ depth: 60, bottomTime: 1, tanks: [{ size: 15, startPressure: 200, o2: 21 }] });
+
+        expect(result.errors.length).toBeGreaterThan(0);
+        expect(result.chart).toBeUndefined();
+    });
+});

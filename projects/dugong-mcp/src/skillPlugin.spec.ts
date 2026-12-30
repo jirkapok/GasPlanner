@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import manifest from '../manifest.json';
 import plugin from '../skill/.claude-plugin/plugin.json';
 
-describe('Claude plugin of the Skill', () => {
+describe('Claude plugin of the Skill and MCP bundle manifest', () => {
     const skill = readFileSync(new URL('../skill/SKILL.md', import.meta.url), 'utf8');
 
     it('has the name of the Skill', () => {
@@ -15,8 +15,9 @@ describe('Claude plugin of the Skill', () => {
         expect(plugin.version).toBe(manifest.version);
     });
 
-    // the file is copied next to the manifest by build/build-mcp.ps1
+    // the file is copied next to both manifests by build/build-mcp.ps1
     it('has the project icon', () => {
+        expect(manifest.icon).toBe('icon.png');
         expect(plugin.icon).toBe('./icon.png');
     });
 });

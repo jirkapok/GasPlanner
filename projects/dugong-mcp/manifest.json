@@ -11,6 +11,7 @@
   },
   "homepage": "https://dugong.online",
   "license": "MIT",
+  "icon": "icon.png",
   "server": {
     "type": "node",
     "entry_point": "server/dugong-mcp.mjs",

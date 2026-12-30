@@ -13,6 +13,7 @@ $output = Join-Path $root 'dist/dugong-mcp'
 $bundle = Join-Path $output 'bundle'
 $skill = Join-Path $output 'skill'
 $skillName = 'dugong-dive-planner'
+$icon = Join-Path $root 'projects/planner/src/assets/icons/icon-512x512.png'
 
 Push-Location $root
 try {
@@ -52,13 +53,14 @@ try {
     # MCP bundle (.mcpb) for Claude Desktop and other MCP clients
     Copy-Item (Join-Path $project 'manifest.json') $bundle
     Copy-Item (Join-Path $root 'LICENSE') $bundle
+    Copy-Item $icon (Join-Path $bundle 'icon.png')
     npx mcpb pack $bundle (Join-Path $output 'dugong.mcpb')
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     # Skill zip with the skill folder as its root. The folder is a Claude plugin too (.claude-plugin/plugin.json).
     # -Force: the folders starting with a dot are hidden on Linux
     Copy-Item (Join-Path $project 'skill/*') $skill -Recurse -Force
-    Copy-Item (Join-Path $root 'projects/planner/src/assets/icons/icon-512x512.png') (Join-Path $skill 'icon.png')
+    Copy-Item $icon (Join-Path $skill 'icon.png')
     $staging = Join-Path $output 'skill-zip'
     $skillFolder = Join-Path $staging $skillName
     New-Item -ItemType Directory -Force $skillFolder | Out-Null

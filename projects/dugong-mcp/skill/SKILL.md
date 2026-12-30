@@ -5,7 +5,7 @@ description: Plans recreational and technical open circuit and rebreather (pSCR,
 
 # Dugong dive planner
 
-Version: 0.34.0
+Version: 0.35.0
 
 Calculates a dive plan with the same code as the Dugong Gas Planner application (<https://dugong.online>).
 Never calculate the plan yourself, always run the bundled command.

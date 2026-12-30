@@ -1,3 +1,38 @@
+# [0.35.0](https://github.com/jirkapok/GasPlanner/compare/v0.34.0...v0.35.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) AI knows how to read the reserve of a rebreather ([d42d522](https://github.com/jirkapok/GasPlanner/commit/d42d52270eaee13237dd378b4ccd8651fca84e26))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) AI knows, that reserve strategies come without turn pressure ([3597303](https://github.com/jirkapok/GasPlanner/commit/359730351289c97f3c474ae2c006d1a8c91dd6c2))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) bailout profile loses the bottom segment for some dive durations ([f3fcbc2](https://github.com/jirkapok/GasPlanner/commit/f3fcbc202ae911bece493a6cf3998e3a8bd23f67))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) chart ceiling keeps its shape on long dives and AI doesn't claim an unseen chart ([45ffe30](https://github.com/jirkapok/GasPlanner/commit/45ffe3001bc1e1a4e71678df99e6be45c6e66c62))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) emergency ascent stays at the bottom, when the gas is switched at the maximum depth ([52e409d](https://github.com/jirkapok/GasPlanner/commit/52e409d8e896ab950cb5be012d2cf505aae50799))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive warns about deco gas used too deep with stops far apart ([d3112bd](https://github.com/jirkapok/GasPlanner/commit/d3112bd4786f483ad339bdb0d4934e97b6fbb6d1))
+
+
+### Features
+
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) all dive options in the plan_dive input ([1af3da9](https://github.com/jirkapok/GasPlanner/commit/1af3da94fc89c2beaba87e2b5250b3bacdbadac7))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) chart data in plan_dive result ([49fc1e3](https://github.com/jirkapok/GasPlanner/commit/49fc1e3af9a91dfd1b93793dc2da09b5b3f47d02))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) chart data in the result metadata, so the AI doesn't pay for them with tokens ([e83cda9](https://github.com/jirkapok/GasPlanner/commit/e83cda9d3a3b6ce0f55651d862300f9c05af6803))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) dive profile table in the plan_dive output ([bab1eca](https://github.com/jirkapok/GasPlanner/commit/bab1ecafc84d3b8d5c34d4e2f986b94cb74624f5))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) MCP Apps view of the dive profile chart ([6626719](https://github.com/jirkapok/GasPlanner/commit/6626719ff8c2c3d963b6ad3e2921ea1834418805))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive plans rebreather dives ([e74aa18](https://github.com/jirkapok/GasPlanner/commit/e74aa1809ef556fca40c0f9e8a3d5e7f82fa03c4))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive plans with all dive options ([9c05b62](https://github.com/jirkapok/GasPlanner/commit/9c05b62996db8afff5ed302b201e5a3033c96faa))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive rebreather profile tables, link and tank roles ([6d0e318](https://github.com/jirkapok/GasPlanner/commit/6d0e318fe52aaa1de81f2ad1d07b7593da38add1))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) profile chart data ([c4b68c8](https://github.com/jirkapok/GasPlanner/commit/c4b68c8f11db92687ae52d438b5606b91af510ba))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) profile chart SVG ([701f5a8](https://github.com/jirkapok/GasPlanner/commit/701f5a8e065c64a2cb129374c64e1af2e54246f3))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) project icon in the Claude plugin of the Skill ([adc427c](https://github.com/jirkapok/GasPlanner/commit/adc427c3435d39d95cb75d3610719f97a07a2de3))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) project icon in the MCP bundle ([4ae532a](https://github.com/jirkapok/GasPlanner/commit/4ae532a627d108c3d984d5fc2ffaf78ee96a5a16))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) rebreather input of plan_dive ([bfbea4a](https://github.com/jirkapok/GasPlanner/commit/bfbea4a952e3aff9f916bb46078d6740c3ebc9e0))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) Skill writes the dive profile chart ([3aea5e3](https://github.com/jirkapok/GasPlanner/commit/3aea5e350d874a2d5a5f153b29f741d47a89aa61))
+
+
+### Performance Improvements
+
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) planning tasks can skip the maximum bottom time search ([856af71](https://github.com/jirkapok/GasPlanner/commit/856af71dda906a71beb57cb827af475adfb5514b))
+
 # [0.34.0](https://github.com/jirkapok/GasPlanner/compare/v0.33.1...v0.34.0) (2026-12-30)
 
 

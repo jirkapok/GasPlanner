@@ -1,6 +1,6 @@
 {
   "name": "scuba-physics",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "dependencies": {
     "tslib": "^2.7.0"
   }

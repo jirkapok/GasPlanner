@@ -30,6 +30,8 @@ describe('plan_dive MCP tool', () => {
         const description = (await client.listTools()).tools[0].description;
         expect(description).toContain('ask the user for the travel times');
         expect(description).toContain('shareUrl');
+        // the AI can't tell, whether its client shows the chart
+        expect(description).toContain('don\'t claim the user sees it');
         expect(description).not.toContain('Multilevel, repetitive');
     });
 

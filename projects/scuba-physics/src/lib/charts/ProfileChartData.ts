@@ -32,6 +32,8 @@ export interface ProfileChartData {
 }
 
 export const maxCeilingSamples = 60;
+/** meters, not visible in the chart */
+const ceilingTolerance = 0.1;
 
 export class ProfileChartDataFactory {
     /**
@@ -72,23 +74,60 @@ export class ProfileChartDataFactory {
         return switches;
     }
 
-    /** The deepest ceiling of each equal time slot, so the deepest one of the dive is never lost */
+    /**
+     * Points of the ceiling line which keep its shape: starts with both ends and the deepest ceiling,
+     * then adds the ceiling farthest from the line, until the line is precise enough or the samples are used up.
+     */
     private static sampleCeilings(ceilings: Ceiling[]): ProfileChartCeiling[] {
         // not using the notAtSurface getter, ceilings received from a worker are plain objects
         if (!ceilings.some(c => c.depth > 0)) {
             return [];
         }
 
-        const slotSize = Math.ceil(ceilings.length / maxCeilingSamples);
-        const slots = Math.ceil(ceilings.length / slotSize);
-        return Array.from({ length: slots }, (_, slot) => {
-            const samples = ceilings.slice(slot * slotSize, (slot + 1) * slotSize);
-            return ProfileChartDataFactory.deepest(samples);
-        });
+        const kept = ProfileChartDataFactory.initialSamples(ceilings);
+        let farthest = ProfileChartDataFactory.farthestFromLine(ceilings, kept);
+
+        while (farthest !== undefined && kept.length < maxCeilingSamples) {
+            kept.push(farthest);
+            kept.sort((first, second) => first - second);
+            farthest = ProfileChartDataFactory.farthestFromLine(ceilings, kept);
+        }
+
+        return kept.map(index => ProfileChartDataFactory.toCeiling(ceilings[index]));
     }
 
-    private static deepest(ceilings: Ceiling[]): ProfileChartCeiling {
-        const deepest = ceilings.reduce((found, current) => current.depth > found.depth ? current : found);
-        return { second: deepest.time, depth: Precision.round(deepest.depth, 2) };
+    /** Ordered indexes of the first, the deepest and the last ceiling */
+    private static initialSamples(ceilings: Ceiling[]): number[] {
+        const deepest = ceilings.reduce((found, current, index) => current.depth > ceilings[found].depth ? index : found, 0);
+        const indexes = new Set([0, deepest, ceilings.length - 1]);
+        return Array.from(indexes);
+    }
+
+    /** Index of the ceiling with the largest distance from the line, undefined when all are within tolerance */
+    private static farthestFromLine(ceilings: Ceiling[], kept: number[]): number | undefined {
+        let farthest: number | undefined;
+        let largest = ceilingTolerance;
+
+        for (let next = 1; next < kept.length; next++) {
+            const from = ceilings[kept[next - 1]];
+            const to = ceilings[kept[next]];
+            const slope = (to.depth - from.depth) / (to.time - from.time);
+
+            for (let index = kept[next - 1] + 1; index < kept[next]; index++) {
+                const onLine = from.depth + slope * (ceilings[index].time - from.time);
+                const distance = Math.abs(ceilings[index].depth - onLine);
+
+                if (distance > largest) {
+                    largest = distance;
+                    farthest = index;
+                }
+            }
+        }
+
+        return farthest;
+    }
+
+    private static toCeiling(ceiling: Ceiling): ProfileChartCeiling {
+        return { second: ceiling.time, depth: Precision.round(ceiling.depth, 2) };
     }
 }

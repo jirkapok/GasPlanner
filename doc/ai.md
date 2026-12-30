@@ -62,7 +62,6 @@ Other MCP clients use the same command in their configuration, usually:
 The Skill teaches Claude to run the bundled planner command, requires code execution with Node.js.
 
 * claude.ai: download [dugong-skill.zip](/ai/dugong-skill.zip), open `Settings > Capabilities > Skills`, upload the file and enable it. Code execution has to be enabled.
-* The same file is a Claude plugin with the Dugong icon, you can also upload it as a plugin (`Plugins > Add > Upload plugin`).
 * Claude Code: download [dugong-skill.zip](/ai/dugong-skill.zip) and unzip it into `~/.claude/skills/`, so the instructions are in `~/.claude/skills/dugong-dive-planner/SKILL.md`. Start a new session.
 
 ## Example prompts

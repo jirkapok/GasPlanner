@@ -1,7 +1,7 @@
 import { Ceiling } from '../algorithm/CalculatedProfile';
 import { Segment } from '../depths/Segments';
 import { StandardGases } from '../gases/StandardGases';
-import { maxCeilingSamples, ProfileChartDataFactory } from './ProfileChartData';
+import { maxCeilingSamples, ProfileChartCeiling, ProfileChartDataFactory } from './ProfileChartData';
 
 describe('Profile chart data', () => {
     const profile = [
@@ -14,6 +14,15 @@ describe('Profile chart data', () => {
 
     const ceilingsOf = (count: number, depthAt: (second: number) => number): Ceiling[] =>
         Array.from({ length: count }, (_, second) => new Ceiling(second, depthAt(second)));
+
+    /** Depth of the line drawn through the samples */
+    const interpolate = (samples: ProfileChartCeiling[], second: number): number => {
+        const next = samples.findIndex(s => s.second >= second);
+        const to = samples[next];
+        const from = samples[Math.max(next - 1, 0)];
+        const ratio = to.second === from.second ? 0 : (second - from.second) / (to.second - from.second);
+        return from.depth + (to.depth - from.depth) * ratio;
+    };
 
     it('takes every segment of the profile with its gas', () => {
         const { segments } = ProfileChartDataFactory.create(profile, []);
@@ -46,10 +55,27 @@ describe('Profile chart data', () => {
         expect(seconds).toEqual([...seconds].sort((a, b) => a - b));
     });
 
-    it('keeps all ceilings of a short dive', () => {
-        const { ceilings } = ProfileChartDataFactory.create(profile, ceilingsOf(3, second => second));
+    it('keeps only the ends of a straight ceiling line', () => {
+        const { ceilings } = ProfileChartDataFactory.create(profile, ceilingsOf(100, second => second));
 
-        expect(ceilings).toEqual([{ second: 0, depth: 0 }, { second: 1, depth: 1 }, { second: 2, depth: 2 }]);
+        expect(ceilings).toEqual([{ second: 0, depth: 0 }, { second: 99, depth: 99 }]);
+    });
+
+    // equal time slots would lose the onset of the ceiling, which is short compared to the long decompression
+    it('follows the shape of the ceiling of a long dive', () => {
+        const depthAt = (second: number): number => {
+            const loading = 25 * (1 - Math.exp(-(second - 300) / 2000));
+            const offGassing = 25 * Math.exp(-(second - 18000) / 30000);
+            return second < 300 ? 0 : Math.min(loading, offGassing);
+        };
+        const source = ceilingsOf(100000, depthAt);
+
+        const { ceilings } = ProfileChartDataFactory.create(profile, source);
+
+        expect(ceilings.length).toBeLessThanOrEqual(maxCeilingSamples);
+        const errors = source.map(c => Math.abs(c.depth - interpolate(ceilings, c.time)));
+        const largest = errors.reduce((max, error) => Math.max(max, error), 0);
+        expect(largest).toBeLessThan(0.5);
     });
 
     it('has no ceilings, when the ceiling never leaves surface', () => {

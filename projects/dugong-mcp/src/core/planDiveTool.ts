@@ -9,7 +9,8 @@ import { qrCodePng } from './qrCode';
 
 export const planDiveToolName = 'plan_dive';
 
-export const planDiveToolDescription = 'Plans a single level or multilevel open circuit or rebreather scuba dive with the Dugong Gas Planner ' +
+export const planDiveToolDescription = 'Plans a single level or multilevel open circuit or rebreather scuba dive ' +
+    'with the Dugong Gas Planner ' +
     '(Bühlmann ZHL-16C with gradient factors): decompression stops, runtime, gas consumption and reserve per tank, ' +
     'oxygen toxicity (CNS, OTU), gas density and warnings. Metric units: meters, bars, liters, minutes, gas content in %. ' +
     'Defaults are the same as for a new dive in the application (fresh water, gradient factors 40/85, RMV 20 l/min). ' +

@@ -31,6 +31,8 @@ const differences = (dive: ShareDiveDto): string[] => {
         [!isWhole(options.altitude), 'altitude is not in whole meters'],
         [!isWhole(...speeds), 'speed is not in whole meters/minute'],
         [!isWhole(options.lastStopDepth), 'last stop depth is not in whole meters'],
+        [!isWhole(options.maxEND), 'maximum narcotic depth is not in whole meters'],
+        [!isWhole(options.decoStopDistance), 'deco stop distance is not in whole meters'],
         [tanks.some(t => hasDecimals(t.size, 1)), 'tank size has more than 1 decimal'],
         [hasDecimals(diver.rmv, 2) || hasDecimals(diver.stressRmv, 2), 'RMV or stress RMV has more than 2 decimals']
     ];

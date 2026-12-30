@@ -1,50 +1,13 @@
 import {
     BuhlmannAlgorithm, Consumption, ConsumptionResultDto, DiveInfoResultDto, Diver, DtoSerialization, EventDto, EventType, GasDensity,
-    Options, PlanningTasks, PlanRequestDto, Precision, ProfileChartDataFactory, ProfileTissues, SafetyStop, Salinity, SegmentDto, Segments,
-    Tank, Time
+    Options, PlanningTasks, PlanRequestDto, Precision, ProfileChartDataFactory, ProfileTissues, SegmentDto, Segments, Tank, Time
 } from 'scuba-physics';
 import { PlanDiveInput } from './planDiveInput';
 import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, PlannedSegment, TankResult } from './planDiveResult';
+import { createOptions } from './planOptions';
 import { createPlanRows, isComplexDive } from './planRows';
 import { profileTable } from './profileTable';
 import { createShareLink, ShareLink } from './shareLink';
-
-type InputOptions = NonNullable<PlanDiveInput['options']>;
-
-const salinities: Record<NonNullable<InputOptions['salinity']>, Salinity> = {
-    fresh: Salinity.fresh,
-    brackish: Salinity.brackish,
-    salt: Salinity.salt
-};
-
-const safetyStops: Record<NonNullable<InputOptions['safetyStop']>, SafetyStop> = {
-    never: SafetyStop.never,
-    auto: SafetyStop.auto,
-    always: SafetyStop.always
-};
-
-/** Options of a new dive in the application (see OptionsService constructor) overridden by the input */
-const createOptions = (source: InputOptions = {}): Options => {
-    const options = new Options();
-    options.salinity = Salinity.fresh;
-    options.safetyStop = SafetyStop.auto;
-
-    options.gfLow = source.gfLow !== undefined ? source.gfLow / 100 : options.gfLow;
-    options.gfHigh = source.gfHigh !== undefined ? source.gfHigh / 100 : options.gfHigh;
-    options.salinity = source.salinity ? salinities[source.salinity] : options.salinity;
-    options.safetyStop = source.safetyStop ? safetyStops[source.safetyStop] : options.safetyStop;
-    options.altitude = source.altitude ?? options.altitude;
-    options.maxPpO2 = source.maxPpO2 ?? options.maxPpO2;
-    options.maxDecoPpO2 = source.maxDecoPpO2 ?? options.maxDecoPpO2;
-    options.ascentSpeed50perc = source.ascentSpeed50perc ?? options.ascentSpeed50perc;
-    options.ascentSpeed50percTo6m = source.ascentSpeed50percTo6m ?? options.ascentSpeed50percTo6m;
-    options.ascentSpeed6m = source.ascentSpeed6m ?? options.ascentSpeed6m;
-    options.descentSpeed = source.descentSpeed ?? options.descentSpeed;
-    options.lastStopDepth = source.lastStopDepth ?? options.lastStopDepth;
-    options.gasSwitchDuration = source.gasSwitchDuration ?? options.gasSwitchDuration;
-    options.problemSolvingDuration = source.problemSolvingDuration ?? options.problemSolvingDuration;
-    return options;
-};
 
 const createTanks = (source: PlanDiveInput['tanks']): Tank[] => source.map((t, index) => {
     const tank = new Tank(t.size, t.startPressure, t.o2);

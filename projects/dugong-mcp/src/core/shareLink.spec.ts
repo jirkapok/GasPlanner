@@ -32,7 +32,9 @@ describe('plan_dive share link', () => {
         ['altitude', { options: { altitude: 100.5 } }],
         ['last stop', { options: { lastStopDepth: 4.5 } }],
         ['tank size', { tanks: [{ size: 11.15, startPressure: 200, o2: 21 }] }],
-        ['RMV', { diver: { rmv: 18.406 } }]
+        ['RMV', { diver: { rmv: 18.406 } }],
+        ['maximum narcotic depth', { options: { maxEND: 30.5 } }],
+        ['deco stop distance', { options: { decoStopDistance: 2.5 } }]
     ])('has no link for %s', (name, extra) => {
         const result = plan(extra);
         expect(result.shareUrl).toBeUndefined();

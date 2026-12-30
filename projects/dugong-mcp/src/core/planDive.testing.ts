@@ -1,5 +1,6 @@
 import {
-    Diver, DtoSerialization, GasDensity, Options, PlanFactory, PlanningTasks, ProfileTissues, Salinity, SafetyStop, Segments, Tank, Time
+    CnsLimits, Diver, DtoSerialization, GasDensity, Options, PlanFactory, PlanningTasks, ProfileTissues, ReserveStrategy, Salinity,
+    SafetyStop, Segments, Tank, Time
 } from 'scuba-physics';
 import { PlanDiveInput } from './planDiveInput';
 
@@ -15,6 +16,23 @@ export interface AppReference {
     /** bars, not rounded */
     endPressures: number[];
 }
+
+/** The dive options of the application, which are set only in its complex view */
+const applyAdvancedOptions = (options: Options, source: NonNullable<PlanDiveInput['options']>): void => {
+    options.maxEND = source.maxEND ?? options.maxEND;
+    options.oxygenNarcotic = source.oxygenNarcotic ?? options.oxygenNarcotic;
+    options.decoStopDistance = source.decoStopDistance ?? options.decoStopDistance;
+    options.roundStopsToMinutes = source.roundStopsToMinutes ?? options.roundStopsToMinutes;
+    Object.assign(options.airBreaks, source.airBreaks);
+
+    if (source.cnsLimits === 'revised2025') {
+        options.cnsLimits = CnsLimits.revised2025;
+    }
+
+    if (source.reserveStrategy === 'third') {
+        options.reserveStrategy = ReserveStrategy.third;
+    }
+};
 
 /** Runs the planning tasks with the requests built as the planner builds them for the first dive of the day */
 export const appReference = (input: PlanDiveInput, rows?: Segments): AppReference => {
@@ -38,6 +56,8 @@ export const appReference = (input: PlanDiveInput, rows?: Segments): AppReferenc
     options.salinity = source.salinity === 'salt' ? Salinity.salt : source.salinity === 'brackish' ? Salinity.brackish : options.salinity;
     options.safetyStop = source.safetyStop === 'always' ? SafetyStop.always :
         source.safetyStop === 'never' ? SafetyStop.never : options.safetyStop;
+
+    applyAdvancedOptions(options, source);
 
     const tanks = input.tanks.map((t, index) => {
         const tank = new Tank(t.size, t.startPressure, 21);

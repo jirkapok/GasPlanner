@@ -36,7 +36,14 @@ try {
         "--banner:js=import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);"
     )
 
-    npx esbuild (Join-Path $project 'src/stdio.ts') @esbuildArgs "--outfile=$(Join-Path $bundle 'server/dugong-mcp.mjs')"
+    # MCP Apps view of the profile chart, runs in the browser of the client and is embedded into the server as text
+    $view = './dist/dugong-mcp/view/chartView.txt'
+    npx esbuild (Join-Path $project 'src/view/chartView.ts') --bundle --platform=browser --format=iife --minify --log-level=warning `
+        "--define:__DUGONG_VERSION__=`"$version`"" '--alias:scuba-physics=./dist/scuba-physics' "--outfile=$view"
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    npx esbuild (Join-Path $project 'src/stdio.ts') @esbuildArgs "--alias:dugong-chart-view=$view" '--loader:.txt=text' `
+        "--outfile=$(Join-Path $bundle 'server/dugong-mcp.mjs')"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     npx esbuild (Join-Path $project 'src/cli.ts') @esbuildArgs "--outfile=$(Join-Path $skill 'scripts/dugong.mjs')"

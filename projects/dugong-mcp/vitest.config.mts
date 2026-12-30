@@ -25,7 +25,7 @@ export default defineConfig({
         coverage: {
             provider: 'istanbul',
             include: ['src/**/*.ts'],
-            exclude: ['src/**/*.spec.ts', 'src/**/*.testing.ts', 'src/**/testing/**', 'src/stdio.ts', 'src/cli.ts'],
+            exclude: ['src/**/*.spec.ts', 'src/**/*.testing.ts', 'src/**/testing/**', 'src/stdio.ts', 'src/cli.ts', 'src/view/chartView.ts'],
             reportsDirectory: `${repositoryRoot}coverage/dugong-mcp`,
             reporter: ['html', 'text-summary', ['cobertura', { file: 'cobertura.xml' }]]
         }

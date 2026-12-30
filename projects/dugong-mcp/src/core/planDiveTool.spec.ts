@@ -1,17 +1,19 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { EventType, PlanningTasks } from 'scuba-physics';
 import { planDive } from './planDive';
+import { chartViewUri } from './chartViewResource';
 import { disclaimer } from './planDiveResult';
 import { createServer } from './server';
 import { connectClient } from './testing/client.testing';
 import { decodeQrPng } from './testing/qr.testing';
 
 describe('plan_dive MCP tool', () => {
+    const chartViewScript = '';
     const air18m20min = { depth: 18, bottomTime: 20, tanks: [{ size: 15, startPressure: 200, o2: 21 }] };
     let client: Client;
 
     beforeEach(async () => {
-        client = await connectClient(createServer());
+        client = await connectClient(createServer(chartViewScript));
     });
 
     const textOf = (response: Awaited<ReturnType<Client['callTool']>>): string =>
@@ -92,5 +94,39 @@ describe('plan_dive MCP tool', () => {
         expect(response.isError).toBeFalsy();
         expect(textOf(response)).toContain('At least one bottom gas has to be defined.');
         expect(textOf(response)).toContain(disclaimer);
+    });
+});
+
+describe('Profile chart view resource', () => {
+    let client: Client;
+
+    beforeEach(async () => {
+        const server = createServer('const view = "</script></SCRIPT>";');
+        client = await connectClient(server);
+    });
+
+    const readView = async (): Promise<{ mimeType?: string; text: string }> => {
+        const response = await client.readResource({ uri: chartViewUri });
+        return response.contents[0] as { mimeType?: string; text: string };
+    };
+
+    it('is declared by the plan_dive tool', async () => {
+        const tool = (await client.listTools()).tools[0];
+
+        expect(tool._meta).toMatchObject({ ui: { resourceUri: chartViewUri } });
+    });
+
+    it('is an MCP app with the view script and without network access', async () => {
+        const view = await readView();
+
+        expect(view.mimeType).toBe('text/html;profile=mcp-app');
+        expect(view.text).toContain('const view = ');
+        expect(view.text).not.toMatch(/(src|href)=|https?:\/\//);
+    });
+
+    it('keeps the script inside its tag', async () => {
+        const view = await readView();
+
+        expect(view.text.match(/<\/script>/gi)).toHaveLength(1);
     });
 });

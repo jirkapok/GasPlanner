@@ -1,5 +1,7 @@
+import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import { chartViewUri } from './chartViewResource';
 import { planDive } from './planDive';
 import { planDiveInputSchema } from './planDiveInput';
 import { summaryText } from './planDiveResult';
@@ -79,12 +81,14 @@ const qrContent = (shareUrl: string | undefined): { type: 'image'; mimeType: str
 
 /** Registers the plan_dive tool, the input is validated by the server using the schema */
 export const registerPlanDive = (server: McpServer): void => {
-    server.registerTool(planDiveToolName, {
+    registerAppTool(server, planDiveToolName, {
         title: 'Plan a scuba dive',
         description: planDiveToolDescription,
         inputSchema: planDiveInputSchema,
         outputSchema: planDiveOutputSchema,
-        annotations: { readOnlyHint: true, openWorldHint: false }
+        annotations: { readOnlyHint: true, openWorldHint: false },
+        // clients supporting MCP Apps draw the profile chart of the result
+        _meta: { ui: { resourceUri: chartViewUri } }
     }, (input) => {
         const result = planDive(input);
         return {

@@ -12,8 +12,8 @@ shows, and can open that dive in the app from a link or a QR code.
 ## Release 2 order
 
 Release 2 is built in parts, each with its own design, plan and release (owner: multilevel first).
-This design is part 1: multilevel dives and Stage 6 (link and QR code). Later: profile chart SVG (Stage 7),
-repetitive dives, rebreathers, calculators. *(order of the later parts is the builder's proposal, not confirmed)*
+This design is part 1: multilevel dives and Stage 6 (link and QR code). The order of the later parts is confirmed by the
+owner, see [Order of Release 2 stages](2026-11-15-ai-integration-design.md#order-of-release-2-stages).
 
 ## Goals
 

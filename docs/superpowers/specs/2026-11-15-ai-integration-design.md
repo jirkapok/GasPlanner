@@ -25,6 +25,35 @@ Release 2 is described here so Release 1 doesn't block it; it gets its own plan.
 
 Release 1 must keep the input and output schema extensible, so Release 2 adds to it without breaking Release 1 callers.
 
+### Order of Release 2 stages
+
+Confirmed by the owner. Multilevel dives and [Stage 6](#stage-6--link-and-qr-code-to-open-the-dive-in-the-app) are done
+([part 1 design](2026-12-29-multilevel-share-link-design.md)). The remaining stages, each with its own design and plan:
+
+1. Profile chart SVG ([Stage 7](#stage-7--dive-profile-chart-as-svg)).
+2. All remaining profile parameters, including rebreathers, and imperial units.
+3. Repetitive dives.
+4. Calculators.
+
+Scope of stage 2, decided by the owner:
+
+- The profile parameters are only those present in the dive options card of the app's complex view. Not yet supported
+  by `plan_dive` from that card: maximum narcotic depth, oxygen is narcotic, CNS limits, reserve strategy, air breaks
+  (generate, maximum oxygen stop duration, back gas duration), distance between deco stops and rounding deco stops to
+  minutes.
+- Ignored issues and certification limits are not part of it.
+- Minimum tank reserve (primary and stage) and maximum gas density are not inputs, the application defaults are used.
+- Rebreathers and imperial units are part of the stage too.
+
+### Later releases
+
+Added by the owner, not designed yet.
+
+| Release | Content |
+| --- | --- |
+| Release 3 | Support for a hosted MCP server in Cloudflare. |
+| Release 4 | Support for the content of the learn page. |
+
 ## Goals (Release 1)
 
 - An MCP server exposing a `plan_dive` tool, runnable locally (stdio) and distributed as a `.mcpb` bundle
@@ -38,7 +67,7 @@ Release 1 must keep the input and output schema extensible, so Release 2 adds to
 
 - Release 2 scope: multilevel dives, repetitive dives, rebreather (CCR, pSCR) gas supplies, all calculators,
   link and QR code to open the dive in the app, profile chart SVG (see [Releases](#releases)).
-- Remote hosting (Cloudflare Worker). Not confirmed yet; the design keeps it possible without refactoring.
+- Remote hosting (Cloudflare Worker). Planned as [Release 3](#later-releases); the design keeps it possible without refactoring.
 - Publishing to npm or the MCP registry, signing the `.mcpb`, Anthropic extension directory listing, auto-update.
 - WebMCP (`navigator.modelContext`) in the PWA.
 
@@ -269,6 +298,20 @@ The two stages below were added by the owner.
 - Returned as an image in the MCP result (with a PNG fallback considered for clients that don't render SVG) and as a
   file by the Skill CLI.
 - Tests: SVG is well formed, contains the profile path and axes for reference dives; snapshot test of a reference dive.
+
+#### Display test of images (2026-12-30)
+
+Tested by the owner with a temporary test extension and Skill.
+
+| Client | Method | Result |
+| --- | --- | --- |
+| Claude Desktop | MCP Apps view with SVG (MCP server) | Chart drawn in the chat, the view connected and received the tool result |
+| Claude Desktop | PNG image block (QR code of `plan_dive`) | Shown as a thumbnail at the tool calls and large in the answer |
+| claude.ai | PNG file (Skill) | Shown in the chat, Claude read its content |
+| claude.ai | SVG file (Skill) | Listed as a file, drawn in the side panel after opening it |
+
+Not tested: MCP server tools (image block, MCP Apps) in claude.ai, which needs a remote server (see
+[Release 3](#later-releases)).
 
 ## Left to the builder
 

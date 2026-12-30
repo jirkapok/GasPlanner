@@ -1,6 +1,6 @@
 # AI Integration Release 2, stage 2 part 1: Dive Options (#141) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** `plan_dive` (MCP tool and Skill command) accepts every option of the application dive options card.
 
@@ -30,7 +30,7 @@ to a new `planOptions.ts`. No library or application change, the calculation and
 ---
 
 ### Task 1: Schema
-- [ ] Status
+- [x] Status
 
 **Files:** Modify `projects/dugong-mcp/src/core/planDiveInput.ts`, `planDiveInput.spec.ts`
 
@@ -39,37 +39,37 @@ to a new `planOptions.ts`. No library or application change, the calculation and
 `airBreaks?: { enabled: boolean; oxygenDuration?: number; bottomGasDuration?: number }`,
 `decoStopDistance?: number`, `roundStopsToMinutes?: boolean`.
 
-- [ ] Failing tests: all seven fields accepted; `maxEND: 101`, `decoStopDistance: 0`, `airBreaks.oxygenDuration: 101`,
+- [x] Failing tests: all seven fields accepted; `maxEND: 101`, `decoStopDistance: 0`, `airBreaks.oxygenDuration: 101`,
   `cnsLimits: 'other'`, `reserveStrategy: 'quarter'` refused with the path of the field.
-- [ ] Add the fields with `ranges.narcoticDepth`, `ranges.decoStopDistance`, `duration100Range`, defaults from
+- [x] Add the fields with `ranges.narcoticDepth`, `ranges.decoStopDistance`, `duration100Range`, defaults from
   `OptionDefaults` in the descriptions.
-- [ ] Tests pass, lint, commit `feat: #141 all dive options in the plan_dive input`.
+- [x] Tests pass, lint, commit `feat: #141 all dive options in the plan_dive input`.
 
 ### Task 2: Plan with the options
-- [ ] Status
+- [x] Status
 
 **Files:** Create `projects/dugong-mcp/src/core/planOptions.ts`, `planOptions.spec.ts`;
 modify `planDive.ts`, `planDive.testing.ts`, `shareLink.ts`, `shareLink.spec.ts`, `fixtures/shareUrls.json`
 
 **Interfaces:** Produces `createOptions(source?: PlanDiveInput['options']): Options`.
 
-- [ ] Failing tests in `planOptions.spec.ts`:
+- [x] Failing tests in `planOptions.spec.ts`:
   - each new field reaches `Options`; empty input equals today's defaults (air breaks off).
   - `planDive`: results equal `appReference` for a 40 m EAN28 dive with an oxygen deco tank and all new options;
     air breaks add back gas segments; `roundStopsToMinutes` gives whole minute stops; `reserveStrategy: 'third'`
     raises `reservePressure`; Review Focus 1-3.
-- [ ] Failing tests in `shareLink.spec.ts`: `maxEND` 30.5 gives reason `maximum narcotic depth is not in whole meters`,
+- [x] Failing tests in `shareLink.spec.ts`: `maxEND` 30.5 gives reason `maximum narcotic depth is not in whole meters`,
   `decoStopDistance` 2.5 gives `deco stop distance is not in whole meters`.
-- [ ] Move `createOptions` to `planOptions.ts` (short methods), map the enums, extend `appReference` and the reasons.
-- [ ] Add fixture "nitrox with all advanced options" to `fixtures/shareUrls.json`; run
+- [x] Move `createOptions` to `planOptions.ts` (short methods), map the enums, extend `appReference` and the reasons.
+- [x] Add fixture "nitrox with all advanced options" to `fixtures/shareUrls.json`; run
   `npx ng test planner --no-watch --include='**/PlanUrlSerialization.ai.spec.ts'`, the app loads it unchanged.
-- [ ] Tests pass, lint, commit `feat: #141 plan_dive plans with all dive options`.
+- [x] Tests pass, lint, commit `feat: #141 plan_dive plans with all dive options`.
 
 ### Task 3: Instructions
-- [ ] Status
+- [x] Status
 
 **Files:** Modify `projects/dugong-mcp/skill/SKILL.md`, `doc/ai.md`, `README.md` (only if it lists the options)
 
-- [ ] Document the seven fields with values and defaults in `SKILL.md`; mention them in `doc/ai.md`.
-- [ ] `npm run test-mcp-ci`, `npm run build-mcp`, plan one dive with the built Skill command and the new options.
-- [ ] Commit `docs: #141 dive options in AI instructions`.
+- [x] Document the seven fields with values and defaults in `SKILL.md`; mention them in `doc/ai.md`.
+- [x] `npm run test-mcp-ci`, `npm run build-mcp`, plan one dive with the built Skill command and the new options.
+- [x] Commit `docs: #141 dive options in AI instructions`.

@@ -5,7 +5,7 @@ description: Plans recreational and technical open circuit scuba dives with the 
 
 # Dugong dive planner
 
-Version: 0.33.1
+Version: 0.34.0
 
 Calculates a dive plan with the same code as the Dugong Gas Planner application (<https://dugong.online>).
 Never calculate the plan yourself, always run the bundled command.

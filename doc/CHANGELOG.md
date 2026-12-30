@@ -1,3 +1,19 @@
+# [0.34.0](https://github.com/jirkapok/GasPlanner/compare/v0.33.1...v0.34.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive link and deco stops on rounding leftovers and custom descent ([4a7b206](https://github.com/jirkapok/GasPlanner/commit/4a7b20604a1a8a3a5cf8bdf83dd23ed44f4bca8f))
+
+
+### Features
+
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) add missing travel between plan segments ([5fc6cf5](https://github.com/jirkapok/GasPlanner/commit/5fc6cf57e7b1fc78ae3b776f322e471b15b6336f))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive link to the application ([b0f3395](https://github.com/jirkapok/GasPlanner/commit/b0f33950a2b776e17154b5d7032f36d2381a08c9))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive multilevel dives ([0931e64](https://github.com/jirkapok/GasPlanner/commit/0931e6422cc5f48ac2b6515f4b3003ad5305ec65))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive QR code of the link ([6ef3ddd](https://github.com/jirkapok/GasPlanner/commit/6ef3ddd4eac6da09fb128a13fe01ef7a484c242f))
+* [#141](https://github.com/jirkapok/GasPlanner/issues/141) plan_dive segments input ([e093cfc](https://github.com/jirkapok/GasPlanner/commit/e093cfcdf3d8ae49e90f22a196d0d67eb7bc35d3))
+
 ## [0.33.1](https://github.com/jirkapok/GasPlanner/compare/v0.33.0...v0.33.1) (2026-12-29)
 
 

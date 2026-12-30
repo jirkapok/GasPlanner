@@ -36,7 +36,8 @@
                     "projects/scuba-physics/package.json",
                     "projects/planner/src/manifest*.webmanifest",
                     "projects/dugong-mcp/manifest.json",
-                    "projects/dugong-mcp/skill/SKILL.md"
+                    "projects/dugong-mcp/skill/SKILL.md",
+                    "projects/dugong-mcp/skill/.claude-plugin/plugin.json"
                 ],
                 "message": "chore(release): ${nextRelease.version}\n\n${nextRelease.notes}"
             }

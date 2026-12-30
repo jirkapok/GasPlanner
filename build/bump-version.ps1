@@ -20,6 +20,7 @@ npm pkg set version=$Version --prefix projects/scuba-physics
 # Bump the MCP server bundle manifest and the Skill instructions, the text is replaced to keep their formatting
 $mcpVersions = @(
     @{ path = 'projects/dugong-mcp/manifest.json'; pattern = '"version":\s*"[^"]*"'; replacement = "`"version`": `"$Version`"" },
+    @{ path = 'projects/dugong-mcp/skill/.claude-plugin/plugin.json'; pattern = '"version":\s*"[^"]*"'; replacement = "`"version`": `"$Version`"" },
     @{ path = 'projects/dugong-mcp/skill/SKILL.md'; pattern = '(?m)^Version: .*$'; replacement = "Version: $Version" }
 )
 

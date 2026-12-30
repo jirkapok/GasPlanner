@@ -55,14 +55,27 @@ try {
     npx mcpb pack $bundle (Join-Path $output 'dugong.mcpb')
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-    # Skill zip with the skill folder as its root
-    Copy-Item (Join-Path $project 'skill/*') $skill -Recurse
+    # Skill zip with the skill folder as its root. The folder is a Claude plugin too (.claude-plugin/plugin.json).
+    # -Force: the folders starting with a dot are hidden on Linux
+    Copy-Item (Join-Path $project 'skill/*') $skill -Recurse -Force
+    Copy-Item (Join-Path $root 'projects/planner/src/assets/icons/icon-512x512.png') (Join-Path $skill 'icon.png')
     $staging = Join-Path $output 'skill-zip'
     $skillFolder = Join-Path $staging $skillName
     New-Item -ItemType Directory -Force $skillFolder | Out-Null
-    Copy-Item (Join-Path $skill '*') $skillFolder -Recurse
-    Compress-Archive -Path $skillFolder -DestinationPath (Join-Path $output 'dugong-skill.zip') -Force
+    Copy-Item (Join-Path $skill '*') $skillFolder -Recurse -Force
+    # Compress-Archive skips hidden files
+    $skillZip = Join-Path $output 'dugong-skill.zip'
+    [System.IO.Compression.ZipFile]::CreateFromDirectory($staging, $skillZip)
     Remove-Item $staging -Recurse -Force
+
+    $archive = [System.IO.Compression.ZipFile]::OpenRead($skillZip)
+    $entries = $archive.Entries.FullName -replace '\\', '/'
+    $archive.Dispose()
+    foreach ($required in @('SKILL.md', '.claude-plugin/plugin.json', 'icon.png')) {
+        if ($entries -notcontains "$skillName/$required") {
+            Write-Error "The Skill zip doesn't contain $required"
+        }
+    }
 
     # Smoke test of the bundled command line, it has to run without the repository node_modules
     $example = Join-Path $project 'skill/examples/air-30m.json'

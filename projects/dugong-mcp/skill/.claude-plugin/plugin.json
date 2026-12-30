@@ -1,0 +1,13 @@
+{
+  "name": "dugong-dive-planner",
+  "displayName": "Dugong Gas Planner",
+  "version": "0.34.0",
+  "description": "Plans scuba dives with the Dugong Gas Planner: decompression stops, gas consumption, oxygen toxicity and a profile chart.",
+  "author": {
+    "name": "Dugong",
+    "url": "https://dugong.online"
+  },
+  "homepage": "https://dugong.online",
+  "license": "MIT",
+  "icon": "./icon.png"
+}

@@ -19,6 +19,8 @@ export default defineConfig({
         globals: true,
         include: ['src/**/*.spec.ts'],
         restoreMocks: true,
+        // planning a dive twice to compare with the application takes several seconds
+        testTimeout: 30_000,
         // junit results are published by the CI build, see .github/workflows/main.yml
         reporters: ['default', ['junit', { suiteName: 'dugong-mcp' }]],
         outputFile: { junit: `${repositoryRoot}test-results/dugong-mcp/junit.xml` },

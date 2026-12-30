@@ -1,6 +1,6 @@
 ---
 name: dugong-dive-planner
-description: Plans recreational and technical open circuit scuba dives with the Dugong Gas Planner (Bühlmann ZHL-16C with gradient factors) - decompression stops, runtime, gas consumption and reserve per tank, oxygen toxicity (CNS, OTU), gas density and warnings. Use it when the user asks to plan a dive (single level or multilevel), check if the gas is enough or which decompression stops a dive needs.
+description: Plans recreational and technical open circuit and rebreather (pSCR, mCCR, eCCR) scuba dives with the Dugong Gas Planner (Bühlmann ZHL-16C with gradient factors) - decompression stops, runtime, gas consumption and reserve per tank, oxygen toxicity (CNS, OTU), gas density and warnings. Use it when the user asks to plan a dive (single level or multilevel), check if the gas is enough or which decompression stops a dive needs.
 ---
 
 # Dugong dive planner
@@ -12,10 +12,10 @@ Never calculate the plan yourself, always run the bundled command.
 
 ## When to use
 
-- The user wants to plan an open circuit scuba dive: a single depth, or several depth levels, and tanks.
+- The user wants to plan an open circuit or rebreather scuba dive: a single depth, or several depth levels, and tanks.
 - The user asks about decompression stops, the no decompression limit, gas consumption, reserve or oxygen toxicity of such a dive.
 
-Not supported in this version: repetitive dives (surface interval), rebreathers (CCR, pSCR) and
+Not supported in this version: repetitive dives (surface interval) and
 the application calculators (SAC, nitrox, blending, ...). Say so instead of guessing.
 
 ## How to run
@@ -95,7 +95,34 @@ Other fields:
     (defaults shown), air breaks are disabled by default.
   - `decoStopDistance`: distance between decompression stops in meters, 1 - 10, default 3.
   - `roundStopsToMinutes`: round decompression stops up to whole minutes, default `false`.
+- `rebreather` (optional, omit for open circuit), see [Rebreathers](#rebreathers).
 - `diver` (optional): `rmv` respiratory minute volume in liters/minute, 5 - 90, default 20; `stressRmv` default 1.5 x `rmv`.
+
+## Rebreathers
+
+`rebreather` has the `circuit` and optionally the values of that circuit only, defaults shown:
+
+- `pscr`: `injectionRatio` 8 (4 - 20), `metabolicO2` 1 l/min (0.5 - 4). The tank of a segment is the supply gas.
+- `mccr`: `setpoint` 1.3 bar (0.4 - 1.6), `o2Flow` 0.8 l/min (0.3 - 3), `loopVolume` 6 l (2 - 10), `metabolicO2`.
+- `eccr`: `descentSetpoint` 0.7, `bottomSetpoint` 1.1, `decoSetpoint` 1.3 bar (0.4 - 1.6, descent not above bottom),
+  `setpointSwitchDepth` 20 m (3 - 30), `loopVolume`, `metabolicO2`.
+
+For `mccr` and `eccr` tank 1 is the diluent and tank 2 the oxygen (`o2` 100), all other tanks are bailout gases.
+The emergency ascent and the reserve are open circuit from all tanks. For `pscr` tanks not used by the segments are
+bailout gases, or gases to switch to during decompression.
+
+```json
+{
+  "depth": 45,
+  "bottomTime": 25,
+  "tanks": [
+    { "size": 3, "startPressure": 200, "o2": 21, "he": 35 },
+    { "size": 3, "startPressure": 200, "o2": 100 },
+    { "size": 11, "startPressure": 200, "o2": 50 }
+  ],
+  "rebreather": { "circuit": "eccr", "bottomSetpoint": 1.2, "decoSetpoint": 1.3 }
+}
+```
 
 ## Output
 
@@ -110,12 +137,17 @@ Other fields:
 - `chartFile`: written chart with `--chart`, or `chartError` when it can't be written.
 - `profileTable`: markdown table of the whole profile as the application shows it: symbol (↓ descent, ↑ ascent,
   → swim at the depth, ⇄ gas switch), depth, duration, run time and gas.
-- `events`: warnings and errors, e.g. `lowPpO2`, `highPpO2`, `highGasDensity`, `noDecoEnd`, with a message.
+- Rebreathers only: `circuit`, `role` of each tank (`diluent`, `oxygen`, `supply`, `bailout`),
+  `bailoutProfileTable` (the dive till the problem at the bottom and the open circuit ascent). `profileTable` shows the
+  held setpoint (SP) of mCCR and eCCR, `decoStops` are on the loop, `timeToSurface` is of the bailout ascent.
+- `events`: warnings and errors, `ppO2OutOfRange` for the loop of a rebreather, e.g. `lowPpO2`, `highPpO2`, `highGasDensity`, `noDecoEnd`, with a message.
 - `errors`: the plan was not calculated when not empty.
 - `disclaimer`: text to show to the user.
 
 ## Rules
 
+- For a rebreather ask the user for the diluent, the setpoints and the bailout tanks, don't invent tanks. Tell which
+  setpoints were used and show the `bailoutProfileTable` as it is.
 - When the user gives depth levels without travel times, ask the user for the travel times first. If they don't know
   or don't care, leave the travel out and tell which segments were added (`added: true`), and that their duration is
   part of the following segment.

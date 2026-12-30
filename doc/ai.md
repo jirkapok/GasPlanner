@@ -8,7 +8,7 @@ The AI shows this disclaimer with every plan. Always verify the plan before the 
 
 ## What it can do
 
-This version plans single level and multilevel open circuit dives: depth and bottom time, or a list of depth levels, the bottom gas tank and optional decompression gas tanks. The result contains the runtime, decompression stops, the no decompression limit, gas consumption and reserve per tank, oxygen toxicity (CNS, OTU), the maximum gas density and warnings. All open circuit [dive options](./plan_options.md) can be set (gradient factors, salinity, altitude, speeds, safety stop, maximum narcotic depth, CNS limits, reserve strategy, air breaks, deco stops, ...), the defaults are the same as for a new dive. With the half and third reserve strategies the AI doesn't get the turn pressure and time, see them in the application. All values are in metric units.
+This version plans single level and multilevel open circuit and [rebreather](./rebreather.md) dives: depth and bottom time, or a list of depth levels, the bottom gas tank and optional decompression gas tanks. The result contains the runtime, decompression stops, the no decompression limit, gas consumption and reserve per tank, oxygen toxicity (CNS, OTU), the maximum gas density and warnings. All [dive options](./plan_options.md) can be set (gradient factors, salinity, altitude, speeds, safety stop, maximum narcotic depth, CNS limits, reserve strategy, air breaks, deco stops, ...), the defaults are the same as for a new dive. For pSCR, mCCR and eCCR you also get the bailout profile; mCCR and eCCR need the diluent as the first tank and oxygen as the second one. With the half and third reserve strategies the AI doesn't get the turn pressure and time, see them in the application. All values are in metric units.
 
 For several levels, the AI asks you for the travel times between them. If you don't care, the planner adds the travel with the descent or ascent speed and takes its duration from the following level.
 
@@ -21,7 +21,7 @@ Every planned dive has a profile chart with depth, ceiling, average depth and ga
 * The MCP server shows it directly in the chat, in applications supporting MCP Apps (e.g. Claude Desktop). Other applications show the text result only.
 * The Skill writes it as an SVG file, open the file to see it (claude.ai shows it in its side panel).
 
-Not supported yet: repetitive dives, rebreathers and the calculators.
+Not supported yet: repetitive dives and the calculators.
 
 There are two ways to connect it, both run on your computer and don't send your dives anywhere else than to your AI:
 
@@ -72,4 +72,5 @@ The Skill teaches Claude to run the bundled planner command, requires code execu
 * "Plan a dive to 30 m for 20 minutes and then 15 m for 20 minutes on air with a 15 l tank at 200 bar."
 * "Plan a 45 m dive for 25 minutes on trimix 21/35 in a 24 l tank at 200 bar, with an 11 l tank of EAN50 for deco."
 * "Is a 12 l tank with 200 bar enough for 25 minutes at 25 m with RMV 18 l/min in salt water?"
+* "Plan a 45 m eCCR dive for 25 minutes, diluent 21/35, setpoint 1.3, with an 11 l bailout of EAN50."
 * "What are the deco stops for 40 m and 30 minutes on EAN28 with gradient factors 30/70?"

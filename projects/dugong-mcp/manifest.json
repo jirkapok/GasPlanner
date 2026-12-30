@@ -25,7 +25,7 @@
   "tools": [
     {
       "name": "plan_dive",
-      "description": "Plans a single level or multilevel open circuit scuba dive: decompression stops, runtime, gas consumption, oxygen toxicity, warnings and a profile chart."
+      "description": "Plans a single level or multilevel open circuit or rebreather (pSCR, mCCR, eCCR) scuba dive: decompression stops, runtime, gas consumption, oxygen toxicity, warnings and a profile chart."
     }
   ]
 }

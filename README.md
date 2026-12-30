@@ -26,7 +26,7 @@ None of the authors, contributors, administrators, or anyone else connected with
 
 ## Use Dugong from your AI
 
-Your AI assistant (e.g. Claude) can plan single level and multilevel open circuit dives with the same calculation as the application, draws the dive profile chart and gives you a link and QR code opening the dive in it.
+Your AI assistant (e.g. Claude) can plan single level and multilevel open circuit and rebreather dives with the same calculation as the application, draws the dive profile chart and gives you a link and QR code opening the dive in it.
 Install the MCP server ([dugong.mcpb](https://dugong.online/ai/dugong.mcpb)) in Claude Desktop or another MCP client,
 or the Skill ([dugong-skill.zip](https://dugong.online/ai/dugong-skill.zip)) in Claude.
 See the **[Use with AI](./doc/ai.md)** help page for the installation steps and example prompts.

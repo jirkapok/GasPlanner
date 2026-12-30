@@ -45,3 +45,39 @@ New optional fields of `options`, named as the library `Options`, defaults of a 
 - Plan: each option reaches the calculation and results equal the application planning; air breaks, rounding and
   reserve strategy visibly change the plan.
 - Link: a dive with all new options loads in the application unchanged.
+
+## Part 2: rebreathers
+
+The owner asked to go on without reviewing part 1 or a separate approval of this section.
+
+### Approaches
+
+- A (picked): a `rebreather` object of the request and the tank order of the application (mCCR, eCCR: tank 1 diluent,
+  tank 2 oxygen, others bailout). Same model as the application and the link, nothing to translate.
+- B: separate `diluent`, `oxygen`, `bailout` tank fields. Clearer for the AI, but a second tank model, segments refer to
+  tank numbers and the result would differ from what the diver sees after opening the link.
+
+### Input
+
+`rebreather`, omitted for open circuit. Ranges and defaults of the application (`MetricRanges`, `RebreatherDefaults`):
+
+| `circuit` | Fields |
+| --- | --- |
+| `pscr` | `injectionRatio`, `metabolicO2` |
+| `mccr` | `setpoint`, `o2Flow`, `loopVolume`, `metabolicO2` |
+| `eccr` | `descentSetpoint`, `bottomSetpoint`, `decoSetpoint`, `setpointSwitchDepth`, `loopVolume`, `metabolicO2` |
+
+Refused with a readable error: a field of another circuit, mCCR / eCCR without pure oxygen as tank 2, a segment
+breathing tank 2 on mCCR / eCCR, eCCR descent setpoint above the bottom setpoint. The tool never adds a tank by itself.
+
+### Result
+
+Open circuit results don't change. For a rebreather:
+
+- `circuit`, and `role` of each tank as the application groups them: `diluent`, `oxygen`, `supply`, `bailout`.
+- `profileTable` with the setpoint in the gas column for mCCR and eCCR, as the way points table.
+- `bailoutProfileTable`: the "Bailout profile" of the application (dive till the problem, then the open circuit ascent).
+- `events` with the loop ppO2 out of range message of the application.
+- The link opens the rebreather dive; no link, when the application would round a rebreather value.
+
+Not part of it: the bailout line of the chart.

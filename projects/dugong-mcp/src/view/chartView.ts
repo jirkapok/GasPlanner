@@ -11,7 +11,7 @@ const render = (chart: ProfileChartData | undefined): void => {
 
 const app = new App({ name: 'dugong-profile-chart', version: serverVersion }, {});
 app.ontoolresult = result => {
-    const content = result.structuredContent as { chart?: ProfileChartData } | undefined;
-    render(content?.chart);
+    const meta = result._meta as { chart?: ProfileChartData } | undefined;
+    render(meta?.chart);
 };
 void app.connect();

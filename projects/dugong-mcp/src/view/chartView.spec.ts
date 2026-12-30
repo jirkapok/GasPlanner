@@ -75,7 +75,7 @@ describe('Profile chart view', () => {
     const sendResult = (result: unknown): Promise<void> => page.evaluate(params => (window as HostWindow).sendResult?.(params), result);
 
     const dive = planDive({ depth: 30, bottomTime: 40, tanks: [{ size: 15, startPressure: 200, o2: 21 }] });
-    const toolResult = { content: [], structuredContent: dive };
+    const toolResult = { content: [], structuredContent: {}, _meta: { chart: dive.chart } };
 
     it('draws the chart from the tool result', async () => {
         await sendResult(toolResult);
@@ -91,7 +91,7 @@ describe('Profile chart view', () => {
         const chart = page.frameLocator('iframe').locator('svg');
         await chart.waitFor({ state: 'attached' });
 
-        await sendResult({ content: [], structuredContent: { ...dive, chart: undefined } });
+        await sendResult({ content: [], structuredContent: {} });
 
         await chart.waitFor({ state: 'detached' });
         expect(errors).toEqual([]);

@@ -73,6 +73,10 @@ switches. Ceilings are sampled, so their count stays small for long dives; the s
 The average depth is computed from the profile. The fields are documented in the output schema as chart data, existing
 fields don't change.
 
+Changed by the owner after the implementation: the MCP server sends the chart data in the `_meta` of the tool result,
+read by the view only, not in the structured result and its output schema, so the AI doesn't pay for them with tokens.
+The Skill output doesn't contain them either, only the path of the written SVG file.
+
 ### MCP server
 
 - `plan_dive` refers to a `ui://` resource, a self contained HTML view (no network access) with the chart function.

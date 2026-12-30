@@ -39,7 +39,9 @@ describe('plan_dive MCP tool', () => {
     it('plans a dive', async () => {
         const response = await client.callTool({ name: 'plan_dive', arguments: air18m20min });
         expect(response.isError).toBeFalsy();
-        expect(response.structuredContent).toEqual(planDive(air18m20min));
+        const { chart, ...expected } = planDive(air18m20min);
+        expect(response.structuredContent).toEqual(expected);
+        expect(response._meta).toEqual({ chart });
         expect(textOf(response)).toContain(disclaimer);
     });
 
@@ -49,14 +51,16 @@ describe('plan_dive MCP tool', () => {
         mimeType?: string;
     }
 
-    it('declares and returns the chart data', async () => {
+    // the chart data are only for the view, the AI would pay for them with tokens
+    it('returns the chart data to the view only', async () => {
         const tool = (await client.listTools()).tools[0];
         const response = await client.callTool({ name: 'plan_dive', arguments: air18m20min });
 
-        expect(tool.outputSchema?.properties).toHaveProperty('chart');
+        expect(tool.outputSchema?.properties).not.toHaveProperty('chart');
         expect(tool.outputSchema?.properties).toHaveProperty('profileTable');
         expect(response.structuredContent).toHaveProperty('profileTable');
-        expect(response.structuredContent).toHaveProperty('chart.segments');
+        expect(response.structuredContent).not.toHaveProperty('chart');
+        expect(response._meta).toHaveProperty('chart.segments');
     });
 
     it('returns the QR code of the link as image', async () => {

@@ -16,33 +16,33 @@ All paths are in `projects/dugong-mcp/src/core`.
 
 ## Task 1: input
 
-- [ ] Status
-- [ ] Failing tests in `rebreatherInput.spec.ts`: accepted per circuit; refused cases of the spec with their messages.
-- [ ] `rebreatherInput.ts`: `rebreatherSchema` (discriminated union on `circuit`), `checkRebreather(input, context)`;
+- [x] Status
+- [x] Failing tests in `rebreatherInput.spec.ts`: accepted per circuit; refused cases of the spec with their messages.
+- [x] `rebreatherInput.ts`: `rebreatherSchema` (discriminated union on `circuit`), `checkRebreather(input, context)`;
       use both in `planDiveInput.ts`.
-- [ ] Tests and eslint pass, commit.
+- [x] Tests and eslint pass, commit.
 
 ## Task 2: planning
 
-- [ ] Status
-- [ ] Failing tests in `planRebreather.spec.ts`: pSCR, mCCR, eCCR results equal `appReference`; eCCR setpoints change
+- [x] Status
+- [x] Failing tests in `planRebreather.spec.ts`: pSCR, mCCR, eCCR results equal `appReference`; eCCR setpoints change
       the stops; no tank gas warning of `decoGasWarnings`; loop ppO2 event message; tank roles.
-- [ ] `planOptions.ts`: `createOptions(source, rebreather)`; `planDive.ts`: complex view, roles, events;
+- [x] `planOptions.ts`: `createOptions(source, rebreather)`; `planDive.ts`: complex view, roles, events;
       `rebreatherResult.ts`: `tankRoles`, `loopMessage`; skip `decoGasWarnings` for rebreathers.
-- [ ] Tests and eslint pass, commit.
+- [x] Tests and eslint pass, commit.
 
 ## Task 3: tables and link
 
-- [ ] Status
-- [ ] Failing tests: setpoint in `profileTable`, `bailoutProfileTable` gases, link with `r=`, no link reasons,
+- [x] Status
+- [x] Failing tests: setpoint in `profileTable`, `bailoutProfileTable` gases, link with `r=`, no link reasons,
       summary text, MCP output schema.
-- [ ] `profileTable(profile, setpoint?)`, `rebreatherResult.ts`: bailout table; `shareLink.ts`, `planDiveResult.ts`,
+- [x] `profileTable(profile, setpoint?)`, `rebreatherResult.ts`: bailout table; `shareLink.ts`, `planDiveResult.ts`,
       `planDiveTool.ts`.
-- [ ] Fixtures for the three circuits in `fixtures/shareUrls.json`; `PlanUrlSerialization.ai.spec.ts` passes.
-- [ ] Tests and eslint pass, commit.
+- [x] Fixtures for the three circuits in `fixtures/shareUrls.json`; `PlanUrlSerialization.ai.spec.ts` passes.
+- [x] Tests and eslint pass, commit.
 
 ## Task 4: instructions and docs
 
-- [ ] Status
-- [ ] Tool description, `commands.ts` usage, `SKILL.md` with an eCCR example, `doc/ai.md`.
-- [ ] `npm run test-mcp-ci`, `npm run build-mcp`, plan an eCCR dive with the built Skill command, commit.
+- [x] Status
+- [x] Tool description, `commands.ts` usage, `SKILL.md` with an eCCR example, `doc/ai.md`.
+- [x] `npm run test-mcp-ci`, `npm run build-mcp`, plan an eCCR dive with the built Skill command, commit.

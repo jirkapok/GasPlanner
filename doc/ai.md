@@ -72,5 +72,5 @@ The Skill teaches Claude to run the bundled planner command, requires code execu
 * "Plan a dive to 30 m for 20 minutes and then 15 m for 20 minutes on air with a 15 l tank at 200 bar."
 * "Plan a 45 m dive for 25 minutes on trimix 21/35 in a 24 l tank at 200 bar, with an 11 l tank of EAN50 for deco."
 * "Is a 12 l tank with 200 bar enough for 25 minutes at 25 m with RMV 18 l/min in salt water?"
-* "Plan a 45 m eCCR dive for 25 minutes, diluent 21/35, setpoint 1.3, with an 11 l bailout of EAN50."
+* "Plan a 45 m eCCR dive for 25 minutes, diluent 21/35, setpoint 1.3, bailout 11 l of 21/35 and 11 l of EAN50."
 * "What are the deco stops for 40 m and 30 minutes on EAN28 with gradient factors 30/70?"

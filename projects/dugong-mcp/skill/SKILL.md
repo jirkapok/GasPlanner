@@ -118,6 +118,7 @@ bailout gases, or gases to switch to during decompression.
   "tanks": [
     { "size": 3, "startPressure": 200, "o2": 21, "he": 35 },
     { "size": 3, "startPressure": 200, "o2": 100 },
+    { "size": 11, "startPressure": 200, "o2": 21, "he": 35 },
     { "size": 11, "startPressure": 200, "o2": 50 }
   ],
   "rebreather": { "circuit": "eccr", "bottomSetpoint": 1.2, "decoSetpoint": 1.3 }

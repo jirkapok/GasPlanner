@@ -6,6 +6,7 @@ import {
 import { PlanDiveInput } from './planDiveInput';
 import { DecoStop, DiveEvent, disclaimer, eventText, PlanDiveResult, PlannedSegment, TankResult } from './planDiveResult';
 import { createPlanRows, isComplexDive } from './planRows';
+import { profileTable } from './profileTable';
 import { createShareLink, ShareLink } from './shareLink';
 
 type InputOptions = NonNullable<PlanDiveInput['options']>;
@@ -168,7 +169,8 @@ const toResult = (input: PlanDiveInput, plan: Segments, added: boolean[], tanks:
         events: toEvents(info.events, info.noDeco),
         errors: [],
         disclaimer: disclaimer,
-        chart: ProfileChartDataFactory.create(calculated, info.ceilings)
+        chart: ProfileChartDataFactory.create(calculated, info.ceilings),
+        profileTable: profileTable(calculated)
     };
 };
 

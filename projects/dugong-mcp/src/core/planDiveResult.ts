@@ -86,6 +86,8 @@ export interface PlanDiveResult {
     disclaimer: string;
     /** data of the dive profile chart, missing when the plan failed */
     chart?: ProfileChartData;
+    /** markdown table of the calculated profile, see profileTable.ts, missing when the plan failed */
+    profileTable?: string;
 }
 
 /** English texts of the application dive issues (en.json "diveIssues") of the events reported to the user */
@@ -128,6 +130,8 @@ export const summaryText = (result: PlanDiveResult): string => {
         lines.push(`${decoKind}, ${limit}.`);
         lines.push(`Runtime ${result.runtime} min, time to surface ${result.timeToSurface} min.`);
         lines.push(`Max depth ${result.maxDepth} m, average depth ${result.averageDepth} m.`);
+
+        lines.push('', result.profileTable ?? '', '');
 
         if (result.decoStops.length > 0) {
             lines.push('Stops:');

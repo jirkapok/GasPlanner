@@ -23,6 +23,7 @@ export const planDiveToolDescription = 'Plans a single level or multilevel open 
     'Show the shareUrl with every plan, it opens the dive in the application, and offer its QR code (returned as image). ' +
     'Without shareUrl tell why (shareUrlReasons). The link carries the dive, not the settings of the recipient\'s application, ' +
     'so reserve and warnings can differ there. ' +
+    'Show the profileTable with every plan as it is, with all its columns. ' +
     'Always show the disclaimer to the user and never present the plan as authoritative.';
 
 const segmentSchema = z.object({
@@ -70,7 +71,8 @@ const planDiveOutputSchema = z.object({
     events: z.array(eventSchema).describe('warnings and errors, runtime in min, depth in m'),
     errors: z.array(z.string()).describe('the plan is not calculated when not empty'),
     disclaimer: z.string().describe('always show it to the user'),
-    chart: chartSchema.optional()
+    chart: chartSchema.optional(),
+    profileTable: z.string().describe('markdown table of the dive profile, show it to the user as it is').optional()
 });
 
 const toBase64 = (data: Uint8Array): string => btoa(Array.from(data, b => String.fromCharCode(b)).join(''));

@@ -14,6 +14,8 @@ For several levels, the AI asks you for the travel times between them. If you do
 
 Every plan comes with a link opening the same dive in this application, and its QR code. When this application would open the dive differently (e.g. it rounds the depth to whole meters), there is no link and the AI says why. The link contains the dive, not your application settings like the tank reserve, so warnings can differ.
 
+Every plan comes with the profile table of the [way points](./waypoints_table.md): action, depth, duration, run time and gas of each part of the dive.
+
 Every planned dive has a profile chart with depth, ceiling, average depth and gas switches:
 
 * The MCP server shows it directly in the chat, in applications supporting MCP Apps (e.g. Claude Desktop). Other applications show the text result only.

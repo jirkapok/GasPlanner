@@ -97,6 +97,8 @@ Other fields:
   `shareUrlReasons` tells why, e.g. decimals the application rounds.
 - `qrCodeFile`: written QR code image with `--qr`, or `qrCodeError` when it can't be written.
 - `chartFile`: written chart with `--chart`, or `chartError` when it can't be written.
+- `profileTable`: markdown table of the whole profile as the application shows it: symbol (↓ descent, ↑ ascent,
+  → swim at the depth, ⇄ gas switch), depth, duration, run time and gas.
 - `events`: warnings and errors, e.g. `lowPpO2`, `highPpO2`, `highGasDensity`, `noDecoEnd`, with a message.
 - `errors`: the plan was not calculated when not empty.
 - `disclaimer`: text to show to the user.
@@ -108,6 +110,7 @@ Other fields:
   part of the following segment.
 - Write the chart with every plan (`--chart`) and give the user the file to open. It shows depth, ceiling,
   average depth and gas switches, don't draw your own chart.
+- Show the `profileTable` with every plan as it is, with all its columns, don't shorten or rebuild it.
 - Show the `shareUrl` with every plan and offer the QR code. Without `shareUrl` tell why (`shareUrlReasons`).
   The link carries the dive, not the settings of the recipient's application, so reserve and warnings can differ there.
 

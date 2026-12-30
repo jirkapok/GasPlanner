@@ -108,6 +108,12 @@ describe('plan_dive rebreather tables and link', () => {
         expect(table.some(r => r.includes('| ⇄ |') && r.includes('| EAN50 |'))).toBe(true);
     });
 
+    it('keeps the bottom in the bailout profile with float noise in the bottom time', () => {
+        const result = planDive({ ...eccr, depth: 30, bottomTime: 16.4 });
+
+        expect(rows(result.bailoutProfileTable).slice(0, 2)).toEqual(rows(result.profileTable).slice(0, 2));
+    });
+
     it('links the rebreather dive to the complex view', () => {
         const single = { ...eccr, tanks: [{ size: 3, startPressure: 200, o2: 21 }, oxygen] };
 

@@ -120,6 +120,13 @@ describe('Stops filter', () => {
             expect(service.totalDuration).toBe(ascentStart + 400);
         });
 
+        it('keeps the last planned waypoint with float noise in the ascent start', () => {
+            const emergencyAscent = dive.emergencyAscent;
+            dive.updateConsumption(0, 0, ascentStart - 1e-9, 0, 0, false, false, emergencyAscent);
+
+            expect(service.wayPoints.length).toBe(6);
+        });
+
         it('applies stops filter', () => {
             service.switchFilter();
 

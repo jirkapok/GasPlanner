@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {
-    BreathingModelFactory, CircuitType, ClosedCircuitBreathing, DepthConverterFactory
+    BreathingModelFactory, CircuitType, ClosedCircuitBreathing, DepthConverterFactory, Precision
 } from 'scuba-physics';
 import { DiveResults } from './diveresults';
 import { DiveSchedules } from './dive.schedules';
@@ -64,7 +64,8 @@ export class StopsFilter {
 
     /** Dive profile till the ascent start continued by the emergency ascent breathed from bailout tanks */
     private get bailoutWayPoints(): WayPoint[] {
-        const ascentStart = this.dive.emergencyAscentStart;
+        // the end times are rounded, so float noise of the start would drop the last planned waypoint
+        const ascentStart = Precision.roundTwoDecimals(this.dive.emergencyAscentStart);
         const planned = this.dive.wayPoints.filter(w => w.endTime <= ascentStart);
         return planned.concat(this.dive.emergencyAscent);
     }

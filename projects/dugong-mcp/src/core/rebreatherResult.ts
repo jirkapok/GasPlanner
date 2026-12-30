@@ -71,7 +71,8 @@ export const withRebreather = (result: PlanDiveResult, dive: RebreatherDive): Pl
     }
 
     const withRoles = result.tanks.map((t, index) => ({ ...t, role: tankRole(rebreather, dive.tanks, index, dive.plan) }));
-    const ascentStart = dive.plan.startAscentTime;
+    // the run times are rounded, so float noise of the start would drop the last planned segment
+    const ascentStart = Precision.roundTwoDecimals(dive.plan.startAscentTime);
     const setpointAt = setpoints(dive.options, ascentStart);
     return {
         ...result,

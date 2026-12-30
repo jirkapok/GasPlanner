@@ -14,6 +14,11 @@ For several levels, the AI asks you for the travel times between them. If you do
 
 Every plan comes with a link opening the same dive in this application, and its QR code. When this application would open the dive differently (e.g. it rounds the depth to whole meters), there is no link and the AI says why. The link contains the dive, not your application settings like the tank reserve, so warnings can differ.
 
+Every planned dive has a profile chart with depth, ceiling, average depth and gas switches:
+
+* The MCP server shows it directly in the chat, in applications supporting MCP Apps (e.g. Claude Desktop). Other applications show the text result only.
+* The Skill writes it as an SVG file, open the file to see it (claude.ai shows it in its side panel).
+
 Not supported yet: repetitive dives, rebreathers and the calculators.
 
 There are two ways to connect it, both run on your computer and don't send your dives anywhere else than to your AI:
@@ -57,6 +62,7 @@ Other MCP clients use the same command in their configuration, usually:
 The Skill teaches Claude to run the bundled planner command, requires code execution with Node.js.
 
 * claude.ai: download [dugong-skill.zip](/ai/dugong-skill.zip), open `Settings > Capabilities > Skills`, upload the file and enable it. Code execution has to be enabled.
+* The same file is a Claude plugin with the Dugong icon, you can also upload it as a plugin (`Plugins > Add > Upload plugin`).
 * Claude Code: download [dugong-skill.zip](/ai/dugong-skill.zip) and unzip it into `~/.claude/skills/`, so the instructions are in `~/.claude/skills/dugong-dive-planner/SKILL.md`. Start a new session.
 
 ## Example prompts

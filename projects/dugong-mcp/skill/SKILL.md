@@ -27,10 +27,11 @@ node scripts/dugong.mjs plan_dive --input dive.json
 ```
 
 or pass the JSON on the standard input: `node scripts/dugong.mjs plan_dive < dive.json`.
-Add `--qr <file>` to write the QR code of the link as PNG image, choose a file outside of this Skill folder:
+Add `--chart <file>` to write the chart of the dive profile as SVG image and `--qr <file>` to write the QR code of the link
+as PNG image, choose files outside of this Skill folder:
 
 ```bash
-node scripts/dugong.mjs plan_dive --input dive.json --qr /tmp/dive-qr.png
+node scripts/dugong.mjs plan_dive --input dive.json --chart /tmp/dive-chart.svg --qr /tmp/dive-qr.png
 ```
 
 Exit code 0 prints the plan as JSON, exit code 1 prints `{ "errors": ["field: message", ...] }`: fix the input
@@ -95,6 +96,7 @@ Other fields:
 - `shareUrl`: opens the dive in the application. Missing when the application can't open the same dive,
   `shareUrlReasons` tells why, e.g. decimals the application rounds.
 - `qrCodeFile`: written QR code image with `--qr`, or `qrCodeError` when it can't be written.
+- `chartFile`: written chart with `--chart`, or `chartError` when it can't be written.
 - `events`: warnings and errors, e.g. `lowPpO2`, `highPpO2`, `highGasDensity`, `noDecoEnd`, with a message.
 - `errors`: the plan was not calculated when not empty.
 - `disclaimer`: text to show to the user.
@@ -104,6 +106,8 @@ Other fields:
 - When the user gives depth levels without travel times, ask the user for the travel times first. If they don't know
   or don't care, leave the travel out and tell which segments were added (`added: true`), and that their duration is
   part of the following segment.
+- Write the chart with every plan (`--chart`) and give the user the file to open. It shows depth, ceiling,
+  average depth and gas switches, don't draw your own chart.
 - Show the `shareUrl` with every plan and offer the QR code. Without `shareUrl` tell why (`shareUrlReasons`).
   The link carries the dive, not the settings of the recipient's application, so reserve and warnings can differ there.
 

@@ -4,7 +4,7 @@
   "name": "dugong",
   "display_name": "Dugong Gas Planner",
   "version": "0.34.0",
-  "description": "Plans scuba dives with the Dugong Gas Planner: decompression stops, gas consumption and oxygen toxicity.",
+  "description": "Plans scuba dives with the Dugong Gas Planner: decompression stops, gas consumption, oxygen toxicity and a profile chart.",
   "author": {
     "name": "Dugong",
     "url": "https://dugong.online"
@@ -24,7 +24,7 @@
   "tools": [
     {
       "name": "plan_dive",
-      "description": "Plans a single level or multilevel open circuit scuba dive: decompression stops, runtime, gas consumption, oxygen toxicity and warnings."
+      "description": "Plans a single level or multilevel open circuit scuba dive: decompression stops, runtime, gas consumption, oxygen toxicity, warnings and a profile chart."
     }
   ]
 }

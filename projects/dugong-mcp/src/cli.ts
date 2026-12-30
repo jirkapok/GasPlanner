@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { executeCommand, parseArguments } from './core/commands';
+import { executeCommand, FileOutput, parseArguments } from './core/commands';
 
 // Entry point of the Skill command line, no logic here, see executeCommand
 
@@ -13,9 +13,11 @@ const readInput = (): string => {
     return process.stdin.isTTY ? '' : readFileSync(0, 'utf8');
 };
 
-const { qrFile } = commandLine;
-const qr = qrFile === undefined ? undefined : { file: qrFile, write: (data: Uint8Array) => writeFileSync(qrFile, data) };
+const fileOutput = (file: string | undefined): FileOutput | undefined =>
+    file === undefined ? undefined : { file, write: data => writeFileSync(file, data) };
 
-const result = executeCommand(commandLine.command, readInput, qr);
+const qr = fileOutput(commandLine.qrFile);
+const chart = fileOutput(commandLine.chartFile);
+const result = executeCommand(commandLine.command, readInput, { qr, chart });
 process.stdout.write(result.output);
 process.exitCode = result.exitCode;

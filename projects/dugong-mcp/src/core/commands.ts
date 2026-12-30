@@ -1,5 +1,6 @@
+import { ProfileChartData, profileChartSvg } from 'scuba-physics';
 import { planDive } from './planDive';
-import { planDiveInputSchema } from './planDiveInput';
+import { PlanDiveInput, planDiveInputSchema } from './planDiveInput';
 import { qrCodePng } from './qrCode';
 import { serverVersion } from './version';
 
@@ -10,10 +11,11 @@ export interface CommandResult {
     output: string;
 }
 
-const usage = `Usage: dugong <command> [--input <file>] [--qr <file>]
+const usage = `Usage: dugong <command> [--input <file>] [--qr <file>] [--chart <file>]
 Version: ${serverVersion}
 Reads the command input as JSON from the file or from the standard input and prints the result as JSON.
 With --qr, the QR code of the link to the planned dive is written to the file as PNG image.
+With --chart, the chart of the planned dive profile is written to the file as SVG image.
 Commands:
   plan_dive  Plans an open circuit dive, see SKILL.md for the input and output.
 `;
@@ -29,45 +31,78 @@ export interface CommandLine {
     command?: string;
     inputFile?: string;
     qrFile?: string;
+    chartFile?: string;
 }
 
-/** Where to write the QR code of the link */
-export interface QrOutput {
+/** Where to write an image of the planned dive */
+export interface FileOutput {
     file: string;
-    write: (data: Uint8Array) => void;
+    write: (data: Uint8Array | string) => void;
+}
+
+/** Images of the planned dive to write, none by default */
+export interface FileOutputs {
+    qr?: FileOutput;
+    chart?: FileOutput;
 }
 
 const inputOption = '--input';
 const qrOption = '--qr';
+const chartOption = '--chart';
 
 /** Command is the first argument, which isn't an option or its value, in any order */
 export const parseArguments = (args: string[]): CommandLine => {
-    const optionIndexes = [inputOption, qrOption].map(option => args.indexOf(option));
-    const [inputFile, qrFile] = optionIndexes.map(index => index >= 0 ? args[index + 1] : undefined);
+    const optionIndexes = [inputOption, qrOption, chartOption].map(option => args.indexOf(option));
+    const [inputFile, qrFile, chartFile] = optionIndexes.map(index => index >= 0 ? args[index + 1] : undefined);
     const used = optionIndexes.filter(index => index >= 0).flatMap(index => [index, index + 1]);
     const command = args.find((_, index) => !used.includes(index));
-    return { command, inputFile, qrFile };
+    return { command, inputFile, qrFile, chartFile };
 };
 
 const errorReason = (error: unknown): string => error instanceof Error ? error.message : String(error);
 
+/** Writes the file, returns the reason, when it isn't possible */
+const tryWrite = (output: FileOutput, data: Uint8Array | string): string | undefined => {
+    try {
+        output.write(data);
+        return undefined;
+    } catch (error) {
+        return errorReason(error);
+    }
+};
+
 /** Result fields describing the written QR code, empty, when there is nothing to write */
-const writeQrCode = (shareUrl: string | undefined, qr: QrOutput | undefined): { qrCodeFile?: string; qrCodeError?: string } => {
+const writeQrCode = (shareUrl: string | undefined, qr: FileOutput | undefined): { qrCodeFile?: string; qrCodeError?: string } => {
     const png = shareUrl && qr ? qrCodePng(shareUrl) : undefined;
 
     if (!qr || !png) {
         return {};
     }
 
-    try {
-        qr.write(png);
-        return { qrCodeFile: qr.file };
-    } catch (error) {
-        return { qrCodeError: `QR code can't be written: ${errorReason(error)}` };
-    }
+    const reason = tryWrite(qr, png);
+    return reason === undefined ? { qrCodeFile: qr.file } : { qrCodeError: `QR code can't be written: ${reason}` };
 };
 
-const planDiveCommand = (readInput: InputReader, qr?: QrOutput): CommandResult => {
+/** Result fields describing the written chart, empty, when there is nothing to write */
+const writeChart = (data: ProfileChartData | undefined, chart: FileOutput | undefined): { chartFile?: string; chartError?: string } => {
+    if (!chart || !data) {
+        return {};
+    }
+
+    const svg = profileChartSvg(data);
+    const reason = tryWrite(chart, svg);
+    return reason === undefined ? { chartFile: chart.file } : { chartError: `Chart can't be written: ${reason}` };
+};
+
+const plannedDive = (input: PlanDiveInput, outputs: FileOutputs): CommandResult => {
+    // the chart data are only for drawing, printing them would cost the AI tokens
+    const { chart, ...result } = planDive(input);
+    const qrCode = writeQrCode(result.shareUrl, outputs.qr);
+    const chartFile = writeChart(chart, outputs.chart);
+    return { exitCode: 0, output: toJson({ ...result, ...qrCode, ...chartFile }) };
+};
+
+const planDiveCommand = (readInput: InputReader, outputs: FileOutputs): CommandResult => {
     let input: string;
     try {
         input = readInput();
@@ -88,18 +123,17 @@ const planDiveCommand = (readInput: InputReader, qr?: QrOutput): CommandResult =
         return invalidInput(parsed.error.issues.map(i => `${i.path.length > 0 ? i.path.join('.') : 'input'}: ${i.message}`));
     }
 
-    const result = planDive(parsed.data);
-    return { exitCode: 0, output: toJson({ ...result, ...writeQrCode(result.shareUrl, qr) }) };
+    return plannedDive(parsed.data, outputs);
 };
 
 /**
  * Runs the Skill command line command, without any access to the console or files.
  * The input is read only by commands, which need it.
  */
-export const executeCommand = (command: string | undefined, readInput: InputReader, qr?: QrOutput): CommandResult => {
+export const executeCommand = (command: string | undefined, readInput: InputReader, outputs: FileOutputs = {}): CommandResult => {
     switch (command) {
         case 'plan_dive':
-            return planDiveCommand(readInput, qr);
+            return planDiveCommand(readInput, outputs);
         default:
             return { exitCode: 2, output: usage };
     }

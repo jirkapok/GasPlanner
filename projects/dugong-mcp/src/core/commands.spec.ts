@@ -1,7 +1,7 @@
 import exampleInput from '../../skill/examples/air-30m.json';
 import { executeCommand, parseArguments } from './commands';
 import { planDive } from './planDive';
-import { planDiveInputSchema } from './planDiveInput';
+import { PlanDiveInput, planDiveInputSchema } from './planDiveInput';
 
 describe('Skill commands', () => {
     it('prints usage for missing command', () => {
@@ -47,10 +47,22 @@ describe('Command line arguments', () => {
         expect(parseArguments(['--qr', 'q.png', 'plan_dive'])).toEqual({ command: 'plan_dive', qrFile: 'q.png' });
     });
 
+    it('reads the chart file together with the qr file', () => {
+        expect(parseArguments(['--chart', 'c.svg', 'plan_dive', '--qr', 'q.png']))
+            .toEqual({ command: 'plan_dive', qrFile: 'q.png', chartFile: 'c.svg' });
+    });
+
     it('reads no arguments', () => {
         expect(parseArguments([])).toEqual({ command: undefined, inputFile: undefined });
     });
 });
+
+/** The command output, the chart data are only for drawing and would cost the AI tokens */
+const withoutChart = (input: PlanDiveInput): object => {
+    const { chart, ...result } = planDive(input);
+    expect(chart).toBeDefined();
+    return result;
+};
 
 describe('plan_dive command', () => {
     it('prints error for input which can\'t be read', () => {
@@ -68,7 +80,7 @@ describe('plan_dive command', () => {
     it('plans dive from json input', () => {
         const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min));
         expect(result.exitCode).toBe(0);
-        expect(JSON.parse(result.output)).toEqual(planDive(air18m20min));
+        expect(JSON.parse(result.output)).toEqual(withoutChart(air18m20min));
     });
 
     it('prints shallow dive without decompression limit as null', () => {
@@ -102,16 +114,16 @@ describe('plan_dive command', () => {
 
     it('writes the QR code', () => {
         const write = vi.fn();
-        const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min), { file: 'q.png', write });
+        const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min), { qr: { file: 'q.png', write } });
         expect(write).toHaveBeenCalledOnce();
-        expect(JSON.parse(result.output)).toEqual({ ...planDive(air18m20min), qrCodeFile: 'q.png' });
+        expect(JSON.parse(result.output)).toEqual({ ...withoutChart(air18m20min), qrCodeFile: 'q.png' });
     });
 
     it('reports a QR code which can\'t be written', () => {
         const write = (): void => {
             throw new Error('EACCES');
         };
-        const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min), { file: 'q.png', write });
+        const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min), { qr: { file: 'q.png', write } });
         expect(result.exitCode).toBe(0);
         expect((JSON.parse(result.output) as { qrCodeError: string }).qrCodeError).toContain('EACCES');
     });
@@ -119,9 +131,39 @@ describe('plan_dive command', () => {
     it('writes no QR code without link', () => {
         const write = vi.fn();
         const input = { ...air18m20min, diver: { rmv: 61 } };
-        const result = executeCommand('plan_dive', () => JSON.stringify(input), { file: 'q.png', write });
+        const result = executeCommand('plan_dive', () => JSON.stringify(input), { qr: { file: 'q.png', write } });
         expect(write).not.toHaveBeenCalled();
-        expect(JSON.parse(result.output)).toEqual(planDive(input));
+        expect(JSON.parse(result.output)).toEqual(withoutChart(input));
+    });
+
+    it('writes the chart', () => {
+        const write = vi.fn<(data: Uint8Array | string) => void>();
+
+        const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min), { chart: { file: 'c.svg', write } });
+
+        expect(write).toHaveBeenCalledOnce();
+        expect(write.mock.calls[0][0]).toMatch(/^<svg /);
+        expect(JSON.parse(result.output)).toEqual({ ...withoutChart(air18m20min), chartFile: 'c.svg' });
+    });
+
+    it('reports a chart which can\'t be written', () => {
+        const write = (): void => {
+            throw new Error('EACCES');
+        };
+
+        const result = executeCommand('plan_dive', () => JSON.stringify(air18m20min), { chart: { file: 'c.svg', write } });
+
+        expect(result.exitCode).toBe(0);
+        expect((JSON.parse(result.output) as { chartError: string }).chartError).toBe('Chart can\'t be written: EACCES');
+    });
+
+    it('writes no chart of a dive, which can\'t be planned', () => {
+        const write = vi.fn();
+        const input = { ...air18m20min, depth: 60, bottomTime: 1 };
+
+        executeCommand('plan_dive', () => JSON.stringify(input), { chart: { file: 'c.svg', write } });
+
+        expect(write).not.toHaveBeenCalled();
     });
 
     it('usage lists the plan_dive command', () => {
